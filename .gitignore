@@ -1,5 +1,7 @@
 /**/pwa/
 
+hosting.*.cache
+
 # Logs
 logs
 *.log

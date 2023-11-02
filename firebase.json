@@ -2,7 +2,7 @@
   "hosting": [
     {
       "target": "sneat-eu",
-      "public": "sneat.app",
+      "public": "websites/sneat.app",
       "ignore": [
         "firebase.json",
         "**/.*",
@@ -17,7 +17,7 @@
     },
     {
       "target": "logistus",
-      "public": "logistus.app",
+      "public": "websites/logistus.app",
       "ignore": [
         "firebase.json",
         "**/.*",

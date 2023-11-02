@@ -3,12 +3,12 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/.tmp" />
-      <excludeFolder url="file://$MODULE_DIR$/datatug/pwa" />
-      <excludeFolder url="file://$MODULE_DIR$/logistus.app/pwa" />
-      <excludeFolder url="file://$MODULE_DIR$/sneat.app/pwa" />
-      <excludeFolder url="file://$MODULE_DIR$/sneatteam/pwa" />
       <excludeFolder url="file://$MODULE_DIR$/temp" />
       <excludeFolder url="file://$MODULE_DIR$/tmp" />
+      <excludeFolder url="file://$MODULE_DIR$/websites/datatug/pwa" />
+      <excludeFolder url="file://$MODULE_DIR$/websites/logistus.app/pwa" />
+      <excludeFolder url="file://$MODULE_DIR$/websites/sneat.app/pwa" />
+      <excludeFolder url="file://$MODULE_DIR$/websites/sneatteam/pwa" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "sneat-prod": "sneat-eu"
+  },
+  "targets": {
+    "sneat-eu": {
+      "hosting": {
+        "sneat-eu": [
+          "sneat-eu"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
