@@ -1,12 +1,19 @@
 {
   "projects": {
-    "sneat-prod": "sneat-eu"
+    "sneat-prod": "sneatapp"
   },
   "targets": {
     "sneat-eu": {
       "hosting": {
         "sneat-eu": [
           "sneat-eu"
+        ]
+      }
+    },
+    "sneatapp": {
+      "hosting": {
+        "sneatapp": [
+          "sneatapp"
         ]
       }
     }
