@@ -16,6 +16,13 @@
           "sneatapp"
         ]
       }
+    },
+    "sneat-eur3-1": {
+      "hosting": {
+        "sneat-app-eur3-1": [
+          "sneat-app-eur3-1"
+        ]
+      }
     }
   },
   "etags": {}
