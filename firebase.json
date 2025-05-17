@@ -1,6 +1,21 @@
 {
   "hosting": [
     {
+      "target": "togethered",
+      "public": "websites/togethered.app",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "/pwa/**",
+          "destination": "/pwa/index.html"
+        }
+      ]
+    },
+    {
       "target": "sneat-eu",
       "public": "websites/sneat.app",
       "ignore": [
