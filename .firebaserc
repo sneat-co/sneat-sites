@@ -1,10 +1,19 @@
 {
-  "projects": {},
+  "projects": {
+    "sneat-work": "sneat-work"
+  },
   "targets": {
     "sneat-eur3-1": {
       "hosting": {
         "togethered": [
           "togethered"
+        ]
+      }
+    },
+    "sneat-work": {
+      "hosting": {
+        "sneat-work": [
+          "sneat-work"
         ]
       }
     }

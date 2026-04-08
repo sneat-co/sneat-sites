@@ -74,6 +74,21 @@
           "destination": "/pwa/index.html"
         }
       ]
+    },
+    {
+      "target": "sneat-work",
+      "public": "websites/sneat.work",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "/pwa/**",
+          "destination": "/pwa/index.html"
+        }
+      ]
     }
   ]
 }
