@@ -16,6 +16,13 @@
           "sneat-work"
         ]
       }
+    },
+    "sneatapp": {
+      "hosting": {
+        "sneat-co": [
+          "sneat-co"
+        ]
+      }
     }
   },
   "etags": {}

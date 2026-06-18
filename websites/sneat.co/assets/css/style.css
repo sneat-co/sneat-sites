@@ -1,0 +1,158 @@
+/* Sneat.co — Base styles (draft)
+   Minimal, clean foundation. Design system TBD. */
+
+:root {
+  --color-text: #1a1a2e;
+  --color-text-secondary: #555;
+  --color-bg: #fff;
+  --color-bg-alt: #f7f8fa;
+  --color-accent: #4361ee;
+  --color-accent-hover: #3651d4;
+  --color-accent-secondary: #2d6a4f;
+  --color-border: #e2e5ea;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --max-width: 1080px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 32px;
+  --space-lg: 64px;
+  --space-xl: 96px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--color-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; }
+
+/* Layout */
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-md); }
+.section { padding: var(--space-xl) 0; }
+.section-alt { background: var(--color-bg-alt); }
+
+/* Nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+.nav-logo {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.nav-links { display: flex; gap: var(--space-md); list-style: none; }
+.nav-links a { color: var(--color-text-secondary); font-size: 0.95em; }
+.nav-links a:hover { color: var(--color-accent); text-decoration: none; }
+header { border-bottom: 1px solid var(--color-border); }
+
+/* Hero */
+.hero { text-align: center; padding: var(--space-xl) 0; }
+.hero h1 { font-size: 2.5em; line-height: 1.2; margin-bottom: var(--space-sm); }
+.hero .subtitle { font-size: 1.25em; color: var(--color-text-secondary); max-width: 600px; margin: 0 auto var(--space-md); }
+.hero-ctas { display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1em;
+  transition: background 0.2s;
+}
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-hover); text-decoration: none; }
+.btn-secondary { background: var(--color-bg-alt); color: var(--color-text); border: 1px solid var(--color-border); }
+.btn-secondary:hover { background: #eef0f4; text-decoration: none; }
+
+/* Cards grid */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); }
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-md);
+}
+.card h3 { margin-bottom: var(--space-xs); }
+.card p { color: var(--color-text-secondary); font-size: 0.95em; }
+.card .btn { margin-top: var(--space-sm); }
+
+/* Value props */
+.value-props { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-md); text-align: center; }
+.value-prop-icon { font-size: 2em; margin-bottom: var(--space-xs); }
+.value-prop h3 { margin-bottom: var(--space-xs); }
+.value-prop p { color: var(--color-text-secondary); font-size: 0.95em; }
+
+/* Section headings */
+.section h2 { font-size: 1.8em; margin-bottom: var(--space-sm); }
+.section h2 + p { color: var(--color-text-secondary); margin-bottom: var(--space-md); }
+.section-center { text-align: center; }
+
+/* Ecosystem logos */
+.ecosystem-logos { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; align-items: center; margin: var(--space-md) 0; }
+.ecosystem-logo { padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-radius: 8px; font-weight: 600; color: var(--color-text-secondary); }
+
+/* Investor page specifics */
+.investor-section { margin-bottom: var(--space-lg); }
+.investor-section h3 { font-size: 1.3em; margin-bottom: var(--space-sm); }
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
+.metric { background: var(--color-bg-alt); border-radius: 8px; padding: var(--space-md); text-align: center; }
+.metric .number { font-size: 2em; font-weight: 700; color: var(--color-accent); }
+.metric .label { color: var(--color-text-secondary); font-size: 0.9em; }
+
+/* Product list for /products/ */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); }
+.product-item {
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  text-align: center;
+}
+.product-item h4 { margin-bottom: 4px; }
+.product-item p { font-size: 0.85em; color: var(--color-text-secondary); }
+
+/* Coming soon items */
+.coming-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
+.coming-soon-item {
+  padding: var(--space-sm);
+  background: var(--color-bg-alt);
+  border-radius: 8px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-lg) 0 var(--space-md);
+  color: var(--color-text-secondary);
+  font-size: 0.9em;
+}
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-md); }
+.footer-col h4 { color: var(--color-text); margin-bottom: var(--space-xs); font-size: 0.95em; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 4px; }
+.footer-col a { color: var(--color-text-secondary); }
+.footer-col a:hover { color: var(--color-accent); }
+.footer-bottom { text-align: center; padding-top: var(--space-md); border-top: 1px solid var(--color-border); }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.8em; }
+  .hero .subtitle { font-size: 1.05em; }
+  .nav-links { gap: var(--space-sm); }
+  .section { padding: var(--space-lg) 0; }
+}

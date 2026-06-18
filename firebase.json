@@ -89,6 +89,17 @@
           "destination": "/pwa/index.html"
         }
       ]
+    },
+    {
+      "target": "sneat-co",
+      "public": "websites/sneat.co",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "cleanUrls": true,
+      "trailingSlash": true
     }
   ]
 }
