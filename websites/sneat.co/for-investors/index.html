@@ -4,8 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For Investors — Sneat</title>
-  <meta name="description" content="Sneat.app is building the super-app ecosystem for everyday life. Learn about the vision, market opportunity, and how to get involved.">
+  <meta name="description" content="Sneat builds many niche apps on one shared graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. Read the 90-second memo.">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    .memo-block { margin-bottom: 40px; }
+    .memo-block h3 { font-size: 1.3em; margin-bottom: 12px; }
+    .memo-lead { font-size: 1.25em; line-height: 1.5; margin-bottom: 40px; }
+    .mechanism { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 8px; margin: 24px 0; }
+    .mechanism-step { flex: 1 1 180px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 8px; padding: 20px 16px; text-align: center; }
+    .mechanism-step h4 { margin-bottom: 6px; }
+    .mechanism-step p { font-size: 0.9em; color: var(--color-text-secondary); }
+    .mechanism-arrow { align-self: center; font-size: 1.6em; color: var(--color-accent); padding: 0 4px; }
+    @media (max-width: 640px) { .mechanism { flex-direction: column; } .mechanism-arrow { transform: rotate(90deg); } }
+    .founder { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .founder img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .founder p { color: var(--color-text-secondary); }
+    .whynow-list { list-style: none; padding: 0; }
+    .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
+    .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
+  </style>
 </head>
 <body>
 
@@ -22,150 +39,139 @@
 
 <main>
 
-  <!-- Vision -->
+  <!-- The memo: a 90-second read -->
   <section class="section">
     <div class="container" style="max-width: 720px;">
-      <h2>The Opportunity</h2>
-      <p style="font-size: 1.15em; margin-bottom: 24px;">The average person uses 9+ apps daily to manage their life. We're building the ecosystem that replaces the patchwork.</p>
+      <h1 style="font-size: 2.2em; line-height: 1.2; margin-bottom: 16px;">Many small apps.<br>One shared graph.</h1>
+      <p class="memo-lead">Sneat ships focused, niche apps — calendar, lists, shared expenses, events, assets — that all read and write a single graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. That compounding is the moat.</p>
 
-      <div class="investor-section">
-        <h3>The Problem</h3>
-        <p>Modern life runs on disconnected tools. Families juggle separate apps for calendars, lists, budgets, documents, and communication. Small teams face the same fragmentation — enterprise tools are too heavy, consumer tools too light. The result: wasted time, lost context, and data scattered across a dozen services that don't talk to each other.</p>
+      <div class="memo-block">
+        <h3>The thesis</h3>
+        <p>Everyday life has no data layer. Your calendar doesn't know your budget, your contacts don't know your kids' school, your stuff isn't connected to the people you'd lend it to. Incumbents each own a silo; nobody owns the graph.</p>
+        <p style="margin-top: 12px;">Sneat builds that graph and grows it app by app. Individual niche apps are cheap to ship on our shared platform — and every one of them enriches the same graph, so retention compounds across the portfolio instead of resetting with each product.</p>
       </div>
 
-      <div class="investor-section">
-        <h3>The Solution</h3>
-        <p>The Sneat ecosystem of interconnected apps is built on shared foundations. One Sneat account. One design language. Real data connections between modules. Users start with one capability — a shared list, a family calendar, a daily stand-up board — and discover the rest naturally.</p>
-        <p style="margin-top: 12px;">Two sovereign products serve two distinct markets:</p>
-        <ul style="margin-top: 12px; padding-left: 20px; color: var(--color-text-secondary);">
-          <li><strong>Sneat</strong> (sneat.app) — the consumer super-app for personal life management</li>
-          <li><strong>Sneat Work</strong> (sneat.work) — an AI-native engineering platform; software delivery from idea to release</li>
+      <div class="memo-block">
+        <h3>The mechanism</h3>
+        <div class="mechanism">
+          <div class="mechanism-step">
+            <h4>Niche apps</h4>
+            <p>Cheap to ship on one shared platform — each solves one real, everyday job</p>
+          </div>
+          <div class="mechanism-arrow">&#8594;</div>
+          <div class="mechanism-step">
+            <h4>One shared graph</h4>
+            <p>People &middot; spaces &middot; events &middot; assets &middot; money — every app reads &amp; writes it</p>
+          </div>
+          <div class="mechanism-arrow">&#8594;</div>
+          <div class="mechanism-step">
+            <h4>Compounding retention</h4>
+            <p>Each new app makes the others stickier; switching cost is the whole graph</p>
+          </div>
+        </div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95em;">One platform, one authentication system, data separated at the space level. Family, team, group and community spaces run the same mechanics and the same code — members, contacts, calendar, budgeting — built once, reused everywhere.</p>
+      </div>
+
+      <div class="memo-block">
+        <h3>Why now</h3>
+        <ul class="whynow-list">
+          <li>AI has collapsed the cost of shipping software — a tiny team can now build and operate a product portfolio that used to require an engineering org.</li>
+          <li>The super-app model is proven in Asia, but Western incumbents built walled gardens, not ecosystems — the seat is still open.</li>
+          <li>Everyday life is still fragmented across 9+ disconnected apps, and no one owns its graph.</li>
         </ul>
-        <p style="margin-top: 12px;">Separate accounts, separate data, separate trust zones. Shared engineering, shared design system, shared velocity.</p>
       </div>
 
-      <div class="investor-section">
-        <h3>Why Now</h3>
-        <p>The super-app model has been proven in Asia (WeChat, Grab, Gojek) but hasn't taken hold in Western markets — largely because incumbents built walled gardens, not ecosystems. The window is open for an approach that starts with genuine utility (not chat or payments) and grows modularly.</p>
-        <p style="margin-top: 12px;">Meanwhile, AI is transforming development velocity. A small, focused team can now build and maintain an ecosystem of products that previously required large engineering organizations. The Sneat modular architecture is built to capitalize on this shift.</p>
+      <div class="memo-block">
+        <h3>Founder</h3>
+        <div class="founder">
+          <img src="../assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
+          <div>
+            <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org.</p>
+            <p style="margin-top: 8px;"><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
+          </div>
+        </div>
       </div>
+
+      <div class="memo-block">
+        <h3>The ask</h3>
+        <p>We're opening a pre-seed round. If a compounding shared graph of everyday life sounds like a thesis you'd back, let's talk.</p>
+        <div class="hero-ctas" style="justify-content: flex-start; margin-top: 20px;">
+          <!-- Stopgap CTA: swap href to https://calendarius.app/meet?with=alex&re=sneat.co#from=sneat.co/for-investors/ once the Calendarius booking MVP is live -->
+          <a href="mailto:alex@sneat.co?subject=Sneat%20%E2%80%94%20intro%20call" class="btn btn-primary">Book a call</a>
+          <a href="mailto:alex@sneat.co" class="btn btn-secondary">alex@sneat.co</a>
+        </div>
+      </div>
+
+      <p style="color: var(--color-text-secondary); font-size: 0.9em;">7 products live today, all open source — see <a href="https://github.com/sneat-co">github.com/sneat-co</a> for daily development activity.</p>
     </div>
   </section>
 
-  <!-- Ecosystem Map -->
+  <!-- Below the fold: supporting depth -->
   <section class="section section-alt">
-    <div class="container section-center">
-      <h2>The Ecosystem</h2>
-      <p>25+ products envisioned across consumer, business, and community verticals.</p>
-
-      <div style="margin-top: 32px;">
-        <h3 style="margin-bottom: 16px;">Consumer (sneat.app)</h3>
-        <div class="product-grid">
-          <div class="product-item"><h4>Calendarius</h4><p>Shared calendar — when &amp; where</p></div>
-          <div class="product-item"><h4>Listus</h4><p>Shared lists</p></div>
-          <div class="product-item"><h4>Docus</h4><p>Document management</p></div>
-          <div class="product-item"><h4>Debtus</h4><p>Expense sharing</p></div>
-          <div class="product-item"><h4>Eventus</h4><p>Relationship-aware events</p></div>
-          <div class="product-item"><h4>ReQuoter</h4><p>Reusable insurance-quote profile</p></div>
-          <div class="product-item"><h4>Assetus</h4><p>The OS for ownership</p></div>
-          <div class="product-item"><h4>Yardius</h4><p>Borrow, lend &amp; share</p></div>
-          <div class="product-item"><h4>FillLess</h4><p>One reusable profile — you own your data</p></div>
-        </div>
-      </div>
-
-      <div style="margin-top: 32px;">
-        <h3 style="margin-bottom: 16px;">Sneat Work — engineering platform (sneat.work)</h3>
-        <div class="product-grid">
-          <div class="product-item"><h4>Flow</h4><p>The engineering workflow — idea to release</p></div>
-          <div class="product-item"><h4>Specs</h4><p>Requirements &amp; traceability (SpecScore)</p></div>
-          <div class="product-item"><h4>Graph</h4><p>Architecture &amp; code navigation (CodeGrapher)</p></div>
-          <div class="product-item"><h4>Data</h4><p>Analytics &amp; engineering metrics (DataTug)</p></div>
-          <div class="product-item"><h4>Vault</h4><p>Git-native project storage (OpenVaultDB)</p></div>
-          <div class="product-item"><h4>AI</h4><p>Planning, spec generation, review</p></div>
-        </div>
-      </div>
-
-      <div style="margin-top: 32px;">
-        <h3 style="margin-bottom: 16px;">Community</h3>
-        <div class="product-grid">
-          <div class="product-item"><h4>Schools</h4><p>Class &amp; activity management</p></div>
-          <div class="product-item"><h4>Clubs</h4><p>Club administration</p></div>
-          <div class="product-item"><h4>Parishes</h4><p>Community coordination</p></div>
-          <div class="product-item"><h4>Neighbours</h4><p>Local networking</p></div>
-        </div>
-      </div>
-
-      <div style="margin-top: 32px;">
-        <h3 style="margin-bottom: 16px;">Service Marketplaces (Future)</h3>
-        <div class="coming-soon-grid">
-          <div class="coming-soon-item"><h4>Cleaning</h4></div>
-          <div class="coming-soon-item"><h4>Babysitting</h4></div>
-          <div class="coming-soon-item"><h4>Electricians</h4></div>
-          <div class="coming-soon-item"><h4>Gardening</h4></div>
-          <div class="coming-soon-item"><h4>Plumbing</h4></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Business Model -->
-  <section class="section">
     <div class="container" style="max-width: 720px;">
       <div class="investor-section">
-        <h3>Business Model</h3>
-        <p>Multiple revenue streams across the ecosystem:</p>
+        <h3>&ldquo;25 products? That's unfocused.&rdquo;</h3>
+        <p>It would be — if each product were built from scratch. They aren't. Every Sneat app is a thin surface on the same machinery: one platform instance, one authentication system, shared modules for members, contacts, calendar and budgeting, with data separated at the space level. A family space and an engineering-team space run the same code.</p>
+        <p style="margin-top: 12px;">Product count isn't scattered attention; it's the output of a build-once, reuse-everywhere machine. Each niche app is a cheap experiment in distribution — and whichever ones win, they all feed the same graph.</p>
+      </div>
+
+      <div class="investor-section">
+        <h3>One platform, two doors</h3>
+        <p><strong>sneat.app</strong> is the door for personal life — family, friends, groups, communities. <strong>sneat.work</strong> is the door for work. Same platform, same account system; which door you enter decides which of your spaces you see.</p>
+        <p style="margin-top: 12px;">Sneat Work — the AI-native engineering platform (Flow, Specs, Graph, Data, Vault) — is the long-term monetization product built on the same machinery. Consumer apps grow the graph; work tools are where per-team pricing lives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ecosystem, trimmed -->
+  <section class="section">
+    <div class="container section-center">
+      <h2>The ecosystem today</h2>
+      <p>Focused apps, one graph. A sample of what's live and in development:</p>
+      <div class="product-grid" style="margin-top: 24px;">
+        <div class="product-item"><h4>Calendarius</h4><p>Shared calendar — when &amp; where</p></div>
+        <div class="product-item"><h4>Listus</h4><p>Shared lists</p></div>
+        <div class="product-item"><h4>Debtus</h4><p>Expense sharing</p></div>
+        <div class="product-item"><h4>Eventus</h4><p>Relationship-aware events</p></div>
+        <div class="product-item"><h4>Assetus</h4><p>The OS for ownership</p></div>
+        <div class="product-item"><h4>ReQuoter</h4><p>Reusable insurance-quote profile</p></div>
+        <div class="product-item"><h4>Docus</h4><p>Document management</p></div>
+        <div class="product-item"><h4>Yardius</h4><p>Borrow, lend &amp; share</p></div>
+      </div>
+      <p style="margin-top: 24px; color: var(--color-text-secondary);">Plus community verticals (schools, clubs, parishes, neighbours) and future service marketplaces — all on the same spaces, the same graph. <a href="/products/">Explore all products</a>.</p>
+    </div>
+  </section>
+
+  <!-- Business model -->
+  <section class="section section-alt">
+    <div class="container" style="max-width: 720px;">
+      <div class="investor-section">
+        <h3>Business model</h3>
         <ul style="margin-top: 12px; padding-left: 20px; color: var(--color-text-secondary);">
-          <li><strong>Freemium consumer apps</strong> — free core, premium modules</li>
-          <li><strong>Paid work tools</strong> — per-team pricing for Sneat Work (Flow) and its capabilities</li>
-          <li><strong>Marketplace commissions</strong> — service provider connections (future)</li>
+          <li><strong>Freemium consumer apps</strong> — free core, premium modules; each app is an acquisition channel for the graph</li>
+          <li><strong>Paid work tools</strong> — per-team pricing for Sneat Work, the long-term monetization engine</li>
+          <li><strong>Marketplace commissions</strong> — service-provider connections on top of the graph (future)</li>
           <li><strong>Premium integrations</strong> — third-party tools connecting into the ecosystem</li>
         </ul>
       </div>
 
-      <div class="investor-section">
-        <h3>Trojan Horse Strategy</h3>
-        <p>Free niche apps (Listus, Debtus) and Sneat Work's Flow serve as acquisition channels. Users discover the broader ecosystem through genuine utility — not marketing. On the work side, Flow earns trust that converts to paid capabilities (Specs, Graph, Data, Vault) and integrations.</p>
+      <div class="investor-section" style="margin-bottom: 0;">
+        <h3>Where this started</h3>
+        <p>Sneat began as one family's attempt to stop juggling a dozen disconnected apps. <a href="/about/origin-story/">Read the origin story</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- Traction -->
-  <section class="section section-alt">
-    <div class="container section-center">
-      <h2>Traction</h2>
-      <p>Early stage, real momentum.</p>
-      <div class="metric-grid" style="margin-top: 32px;">
-        <div class="metric">
-          <div class="number">25+</div>
-          <div class="label">Products envisioned</div>
-        </div>
-        <div class="metric">
-          <div class="number">7+</div>
-          <div class="label">Products shipped</div>
-        </div>
-        <div class="metric">
-          <div class="number">30+</div>
-          <div class="label">Repositories</div>
-        </div>
-        <div class="metric">
-          <div class="number">Open</div>
-          <div class="label">Source on GitHub</div>
-        </div>
-      </div>
-      <p style="margin-top: 24px; color: var(--color-text-secondary); font-size: 0.9em;">Metrics updated as the ecosystem grows. See <a href="https://github.com/sneat-co">github.com/sneat-co</a> for live development activity.</p>
-    </div>
-  </section>
-
-  <!-- CTAs -->
+  <!-- Closing CTA -->
   <section class="section">
     <div class="container section-center">
-      <h2>Let's Talk</h2>
-      <p>Interested in the Sneat ecosystem vision? We're looking for investors who believe in the ecosystem approach.</p>
+      <h2>Let's talk</h2>
+      <p>We're opening a pre-seed round and looking for investors who back compounding ecosystems.</p>
       <div class="hero-ctas" style="margin-top: 24px;">
-        <a href="#pitch-deck" class="btn btn-primary">View Pitch Deck</a>
-        <a href="mailto:alex@sneat.co" class="btn btn-secondary">Get in Touch</a>
+        <!-- Stopgap CTA: swap href to https://calendarius.app/meet?with=alex&re=sneat.co#from=sneat.co/for-investors/ once the Calendarius booking MVP is live -->
+        <a href="mailto:alex@sneat.co?subject=Sneat%20%E2%80%94%20intro%20call" class="btn btn-primary">Book a call</a>
+        <a href="https://www.linkedin.com/in/alexandertrakhimenok/" class="btn btn-secondary">Connect on LinkedIn</a>
       </div>
-      <p style="margin-top: 16px; color: var(--color-text-secondary); font-size: 0.9em;">Pitch deck access requires a brief registration so we know who we're sharing with.</p>
     </div>
   </section>
 
@@ -193,7 +199,7 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://github.com/sneat-co">GitHub</a></li>
-          <li><a href="#">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn</a></li>
           <li><a href="#">X / Twitter</a></li>
         </ul>
       </div>
