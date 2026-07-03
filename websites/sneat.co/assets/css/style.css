@@ -49,10 +49,14 @@ img { max-width: 100%; height: auto; }
   margin: 0 auto;
 }
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 1.4em;
   font-weight: 700;
   color: var(--color-text);
 }
+.nav-mark { width: 30px; height: 30px; flex-shrink: 0; }
 .nav-links { display: flex; gap: var(--space-md); list-style: none; }
 .nav-links a { color: var(--color-text-secondary); font-size: 0.95em; }
 .nav-links a:hover { color: var(--color-accent); text-decoration: none; }
@@ -154,5 +158,6 @@ footer {
   .hero h1 { font-size: 1.8em; }
   .hero .subtitle { font-size: 1.05em; }
   .nav-links { gap: var(--space-sm); }
+  .nav-mark { width: 26px; height: 26px; }
   .section { padding: var(--space-lg) 0; }
 }
