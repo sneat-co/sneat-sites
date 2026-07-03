@@ -42,6 +42,18 @@
     .product-item:hover { text-decoration: none; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
     .product-item h4 { color: var(--color-text); }
     .product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
+    .eco-group { display: flex; gap: 24px; align-items: flex-start; text-align: left; }
+    .eco-label { flex: 0 0 150px; padding-top: 12px; }
+    .eco-label-title { display: block; font-weight: 700; font-size: 1.1em; }
+    .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
+    .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
+    .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
+    .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
+    @media (max-width: 680px) {
+      .eco-group { flex-direction: column; gap: 10px; }
+      .eco-label { flex: none; padding-top: 0; }
+      .eco-cards-foundation { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
@@ -187,16 +199,30 @@
     <div class="container section-center">
       <h2>&#127760; The ecosystem today</h2>
       <p>Focused apps, one graph. A sample of what's live and in development:</p>
-      <div class="product-grid" style="margin-top: 24px;">
-        <a class="product-item" href="https://calendarius.app"><div class="product-emoji">&#128197;</div><h4>Calendarius.app</h4><p>Shared calendar — when &amp; where</p></a>
-        <a class="product-item" href="https://contactius.app"><div class="product-emoji">&#128199;</div><h4>Contactius.app</h4><p>Contacts graph management</p></a>
-        <a class="product-item" href="https://assetus.app"><div class="product-emoji">&#128230;</div><h4>Assetus.app</h4><p>The OS for ownership</p></a>
-        <a class="product-item" href="https://listus.app"><div class="product-emoji">&#128203;</div><h4>Listus.app</h4><p>Shared lists</p></a>
-        <a class="product-item" href="https://debtus.app"><div class="product-emoji">&#128184;</div><h4>Debtus.app</h4><p>Expense sharing</p></a>
-        <a class="product-item" href="https://eventus.app"><div class="product-emoji">&#127881;</div><h4>Eventus.app</h4><p>Relationship-aware events</p></a>
-        <a class="product-item" href="https://requoter.app"><div class="product-emoji">&#128737;&#65039;</div><h4>ReQuoter.app</h4><p>Reusable insurance-quote profile</p></a>
-        <a class="product-item" href="https://documentus.app"><div class="product-emoji">&#128196;</div><h4>Documentus.app</h4><p>Document management</p></a>
-        <a class="product-item" href="https://yardius.app"><div class="product-emoji">&#128736;&#65039;</div><h4>Yardius.app</h4><p>Borrow, lend &amp; share</p></a>
+      <div class="eco-group" style="margin-top: 28px;">
+        <div class="eco-label">
+          <span class="eco-label-title">Foundation</span>
+          <span class="eco-label-sub">who &middot; what &middot; when &amp; where</span>
+        </div>
+        <div class="eco-cards eco-cards-foundation">
+          <a class="product-item" href="https://calendarius.app"><div class="product-emoji">&#128197;</div><h4>Calendarius.app</h4><p>Shared calendar — when &amp; where</p></a>
+          <a class="product-item" href="https://contactius.app"><div class="product-emoji">&#128199;</div><h4>Contactius.app</h4><p>Contacts graph management</p></a>
+          <a class="product-item" href="https://assetus.app"><div class="product-emoji">&#128230;</div><h4>Assetus.app</h4><p>The OS for ownership</p></a>
+        </div>
+      </div>
+      <div class="eco-group" style="margin-top: 20px;">
+        <div class="eco-label">
+          <span class="eco-label-title">Built on it</span>
+          <span class="eco-label-sub">everyday jobs on the graph</span>
+        </div>
+        <div class="eco-cards">
+          <a class="product-item" href="https://listus.app"><div class="product-emoji">&#128203;</div><h4>Listus.app</h4><p>Shared lists</p></a>
+          <a class="product-item" href="https://debtus.app"><div class="product-emoji">&#128184;</div><h4>Debtus.app</h4><p>Expense sharing</p></a>
+          <a class="product-item" href="https://eventus.app"><div class="product-emoji">&#127881;</div><h4>Eventus.app</h4><p>Relationship-aware events</p></a>
+          <a class="product-item" href="https://requoter.app"><div class="product-emoji">&#128737;&#65039;</div><h4>ReQuoter.app</h4><p>Reusable insurance-quote profile</p></a>
+          <a class="product-item" href="https://documentus.app"><div class="product-emoji">&#128196;</div><h4>Documentus.app</h4><p>Document management</p></a>
+          <a class="product-item" href="https://yardius.app"><div class="product-emoji">&#128736;&#65039;</div><h4>Yardius.app</h4><p>Borrow, lend &amp; share</p></a>
+        </div>
       </div>
       <p style="margin-top: 24px; color: var(--color-text-secondary);">Plus community verticals (schools, clubs, parishes, neighbours) and future service marketplaces — all on the same spaces, the same graph. <a href="/products/">Explore all products</a>.</p>
     </div>
