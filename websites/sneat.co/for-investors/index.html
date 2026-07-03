@@ -7,6 +7,14 @@
   <meta name="description" content="Sneat builds many niche apps on one shared graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. Read the 90-second memo.">
   <link rel="stylesheet" href="../assets/css/style.css">
   <style>
+    .nav-brand { display: flex; align-items: baseline; gap: 8px; }
+    .nav-context { color: var(--color-text-secondary); font-weight: 600; }
+    @media (max-width: 640px) {
+      .nav { padding: 12px 18px; }
+      .nav-logo { font-size: 1.1em; }
+      .nav-context { font-size: 0.82em; }
+      .nav-links { gap: 14px; font-size: 0.85em; }
+    }
     .memo-block { margin-bottom: 40px; }
     .memo-block h3 { font-size: 1.3em; margin-bottom: 12px; }
     .memo-lead { font-size: 1.25em; line-height: 1.5; margin-bottom: 40px; }
@@ -30,6 +38,10 @@
     .origin-card img { width: 100%; border-radius: 8px; margin-bottom: 14px; display: block; }
     .origin-card p { color: var(--color-text-secondary); }
     @media (max-width: 720px) { .founder-origin { grid-template-columns: 1fr; } }
+    .product-item { display: block; color: var(--color-text); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+    .product-item:hover { text-decoration: none; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
+    .product-item h4 { color: var(--color-text); }
+    .product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
@@ -39,11 +51,13 @@
 
 <header>
   <nav class="nav">
-    <a href="/" class="nav-logo">Sneat Co.</a>
+    <div class="nav-brand">
+      <a href="/" class="nav-logo">Sneat.co</a>
+      <span class="nav-context">&mdash; For Investors</span>
+    </div>
     <ul class="nav-links">
       <li><a href="/products/">Products</a></li>
       <li><a href="/about/">About</a></li>
-      <li><a href="/for-investors/">For Investors</a></li>
     </ul>
   </nav>
 </header>
@@ -89,17 +103,17 @@
         <h3>&#9881;&#65039; The mechanism</h3>
         <div class="mechanism">
           <div class="mechanism-step">
-            <h4>Niche apps</h4>
+            <h4>&#129513; Niche apps</h4>
             <p>Cheap to ship on one shared platform — each solves one real, everyday job</p>
           </div>
           <div class="mechanism-arrow">&#8594;</div>
           <div class="mechanism-step">
-            <h4>One shared graph</h4>
+            <h4>&#128376;&#65039; One shared graph</h4>
             <p>People &middot; spaces &middot; events &middot; assets &middot; money — every app reads &amp; writes it</p>
           </div>
           <div class="mechanism-arrow">&#8594;</div>
           <div class="mechanism-step">
-            <h4>Compounding retention</h4>
+            <h4>&#128200; Compounding retention</h4>
             <p>Each new app makes the others stickier; switching cost is the whole graph</p>
           </div>
         </div>
@@ -173,14 +187,14 @@
       <h2>&#127760; The ecosystem today</h2>
       <p>Focused apps, one graph. A sample of what's live and in development:</p>
       <div class="product-grid" style="margin-top: 24px;">
-        <div class="product-item"><h4>Calendarius</h4><p>Shared calendar — when &amp; where</p></div>
-        <div class="product-item"><h4>Listus</h4><p>Shared lists</p></div>
-        <div class="product-item"><h4>Debtus</h4><p>Expense sharing</p></div>
-        <div class="product-item"><h4>Eventus</h4><p>Relationship-aware events</p></div>
-        <div class="product-item"><h4>Assetus</h4><p>The OS for ownership</p></div>
-        <div class="product-item"><h4>ReQuoter</h4><p>Reusable insurance-quote profile</p></div>
-        <div class="product-item"><h4>Docus</h4><p>Document management</p></div>
-        <div class="product-item"><h4>Yardius</h4><p>Borrow, lend &amp; share</p></div>
+        <a class="product-item" href="https://calendarius.app"><div class="product-emoji">&#128197;</div><h4>Calendarius.app</h4><p>Shared calendar — when &amp; where</p></a>
+        <a class="product-item" href="https://listus.app"><div class="product-emoji">&#128203;</div><h4>Listus.app</h4><p>Shared lists</p></a>
+        <a class="product-item" href="https://debtus.app"><div class="product-emoji">&#128184;</div><h4>Debtus.app</h4><p>Expense sharing</p></a>
+        <a class="product-item" href="https://eventus.app"><div class="product-emoji">&#127881;</div><h4>Eventus.app</h4><p>Relationship-aware events</p></a>
+        <a class="product-item" href="https://assetus.app"><div class="product-emoji">&#128230;</div><h4>Assetus.app</h4><p>The OS for ownership</p></a>
+        <a class="product-item" href="https://requoter.app"><div class="product-emoji">&#128737;&#65039;</div><h4>ReQuoter.app</h4><p>Reusable insurance-quote profile</p></a>
+        <a class="product-item" href="https://documentus.app"><div class="product-emoji">&#128196;</div><h4>Documentus.app</h4><p>Document management</p></a>
+        <a class="product-item" href="https://yardius.app"><div class="product-emoji">&#128736;&#65039;</div><h4>Yardius.app</h4><p>Borrow, lend &amp; share</p></a>
       </div>
       <p style="margin-top: 24px; color: var(--color-text-secondary);">Plus community verticals (schools, clubs, parishes, neighbours) and future service marketplaces — all on the same spaces, the same graph. <a href="/products/">Explore all products</a>.</p>
     </div>
