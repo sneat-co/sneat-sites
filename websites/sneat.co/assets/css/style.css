@@ -51,12 +51,12 @@ img { max-width: 100%; height: auto; }
 .nav-logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 13px;
   font-size: 1.4em;
   font-weight: 700;
   color: var(--color-text);
 }
-.nav-mark { width: 30px; height: 30px; flex-shrink: 0; }
+.nav-mark { width: 30px; height: 30px; flex-shrink: 0; position: relative; top: 2px; }
 .nav-links { display: flex; gap: var(--space-md); list-style: none; }
 .nav-links a { color: var(--color-text-secondary); font-size: 0.95em; }
 .nav-links a:hover { color: var(--color-accent); text-decoration: none; }
