@@ -296,7 +296,7 @@
     function dt3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
     var d=nrm([1,1,1]);
     var a0=nrm(cr(d,[0,0,1])), an0=Math.acos(Math.min(1,Math.max(-1,dt3(d,[0,0,1]))));
-    var M=aa(a0,an0);
+    var M=aa(a0,an0); M=mul(aa([0,0,1],Math.PI/4),M);
     var colors=new Array(8);
     var edgeEls=Ed.map(function(){var l=document.createElementNS(NS,'line');l.setAttribute('stroke','#c9cfe0');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');svg.appendChild(l);return l;});
     var dotEls=V.map(function(){var c=document.createElementNS(NS,'circle');svg.appendChild(c);return c;});
