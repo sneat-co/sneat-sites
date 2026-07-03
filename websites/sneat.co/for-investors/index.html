@@ -19,6 +19,11 @@
     .founder { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
     .founder img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .founder p { color: var(--color-text-secondary); }
+    .founder-origin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .founder-origin > div { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
+    .origin-card img { width: 100%; border-radius: 8px; margin-bottom: 14px; display: block; }
+    .origin-card p { color: var(--color-text-secondary); }
+    @media (max-width: 720px) { .founder-origin { grid-template-columns: 1fr; } }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
@@ -46,13 +51,13 @@
       <p class="memo-lead">Sneat ships focused, niche apps — calendar, lists, shared expenses, events, assets — that all read and write a single graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. That compounding is the moat.</p>
 
       <div class="memo-block">
-        <h3>The thesis</h3>
+        <h3>&#128161; The thesis</h3>
         <p>Everyday life has no data layer. Your calendar doesn't know your budget, your contacts don't know your kids' school, your stuff isn't connected to the people you'd lend it to. Incumbents each own a silo; nobody owns the graph.</p>
         <p style="margin-top: 12px;">Sneat builds that graph and grows it app by app. Individual niche apps are cheap to ship on our shared platform — and every one of them enriches the same graph, so retention compounds across the portfolio instead of resetting with each product.</p>
       </div>
 
       <div class="memo-block">
-        <h3>The mechanism</h3>
+        <h3>&#9881;&#65039; The mechanism</h3>
         <div class="mechanism">
           <div class="mechanism-step">
             <h4>Niche apps</h4>
@@ -73,7 +78,7 @@
       </div>
 
       <div class="memo-block">
-        <h3>Why now</h3>
+        <h3>&#9203; Why now</h3>
         <ul class="whynow-list">
           <li>AI has collapsed the cost of shipping software — a tiny team can now build and operate a product portfolio that used to require an engineering org.</li>
           <li>The super-app model is proven in Asia, but Western incumbents built walled gardens, not ecosystems — the seat is still open.</li>
@@ -82,18 +87,27 @@
       </div>
 
       <div class="memo-block">
-        <h3>Founder</h3>
-        <div class="founder">
-          <img src="../assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
+        <div class="founder-origin">
           <div>
-            <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org.</p>
-            <p style="margin-top: 8px;"><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
+            <h3>&#128104;&#8205;&#128187; The founder</h3>
+            <div class="founder">
+              <img src="../assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
+              <div>
+                <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org.</p>
+                <p style="margin-top: 8px;"><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="origin-card">
+            <h3>&#127968; Where this started</h3>
+            <img src="../about/origin-story/images/origin_2.webp" alt="A family juggling a wall calendar, phone, laptop and sticky notes in the kitchen" width="640" height="357" loading="lazy">
+            <p>Sneat began as one family's attempt to stop juggling a dozen disconnected apps &mdash; a kitchen calendar, a phone, a laptop and a wall of sticky notes that never quite agreed. <a href="/about/origin-story/">Read the origin story &#8599;</a></p>
           </div>
         </div>
       </div>
 
       <div class="memo-block">
-        <h3>The ask</h3>
+        <h3>&#129309; The ask</h3>
         <p>Guilty as charged: perfectionism. Laying the groundwork — the platform, the shared modules, the AI-native workflow — took longer than we'd have liked. But the groundwork is laid, the machine has taken off, and we're opening a seed round.</p>
         <p style="margin-top: 12px;">If a compounding shared graph of everyday life sounds like a thesis you'd back, let's talk.</p>
         <div class="hero-ctas" style="justify-content: flex-start; margin-top: 20px;">
@@ -111,13 +125,13 @@
   <section class="section section-alt">
     <div class="container" style="max-width: 720px;">
       <div class="investor-section">
-        <h3>&ldquo;25 products? That's unfocused.&rdquo;</h3>
+        <h3>&#127919; &ldquo;25 products? That's unfocused.&rdquo;</h3>
         <p>It would be — if each product were built from scratch. They aren't. Every Sneat app is an extension of the same platform: one instance, one authentication system, shared modules for members, contacts, calendar and budgeting, with data separated at the space level. A family space and an engineering-team space run the same code.</p>
         <p style="margin-top: 12px;">Product count isn't scattered attention; it's the output of a build-once, reuse-everywhere machine. Each niche app is a cheap experiment in distribution — and whichever ones win, they all feed the same graph. Today every extension is ours; the platform is built to eventually open to third-party developers.</p>
       </div>
 
       <div class="investor-section">
-        <h3>One platform, two doors</h3>
+        <h3>&#128682; One platform, two doors</h3>
         <p><strong>sneat.app</strong> is the door for personal life — family, friends, groups, communities. <strong>sneat.work</strong> is the door for work. Same platform, same account system; which door you enter decides which of your spaces you see.</p>
         <p style="margin-top: 12px;">Sneat Work — the AI-native engineering platform (Flow, Specs, Graph, Data, Vault) — is the long-term monetization product built on the same machinery. Consumer apps grow the graph; work tools are where per-team pricing lives.</p>
       </div>
@@ -127,7 +141,7 @@
   <!-- Ecosystem, trimmed -->
   <section class="section">
     <div class="container section-center">
-      <h2>The ecosystem today</h2>
+      <h2>&#127760; The ecosystem today</h2>
       <p>Focused apps, one graph. A sample of what's live and in development:</p>
       <div class="product-grid" style="margin-top: 24px;">
         <div class="product-item"><h4>Calendarius</h4><p>Shared calendar — when &amp; where</p></div>
@@ -146,8 +160,8 @@
   <!-- Business model -->
   <section class="section section-alt">
     <div class="container" style="max-width: 720px;">
-      <div class="investor-section">
-        <h3>Show me the money</h3>
+      <div class="investor-section" style="margin-bottom: 0;">
+        <h3>&#128176; Show me the money</h3>
         <p>Two extensions lead monetization:</p>
         <ul style="margin-top: 12px; padding-left: 20px; color: var(--color-text-secondary);">
           <li><strong>ReQuoter</strong> — the consumer side: a reusable insurance-quote profile. Fill it once, quote everywhere.</li>
@@ -155,18 +169,13 @@
         </ul>
         <p style="margin-top: 12px;">Behind them, the platform economics: freemium consumer apps (free core, premium modules), per-team pricing across Sneat Work — and, once the platform opens to third-party developers, commission on their extensions.</p>
       </div>
-
-      <div class="investor-section" style="margin-bottom: 0;">
-        <h3>Where this started</h3>
-        <p>Sneat began as one family's attempt to stop juggling a dozen disconnected apps. <a href="/about/origin-story/">Read the origin story</a>.</p>
-      </div>
     </div>
   </section>
 
   <!-- Closing CTA -->
   <section class="section">
     <div class="container section-center">
-      <h2>Let's talk</h2>
+      <h2>&#128075; Let's talk</h2>
       <p>We're opening a seed round and looking for investors who back compounding ecosystems.</p>
       <div class="hero-ctas" style="margin-top: 24px;">
         <!-- Stopgap CTA: swap href to https://calendarius.app/meet?with=alex&re=sneat.co#from=sneat.co/for-investors/ once the Calendarius booking MVP is live -->
