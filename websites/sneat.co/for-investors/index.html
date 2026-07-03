@@ -16,6 +16,11 @@
     .mechanism-step p { font-size: 0.9em; color: var(--color-text-secondary); }
     .mechanism-arrow { align-self: center; font-size: 1.6em; color: var(--color-accent); padding: 0 4px; }
     @media (max-width: 640px) { .mechanism { flex-direction: column; } .mechanism-arrow { transform: rotate(90deg); } }
+    .hero-row { display: flex; align-items: center; gap: 28px; margin-bottom: 16px; }
+    .hero-row h1 { margin-bottom: 0; }
+    .hero-mark { width: 132px; height: 132px; flex-shrink: 0; margin-left: -160px; }
+    .hm-edge { stroke: #c9cfe0; stroke-width: 2; }
+    @media (max-width: 900px) { .hero-row { flex-wrap: wrap; } .hero-mark { margin-left: 0; width: 104px; height: 104px; } }
     .founder { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
     .founder img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .founder p { color: var(--color-text-secondary); }
@@ -47,7 +52,30 @@
   <!-- The memo: a 90-second read -->
   <section class="section">
     <div class="container" style="max-width: 720px;">
-      <h1 style="font-size: 2.2em; line-height: 1.2; margin-bottom: 16px;">Many niche apps.<br>Single shared graph.<br>Converging into the <span style="color: var(--color-accent); font-weight: 700;">s</span>uper-<span style="color: var(--color-accent); font-weight: 700;">neat</span>-<span style="color: var(--color-accent); font-weight: 700;">app</span>.</h1>
+      <div class="hero-row">
+        <svg class="hero-mark" viewBox="0 0 132 132" role="img" aria-label="Sneat ecosystem mark: six niche apps connected around the sneat.app core">
+          <line class="hm-edge" x1="66" y1="24" x2="29.6" y2="45"/>
+          <line class="hm-edge" x1="29.6" y1="45" x2="29.6" y2="87"/>
+          <line class="hm-edge" x1="29.6" y1="87" x2="66" y2="108"/>
+          <line class="hm-edge" x1="66" y1="108" x2="102.4" y2="87"/>
+          <line class="hm-edge" x1="102.4" y1="87" x2="102.4" y2="45"/>
+          <line class="hm-edge" x1="102.4" y1="45" x2="66" y2="24"/>
+          <line class="hm-edge" x1="66" y1="66" x2="66" y2="24"/>
+          <line class="hm-edge" x1="66" y1="66" x2="29.6" y2="45"/>
+          <line class="hm-edge" x1="66" y1="66" x2="29.6" y2="87"/>
+          <line class="hm-edge" x1="66" y1="66" x2="66" y2="108"/>
+          <line class="hm-edge" x1="66" y1="66" x2="102.4" y2="87"/>
+          <line class="hm-edge" x1="66" y1="66" x2="102.4" y2="45"/>
+          <circle cx="66" cy="24" r="9" fill="#e63946"/>
+          <circle cx="29.6" cy="45" r="9" fill="#f3722c"/>
+          <circle cx="29.6" cy="87" r="9" fill="#f9c74f"/>
+          <circle cx="66" cy="108" r="9" fill="#43aa8b"/>
+          <circle cx="102.4" cy="87" r="9" fill="#4cc9f0"/>
+          <circle cx="102.4" cy="45" r="9" fill="#9b5de5"/>
+          <circle cx="66" cy="66" r="13" fill="#4361ee"/>
+        </svg>
+        <h1 style="font-size: 2.2em; line-height: 1.2; margin-bottom: 16px;">Many niche apps.<br>Single shared graph.<br>Converging into the <span style="color: var(--color-accent); font-weight: 700;">s</span>uper-<span style="color: var(--color-accent); font-weight: 700;">neat</span>-<span style="color: var(--color-accent); font-weight: 700;">app</span>.</h1>
+      </div>
       <p class="memo-lead">Sneat ships focused, niche apps — calendar, lists, shared expenses, events, assets — that all read and write a single graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. That compounding is the moat.</p>
 
       <div class="memo-block">
