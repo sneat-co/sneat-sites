@@ -63,6 +63,15 @@
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
+    .flywheel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; max-width: 600px; margin: 26px auto 10px; }
+    .fw-box { text-align: center; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 16px 14px; }
+    .fw-box.accent { border-color: var(--color-accent); background: #f3f6ff; }
+    .fw-box strong { display: block; font-size: 1.05em; }
+    .fw-box span { display: block; margin-top: 4px; font-size: 0.78em; color: var(--color-text-secondary); }
+    .fw-arrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+    .fw-track { flex: 1; height: 2px; background: var(--color-accent); opacity: 0.4; border-radius: 2px; }
+    .fw-label { color: var(--color-accent); font-weight: 700; font-size: 0.78em; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+    .fw-head { color: var(--color-accent); font-size: 0.85em; line-height: 1; }
   </style>
 </head>
 <body>
@@ -218,7 +227,13 @@
           <li><strong>High-throughput</strong> &mdash; <strong>Kids Club</strong> (hotel &amp; resort kids&rsquo; clubs): paperless QR pre-registration for a constant stream of <em>new</em> families every week — a lead-gen firehose. Parents gladly enter the data a club needs for safety (ages, allergies, authorized pickups), so the intake <em>is</em> parent-child graph enrichment. The club&rsquo;s need is transient; the family it deposits is permanent.</li>
           <li><strong>High-retention</strong> &mdash; the same families return term after term. <strong>Sneat Sports</strong> (amateur &amp; youth sport clubs, via GameBoard.live + sneat.team) leads — bridging the club graph (club &rarr; team &rarr; player &rarr; coach) with the family graph (parent &harr; child) — and the same recurring-enrollment model extends to music and language schools.</li>
         </ul>
-        <p style="margin-top: 12px;">The loop is two-sided. Each business signs up its own customers, and every family it registers enters the shared graph — seeding its most valuable layer, parent-child. The graph pays the business back: a parent already in Sneat reuses their graph to autofill the next club&rsquo;s intake in two taps (<em>fill once, reuse everywhere</em>), so the CRM converts better and the app gets stickier. B2B distribution feeds the consumer graph; the consumer graph makes the B2B product frictionless.</p>
+        <div class="flywheel">
+          <div class="fw-arrow"><span class="fw-track"></span><span class="fw-label">new users</span><span class="fw-track"></span><span class="fw-head">&#9654;</span></div>
+          <div class="fw-box"><strong>CRM apps</strong><span>hotel kids&rsquo; clubs &middot; sport &middot; music &amp; language</span></div>
+          <div class="fw-box accent"><strong>Consumer super-app</strong><span>the shared family graph</span></div>
+          <div class="fw-arrow"><span class="fw-head">&#9664;</span><span class="fw-track"></span><span class="fw-label">autofill &mdash; fill once, reuse everywhere</span><span class="fw-track"></span></div>
+        </div>
+        <p style="text-align: center; margin-top: 8px; font-weight: 600;">Two-sided compounding: B2B distribution feeds the graph; the graph makes B2B frictionless.</p>
       </div>
     </div>
   </section>
