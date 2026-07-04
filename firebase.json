@@ -92,7 +92,7 @@
     },
     {
       "target": "sneat-co",
-      "public": "websites/sneat.co",
+      "public": "websites/sneat.co/dist",
       "ignore": [
         "firebase.json",
         "**/.*",
