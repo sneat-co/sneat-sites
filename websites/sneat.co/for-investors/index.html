@@ -16,6 +16,7 @@
       .nav-context { font-size: 0.82em; }
       .nav-links { gap: 14px; font-size: 0.85em; }
     }
+    .section { padding: var(--space-lg) 0; }
     .memo-block { margin-bottom: 40px; }
     .memo-block h3 { font-size: 1.3em; margin-bottom: 12px; }
     .memo-lead { font-size: 1.25em; line-height: 1.5; margin-bottom: 40px; }
@@ -24,7 +25,7 @@
     .mechanism-step h4 { margin-bottom: 6px; }
     .mechanism-step p { font-size: 0.9em; color: var(--color-text-secondary); }
     .mechanism-arrow { align-self: center; font-size: 1.6em; color: var(--color-accent); padding: 0 4px; }
-    @media (max-width: 640px) { .mechanism { flex-direction: column; } .mechanism-arrow { transform: rotate(90deg); } }
+    @media (max-width: 640px) { .mechanism { flex-direction: column; } .mechanism-step { flex: 0 0 auto; } .mechanism-arrow { transform: rotate(90deg); } }
     .hero-row { display: flex; align-items: center; gap: 28px; margin-bottom: 16px; }
     .hero-row h1 { margin-bottom: 0; }
     .hero-mark { width: 132px; height: 132px; flex-shrink: 0; margin-left: -160px; cursor: pointer; }
@@ -82,9 +83,9 @@
     <div class="container" style="max-width: 720px;">
       <div class="hero-row">
         <svg class="hero-mark" id="heroMark" viewBox="0 0 132 132" role="img" aria-label="Sneat ecosystem cube — hover or tap a coloured dot to rotate it to the centre"></svg>
-        <h1 style="font-size: 2.2em; line-height: 1.2; margin-bottom: 16px;">Many niche apps.<br>Single shared graph.<br>Converging into the <span style="color: var(--color-accent); font-weight: 700;">s</span>uper-<span style="color: var(--color-accent); font-weight: 700;">neat</span>-<span style="color: var(--color-accent); font-weight: 700;">app</span>.</h1>
+        <h1 style="font-size: 2.2em; line-height: 1.5; margin-bottom: 16px;">Many niche apps.<br><span style="font-size: 0.62em; color: #4b5563; font-weight: 600; white-space: nowrap;">Single shared graph.</span><br>Converging into the <span style="color: var(--color-accent); font-weight: 700;">s</span>uper-<span style="color: var(--color-accent); font-weight: 700;">neat</span>-<span style="color: var(--color-accent); font-weight: 700;">app</span>.</h1>
       </div>
-      <p class="memo-lead">Sneat ships focused, niche apps — calendar, lists, shared expenses, events, assets — that all read and write a single graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. That compounding is the moat.</p>
+      <p class="memo-lead">Sneat Co. ships focused, niche apps — calendar, lists, shared expenses, events, assets — that all read and write a single graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. That compounding is the moat.</p>
 
       <div class="memo-block">
         <h3>&#128161; The thesis</h3>
@@ -129,8 +130,7 @@
             <div class="founder">
               <img src="../assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
               <div>
-                <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org.</p>
-                <p style="margin-top: 8px;"><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
+                <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org &mdash; obsessive about clean architecture and interfaces people actually enjoy using. <a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
               </div>
             </div>
           </div>
