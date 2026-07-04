@@ -57,6 +57,9 @@
       .eco-label { flex: none; padding-top: 0; }
       .eco-cards-foundation { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     }
+    @media (max-width: 560px) {
+      .eco-cards, .eco-cards-foundation { grid-template-columns: 1fr; }
+    }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
