@@ -63,15 +63,7 @@
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
     .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
-    .flywheel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; max-width: 600px; margin: 26px auto 10px; }
-    .fw-box { text-align: center; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 10px; padding: 16px 14px; }
-    .fw-box.accent { border-color: var(--color-accent); background: #f3f6ff; }
-    .fw-box strong { display: block; font-size: 1.05em; }
-    .fw-box span { display: block; margin-top: 4px; font-size: 0.78em; color: var(--color-text-secondary); }
-    .fw-arrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
-    .fw-track { flex: 1; height: 2px; background: var(--color-accent); opacity: 0.4; border-radius: 2px; }
-    .fw-label { color: var(--color-accent); font-weight: 700; font-size: 0.78em; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
-    .fw-head { color: var(--color-accent); font-size: 0.85em; line-height: 1; }
+    .flywheel { display: block; width: 100%; max-width: 600px; height: auto; margin: 24px auto 6px; }
   </style>
 </head>
 <body>
@@ -227,12 +219,22 @@
           <li><strong>High-throughput</strong> &mdash; <strong>Kids Club</strong> (hotel &amp; resort kids&rsquo; clubs): paperless QR pre-registration for a constant stream of <em>new</em> families every week — a lead-gen firehose. Parents gladly enter the data a club needs for safety (ages, allergies, authorized pickups), so the intake <em>is</em> parent-child graph enrichment. The club&rsquo;s need is transient; the family it deposits is permanent.</li>
           <li><strong>High-retention</strong> &mdash; the same families return term after term. <strong>Sneat Sports</strong> (amateur &amp; youth sport clubs, via GameBoard.live + sneat.team) leads — bridging the club graph (club &rarr; team &rarr; player &rarr; coach) with the family graph (parent &harr; child) — and the same recurring-enrollment model extends to music and language schools.</li>
         </ul>
-        <div class="flywheel">
-          <div class="fw-arrow"><span class="fw-track"></span><span class="fw-label">new users</span><span class="fw-track"></span><span class="fw-head">&#9654;</span></div>
-          <div class="fw-box"><strong>CRM apps</strong><span>hotel kids&rsquo; clubs &middot; sport &middot; music &amp; language</span></div>
-          <div class="fw-box accent"><strong>Consumer super-app</strong><span>the shared family graph</span></div>
-          <div class="fw-arrow"><span class="fw-head">&#9664;</span><span class="fw-track"></span><span class="fw-label">autofill &mdash; fill once, reuse everywhere</span><span class="fw-track"></span></div>
-        </div>
+        <svg class="flywheel" viewBox="0 0 600 240" role="img" aria-label="A closed loop: CRM apps send new users to the consumer super-app, which autofills the CRM apps in return.">
+          <defs>
+            <marker id="fwHead" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#4361ee"/></marker>
+          </defs>
+          <!-- top arc: CRM apps -> consumer super-app -->
+          <path d="M140,88 C140,34 460,34 460,86" fill="none" stroke="#4361ee" stroke-width="2" marker-end="url(#fwHead)"/>
+          <text x="300" y="28" text-anchor="middle" fill="#4361ee" font-size="14" font-weight="700" letter-spacing="0.4">new users</text>
+          <!-- bottom arc: consumer super-app -> CRM apps -->
+          <path d="M460,152 C460,206 140,206 140,154" fill="none" stroke="#4361ee" stroke-width="2" marker-end="url(#fwHead)"/>
+          <text x="300" y="226" text-anchor="middle" fill="#4361ee" font-size="14" font-weight="700" letter-spacing="0.4">autofill &mdash; fill once, reuse everywhere</text>
+          <!-- boxes -->
+          <rect x="40" y="88" width="200" height="64" rx="10" fill="#f7f8fa" stroke="#e2e5ea"/>
+          <text x="140" y="126" text-anchor="middle" fill="#2b2f42" font-size="18" font-weight="700">CRM apps</text>
+          <rect x="360" y="88" width="200" height="64" rx="10" fill="#f3f6ff" stroke="#4361ee"/>
+          <text x="460" y="126" text-anchor="middle" fill="#2b2f42" font-size="18" font-weight="700">Consumer super-app</text>
+        </svg>
         <p style="text-align: center; margin-top: 8px; font-weight: 600;">Two-sided compounding: B2B distribution feeds the graph; the graph makes B2B frictionless.</p>
       </div>
     </div>
