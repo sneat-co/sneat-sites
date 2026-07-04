@@ -61,6 +61,9 @@ img { max-width: 100%; height: auto; }
 .nav-links a { color: var(--color-text-secondary); font-size: 0.95em; }
 .nav-links a:hover { color: var(--color-accent); text-decoration: none; }
 header { border-bottom: 1px solid var(--color-border); }
+/* Brand + active-page context ("Sneat.co — For Investors") */
+.nav-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nav-context { color: var(--color-text-secondary); font-weight: 600; white-space: nowrap; }
 
 /* Hero */
 .hero { text-align: center; padding: var(--space-xl) 0; }
@@ -120,13 +123,19 @@ header { border-bottom: 1px solid var(--color-border); }
 /* Product list for /products/ */
 .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); }
 .product-item {
+  display: block;
   padding: var(--space-sm);
   border: 1px solid var(--color-border);
   border-radius: 8px;
   text-align: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.product-item h4 { margin-bottom: 4px; }
+.product-item:hover { text-decoration: none; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
+.product-item h4 { margin-bottom: 4px; color: var(--color-text); }
 .product-item p { font-size: 0.85em; color: var(--color-text-secondary); }
+.product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
 
 /* Coming soon items */
 .coming-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
@@ -144,6 +153,7 @@ footer {
   padding: var(--space-lg) 0 var(--space-md);
   color: var(--color-text-secondary);
   font-size: 0.9em;
+  background: var(--color-bg-alt);
 }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-md); margin-bottom: var(--space-md); }
 .footer-col h4 { color: var(--color-text); margin-bottom: var(--space-xs); font-size: 0.95em; }
@@ -157,7 +167,13 @@ footer {
 @media (max-width: 640px) {
   .hero h1 { font-size: 1.8em; }
   .hero .subtitle { font-size: 1.05em; }
-  .nav-links { gap: var(--space-sm); }
+  /* Keep the header compact on small screens (was per-page on /for-investors/) */
+  .nav { padding: 12px 18px; }
+  .nav-logo { font-size: 1.1em; }
+  .nav-context { font-size: 0.82em; }
+  .nav-links { gap: 14px; font-size: 0.85em; }
+  /* On small screens keep only the pinned "For Investors" link */
+  .nav-links li:not(.nav-primary) { display: none; }
   .nav-mark { width: 26px; height: 26px; }
   .section { padding: var(--space-lg) 0; }
 }

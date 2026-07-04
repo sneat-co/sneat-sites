@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sneat-co",
+  "compatibility_date": "2025-01-01",
+  // Static-only site: serve Astro's build output as Workers Static Assets.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Custom domains: a `wrangler deploy` attaches these and overrides the old
+  // Firebase DNS records (apex A -> Firebase, www CNAME -> sneat-co.web.app).
+  "routes": [
+    { "pattern": "sneat.co", "custom_domain": true },
+    { "pattern": "www.sneat.co", "custom_domain": true }
+  ]
+}
