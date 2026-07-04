@@ -317,9 +317,17 @@
        homeCenter=near;
        homeBottom=mids.reduce(function(a,b){return p[a].y>p[b].y?a:b;});   // lowest on screen = green
     })();
+    // --- brand "S": which of the 12 edges trace the S in a settled hexagon pose ---
+    // plain edge #c9cfe0 (201,207,224) -> S edge #8089a8 (128,137,168); interpolated by edgeS[k].
+    var SLOTS=[[66,24],[29.6,45],[102.4,45],[29.6,87],[102.4,87],[66,108],[66,66]];
+    var SNAME=['top','UL','UR','LL','LR','bot','C'];
+    var SPAIRS={'UR|top':1,'UL|top':1,'LL|bot':1,'LR|bot':1,'C|UL':1,'C|LR':1};
+    function slotOf(x,y){var bi=6,bd=1e9;for(var i=0;i<7;i++){var dx=x-SLOTS[i][0],dy=y-SLOTS[i][1],e=dx*dx+dy*dy;if(e<bd){bd=e;bi=i;}}return SNAME[bi];}
+    function sMask(Mm){var q=V.map(function(v){var w=ap(Mm,v);return {x:cx+scale*w[0],y:cy-scale*w[1]};});return Ed.map(function(e){return SPAIRS[[slotOf(q[e[0]].x,q[e[0]].y),slotOf(q[e[1]].x,q[e[1]].y)].sort().join('|')]?1:0;});}
+    var edgeS=Ed.map(function(){return 0;});   // current per-edge S intensity 0..1
     function render(){
        var p=V.map(function(v,i){var w=ap(M,v);return {i:i,z:w[2],x:cx+scale*w[0],y:cy-scale*w[1]};});
-       Ed.forEach(function(e,k){var a=p[e[0]],b=p[e[1]],l=edgeEls[k];l.setAttribute('x1',a.x.toFixed(2));l.setAttribute('y1',a.y.toFixed(2));l.setAttribute('x2',b.x.toFixed(2));l.setAttribute('y2',b.y.toFixed(2));var za=(a.z+b.z)/2;l.setAttribute('stroke-opacity',(0.16+0.34*((za+SQ3)/(2*SQ3))).toFixed(2));});
+       Ed.forEach(function(e,k){var a=p[e[0]],b=p[e[1]],l=edgeEls[k];l.setAttribute('x1',a.x.toFixed(2));l.setAttribute('y1',a.y.toFixed(2));l.setAttribute('x2',b.x.toFixed(2));l.setAttribute('y2',b.y.toFixed(2));var za=(a.z+b.z)/2,base=0.16+0.34*((za+SQ3)/(2*SQ3)),s=edgeS[k];l.setAttribute('stroke','rgb('+Math.round(201-73*s)+','+Math.round(207-70*s)+','+Math.round(224-56*s)+')');l.setAttribute('stroke-width',(2+0.5*s).toFixed(2));l.setAttribute('stroke-opacity',(base*(1-s)+0.88*s).toFixed(3));});
        var order=p.slice().sort(function(a,b){return a.z-b.z;});
        order.forEach(function(q){var el=dotEls[q.i];var r=8.5+5.5*Math.min(1,Math.max(0,(q.z-1/SQ3)/(SQ3-1/SQ3)));el.setAttribute('cx',q.x.toFixed(2));el.setAttribute('cy',q.y.toFixed(2));el.setAttribute('r',r.toFixed(2));el.setAttribute('fill',colors[q.i]);el.setAttribute('fill-opacity',(0.72+0.28*((q.z+SQ3)/(2*SQ3))).toFixed(2));svg.appendChild(el);});
     }
@@ -337,13 +345,14 @@
     function animateTo(Mt,dur){
        if(animating)return;
        var M0=cloneM(M), R=mul(Mt,tr3(M0));
+       var sFrom=sMask(M0), sTo=sMask(Mt);
        var c=Math.min(1,Math.max(-1,(R[0][0]+R[1][1]+R[2][2]-1)/2)), ang=Math.acos(c);
-       if(ang<1e-4){M=cloneM(Mt);render();driverTick();return;}
+       if(ang<1e-4){M=cloneM(Mt);edgeS=sTo;render();driverTick();return;}
        var ax;
        if(ang>Math.PI-1e-3){ax=nrm([Math.sqrt(Math.max(0,(R[0][0]+1)/2)),Math.sqrt(Math.max(0,(R[1][1]+1)/2)),Math.sqrt(Math.max(0,(R[2][2]+1)/2))]);}
        else{ax=nrm([R[2][1]-R[1][2],R[0][2]-R[2][0],R[1][0]-R[0][1]]);}
        var d0=reduced?0:(dur||470), t0=null; animating=true;
-       function step(ts){if(t0===null)t0=ts;var pr=d0?Math.min(1,(ts-t0)/d0):1;var e=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;M=mul(aa(ax,ang*e),M0);render();if(pr<1)requestAnimationFrame(step);else{M=cloneM(Mt);render();animating=false;driverTick();}}
+       function step(ts){if(t0===null)t0=ts;var pr=d0?Math.min(1,(ts-t0)/d0):1;var e=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;M=mul(aa(ax,ang*e),M0);for(var k=0;k<edgeS.length;k++)edgeS[k]=sFrom[k]+(sTo[k]-sFrom[k])*e;render();if(pr<1)requestAnimationFrame(step);else{M=cloneM(Mt);edgeS=sTo;render();animating=false;driverTick();}}
        requestAnimationFrame(step);
     }
     // Manual (hover/click) rotation — brings vi to centre without touching the scroll stack.
@@ -427,6 +436,7 @@
     window.addEventListener('resize',schedule);
     if(mq.addEventListener)mq.addEventListener('change',schedule); else if(mq.addListener)mq.addListener(schedule);
 
+    edgeS=sMask(Mhome);   // S visible from the first paint
     render();
     schedule();
   })();
