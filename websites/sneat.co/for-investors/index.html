@@ -159,7 +159,7 @@
   </section>
 
   <!-- Ecosystem, trimmed -->
-  <section class="section section-alt">
+  <section class="section section-alt" id="ecoSection">
     <div class="container section-center">
       <h2>&#127760; The ecosystem today</h2>
       <p>Focused apps, one graph. A sample of what's live and in development:</p>
@@ -288,18 +288,23 @@
     var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var V=[]; for(var xi=-1;xi<=1;xi+=2)for(var yi=-1;yi<=1;yi+=2)for(var zi=-1;zi<=1;zi+=2)V.push([xi,yi,zi]);
     var Ed=[]; for(var i=0;i<8;i++)for(var j=i+1;j<8;j++){var dd=Math.abs(V[i][0]-V[j][0])+Math.abs(V[i][1]-V[j][1])+Math.abs(V[i][2]-V[j][2]); if(dd===2)Ed.push([i,j]);}
+    var adj=[[],[],[],[],[],[],[],[]]; Ed.forEach(function(e){adj[e[0]].push(e[1]);adj[e[1]].push(e[0]);});
     function mul(A,B){var C=[[0,0,0],[0,0,0],[0,0,0]];for(var r=0;r<3;r++)for(var c=0;c<3;c++){var s=0;for(var k=0;k<3;k++)s+=A[r][k]*B[k][c];C[r][c]=s;}return C;}
     function ap(M,v){return [M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]];}
     function aa(ax,an){var x=ax[0],y=ax[1],z=ax[2],c=Math.cos(an),s=Math.sin(an),t=1-c;return [[t*x*x+c,t*x*y-s*z,t*x*z+s*y],[t*x*y+s*z,t*y*y+c,t*y*z-s*x],[t*x*z-s*y,t*y*z+s*x,t*z*z+c]];}
     function nrm(v){var m=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/m,v[1]/m,v[2]/m];}
     function cr(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
     function dt3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+    function cloneM(A){return [A[0].slice(),A[1].slice(),A[2].slice()];}
+    function tr3(A){return [[A[0][0],A[1][0],A[2][0]],[A[0][1],A[1][1],A[2][1]],[A[0][2],A[1][2],A[2][2]]];}
     var d=nrm([1,1,1]);
     var a0=nrm(cr(d,[0,0,1])), an0=Math.acos(Math.min(1,Math.max(-1,dt3(d,[0,0,1]))));
     var M=aa(a0,an0); M=mul(aa([0,0,1],Math.PI/4),M);
+    var Mhome=cloneM(M);
     var colors=new Array(8);
     var edgeEls=Ed.map(function(){var l=document.createElementNS(NS,'line');l.setAttribute('stroke','#c9cfe0');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');svg.appendChild(l);return l;});
     var dotEls=V.map(function(){var c=document.createElementNS(NS,'circle');svg.appendChild(c);return c;});
+    var homeCenter, homeBottom;   // vertex indices: front-facing dot at home, bottom dot at home
     (function(){var p=V.map(function(v,i){var w=ap(M,v);return {i:i,z:w[2],x:cx+scale*w[0],y:cy-scale*w[1]};});
        var idx=p.map(function(_,i){return i;});
        var near=idx.reduce(function(a,b){return p[a].z>p[b].z?a:b;});
@@ -309,6 +314,8 @@
        mids.sort(function(a,b){var A=Math.atan2(p[a].x-cx,-(p[a].y-cy));if(A<0)A+=2*Math.PI;var B=Math.atan2(p[b].x-cx,-(p[b].y-cy));if(B<0)B+=2*Math.PI;return A-B;});
        var pal=['#e63946','#9b5de5','#4cc9f0','#43aa8b','#f9c74f','#f3722c'];
        mids.forEach(function(id,k){colors[id]=pal[k];});
+       homeCenter=near;
+       homeBottom=mids.reduce(function(a,b){return p[a].y>p[b].y?a:b;});   // lowest on screen = green
     })();
     function render(){
        var p=V.map(function(v,i){var w=ap(M,v);return {i:i,z:w[2],x:cx+scale*w[0],y:cy-scale*w[1]};});
@@ -316,24 +323,112 @@
        var order=p.slice().sort(function(a,b){return a.z-b.z;});
        order.forEach(function(q){var el=dotEls[q.i];var r=8.5+5.5*Math.min(1,Math.max(0,(q.z-1/SQ3)/(SQ3-1/SQ3)));el.setAttribute('cx',q.x.toFixed(2));el.setAttribute('cy',q.y.toFixed(2));el.setAttribute('r',r.toFixed(2));el.setAttribute('fill',colors[q.i]);el.setAttribute('fill-opacity',(0.72+0.28*((q.z+SQ3)/(2*SQ3))).toFixed(2));svg.appendChild(el);});
     }
+
     var animating=false, lockPos=null, hoverPt=null, HIT=17, UNLOCK=19;
-    function focusVertex(vi){
+
+    // Rotate matrix Mc so that vertex vi faces the viewer (+z) via the minimal rotation.
+    function rotToCenter(Mc,vi){
+       var w=nrm(ap(Mc,V[vi])), tg=[0,0,1], c=Math.min(1,Math.max(-1,dt3(w,tg)));
+       if(c>0.999)return cloneM(Mc);
+       var ax=c<-0.999?[1,0,0]:nrm(cr(w,tg)), ang=Math.acos(c);
+       return mul(aa(ax,ang),Mc);
+    }
+    // Animate the current orientation M to an arbitrary target matrix Mt.
+    function animateTo(Mt,dur){
        if(animating)return;
-       var w=nrm(ap(M,V[vi])), tg=[0,0,1], c=Math.min(1,Math.max(-1,dt3(w,tg)));
-       if(c>0.999)return;
-       var ax=c<-0.999?[1,0,0]:nrm(cr(w,tg)), ang=Math.acos(c), M0=M, dur=reduced?0:470, t0=null;
-       animating=true;
-       function step(ts){if(t0===null)t0=ts;var pr=dur?Math.min(1,(ts-t0)/dur):1;var e=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;M=mul(aa(ax,ang*e),M0);render();if(pr<1)requestAnimationFrame(step);else{animating=false;tryTrigger();}}
+       var M0=cloneM(M), R=mul(Mt,tr3(M0));
+       var c=Math.min(1,Math.max(-1,(R[0][0]+R[1][1]+R[2][2]-1)/2)), ang=Math.acos(c);
+       if(ang<1e-4){M=cloneM(Mt);render();driverTick();return;}
+       var ax;
+       if(ang>Math.PI-1e-3){ax=nrm([Math.sqrt(Math.max(0,(R[0][0]+1)/2)),Math.sqrt(Math.max(0,(R[1][1]+1)/2)),Math.sqrt(Math.max(0,(R[2][2]+1)/2))]);}
+       else{ax=nrm([R[2][1]-R[1][2],R[0][2]-R[2][0],R[1][0]-R[0][1]]);}
+       var d0=reduced?0:(dur||470), t0=null; animating=true;
+       function step(ts){if(t0===null)t0=ts;var pr=d0?Math.min(1,(ts-t0)/d0):1;var e=pr<0.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2;M=mul(aa(ax,ang*e),M0);render();if(pr<1)requestAnimationFrame(step);else{M=cloneM(Mt);render();animating=false;driverTick();}}
        requestAnimationFrame(step);
     }
+    // Manual (hover/click) rotation — brings vi to centre without touching the scroll stack.
+    function focusVertex(vi){ if(animating)return; animateTo(rotToCenter(M,vi)); }
+
     function pt(evt){var r=svg.getBoundingClientRect();return [(evt.clientX-r.left)/r.width*132,(evt.clientY-r.top)/r.height*132];}
     function nearestOuter(P){var p=V.map(function(v,i){var w=ap(M,v);return {i:i,z:w[2],x:cx+scale*w[0],y:cy-scale*w[1]};});var near=p.reduce(function(a,b){return a.z>b.z?a:b;});var best=null,bd=1e9;p.forEach(function(q){if(q.i===near.i)return;var e=Math.hypot(q.x-P[0],q.y-P[1]);if(e<bd){bd=e;best=q;}});return best&&bd<=HIT?best:null;}
-    function focusAt(P,lock){if(lock&&lockPos&&Math.hypot(P[0]-lockPos[0],P[1]-lockPos[1])<UNLOCK)return;if(lock)lockPos=null;if(animating)return;var t=nearestOuter(P);if(t){lockPos=P.slice();focusVertex(t.i);}}
-    function tryTrigger(){if(hoverPt)focusAt(hoverPt,true);}
+    function manualAllowed(){return !animating && (!enabled || !scrolling);}
+    function focusAt(P,lock){if(!manualAllowed())return;if(lock&&lockPos&&Math.hypot(P[0]-lockPos[0],P[1]-lockPos[1])<UNLOCK)return;if(lock)lockPos=null;var t=nearestOuter(P);if(t){lockPos=P.slice();focusVertex(t.i);}}
     svg.addEventListener('pointermove',function(e){hoverPt=pt(e);if(e.pointerType==='mouse')focusAt(hoverPt,true);});
     svg.addEventListener('pointerleave',function(){hoverPt=null;lockPos=null;});
     svg.addEventListener('click',function(e){focusAt(pt(e),false);});
+
+    // ---- Scroll-driven rotation + stick ----
+    // path: canonical history of centres. Each entry {vi, M, excl} where excl is the
+    // connected dot to skip when leaving it (the "don't roll back" direction).
+    var path=[{vi:homeCenter, M:cloneM(Mhome), excl:-1}];
+    var targetStep=0;
+
+    function forwardStep(dur){
+       var cur=path[path.length-1], target, excl;
+       if(path.length===1){                     // first roll from home is always -> bottom green
+          target=homeBottom;
+          excl=7-cur.vi;                          // antipode of blue: pink, the roll-back dot
+       } else {
+          var cands=adj[cur.vi].filter(function(v){return v!==cur.excl;});
+          target=cands[Math.floor(Math.random()*cands.length)];
+          excl=cur.vi;                            // never immediately roll back to where we came from
+       }
+       var Mnext=rotToCenter(cur.M,target);
+       path.push({vi:target, M:Mnext, excl:excl});
+       animateTo(Mnext,dur);
+    }
+    function backwardStep(dur){
+       path.pop();
+       animateTo(path[path.length-1].M,dur);      // replay the exact stored orientation
+    }
+    function driverTick(){
+       if(animating||!enabled||reduced)return;
+       var committed=path.length-1;
+       var gap=Math.abs(committed-targetStep);
+       var dur=gap>1?Math.max(110,Math.round(300/gap)):470;   // snappier when catching up many steps
+       if(committed<targetStep){ if(fixed)forwardStep(dur); }
+       else if(committed>targetStep){ backwardStep(dur); }
+       else if(hoverPt&&manualAllowed()){ focusAt(hoverPt,true); }
+    }
+
+    // ---- Stick / float layout (large screens only) ----
+    var mq=window.matchMedia('(min-width: 901px)');
+    var ecoEl=document.getElementById('ecoSection');
+    var enabled=mq.matches, scrolling=false, scrollTimer=null, fixed=false, raf=0;
+    var STICK_TOP=28, GAP_BELOW=24, MARKH=132, STRIDE=240;
+    var homeTopDoc=0, homeLeft=0;
+    var ph=document.createElement('div');
+    ph.style.cssText='display:none;flex:0 0 auto;width:132px;height:132px;margin-left:-160px;';
+    svg.parentNode.insertBefore(ph,svg);
+
+    function fix(){fixed=true;ph.style.display='block';svg.style.position='fixed';svg.style.margin='0';svg.style.zIndex='40';svg.style.left=homeLeft+'px';}
+    function unfix(){fixed=false;ph.style.display='none';svg.style.position='';svg.style.top='';svg.style.left='';svg.style.margin='';svg.style.zIndex='';}
+
+    function layout(){
+       raf=0; enabled=mq.matches;
+       if(!enabled){ if(fixed)unfix(); if(path.length>1){path.length=1;M=cloneM(Mhome);render();} targetStep=0; return; }
+       if(!ecoEl){ if(fixed)unfix(); return; }
+       var y=window.pageYOffset||document.documentElement.scrollTop||0;
+       if(!fixed){ var r=svg.getBoundingClientRect(); homeTopDoc=r.top+y; homeLeft=r.left; }
+       var startStick=homeTopDoc-STICK_TOP;
+       var ecoTopDoc=ecoEl.getBoundingClientRect().top+y;
+       var parkTopDoc=ecoTopDoc-GAP_BELOW-MARKH;
+       var wantFixed=y>=startStick;
+       if(wantFixed&&!fixed)fix(); else if(!wantFixed&&fixed)unfix();
+       if(fixed){ svg.style.top=Math.min(STICK_TOP,parkTopDoc-y)+'px'; svg.style.left=homeLeft+'px'; }
+       var endStick=parkTopDoc-STICK_TOP, span=Math.max(1,endStick-startStick);
+       var rel=Math.min(span,Math.max(0,y-startStick));
+       targetStep=Math.floor(rel/STRIDE);
+       driverTick();
+    }
+    function schedule(){ if(!raf)raf=requestAnimationFrame(layout); }
+    function onScroll(){ scrolling=true; clearTimeout(scrollTimer); scrollTimer=setTimeout(function(){scrolling=false;},180); schedule(); }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',schedule);
+    if(mq.addEventListener)mq.addEventListener('change',schedule); else if(mq.addListener)mq.addListener(schedule);
+
     render();
+    schedule();
   })();
   </script>
 </body>
