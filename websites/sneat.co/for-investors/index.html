@@ -419,6 +419,7 @@
        if(!ecoEl){ if(fixed)unfix(); return; }
        var y=window.pageYOffset||document.documentElement.scrollTop||0;
        if(!fixed){ var r=svg.getBoundingClientRect(); homeTopDoc=r.top+y; homeLeft=r.left; }
+       else { var rp=ph.getBoundingClientRect(); homeTopDoc=rp.top+y; homeLeft=rp.left; }   // refresh home slot on resize while fixed
        var startStick=homeTopDoc-STICK_TOP;
        var ecoTopDoc=ecoEl.getBoundingClientRect().top+y;
        var parkTopDoc=ecoTopDoc-GAP_BELOW-MARKH;
