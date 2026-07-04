@@ -1,0 +1,57 @@
+---
+// Single source of truth for the site header.
+// Shows the active page as brand context ("Sneat.co — <Active>") and only the
+// top 2 non-active links, priority-ordered, so the header stays uncramped.
+interface Props {
+  /** Override the auto-detected active page (by id) */
+  active?: string;
+  /** Override the brand context label (e.g. a sub-page name) */
+  context?: string;
+}
+
+const items = [
+  { id: 'products', label: 'Products', href: '/products/' },
+  { id: 'for-investors', label: 'For Investors', href: '/for-investors/' },
+  { id: 'open-source', label: 'Open Source', href: '/open-source/' },
+  { id: 'about', label: 'About', href: '/about/' },
+];
+
+const path = Astro.url.pathname;
+// Longest-prefix match so /about/origin-story/ resolves to "about".
+const detected = items
+  .filter((i) => path === i.href || path.startsWith(i.href))
+  .sort((a, b) => b.href.length - a.href.length)[0];
+
+const { active = detected?.id ?? 'home', context } = Astro.props;
+const activeItem = items.find((i) => i.id === active);
+const contextLabel = context ?? activeItem?.label;
+
+// "For Investors" is pinned as the primary link (the audience we most want to
+// reach) and stays visible on small screens; the 2 others show on wider screens.
+const investorsItem = items.find((i) => i.id === 'for-investors');
+let links;
+if (active === 'for-investors') {
+  links = items
+    .filter((i) => i.id !== active)
+    .slice(0, 3)
+    .map((i) => ({ ...i, primary: false }));
+} else {
+  const others = items
+    .filter((i) => i.id !== active && i.id !== 'for-investors')
+    .slice(0, 2)
+    .map((i) => ({ ...i, primary: false }));
+  links = [{ ...investorsItem, primary: true }, ...others];
+}
+---
+
+<header>
+  <nav class="nav">
+    <div class="nav-brand">
+      <a href="/" class="nav-logo"><img class="nav-mark" width="30" height="30" src="/assets/img/sneat-mark.svg" alt="" aria-hidden="true" />Sneat.co</a>
+      {contextLabel && <span class="nav-context">&mdash; {contextLabel}</span>}
+    </div>
+    <ul class="nav-links">
+      {links.map((i) => <li class={i.primary ? 'nav-primary' : undefined}><a href={i.href}>{i.label}</a></li>)}
+    </ul>
+  </nav>
+</header>

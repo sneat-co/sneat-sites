@@ -1,27 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Sneat</title>
-  <meta name="description" content="Sneat.app is an ecosystem of sweet and neat apps replacing the patchwork of disconnected tools in your daily life.">
-  <link rel="icon" href="/assets/img/sneat-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
 
-<header>
-  <nav class="nav">
-    <a href="/" class="nav-logo"><img class="nav-mark" width="30" height="30" src="/assets/img/sneat-mark.svg" alt="" aria-hidden="true">Sneat Co.</a>
-    <ul class="nav-links">
-      <li><a href="/products/">Products</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/for-investors/">For Investors</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
+<BaseLayout
+  title="About — Sneat"
+  description="Sneat.app is an ecosystem of sweet and neat apps replacing the patchwork of disconnected tools in your daily life."
+>
 
   <!-- Mission -->
   <section class="section">
@@ -70,7 +54,7 @@
         <div class="card">
           <h3>Open Source</h3>
           <p>Core libraries and modules are open source on GitHub. Contributions welcome.</p>
-          <a href="https://github.com/sneat-co" class="btn btn-secondary" style="margin-top: 12px;">View on GitHub</a>
+          <a href="/open-source/" class="btn btn-secondary" style="margin-top: 12px;">Explore open source</a>
         </div>
         <div class="card">
           <h3>Modern Stack</h3>
@@ -91,47 +75,4 @@
     </div>
   </section>
 
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>Products</h4>
-        <ul>
-          <li><a href="https://sneat.app">Sneat.app</a></li>
-          <li><a href="https://sneat.work">Sneat Work</a></li>
-          <li><a href="/products/">All Products</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/for-investors/">For Investors</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://github.com/sneat-co">GitHub</a></li>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">X / Twitter</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2019&ndash;2026 Sneat. All rights reserved.
-    </div>
-  </div>
-</footer>
-
-</body>
-</html>
+</BaseLayout>

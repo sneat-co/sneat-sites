@@ -1,87 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For Investors — Sneat</title>
-  <meta name="description" content="Sneat builds many niche apps on one shared graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. Read the 90-second memo.">
-  <link rel="icon" href="/assets/img/sneat-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <style>
-    .nav-brand { display: flex; align-items: center; gap: 10px; }
-    .nav-context { color: var(--color-text-secondary); font-weight: 600; }
-    @media (max-width: 640px) {
-      .nav { padding: 12px 18px; }
-      .nav-logo { font-size: 1.1em; }
-      .nav-context { font-size: 0.82em; }
-      .nav-links { gap: 14px; font-size: 0.85em; }
-    }
-    .section { padding: var(--space-lg) 0; }
-    footer { background: var(--color-bg-alt); }
-    .memo-block { margin-bottom: 40px; }
-    .memo-block h3 { font-size: 1.3em; margin-bottom: 12px; }
-    .memo-lead { font-size: 1.25em; line-height: 1.5; margin-bottom: 40px; }
-    .mechanism { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 8px; margin: 24px 0; }
-    .mechanism-step { flex: 1 1 180px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 8px; padding: 20px 16px; text-align: center; }
-    .mechanism-step h4 { margin-bottom: 6px; }
-    .mechanism-step p { font-size: 0.9em; color: var(--color-text-secondary); }
-    .mechanism-arrow { align-self: center; font-size: 1.6em; color: var(--color-accent); padding: 0 4px; }
-    @media (max-width: 768px) { .mechanism { flex-direction: column; } .mechanism-step { flex: 0 0 auto; } .mechanism-arrow { transform: rotate(90deg); } }
-    .hero-row { display: flex; align-items: center; gap: 28px; margin-bottom: 16px; }
-    .hero-row h1 { margin-bottom: 0; }
-    .hero-mark { width: 132px; height: 132px; flex-shrink: 0; margin-left: -160px; cursor: pointer; }
-    .hm-edge { stroke: #c9cfe0; stroke-width: 2; }
-    .hm-s { stroke: #8089a8; stroke-width: 2.5; }
-    @media (max-width: 900px) { .hero-row { flex-wrap: wrap; } .hero-mark { margin-left: 0; width: 104px; height: 104px; } }
-    .founder { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-    .founder img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    .founder p { color: var(--color-text-secondary); }
-    .founder-origin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
-    .founder-origin > div { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
-    .origin-card img { width: 100%; border-radius: 8px; margin-bottom: 14px; display: block; }
-    .origin-card p { color: var(--color-text-secondary); }
-    @media (max-width: 720px) { .founder-origin { grid-template-columns: 1fr; } }
-    .product-item { display: block; background: #fff; color: var(--color-text); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
-    .product-item:hover { text-decoration: none; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
-    .product-item h4 { color: var(--color-text); }
-    .product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
-    .eco-group { display: flex; gap: 24px; align-items: flex-start; text-align: left; }
-    .eco-label { flex: 0 0 150px; padding-top: 12px; }
-    .eco-label-title { display: block; font-weight: 700; font-size: 1.1em; }
-    .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
-    .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
-    .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
-    .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
-    @media (max-width: 680px) {
-      .eco-group { flex-direction: column; gap: 10px; align-items: stretch; }
-      .eco-label { flex: none; padding-top: 0; }
-      .eco-cards-foundation { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .eco-cards, .eco-cards-foundation { grid-template-columns: 1fr; }
-    }
-    .whynow-list { list-style: none; padding: 0; }
-    .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
-    .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
-    .flywheel { display: block; width: 100%; max-width: 600px; height: auto; margin: 24px auto 6px; }
-  </style>
-</head>
-<body>
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
 
-<header>
-  <nav class="nav">
-    <div class="nav-brand">
-      <a href="/" class="nav-logo"><img class="nav-mark" width="30" height="30" src="/assets/img/sneat-mark.svg" alt="" aria-hidden="true">Sneat.co</a>
-      <span class="nav-context">&mdash; For Investors</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="/products/">Products</a></li>
-      <li><a href="/about/">About</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main>
+<BaseLayout
+  title="For Investors — Sneat"
+  description="Sneat builds many niche apps on one shared graph of people, spaces, events, assets and money. Each new app makes every existing app more valuable. Read the 90-second memo."
+>
 
   <!-- The memo: a 90-second read -->
   <section class="section">
@@ -133,7 +57,7 @@
           <div>
             <h3>&#128104;&#8205;&#128187; The founder</h3>
             <div class="founder">
-              <img src="../assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
+              <img src="/assets/img/alexander-trakhimenok.jpg" alt="Alexander Trakhimenok" width="140" height="140">
               <div>
                 <p><strong style="color: var(--color-text);">Alexander Trakhimenok</strong> — software engineer and architect with 25+ years across Dell, Bank of America, AMCS Group, SentryOne, and his own startups. Building the Sneat ecosystem with an AI-native workflow that lets a tiny team ship what used to take an engineering org &mdash; obsessive about clean architecture and interfaces people actually enjoy using. <a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn &#8599;</a></p>
               </div>
@@ -141,7 +65,7 @@
           </div>
           <div class="origin-card">
             <h3>&#127968; Where this started</h3>
-            <img src="../about/origin-story/images/origin_2.webp" alt="A family juggling a wall calendar, phone, laptop and sticky notes in the kitchen" width="640" height="357" loading="lazy">
+            <img src="/about/origin-story/images/origin_2.webp" alt="A family juggling a wall calendar, phone, laptop and sticky notes in the kitchen" width="640" height="357" loading="lazy">
             <p>Sneat began as one family's attempt to stop juggling a dozen disconnected apps &mdash; a kitchen calendar, a phone, a laptop and a wall of sticky notes that never quite agreed.</p>
             <p style="margin-top: 8px;"><a href="/about/origin-story/">Read the origin story &#8599;</a></p>
           </div>
@@ -159,7 +83,7 @@
         </div>
       </div>
 
-      <p style="color: var(--color-text-secondary); font-size: 0.9em;">7 products live today, all open source — see <a href="https://github.com/sneat-co">github.com/sneat-co</a> for daily development activity.</p>
+      <p style="color: var(--color-text-secondary); font-size: 0.9em;">7 products live today, much of the code open — see <a href="https://github.com/sneat-co">github.com/sneat-co</a> for daily development activity.</p>
     </div>
   </section>
 
@@ -265,8 +189,35 @@
     </div>
   </section>
 
-  <!-- Closing CTA -->
+  <!-- Open source -->
   <section class="section">
+    <div class="container" style="max-width: 720px;">
+      <div class="investor-section" style="margin-bottom: 0;">
+        <h3>&#128275; Open source, on purpose</h3>
+        <p>We open-source the foundations the graph is built on &mdash; not despite the moat, but because of it. When you ask people to trust you with the data of their everyday lives, the infrastructure that holds it can&rsquo;t be a black box. Open code earns that trust, invites developers in, and gets battle-tested in the open. The moat was never the plumbing &mdash; it&rsquo;s the graph, the apps and the network that compound on top of it, and that&rsquo;s exactly where we capture value.</p>
+
+        <a class="os-foundation" href="https://openvaultdb.com/">
+          <div class="os-head">
+            <div class="product-emoji">&#128452;&#65039;</div>
+            <h4>OpenVaultDB</h4>
+            <span class="os-badge">Foundational</span>
+          </div>
+          <p><strong style="color: var(--color-text);">Applications don&rsquo;t own your data &mdash; you do.</strong> An open protocol for user-owned data spaces: every app gets a scoped namespace inside a vault the user controls &mdash; their laptop, a home server, or our hosted tier &mdash; and receives credentials, never the keys. It&rsquo;s our structural answer to the one real objection to a graph of everyday life: privacy. Own-your-data stops being a policy promise and becomes the architecture.</p>
+          <span class="os-more">openvaultdb.com &#8594;</span>
+        </a>
+
+        <div class="eco-cards">
+          <a class="product-item" href="https://dalgo.io/"><div class="product-emoji">&#128256;</div><h4>DALgo</h4><p>Database abstraction layer for Go &mdash; one interface, many stores. It&rsquo;s how the same app code runs against cloud databases <em>and</em> user-owned OpenVaultDB vaults, with zero rewrites.</p></a>
+          <a class="product-item" href="https://specscore.md/"><div class="product-emoji">&#128208;</div><h4>SpecScore</h4><p>A lintable spec format for AI-assisted, spec-driven development &mdash; part of how a tiny team ships a whole portfolio. Less ambiguity in, fewer wasted agent runs out.</p></a>
+        </div>
+
+        <p style="margin-top: 16px;">Open where it builds trust and community; proprietary where the compounding value lives. That&rsquo;s the discipline &mdash; we know exactly which is which. <a href="/open-source/">See everything we&rsquo;ve opened &#8594;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="section section-alt">
     <div class="container section-center">
       <h2>&#128075; Let's talk</h2>
       <p>We're opening a seed round and looking for investors who back compounding ecosystems.</p>
@@ -278,50 +229,61 @@
     </div>
   </section>
 
-</main>
+  <style is:global>
+    .section { padding: var(--space-lg) 0; }
+    .memo-block { margin-bottom: 40px; }
+    .memo-block h3 { font-size: 1.3em; margin-bottom: 12px; }
+    .memo-lead { font-size: 1.25em; line-height: 1.5; margin-bottom: 40px; }
+    .mechanism { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: center; gap: 8px; margin: 24px 0; }
+    .mechanism-step { flex: 1 1 180px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 8px; padding: 20px 16px; text-align: center; }
+    .mechanism-step h4 { margin-bottom: 6px; }
+    .mechanism-step p { font-size: 0.9em; color: var(--color-text-secondary); }
+    .mechanism-arrow { align-self: center; font-size: 1.6em; color: var(--color-accent); padding: 0 4px; }
+    @media (max-width: 768px) { .mechanism { flex-direction: column; } .mechanism-step { flex: 0 0 auto; } .mechanism-arrow { transform: rotate(90deg); } }
+    .hero-row { display: flex; align-items: center; gap: 28px; margin-bottom: 16px; }
+    .hero-row h1 { margin-bottom: 0; }
+    .hero-mark { width: 132px; height: 132px; flex-shrink: 0; margin-left: -160px; cursor: pointer; }
+    .hm-edge { stroke: #c9cfe0; stroke-width: 2; }
+    .hm-s { stroke: #8089a8; stroke-width: 2.5; }
+    @media (max-width: 900px) { .hero-row { flex-wrap: wrap; } .hero-mark { margin-left: 0; width: 104px; height: 104px; } }
+    .founder { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .founder img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .founder p { color: var(--color-text-secondary); }
+    .founder-origin { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .founder-origin > div { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
+    .origin-card img { width: 100%; border-radius: 8px; margin-bottom: 14px; display: block; }
+    .origin-card p { color: var(--color-text-secondary); }
+    @media (max-width: 720px) { .founder-origin { grid-template-columns: 1fr; } }
+    .eco-group { display: flex; gap: 24px; align-items: flex-start; text-align: left; }
+    .eco-label { flex: 0 0 150px; padding-top: 12px; }
+    .eco-label-title { display: block; font-weight: 700; font-size: 1.1em; }
+    .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
+    .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
+    .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
+    .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
+    @media (max-width: 680px) {
+      .eco-group { flex-direction: column; gap: 10px; align-items: stretch; }
+      .eco-label { flex: none; padding-top: 0; }
+      .eco-cards-foundation { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .eco-cards, .eco-cards-foundation { grid-template-columns: 1fr; }
+    }
+    .whynow-list { list-style: none; padding: 0; }
+    .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
+    .whynow-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
+    .flywheel { display: block; width: 100%; max-width: 600px; height: auto; margin: 24px auto 6px; }
+    .os-foundation { display: block; border: 1px solid var(--color-accent); background: #f3f6ff; border-radius: 12px; padding: 24px; margin: 24px 0 16px; color: var(--color-text); transition: box-shadow 0.2s, transform 0.2s; }
+    .os-foundation:hover { text-decoration: none; box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
+    .os-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .os-head .product-emoji { margin-bottom: 0; }
+    .os-head h4 { color: var(--color-text); margin-bottom: 0; }
+    .os-badge { font-size: 0.68em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-accent); border: 1px solid var(--color-accent); border-radius: 999px; padding: 2px 10px; margin-left: auto; }
+    .os-foundation p { color: var(--color-text-secondary); }
+    .os-more { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--color-accent); }
+  </style>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>Products</h4>
-        <ul>
-          <li><a href="https://sneat.app">Sneat.app</a></li>
-          <li><a href="https://sneat.work">Sneat Work</a></li>
-          <li><a href="/products/">All Products</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/for-investors/">For Investors</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="https://github.com/sneat-co">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/alexandertrakhimenok/">LinkedIn</a></li>
-          <li><a href="#">X / Twitter</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2019&ndash;2026 Sneat. All rights reserved.
-    </div>
-  </div>
-</footer>
-
-
-  <script>
+  <script slot="scripts" is:inline>
   (function(){
     var svg=document.getElementById('heroMark'); if(!svg) return;
     var NS='http://www.w3.org/2000/svg';
@@ -483,5 +445,5 @@
     schedule();
   })();
   </script>
-</body>
-</html>
+
+</BaseLayout>

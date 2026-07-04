@@ -1,0 +1,53 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra class on <body> (e.g. "gn-page" for the dark origin-story theme) */
+  bodyClass?: string;
+  /** Override the nav's auto-detected active page */
+  navActive?: string;
+  /** Override the nav's brand context label */
+  navContext?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  bodyClass,
+  navActive,
+  navContext,
+  ogTitle,
+  ogDescription,
+  ogImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {ogTitle && <meta property="og:title" content={ogTitle} />}
+  {ogDescription && <meta property="og:description" content={ogDescription} />}
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <link rel="icon" href="/assets/img/sneat-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <slot name="head" />
+</head>
+<body class={bodyClass}>
+  <Nav active={navActive} context={navContext} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <slot name="scripts" />
+</body>
+</html>

@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Open Source — Sneat"
+  description="Sneat open-sources the foundations its platform stands on — user-owned data (OpenVaultDB, inGitDB), a portable data layer (DALgo), AI-native tooling (SpecScore) and shared libraries. Open where it earns trust; proprietary where the compounding value lives."
+>
+
+  <!-- Hero -->
+  <section class="section section-center">
+    <div class="container">
+      <h1>&#128275; Open source, on purpose</h1>
+      <p class="os-lead">We build a shared graph of everyday life &mdash; so trust is the product, not a footnote. That&rsquo;s why the foundations our platform stands on are <strong>open</strong>: user-owned data, versioned storage, a portable data layer, and the AI-native tooling we build with. Open code earns trust, invites developers in, and gets battle-tested in the open. <strong>Open where it builds trust and community; proprietary where the compounding value lives</strong> &mdash; we know exactly which is which.</p>
+    </div>
+  </section>
+
+  <!-- Foundations: user-owned data -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 style="text-align: center;">&#129521; Foundations &mdash; your data, your vault</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">The layer that makes &ldquo;you own your data&rdquo; an architecture, not a promise.</p>
+      <div class="eco-group">
+        <div class="eco-label">
+          <span class="eco-label-title">User-owned data</span>
+          <span class="eco-label-sub">storage that belongs to the user, not the app</span>
+        </div>
+        <div class="eco-cards eco-cards-foundation">
+          <a class="product-item" href="https://openvaultdb.com/">
+            <div class="product-emoji">&#128452;&#65039;</div>
+            <h4>OpenVaultDB</h4>
+            <p>An open protocol for user-owned application databases. Apps get a scoped namespace inside a vault the user controls &mdash; credentials, never the keys.</p>
+            <span class="os-meta">openvaultdb.com &middot; github.com/openvaultdb</span>
+          </a>
+          <a class="product-item" href="https://ingitdb.com/">
+            <div class="product-emoji">&#128278;</div>
+            <h4>inGitDB</h4>
+            <p>A Git-backed, versioned database &mdash; the reference engine behind OpenVaultDB. Every change is a clean commit: full history, audit trail and revert.</p>
+            <span class="os-meta">ingitdb.com &middot; github.com/ingitdb</span>
+          </a>
+          <a class="product-item" href="https://dalgo.io/">
+            <div class="product-emoji">&#128256;</div>
+            <h4>DALgo</h4>
+            <p>Database abstraction layer for Go &mdash; one interface, many stores. How the same code runs on cloud databases <em>and</em> user-owned vaults, with zero rewrites.</p>
+            <span class="os-meta">dalgo.io &middot; github.com/dal-go</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI-native development -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">&#129302; AI-native development</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">How a tiny team ships a whole portfolio.</p>
+      <div class="eco-group">
+        <div class="eco-label">
+          <span class="eco-label-title">Spec-driven workflow</span>
+          <span class="eco-label-sub">less ambiguity in, fewer wasted agent runs out</span>
+        </div>
+        <div class="eco-cards">
+          <a class="product-item" href="https://specscore.md/">
+            <div class="product-emoji">&#128208;</div>
+            <h4>SpecScore</h4>
+            <p>A lintable Markdown + YAML spec format for AI-assisted, spec-driven development. Every ambiguity in your spec is a token your agent burns.</p>
+            <span class="os-meta">specscore.md</span>
+          </a>
+          <a class="product-item" href="https://github.com/sneat-co/ai-marketplace">
+            <div class="product-emoji">&#128736;&#65039;</div>
+            <h4>AI skills</h4>
+            <p>Claude Code plugins &amp; skills for spec-driven development and Git-backed data operations &mdash; the automation our own workflow runs on.</p>
+            <span class="os-meta">github.com/sneat-co/ai-marketplace</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform libraries -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 style="text-align: center;">&#129513; Platform libraries &amp; tools</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">Reusable pieces we extracted from the platform and gave back.</p>
+      <div class="eco-group">
+        <div class="eco-label">
+          <span class="eco-label-title">For developers</span>
+          <span class="eco-label-sub">Angular, Go &amp; framework-agnostic</span>
+        </div>
+        <div class="eco-cards">
+          <a class="product-item" href="https://github.com/sneat-co/sneat-libs">
+            <div class="product-emoji">&#128230;</div>
+            <h4>sneat-libs</h4>
+            <p>Shared Angular libraries, published as <code>@sneat/*</code> npm packages.</p>
+          </a>
+          <a class="product-item" href="https://github.com/sneat-co/sneat-dnd">
+            <div class="product-emoji">&#9995;</div>
+            <h4>sneat-dnd</h4>
+            <p>Framework-agnostic drag-and-drop interfaces.</p>
+          </a>
+          <a class="product-item" href="https://github.com/sneat-co/sneat-ng">
+            <div class="product-emoji">&#127850;</div>
+            <h4>sneat-ng</h4>
+            <p>Generic Angular components, directives &amp; services.</p>
+          </a>
+          <a class="product-item" href="https://github.com/sneat-co/sneat-bots">
+            <div class="product-emoji">&#129302;</div>
+            <h4>sneat-bots</h4>
+            <p>Shared Telegram bot framework for Sneat extensions. <span style="white-space:nowrap;">AGPL-3.0.</span></p>
+          </a>
+          <a class="product-item" href="https://github.com/sneat-co/universal-configs-manager">
+            <div class="product-emoji">&#9881;&#65039;</div>
+            <h4>universal-configs-manager</h4>
+            <p>Switch config settings (Git, hosts, Node, env vars&hellip;) with a single command.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open apps -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">&#128241; Open apps</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">Some Sneat apps are fully open source, others aren&rsquo;t &mdash; here are a few you can read end to end.</p>
+      <div class="eco-group">
+        <div class="eco-label">
+          <span class="eco-label-title">Full-stack, in the open</span>
+          <span class="eco-label-sub">Angular + Go</span>
+        </div>
+        <div class="eco-cards">
+          <a class="product-item" href="https://listus.app">
+            <div class="product-emoji">&#128203;</div>
+            <h4>Listus</h4>
+            <p>To-do, shopping &amp; watch lists &mdash; a standalone full-stack app. <span style="white-space:nowrap;">AGPL-3.0.</span></p>
+            <span class="os-meta">listus.app &middot; github.com/sneat-co/listus</span>
+          </a>
+          <a class="product-item" href="https://issuenumber.one">
+            <div class="product-emoji">&#127919;</div>
+            <h4>IssueNumber.one</h4>
+            <p>A communication tool for identifying &amp; addressing the single top-priority issue.</p>
+            <span class="os-meta">issuenumber.one &middot; github.com/sneat-co/issue-number-one</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse the orgs -->
+  <section class="section section-alt section-center">
+    <div class="container">
+      <h2>&#128193; Browse everything</h2>
+      <p class="os-note">Contracts, adapters, demos and more live across our GitHub organizations. Development happens in the open, daily.</p>
+      <div class="os-orgs">
+        <a href="https://github.com/sneat-co">github.com/sneat-co</a>
+        <a href="https://github.com/openvaultdb">github.com/openvaultdb</a>
+        <a href="https://github.com/ingitdb">github.com/ingitdb</a>
+        <a href="https://github.com/dal-go">github.com/dal-go</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section section-center">
+    <div class="container">
+      <h2>&#128172; Building on our foundations?</h2>
+      <p>We&rsquo;d love to hear about it &mdash; and if you back open, compounding ecosystems, so would our investors page.</p>
+      <div class="hero-ctas" style="margin-top: 24px;">
+        <a href="mailto:hello@sneat.co?subject=Open%20source" class="btn btn-primary">Say hello</a>
+        <a href="/for-investors/" class="btn btn-secondary">For investors</a>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .section { padding: var(--space-lg) 0; }
+    .os-lead { font-size: 1.2em; line-height: 1.55; color: var(--color-text-secondary); max-width: 720px; margin: 0 auto; }
+    .os-lead strong { color: var(--color-text); }
+    .os-meta { display: block; margin-top: 8px; font-size: 0.78em; color: var(--color-accent); font-weight: 600; }
+    .eco-group { display: flex; gap: 24px; align-items: flex-start; text-align: left; margin-top: 28px; }
+    .eco-label { flex: 0 0 170px; padding-top: 12px; }
+    .eco-label-title { display: block; font-weight: 700; font-size: 1.1em; }
+    .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
+    .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-sm); }
+    .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
+    @media (max-width: 680px) {
+      .eco-group { flex-direction: column; gap: 10px; align-items: stretch; }
+      .eco-label { flex: none; padding-top: 0; }
+    }
+    @media (max-width: 560px) { .eco-cards { grid-template-columns: 1fr; } }
+    .os-orgs { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+    .os-orgs a { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-border); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-family: monospace; font-size: 0.9em; }
+    .os-orgs a:hover { text-decoration: none; border-color: var(--color-accent); color: var(--color-accent); }
+    .os-note { color: var(--color-text-secondary); font-size: 0.95em; max-width: 640px; margin: 16px auto 0; }
+  </style>
+
+</BaseLayout>
