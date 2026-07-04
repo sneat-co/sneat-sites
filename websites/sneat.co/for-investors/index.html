@@ -395,7 +395,7 @@
     var mq=window.matchMedia('(min-width: 901px)');
     var ecoEl=document.getElementById('ecoSection');
     var enabled=mq.matches, scrolling=false, scrollTimer=null, fixed=false, raf=0;
-    var STICK_TOP=28, GAP_BELOW=24, MARKH=132, STRIDE=240;
+    var STICK_TOP=28, GAP_BELOW=24, MARKH=132, STRIDE=240, LEAD=80;
     var homeTopDoc=0, homeLeft=0;
     var ph=document.createElement('div');
     ph.style.cssText='display:none;flex:0 0 auto;width:132px;height:132px;margin-left:-160px;';
@@ -418,7 +418,7 @@
        if(fixed){ svg.style.top=Math.min(STICK_TOP,parkTopDoc-y)+'px'; svg.style.left=homeLeft+'px'; }
        var endStick=parkTopDoc-STICK_TOP, span=Math.max(1,endStick-startStick);
        var rel=Math.min(span,Math.max(0,y-startStick));
-       targetStep=Math.floor(rel/STRIDE);
+       targetStep=Math.floor((rel+STRIDE-LEAD)/STRIDE);   // first roll LEAD px after sticking, then every STRIDE
        driverTick();
     }
     function schedule(){ if(!raf)raf=requestAnimationFrame(layout); }
