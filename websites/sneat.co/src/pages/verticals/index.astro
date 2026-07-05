@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Verticals — Sneat"
+  description="A Vertical is an industry in a box: a curated, versioned collection of Sneat extensions — configured with default navigation, roles and onboarding — applied when you create a Space. Verticals curate independent extensions; they never own or fork them."
+>
+
+  <!-- Hero -->
+  <section class="section section-center">
+    <div class="container">
+      <h1>&#127981; Verticals &mdash; an industry, in a box</h1>
+      <p class="v-lead">Sneat has three tiers: <strong>Core</strong> primitives every Space shares, reusable <strong>Extensions</strong> that add business capabilities, and <strong>Verticals</strong> &mdash; curated, versioned collections of extensions configured for an industry. Pick a Vertical when you create a Space and it arrives pre-assembled: the right extensions enabled, default navigation, roles and onboarding already in place. A Vertical <strong>curates and configures</strong> independent extensions &mdash; it never owns or forks them, so the same extension is reused across many industries.</p>
+    </div>
+  </section>
+
+  <!-- Three-tier taxonomy -->
+  <section class="section section-alt">
+    <div class="container section-center">
+      <h2>Three tiers, one platform</h2>
+      <p>Every capability sits in exactly one tier. Higher tiers compose lower ones &mdash; never the reverse.</p>
+      <div class="tier-stack" style="margin-top: 32px;">
+        <div class="tier tier-vertical">
+          <div class="tier-head"><span class="tier-emoji">&#127981;</span><h3>Verticals</h3></div>
+          <p>Curated, versioned industry collections &mdash; Family, Hospitality, School, Sports Club and more. A lens over extensions, not an app that owns logic.</p>
+        </div>
+        <div class="tier-arrow">composes &darr;</div>
+        <div class="tier tier-extension">
+          <div class="tier-head"><span class="tier-emoji">&#129513;</span><h3>Extensions</h3></div>
+          <p>Reusable business capabilities &mdash; Guest Registration, Kids Club, Dining, Activities, School Portal, Taxus, ReQuoter, Eventius. Each an independently-published three-lib extension.</p>
+        </div>
+        <div class="tier-arrow">composes &darr;</div>
+        <div class="tier tier-core">
+          <div class="tier-head"><span class="tier-emoji">&#129521;</span><h3>Core</h3></div>
+          <p>Platform primitives available in every Space &mdash; identity, contacts, documents, calendar, assets, lists, spaces, permissions, payments, notifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's in a Vertical Pack -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">&#128230; What a Vertical Pack declares</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">A Pack is a versioned manifest &mdash; data and declarations, not an application. It resolves at Space creation and is pinned to a version on the Space.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        <div class="product-item">
+          <div class="product-emoji">&#129513;</div>
+          <h4>Extensions</h4>
+          <p>Required and recommended extensions, referenced by id through their published contracts.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#9881;&#65039;</div>
+          <h4>Default config</h4>
+          <p>Per-extension defaults, landing under the normal per-space trees &mdash; no parallel storage.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#128100;</div>
+          <h4>Roles</h4>
+          <p>A default permissions/role catalogue mapped onto existing spaceus roles.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#129517;</div>
+          <h4>Navigation</h4>
+          <p>A default menu, home surface and dashboards &mdash; the Space's starting point, still editable.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#128640;</div>
+          <h4>Onboarding</h4>
+          <p>One or more skippable onboarding flows that run once the Pack is applied.</p>
+        </div>
+      </div>
+      <div class="v-callout">
+        <strong>Curates, never owns.</strong> A Pack references every extension only through its independently-published contract and configuration &mdash; it never forks, absorbs or re-owns one. The same Kids Club extension is reused by Hospitality, School <em>and</em> Family, with no Vertical owning it. Adding a Vertical is an authoring task, not a platform change.
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose your Vertical -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 style="text-align: center;">&#127919; Choose your Vertical</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">When you create a Space you pick one &mdash; a fast-start, never a lock-in. Every default the Pack applies stays editable, and None / Custom is a first-class choice.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        <a class="product-item" href="https://onlinecheckin.app">
+          <div class="product-emoji">&#127976;</div>
+          <h4>Hospitality <span class="v-badge v-badge-live">First live</span></h4>
+          <p>The full digital guest journey for hotels, resorts, holiday parks and serviced apartments &mdash; guest registration, kids club, dining, activities, payments.</p>
+        </a>
+        <div class="product-item">
+          <div class="product-emoji">&#128104;&#8205;&#128105;&#8205;&#128103;&#8205;&#128102;</div>
+          <h4>Family</h4>
+          <p>Everyday life for a household &mdash; shared calendar, documents, lists, kids' activities and split expenses.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#127979;</div>
+          <h4>School</h4>
+          <p>A whole-school tenant for language, music &amp; tutoring centres &mdash; students, classes, timetables, attendance and fees.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#9917;</div>
+          <h4>Sports Club</h4>
+          <p>Club &rarr; team &rarr; player &rarr; coach &mdash; scheduling, activities and events bridged with the family graph.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#127970;</div>
+          <h4>Property Management</h4>
+          <p>Assets, tenants and documents for landlords and managers &mdash; built on the assetus graph.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#128188;</div>
+          <h4>Business</h4>
+          <p>General-purpose team workspace &mdash; contacts, documents, taxes and quotes for small businesses.</p>
+        </div>
+        <div class="product-item product-item-soon">
+          <div class="product-emoji">&#129658;</div>
+          <h4>Healthcare <span class="v-badge">Future</span></h4>
+          <p>Named on the roadmap &mdash; shown but not yet selectable.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#129513;</div>
+          <h4>None / Custom</h4>
+          <p>Start empty and assemble by hand. A valid, fully-supported Space &mdash; not an error path.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extension → Vertical registry -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">&#128220; One extension, many verticals</h2>
+      <p style="text-align: center; color: var(--color-text-secondary);">The registry is the single auditable answer to &ldquo;which extensions exist, and which industries use them&rdquo;. Each is published once and recommended by many Verticals &mdash; never forked.</p>
+      <div class="v-table-wrap">
+        <table class="v-table">
+          <thead>
+            <tr><th>Extension</th><th>Recommended by verticals</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Guest Registration</td><td>Hospitality</td></tr>
+            <tr><td>Kids Club</td><td>Hospitality, Family, School</td></tr>
+            <tr><td>Dining</td><td>Hospitality</td></tr>
+            <tr><td>Activities</td><td>Hospitality, Sports Club</td></tr>
+            <tr><td>School Portal</td><td>School</td></tr>
+            <tr><td>Taxes (Taxus)</td><td>Hospitality, Business</td></tr>
+            <tr><td>Eventius</td><td>Hospitality, Sports Club, Family</td></tr>
+            <tr><td>Assetus</td><td>Property Management, Hospitality</td></tr>
+            <tr><td>ReQuoter</td><td>Family, Business</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section section-alt section-center">
+    <div class="container">
+      <h2>&#128172; Building a Vertical?</h2>
+      <p>Verticals are how a tiny team ships a whole portfolio &mdash; authoring manifests over a stable extension graph, never forking engines.</p>
+      <div class="hero-ctas" style="margin-top: 24px;">
+        <a href="/products/" class="btn btn-primary">Explore the ecosystem</a>
+        <a href="/for-investors/" class="btn btn-secondary">For investors</a>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .section { padding: var(--space-lg) 0; }
+    .v-lead { font-size: 1.2em; line-height: 1.55; color: var(--color-text-secondary); max-width: 760px; margin: 0 auto; }
+    .v-lead strong { color: var(--color-text); }
+
+    /* Tier stack */
+    .tier-stack { max-width: 720px; margin-left: auto; margin-right: auto; text-align: left; }
+    .tier { border: 1px solid var(--color-border); border-radius: 12px; padding: 20px 24px; }
+    .tier-head { display: flex; align-items: center; gap: 12px; }
+    .tier-head h3 { margin: 0; }
+    .tier-emoji { font-size: 1.6em; }
+    .tier p { margin: 8px 0 0; color: var(--color-text-secondary); }
+    .tier-vertical { border-color: var(--color-accent); background: #f3f6ff; }
+    .tier-extension { background: var(--color-bg-alt); }
+    .tier-arrow { text-align: center; color: var(--color-text-secondary); font-size: 0.82em; font-weight: 600; padding: 8px 0; }
+
+    /* Curate-not-own callout */
+    .v-callout { max-width: 760px; margin: 32px auto 0; padding: 18px 22px; border-left: 4px solid var(--color-accent); background: #f3f6ff; border-radius: 0 10px 10px 0; color: var(--color-text-secondary); line-height: 1.55; }
+    .v-callout strong { color: var(--color-text); }
+
+    /* Vertical catalogue badges + coming-soon */
+    .v-badge { display: inline-block; margin-left: 6px; font-size: 0.6em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; padding: 2px 7px; border-radius: 999px; background: var(--color-border); color: var(--color-text-secondary); }
+    .v-badge-live { background: var(--color-accent); color: #fff; }
+    .product-item-soon { opacity: 0.6; }
+
+    /* Registry table */
+    .v-table-wrap { margin: 32px auto 0; max-width: 720px; overflow-x: auto; }
+    .v-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    .v-table th, .v-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--color-border); }
+    .v-table th { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-secondary); }
+    .v-table td:first-child { font-weight: 600; white-space: nowrap; }
+    .v-table td:last-child { color: var(--color-text-secondary); }
+    .v-table tbody tr:hover { background: var(--color-bg-alt); }
+  </style>
+
+</BaseLayout>
