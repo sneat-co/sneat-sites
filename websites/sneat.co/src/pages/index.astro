@@ -1,5 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
+
+const saveTimeMoney = [products.requoter, products.fillless];
+
+const ecosystem = [
+  products.listus,
+  products.documentus,
+  products.debtus,
+  products.splitus,
+  products.calendarius,
+  products.eventius,
+];
 ---
 
 <BaseLayout
@@ -69,19 +82,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 
+  <!-- Save time & money -->
+  <section class="section">
+    <div class="container section-center">
+      <h2>Save time &amp; money with Sneat apps</h2>
+      <p>Reuse what you already have — get insured for less and never fill the same form twice.</p>
+      <div class="product-grid" style="margin-top: 32px; max-width: 520px; margin-inline: auto;">
+        {saveTimeMoney.map((p) => <ProductCard {...p} />)}
+      </div>
+    </div>
+  </section>
+
   <!-- Ecosystem Teaser -->
   <section class="section section-alt">
     <div class="container section-center">
       <h2>Part of a growing ecosystem</h2>
       <p>Sneat apps are focused — each does one thing well, all work together.</p>
       <div class="product-grid" style="margin-top: 32px;">
-        <a class="product-item" href="https://listus.app"><div class="product-emoji">&#128203;</div><h4>Listus</h4><p>Shared lists, instantly</p></a>
-        <a class="product-item" href="https://documentus.app"><div class="product-emoji">&#128196;</div><h4>Documentus</h4><p>Family documents, organized</p></a>
-        <a class="product-item" href="https://debtus.app"><div class="product-emoji">&#128184;</div><h4>Debtus</h4><p>Track who owes whom</p></a>
-        <a class="product-item" href="https://splitus.app"><div class="product-emoji">&#10135;</div><h4>Splitus</h4><p>Split bills fairly</p></a>
-        <a class="product-item" href="https://calendarius.app"><div class="product-emoji">&#128197;</div><h4>Calendarius</h4><p>Your shared calendar</p></a>
-        <a class="product-item" href="https://eventius.app"><div class="product-emoji">&#127881;</div><h4>Eventius</h4><p>Relationship-aware events</p></a>
-        <a class="product-item" href="https://requoter.app"><div class="product-emoji">&#128737;&#65039;</div><h4>ReQuoter</h4><p>Reusable insurance-quote profile</p></a>
+        {ecosystem.map((p) => <ProductCard {...p} />)}
       </div>
       <a href="/products/" class="btn btn-secondary">Explore the ecosystem</a>
     </div>

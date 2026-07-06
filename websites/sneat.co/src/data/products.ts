@@ -1,0 +1,30 @@
+// Single source of truth for Sneat product cards, reused across the home,
+// products and for-investors pages via <ProductCard>. Add or edit a product
+// here and every page that lists it updates.
+
+export interface Product {
+  id: string;
+  name: string;
+  emoji: string;
+  href: string;
+  description: string;
+}
+
+export const products: Record<string, Product> = {
+  // Foundation — the graph primitives (who · what · when & where)
+  calendarius: { id: "calendarius", name: "Calendarius", emoji: "📅", href: "https://calendarius.app", description: "Your shared calendar" },
+  contactius:  { id: "contactius",  name: "Contactius",  emoji: "📇", href: "https://contactius.app",  description: "Contacts graph management" },
+  assetus:     { id: "assetus",     name: "Assetus",     emoji: "📦", href: "https://assetus.app",     description: "The OS for ownership" },
+
+  // Built on it — everyday jobs on the graph
+  listus:      { id: "listus",      name: "Listus",      emoji: "📋", href: "https://listus.app",      description: "Shared lists, instantly" },
+  documentus:  { id: "documentus",  name: "Documentus",  emoji: "📄", href: "https://documentus.app",  description: "Family documents, organized" },
+  debtus:      { id: "debtus",      name: "Debtus",      emoji: "💸", href: "https://debtus.app",      description: "Track who owes whom" },
+  splitus:     { id: "splitus",     name: "Splitus",     emoji: "➗", href: "https://splitus.app",     description: "Split bills fairly" },
+  eventius:    { id: "eventius",    name: "Eventius",    emoji: "🎉", href: "https://eventius.app",    description: "Relationship-aware events" },
+  yardius:     { id: "yardius",     name: "Yardius",     emoji: "🛠️", href: "https://yardius.app",     description: "Borrow, lend & share" },
+  fillless:    { id: "fillless",    name: "FillLess",    emoji: "🪪", href: "https://fillless.com",    description: "One reusable profile — you own your data" },
+
+  // Revenue drivers — where the graph earns
+  requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🛡️", href: "https://requoter.app",    description: "Reusable insurance-quote profile" },
+};

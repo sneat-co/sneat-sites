@@ -1,0 +1,20 @@
+---
+// A single Sneat product card: emoji, name, one-line description and domain.
+// Reused across the home, products and for-investors pages. Feed it a product
+// from src/data/products.ts: <ProductCard {...products.debtus} />
+export interface Props {
+  href: string;
+  emoji: string;
+  name: string;
+  description: string;
+}
+const { href, emoji, name, description } = Astro.props;
+const domain = href.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+---
+
+<a class="product-item" href={href}>
+  <div class="product-emoji">{emoji}</div>
+  <h4>{name}</h4>
+  <p>{description}</p>
+  <span class="product-domain">{domain}</span>
+</a>
