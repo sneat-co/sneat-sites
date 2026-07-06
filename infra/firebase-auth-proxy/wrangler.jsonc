@@ -31,7 +31,7 @@
     { "pattern": "documentus.app/__/*", "zone_name": "documentus.app" },
     { "pattern": "dtql.org/__/*", "zone_name": "dtql.org" },
     { "pattern": "eventius.app/__/*", "zone_name": "eventius.app" },
-    { "pattern": "fillless.com/__/*", "zone_name": "fillless.com" },
+    { "pattern": "formius.app/__/*", "zone_name": "formius.app" },
     { "pattern": "gameboard.live/__/*", "zone_name": "gameboard.live" },
     { "pattern": "guestregistration.app/__/*", "zone_name": "guestregistration.app" },
     { "pattern": "kids-club.app/__/*", "zone_name": "kids-club.app" },
