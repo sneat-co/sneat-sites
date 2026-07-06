@@ -32,6 +32,8 @@ const verticals = [
     { label: 'book-online.app', href: 'https://book-online.app' },
   ] },
 ];
+
+const superApp = [products.sneat];
 ---
 
 <BaseLayout
@@ -158,6 +160,15 @@ const verticals = [
         </div>
         <div class="eco-cards eco-cards-verticals">
           {verticals.map((v) => <VerticalCard {...v} />)}
+        </div>
+      </div>
+      <div class="eco-group" style="margin-top: 20px;">
+        <div class="eco-label">
+          <span class="eco-label-title">🚀 Super app</span>
+          <span class="eco-label-sub">the consumer front door</span>
+        </div>
+        <div class="eco-cards">
+          {superApp.map((p) => <ProductCard {...p} />)}
         </div>
       </div>
       <p style="margin-top: 24px; color: var(--color-text-secondary);">Plus community verticals (schools, clubs, parishes, neighbours) and future service marketplaces — all on the same spaces, the same graph. <a href="/products/">Explore all products</a>.</p>
