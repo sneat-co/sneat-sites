@@ -1,5 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+
+const focusedApps = [
+  products.listus,
+  products.documentus,
+  products.debtus,
+  products.splitus,
+  products.calendarius,
+  products.eventius,
+  products.requoter,
+  products.assetus,
+  products.yardius,
+  products.fillless,
+];
 ---
 
 <BaseLayout
@@ -33,56 +48,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <h2>Focused Apps</h2>
       <p>Each Sneat app does one thing well. All part of the ecosystem.</p>
       <div class="product-grid" style="margin-top: 32px;">
-        <div class="product-item">
-          <h4>Listus</h4>
-          <p>Shared lists, instantly.</p>
-          <a href="https://listus.app">listus.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Documentus</h4>
-          <p>Family documents, organized.</p>
-          <a href="https://documentus.app">documentus.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Debtus</h4>
-          <p>Track who owes what.</p>
-          <a href="https://debtus.app">debtus.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Splitus</h4>
-          <p>Split bills fairly.</p>
-          <a href="https://splitus.app">splitus.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Calendarius</h4>
-          <p>Your shared calendar — the when and where.</p>
-          <a href="https://calendarius.app">calendarius.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Eventius</h4>
-          <p>Relationship-aware event planning.</p>
-          <a href="https://eventius.app">eventius.app</a>
-        </div>
-        <div class="product-item">
-          <h4>ReQuoter</h4>
-          <p>Fresh insurance quotes with almost no re-typing.</p>
-          <a href="https://requoter.app">requoter.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Assetus</h4>
-          <p>The operating system for ownership.</p>
-          <a href="https://assetus.app">assetus.app</a>
-        </div>
-        <div class="product-item">
-          <h4>Yardius</h4>
-          <p>Borrow, lend, and share with people you trust.</p>
-          <a href="https://yardius.app">yardius.app</a>
-        </div>
-        <div class="product-item">
-          <h4>FillLess</h4>
-          <p>One reusable profile. You own your data.</p>
-          <a href="https://fillless.com">fillless.com</a>
-        </div>
+        {focusedApps.map((p) => <ProductCard {...p} />)}
       </div>
     </div>
   </section>

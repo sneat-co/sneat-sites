@@ -137,6 +137,7 @@ a.ecosystem-logo:hover { color: var(--color-accent); background: var(--color-bg)
 .product-item h4 { margin-bottom: 4px; color: var(--color-text); }
 .product-item p { font-size: 0.85em; color: var(--color-text-secondary); }
 .product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
+.product-domain { display: block; margin-top: 8px; font-size: 0.8em; font-weight: 600; color: var(--color-accent); }
 
 /* Coming soon items */
 .coming-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
