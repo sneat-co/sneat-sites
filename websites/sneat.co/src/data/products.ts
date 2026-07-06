@@ -27,4 +27,7 @@ export const products: Record<string, Product> = {
 
   // Revenue drivers — where the graph earns
   requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🛡️", href: "https://requoter.app",    description: "Reusable insurance-quote profile" },
+
+  // Super app — the consumer front door
+  sneat:       { id: "sneat",       name: "Sneat",       emoji: "🏡", href: "https://sneat.app",       description: "The personal super-app for everyday life" },
 };
