@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import VerticalCard from '../../components/VerticalCard.astro';
 import { products } from '../../data/products';
 
 const foundation = [products.calendarius, products.contactius, products.assetus];
 const builtOnIt = [products.listus, products.debtus, products.splitus, products.eventius, products.documentus, products.yardius];
 const revenueDrivers = [products.requoter];
+
+const verticals = [
+  { name: 'Education', emoji: '🎓', links: [
+    { label: 'school-portal.app', href: 'https://school-portal.app' },
+  ] },
+  { name: 'Hospitality', emoji: '🏨', links: [
+    { label: 'AccommOps.com', href: 'https://accommops.com' },
+    { label: 'OnlineCheckin.app', href: 'https://onlinecheckin.app' },
+  ] },
+  { name: 'Finance', emoji: '🏦', links: [
+    { label: 'Sneat.money', href: 'https://sneat.money' },
+    { label: 'ReQuoter.app', href: 'https://requoter.app' },
+    { label: 'Debtus.app', href: 'https://debtus.app' },
+    { label: 'Splitus.app', href: 'https://splitus.app' },
+  ] },
+  { name: 'Sports', emoji: '🏆', links: [
+    { label: 'Sneat.team', href: 'https://sneat.team' },
+    { label: 'GameBoard.live', href: 'https://gameboard.live' },
+  ] },
+  { name: 'Small Business', emoji: '🏪', links: [
+    { label: 'book-online.app', href: 'https://book-online.app' },
+  ] },
+];
 ---
 
 <BaseLayout
@@ -100,7 +124,7 @@ const revenueDrivers = [products.requoter];
       <p>Focused apps &amp; sneat.app extensions &mdash; one graph. A sample of what's live and in development:</p>
       <div class="eco-group" style="margin-top: 28px;">
         <div class="eco-label">
-          <span class="eco-label-title">Foundation</span>
+          <span class="eco-label-title">🏗️ Foundation</span>
           <span class="eco-label-sub">who &middot; what &middot; when &amp; where</span>
         </div>
         <div class="eco-cards eco-cards-foundation">
@@ -109,7 +133,7 @@ const revenueDrivers = [products.requoter];
       </div>
       <div class="eco-group" style="margin-top: 20px;">
         <div class="eco-label">
-          <span class="eco-label-title">Built on it</span>
+          <span class="eco-label-title">🧰 Built on it</span>
           <span class="eco-label-sub">everyday jobs on the graph</span>
         </div>
         <div class="eco-cards">
@@ -118,11 +142,20 @@ const revenueDrivers = [products.requoter];
       </div>
       <div class="eco-group" style="margin-top: 20px;">
         <div class="eco-label">
-          <span class="eco-label-title">Revenue drivers</span>
+          <span class="eco-label-title">💵 Revenue drivers</span>
           <span class="eco-label-sub">where the graph earns</span>
         </div>
         <div class="eco-cards">
           {revenueDrivers.map((p) => <ProductCard {...p} />)}
+        </div>
+      </div>
+      <div class="eco-group" style="margin-top: 20px;">
+        <div class="eco-label">
+          <span class="eco-label-title">🧲 Revenue and lead generation verticals</span>
+          <span class="eco-label-sub">acquisition &amp; revenue by industry</span>
+        </div>
+        <div class="eco-cards">
+          {verticals.map((v) => <VerticalCard {...v} />)}
         </div>
       </div>
       <p style="margin-top: 24px; color: var(--color-text-secondary);">Plus community verticals (schools, clubs, parishes, neighbours) and future service marketplaces — all on the same spaces, the same graph. <a href="/products/">Explore all products</a>.</p>
