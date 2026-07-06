@@ -154,7 +154,7 @@ const verticals = [
           <span class="eco-label-title">🧲 Revenue and lead generation verticals</span>
           <span class="eco-label-sub">acquisition &amp; revenue by industry</span>
         </div>
-        <div class="eco-cards">
+        <div class="eco-cards eco-cards-verticals">
           {verticals.map((v) => <VerticalCard {...v} />)}
         </div>
       </div>
@@ -298,7 +298,7 @@ const verticals = [
     @media (max-width: 720px) { .founder-origin { grid-template-columns: 1fr; } }
     .eco-group { display: flex; gap: 24px; align-items: flex-start; text-align: left; }
     .eco-label { flex: 0 0 150px; padding-top: 12px; }
-    .eco-label-title { display: block; font-weight: 700; font-size: 1.1em; }
+    .eco-label-title { display: block; font-weight: 700; font-size: 0.95em; }
     .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
     .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
     .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
@@ -310,6 +310,10 @@ const verticals = [
     }
     @media (max-width: 560px) {
       .eco-cards, .eco-cards-foundation { grid-template-columns: 1fr; }
+    }
+    /* Revenue/lead-gen verticals: all 5 in one row on large screens */
+    @media (min-width: 992px) {
+      .eco-cards-verticals { grid-template-columns: repeat(5, 1fr); }
     }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
