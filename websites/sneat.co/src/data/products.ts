@@ -26,7 +26,7 @@ export const products: Record<string, Product> = {
   fillless:    { id: "fillless",    name: "FillLess",    emoji: "🪪", href: "https://fillless.com",    description: "One reusable profile — you own your data" },
 
   // Revenue drivers — where the graph earns
-  requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🛡️", href: "https://requoter.app",    description: "Better quotes for insurance & utilities — right on time" },
+  requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🔁", href: "https://requoter.app",    description: "Better quotes for insurance & utilities — right on time" },
 
   // Super app — the consumer front door
   sneat:       { id: "sneat",       name: "Sneat",       emoji: "🏡", href: "https://sneat.app",       description: "The personal super-app for everyday life" },
