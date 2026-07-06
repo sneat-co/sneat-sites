@@ -151,6 +151,7 @@ const superApp = [products.sneat];
         </div>
         <div class="eco-cards">
           {revenueDrivers.map((p) => <ProductCard {...p} />)}
+          <p class="eco-note">One profile powers quotes across <strong>insurance</strong> (car, home, life, health&hellip;) and <strong>utility contracts</strong> (electricity, gas, internet&hellip;), with <strong>extended vehicle warranties</strong> next. Because we already hold the data, we surface a better deal at exactly the right moment &mdash; just before each contract renews.</p>
         </div>
       </div>
       <div class="eco-group" style="margin-top: 20px;">
@@ -234,7 +235,7 @@ const superApp = [products.sneat];
     <div class="container" style="max-width: 720px;">
       <div class="investor-section" style="margin-bottom: 0;">
         <h3>&#128176; Show me the money</h3>
-        <p><strong><a href="https://requoter.app">ReQuoter</a></strong> leads consumer monetization &mdash; a reusable insurance-quote profile: fill it once, quote everywhere. Alongside it, the <a href="#ecoSection">revenue &amp; lead-generation verticals</a> monetize per-business while handing their customers into the graph.</p>
+        <p><strong><a href="https://requoter.app">ReQuoter</a></strong> leads consumer monetization &mdash; a reusable profile for insurance and utility contracts: fill it once, and it re-quotes just before each renewal, when switching actually pays. Alongside it, the <a href="#ecoSection">revenue &amp; lead-generation verticals</a> monetize per-business while handing their customers into the graph.</p>
         <p style="margin-top: 12px;">Behind them, the platform economics: freemium consumer apps (free core, premium modules); longer term, per-team pricing on the work door and commission on third-party extensions once the platform opens.</p>
       </div>
     </div>
@@ -310,6 +311,7 @@ const superApp = [products.sneat];
     .eco-label-title { display: block; font-weight: 700; font-size: 0.95em; }
     .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
     .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
+    .eco-note { align-self: center; margin: 0; font-size: 0.9em; line-height: 1.5; color: var(--color-text-secondary); text-align: left; }
     .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
     .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
     @media (max-width: 680px) {
