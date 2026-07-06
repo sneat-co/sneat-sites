@@ -1,0 +1,31 @@
+---
+// A vertical card: an industry name + the products/domains that make it up.
+// Unlike ProductCard (one product = one link), a vertical groups several links.
+export interface VerticalLink {
+  label: string;
+  href: string;
+}
+export interface Props {
+  name: string;
+  emoji: string;
+  links: VerticalLink[];
+}
+const { name, emoji, links } = Astro.props;
+---
+
+<div class="product-item vertical-item">
+  <div class="product-emoji">{emoji}</div>
+  <h4>{name}</h4>
+  <ul class="vertical-links">
+    {links.map((l) => (
+      <li><a href={l.href}>{l.label}</a></li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .vertical-item h4 { color: var(--color-text); }
+  .vertical-links { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+  .vertical-links a { font-size: 0.85em; font-weight: 600; color: var(--color-accent); text-decoration: none; }
+  .vertical-links a:hover { text-decoration: underline; }
+</style>
