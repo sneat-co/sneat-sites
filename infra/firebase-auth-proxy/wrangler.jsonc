@@ -1,0 +1,60 @@
+{
+  "name": "sneat-firebase-auth-proxy",
+  "main": "worker.js",
+  "compatibility_date": "2024-11-01",
+  // SINGLE ECOSYSTEM PROXY for Firebase Auth's reserved /__/* paths. Every sneat
+  // app shares the sneat-eur3-1 Firebase project, and this worker forwards
+  // host-agnostically (upstream Host is always firebaseapp.com — see worker.js),
+  // so ONE worker serves EVERY domain. Each route is more specific than the app's
+  // own /* (custom domain or route), and per CF a route runs BEFORE a Custom
+  // Domain, so only the reserved auth paths divert here; everything else stays
+  // with the app. Routes on the existing proxied records need only
+  // Workers-Routes:Edit (no Zone:DNS:Edit).
+  //
+  // This list is the source of truth: ALL Cloudflare-worker-served sneat domains
+  // are enrolled, regardless of whether they currently do branded sign-in. Active
+  // for domains whose app uses authDomain=<own-domain>; dormant-but-ready for the
+  // rest (their app hits sneat-eur3-1.firebaseapp.com/__/ directly today). www.*
+  // redirect hosts are omitted (no auth happens there).
+  "routes": [
+    { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
+    { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
+    { "pattern": "assetus.app/__/*", "zone_name": "assetus.app" },
+    { "pattern": "calendarius.app/__/*", "zone_name": "calendarius.app" },
+    { "pattern": "codegrapher.dev/__/*", "zone_name": "codegrapher.dev" },
+    { "pattern": "contactius.app/__/*", "zone_name": "contactius.app" },
+    { "pattern": "cover100.dev/__/*", "zone_name": "cover100.dev" },
+    { "pattern": "dalgo.io/__/*", "zone_name": "dalgo.io" },
+    { "pattern": "datatug.app/__/*", "zone_name": "datatug.app" },
+    { "pattern": "datatug.io/__/*", "zone_name": "datatug.io" },
+    { "pattern": "debtus.app/__/*", "zone_name": "debtus.app" },
+    { "pattern": "documentus.app/__/*", "zone_name": "documentus.app" },
+    { "pattern": "dtql.org/__/*", "zone_name": "dtql.org" },
+    { "pattern": "eventius.app/__/*", "zone_name": "eventius.app" },
+    { "pattern": "fillless.com/__/*", "zone_name": "fillless.com" },
+    { "pattern": "gameboard.live/__/*", "zone_name": "gameboard.live" },
+    { "pattern": "guestregistration.app/__/*", "zone_name": "guestregistration.app" },
+    { "pattern": "kids-club.app/__/*", "zone_name": "kids-club.app" },
+    { "pattern": "logistus.app/__/*", "zone_name": "logistus.app" },
+    { "pattern": "motorius.app/__/*", "zone_name": "motorius.app" },
+    { "pattern": "onlinecheckin.app/__/*", "zone_name": "onlinecheckin.app" },
+    { "pattern": "polymodel.org/__/*", "zone_name": "polymodel.org" },
+    { "pattern": "precheckin.app/__/*", "zone_name": "precheckin.app" },
+    { "pattern": "requoter.app/__/*", "zone_name": "requoter.app" },
+    { "pattern": "rsvp.express/__/*", "zone_name": "rsvp.express" },
+    { "pattern": "school-portal.app/__/*", "zone_name": "school-portal.app" },
+    { "pattern": "sizechart.app/__/*", "zone_name": "sizechart.app" },
+    { "pattern": "sneat.app/__/*", "zone_name": "sneat.app" },
+    { "pattern": "sneat.co/__/*", "zone_name": "sneat.co" },
+    { "pattern": "sneat.work/__/*", "zone_name": "sneat.work" },
+    { "pattern": "specscore.md/__/*", "zone_name": "specscore.md" },
+    { "pattern": "specscore.studio/__/*", "zone_name": "specscore.studio" },
+    { "pattern": "splitus.app/__/*", "zone_name": "splitus.app" },
+    { "pattern": "surpriseless.com/__/*", "zone_name": "surpriseless.com" },
+    { "pattern": "taxcalc.pro/__/*", "zone_name": "taxcalc.pro" },
+    { "pattern": "yachtius.app/__/*", "zone_name": "yachtius.app" },
+    { "pattern": "yachtius.com/__/*", "zone_name": "yachtius.com" },
+    { "pattern": "yardius.app/__/*", "zone_name": "yardius.app" },
+    { "pattern": "yardius.com/__/*", "zone_name": "yardius.com" }
+  ]
+}
