@@ -1,0 +1,13 @@
+{
+	"name": "sneat-api-proxy",
+	"main": "worker.js",
+	"compatibility_date": "2024-11-01",
+	// Attaches via a route to the EXISTING proxied CNAME (not a custom_domain), so
+	// no Zone:DNS:Edit is needed — the DNS record already exists and is orange-
+	// clouded, so requests reach Cloudflare and this route intercepts them.
+	//
+	// api.sneat.cloud is the dedicated API zone (decoupled Cloudflare analytics /
+	// WAF from the landings). The transitional api.sneat.co route was retired once
+	// all apps shipped on .cloud.
+	"routes": [{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" }]
+}
