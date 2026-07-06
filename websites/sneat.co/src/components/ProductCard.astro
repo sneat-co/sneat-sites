@@ -9,12 +9,15 @@ export interface Props {
   description: string;
 }
 const { href, emoji, name, description } = Astro.props;
+// Title is the branded domain (e.g. "Assetus.app") — the link itself — so the
+// name and domain aren't repeated on separate lines.
 const domain = href.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+const tld = domain.split(".").slice(1).join(".");
+const label = `${name}.${tld}`;
 ---
 
 <a class="product-item" href={href}>
   <div class="product-emoji">{emoji}</div>
-  <h4>{name}</h4>
+  <h4>{label}</h4>
   <p>{description}</p>
-  <span class="product-domain">{domain}</span>
 </a>
