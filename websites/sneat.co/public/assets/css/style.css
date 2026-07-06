@@ -110,7 +110,8 @@ header { border-bottom: 1px solid var(--color-border); }
 
 /* Ecosystem logos */
 .ecosystem-logos { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; align-items: center; margin: var(--space-md) 0; }
-.ecosystem-logo { padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-radius: 8px; font-weight: 600; color: var(--color-text-secondary); }
+.ecosystem-logo { padding: var(--space-sm) var(--space-md); background: var(--color-bg-alt); border-radius: 8px; font-weight: 600; color: var(--color-text-secondary); text-decoration: none; transition: color 0.15s, background 0.15s; }
+a.ecosystem-logo:hover { color: var(--color-accent); background: var(--color-bg); }
 
 /* Investor page specifics */
 .investor-section { margin-bottom: var(--space-lg); }
