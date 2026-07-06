@@ -82,6 +82,18 @@ const ecosystem = [
     </div>
   </section>
 
+  <!-- Ecosystem Teaser -->
+  <section class="section section-alt">
+    <div class="container section-center">
+      <h2>Focused apps, better together</h2>
+      <p>Each app does one thing well — all sharing one Sneat account and one graph.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        {ecosystem.map((p) => <ProductCard {...p} />)}
+      </div>
+      <a href="/products/" class="btn btn-secondary">Explore all products</a>
+    </div>
+  </section>
+
   <!-- Save time & money -->
   <section class="section">
     <div class="container section-center">
@@ -90,18 +102,6 @@ const ecosystem = [
       <div class="product-grid" style="margin-top: 32px; max-width: 520px; margin-inline: auto;">
         {saveTimeMoney.map((p) => <ProductCard {...p} />)}
       </div>
-    </div>
-  </section>
-
-  <!-- Ecosystem Teaser -->
-  <section class="section section-alt">
-    <div class="container section-center">
-      <h2>Part of a growing ecosystem</h2>
-      <p>Sneat apps are focused — each does one thing well, all work together.</p>
-      <div class="product-grid" style="margin-top: 32px;">
-        {ecosystem.map((p) => <ProductCard {...p} />)}
-      </div>
-      <a href="/products/" class="btn btn-secondary">Explore the ecosystem</a>
     </div>
   </section>
 

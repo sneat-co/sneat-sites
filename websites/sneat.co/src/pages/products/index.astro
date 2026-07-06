@@ -10,11 +10,11 @@ const focusedApps = [
   products.splitus,
   products.calendarius,
   products.eventius,
-  products.requoter,
   products.assetus,
   products.yardius,
-  products.fillless,
 ];
+
+const saveTimeMoney = [products.requoter, products.fillless];
 ---
 
 <BaseLayout
@@ -53,8 +53,19 @@ const focusedApps = [
     </div>
   </section>
 
-  <!-- Coming Soon -->
+  <!-- Save time & money -->
   <section class="section">
+    <div class="container section-center">
+      <h2>Save time &amp; money with Sneat apps</h2>
+      <p>Reuse what you already have — get insured for less and never fill the same form twice.</p>
+      <div class="product-grid" style="margin-top: 32px; max-width: 520px; margin-inline: auto;">
+        {saveTimeMoney.map((p) => <ProductCard {...p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon -->
+  <section class="section section-alt">
     <div class="container section-center">
       <h2>What's Next</h2>
       <p>We're building toward a full ecosystem. Here's what's on the horizon.</p>
@@ -88,7 +99,7 @@ const focusedApps = [
   </section>
 
   <!-- CTA -->
-  <section class="section section-alt">
+  <section class="section">
     <div class="container section-center">
       <h2>Not sure where to start?</h2>
       <p>Try Sneat.app — pick the modules you need and grow from there.</p>
