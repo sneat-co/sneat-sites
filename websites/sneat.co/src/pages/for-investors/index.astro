@@ -9,10 +9,24 @@ const builtOnIt = [products.listus, products.debtus, products.splitus, products.
 // ReQuoter gets a bespoke, richer card on the investor page (built inline
 // below); the consumer pages use the shared products.ts one-liner.
 
+// The lightest verticals are paired two-per-column (stacked) to keep the row
+// balanced: Education+Sports share one column, Vehicles+Small Business another.
+const vEducation = { name: 'Education', emoji: '🎓', links: [
+  { label: 'school-portal.app', href: 'https://school-portal.app' },
+] };
+const vSports = { name: 'Sports', emoji: '🏆', links: [
+  { label: 'Sneat.team', href: 'https://sneat.team' },
+  { label: 'GameBoard.live', href: 'https://gameboard.live' },
+] };
+const vVehicles = { name: 'Vehicles', emoji: '🚗', links: [
+  { label: 'Motorius.app', href: 'https://motorius.app' },
+  { label: 'Yachtius.com', href: 'https://yachtius.com' },
+] };
+const vSmallBusiness = { name: 'Small Business', emoji: '🏪', links: [
+  { label: 'book-online.app', href: 'https://book-online.app' },
+] };
+// The heavier verticals each get their own column.
 const verticals = [
-  { name: 'Education', emoji: '🎓', links: [
-    { label: 'school-portal.app', href: 'https://school-portal.app' },
-  ] },
   { name: 'Hospitality', emoji: '🏨', links: [
     { label: 'AccommOps.com', href: 'https://accommops.com' },
     { label: 'OnlineCheckin.app', href: 'https://onlinecheckin.app' },
@@ -24,13 +38,6 @@ const verticals = [
     { label: 'ReQuoter.app', href: 'https://requoter.app' },
     { label: 'Debtus.app', href: 'https://debtus.app' },
     { label: 'Splitus.app', href: 'https://splitus.app' },
-  ] },
-  { name: 'Sports', emoji: '🏆', links: [
-    { label: 'Sneat.team', href: 'https://sneat.team' },
-    { label: 'GameBoard.live', href: 'https://gameboard.live' },
-  ] },
-  { name: 'Small Business', emoji: '🏪', links: [
-    { label: 'book-online.app', href: 'https://book-online.app' },
   ] },
 ];
 
@@ -165,7 +172,15 @@ const superApp = [products.sneat];
           <span class="eco-label-sub">acquisition &amp; revenue by industry</span>
         </div>
         <div class="eco-cards eco-cards-verticals">
+          <div class="vertical-stack">
+            <VerticalCard {...vEducation} />
+            <VerticalCard {...vSports} />
+          </div>
           {verticals.map((v) => <VerticalCard {...v} />)}
+          <div class="vertical-stack">
+            <VerticalCard {...vVehicles} />
+            <VerticalCard {...vSmallBusiness} />
+          </div>
         </div>
       </div>
       <div class="eco-group" style="margin-top: 20px;">
@@ -328,9 +343,12 @@ const superApp = [products.sneat];
     @media (max-width: 560px) {
       .eco-cards, .eco-cards-foundation { grid-template-columns: 1fr; }
     }
-    /* Revenue/lead-gen verticals: all 5 in one row on large screens */
+    /* Revenue/lead-gen verticals: 4 columns on large screens — the lighter
+       verticals are paired two-per-column as vertical stacks (Education+Sports,
+       Vehicles+Small Business). */
+    .vertical-stack { display: grid; gap: var(--space-sm); align-content: start; }
     @media (min-width: 992px) {
-      .eco-cards-verticals { grid-template-columns: repeat(5, 1fr); }
+      .eco-cards-verticals { grid-template-columns: repeat(4, 1fr); }
     }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }
