@@ -6,7 +6,8 @@ import { products } from '../../data/products';
 
 const foundation = [products.calendarius, products.contactius, products.assetus];
 const builtOnIt = [products.listus, products.debtus, products.splitus, products.eventius, products.documentus, products.yardius];
-const revenueDrivers = [products.requoter];
+// ReQuoter gets a bespoke, richer card on the investor page (built inline
+// below); the consumer pages use the shared products.ts one-liner.
 
 const verticals = [
   { name: 'Education', emoji: '🎓', links: [
@@ -150,8 +151,12 @@ const superApp = [products.sneat];
           <span class="eco-label-sub">where the graph earns</span>
         </div>
         <div class="eco-cards">
-          {revenueDrivers.map((p) => <ProductCard {...p} />)}
-          <p class="eco-note">One profile powers quotes across <strong>insurance</strong> (car, home, life, health&hellip;) and <strong>utility contracts</strong> (electricity, gas, internet&hellip;), with <strong>extended vehicle warranties</strong> next. Because we already hold the data, we surface a better deal at exactly the right moment &mdash; just before each contract renews.</p>
+          <a class="product-item eco-driver-card" href="https://requoter.app">
+            <div class="product-emoji">&#128737;&#65039;</div>
+            <h4>ReQuoter.app</h4>
+            <p class="eco-driver-lead">Our lead consumer monetization engine.</p>
+            <p>One profile powers quotes across <strong>insurance</strong> (car, home, life, health&hellip;) and <strong>utility contracts</strong> (electricity, gas, internet&hellip;), with <strong>extended vehicle warranties</strong> next. Because we already hold the data, we surface a better deal at exactly the right moment &mdash; just before each contract renews.</p>
+          </a>
         </div>
       </div>
       <div class="eco-group" style="margin-top: 20px;">
@@ -311,7 +316,10 @@ const superApp = [products.sneat];
     .eco-label-title { display: block; font-weight: 700; font-size: 0.95em; }
     .eco-label-sub { display: block; margin-top: 4px; color: var(--color-text-secondary); font-size: 0.82em; }
     .eco-cards { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
-    .eco-note { align-self: center; margin: 0; font-size: 0.9em; line-height: 1.5; color: var(--color-text-secondary); text-align: left; }
+    .eco-driver-card { text-align: left; }
+    .eco-driver-card .product-emoji { text-align: left; }
+    .eco-driver-lead { font-weight: 600; color: var(--color-text) !important; margin: 2px 0 8px; font-size: 0.95em !important; }
+    .eco-driver-card p { line-height: 1.5; }
     .eco-cards-foundation { grid-template-columns: repeat(3, 1fr); }
     .eco-cards-foundation .product-item { border-color: var(--color-accent); background: #f3f6ff; }
     @media (max-width: 680px) {
