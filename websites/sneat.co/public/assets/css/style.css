@@ -134,10 +134,9 @@ a.ecosystem-logo:hover { color: var(--color-accent); background: var(--color-bg)
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .product-item:hover { text-decoration: none; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
-.product-item h4 { margin-bottom: 4px; color: var(--color-text); }
+.product-item h4 { margin-bottom: 4px; color: var(--color-accent); }
 .product-item p { font-size: 0.85em; color: var(--color-text-secondary); }
 .product-emoji { font-size: 1.8em; line-height: 1; margin-bottom: 8px; }
-.product-domain { display: block; margin-top: 8px; font-size: 0.8em; font-weight: 600; color: var(--color-accent); }
 
 /* Coming soon items */
 .coming-soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm); }
