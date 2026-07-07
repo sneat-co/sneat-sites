@@ -22,6 +22,7 @@ export const products: Record<string, Product> = {
   debtus:      { id: "debtus",      name: "Debtus",      emoji: "💸", href: "https://debtus.app",      description: "Track who owes whom" },
   splitus:     { id: "splitus",     name: "Splitus",     emoji: "➗", href: "https://splitus.app",     description: "Split bills fairly" },
   eventius:    { id: "eventius",    name: "Eventius",    emoji: "🎉", href: "https://eventius.app",    description: "Relationship-aware events" },
+  bookius:     { id: "bookius",     name: "Bookius",     emoji: "📆", href: "https://bookius.app",     description: "Booking pages and reservations" },
   yardius:     { id: "yardius",     name: "Yardius",     emoji: "🛠️", href: "https://yardius.app",     description: "Borrow, lend & share" },
   formius:    { id: "formius",    name: "Formius",    emoji: "🪪", href: "https://formius.app",    description: "One reusable profile — you own your data" },
 
