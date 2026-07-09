@@ -134,3 +134,4 @@ dist
 
 # Wrangler local build cache
 **/.wrangler/
+.DS_Store
