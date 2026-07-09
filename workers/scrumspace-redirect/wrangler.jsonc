@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scrumspace-redirect",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  // Routes are attached at the zone level (scrumspace.app zone
+  // 1b729c2e14273931ddfdeee1e734d095): scrumspace.app/* and www.scrumspace.app/*.
+  "workers_dev": false
+}
