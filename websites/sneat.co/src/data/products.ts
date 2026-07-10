@@ -27,6 +27,7 @@ export const products: Record<string, Product> = {
   formius:    { id: "formius",    name: "Formius",    emoji: "🪪", href: "https://formius.app",    description: "One reusable profile — you own your data" },
 
   // Revenue drivers — where the graph earns
+  renewon:     { id: "renewon",     name: "RenewOn",     emoji: "🔔", href: "https://renewon.app",     description: "All your renewals in one place — never let anything expire" },
   requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🔁", href: "https://requoter.app",    description: "Better quotes for insurance & utilities — right on time" },
   taxcalc:     { id: "taxcalc",     name: "TaxCalc.pro", emoji: "🧮", href: "https://taxcalc.pro",     description: "Tax calculations and optimization" },
 
