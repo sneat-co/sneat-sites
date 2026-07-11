@@ -1,0 +1,14 @@
+{
+  "name": "sneat-money-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "sneat.money — umbrella landing for Sneat's money & finance apps",
+  "scripts": {
+    "build": "rm -rf dist && cp -R public dist",
+    "deploy": "pnpm build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

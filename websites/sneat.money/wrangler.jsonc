@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sneat-money",
+  "compatibility_date": "2025-01-01",
+  // Static-only umbrella site: serve ./dist (public/ copied by `pnpm build`)
+  // as Workers Static Assets.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Custom domains: `wrangler deploy` attaches these and creates/overrides the
+  // Cloudflare DNS records for the apex + www so the worker serves sneat.money.
+  "routes": [
+    { "pattern": "sneat.money", "custom_domain": true },
+    { "pattern": "www.sneat.money", "custom_domain": true }
+  ]
+}

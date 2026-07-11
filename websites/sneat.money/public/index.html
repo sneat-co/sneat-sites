@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sneat.money — Sneat's money &amp; finance apps</title>
+    <meta name="description" content="sneat.money is the home for Sneat's money and finance apps — Debtus, Splitus, ReQuoter and more. Money, minus the surprises.">
+    <link rel="canonical" href="https://sneat.money/">
+    <meta property="og:title" content="sneat.money — Sneat's money &amp; finance apps">
+    <meta property="og:description" content="The home for Sneat's money and finance apps. Money, minus the surprises.">
+    <meta property="og:url" content="https://sneat.money/">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand: #3880ff;
+            --brand-dark: #2b62c6;
+            --ink: #10162f;
+            --muted: #5b6478;
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --line: #e6e9f2;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+        a { color: var(--brand); }
+        .hero {
+            background: radial-gradient(1200px 500px at 50% -10%, #4f90ff 0%, var(--brand) 45%, var(--brand-dark) 100%);
+            color: #fff;
+            padding: 72px 20px 88px;
+            text-align: center;
+        }
+        .wordmark {
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .wordmark .dot { opacity: 0.7; }
+        .tagline {
+            font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+            font-weight: 500;
+            margin: 14px 0 6px;
+        }
+        .subtag {
+            margin: 0 auto;
+            max-width: 40rem;
+            opacity: 0.9;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        .apps {
+            margin-top: -48px;
+            padding-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .app {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 22px 20px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 24px rgba(16, 22, 47, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        a.app:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(16, 22, 47, 0.12);
+            border-color: var(--brand);
+        }
+        .app .emoji { font-size: 1.9rem; line-height: 1; }
+        .app .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+        .app h2 { font-size: 1.2rem; margin: 0; }
+        .app p { color: var(--muted); margin: 8px 0 0; flex: 1; }
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .badge.live { color: #0a7a4b; background: #e2f6ec; }
+        .badge.soon { color: #8a6d00; background: #fbf3d6; }
+        .app.soon { cursor: default; opacity: 0.85; }
+        .go { margin-top: 14px; font-weight: 600; color: var(--brand); font-size: 0.95rem; }
+        .app.soon .go { color: var(--muted); }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 8px 20px 56px;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--muted); text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1 class="wordmark">sneat<span class="dot">.money</span></h1>
+        <p class="tagline">Money, minus the surprises.</p>
+        <p class="subtag">The home for Sneat's money &amp; finance apps — small, focused tools that each solve one money problem well, on a shared platform.</p>
+    </header>
+
+    <main class="container">
+        <section class="apps" aria-label="Sneat money apps">
+            <a class="app" href="https://debtus.app" rel="noopener">
+                <span class="emoji" aria-hidden="true">🤝</span>
+                <div class="row"><h2>Debtus</h2><span class="badge live">Live</span></div>
+                <p>Track who owes whom. Settle up, sorted.</p>
+                <span class="go">Open debtus.app →</span>
+            </a>
+
+            <a class="app" href="https://splitus.app" rel="noopener">
+                <span class="emoji" aria-hidden="true">➗</span>
+                <div class="row"><h2>Splitus</h2><span class="badge live">Live</span></div>
+                <p>Split bills. Skip the math.</p>
+                <span class="go">Open splitus.app →</span>
+            </a>
+
+            <a class="app" href="https://requoter.app" rel="noopener">
+                <span class="emoji" aria-hidden="true">🛡️</span>
+                <div class="row"><h2>ReQuoter</h2><span class="badge live">Live</span></div>
+                <p>One profile. Fresh insurance quotes, almost no effort.</p>
+                <span class="go">Open requoter.app →</span>
+            </a>
+
+            <a class="app" href="https://surpriseless.com" rel="noopener">
+                <span class="emoji" aria-hidden="true">🔮</span>
+                <div class="row"><h2>Surpriseless</h2><span class="badge live">Live</span></div>
+                <p>See every commitment coming. Never be surprised by money again.</p>
+                <span class="go">Open surpriseless.com →</span>
+            </a>
+
+            <div class="app soon">
+                <span class="emoji" aria-hidden="true">📊</span>
+                <div class="row"><h2>Budgetus</h2><span class="badge soon">Coming soon</span></div>
+                <p>Budgeting without the spreadsheet.</p>
+                <span class="go">In the works</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Part of the <a href="https://sneat.co" rel="noopener">Sneat</a> ecosystem — one super-app, decomposed into focused doors.
+    </footer>
+</body>
+</html>
