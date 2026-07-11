@@ -144,7 +144,7 @@ export const planets: Planet[] = [
     id: "money",
     name: "Sneat.Money",
     emoji: "💰",
-    href: "/products/",
+    href: "https://sneat.money",
     color: "#f3722c",
     angle: 210,
     radius: R,

@@ -12,7 +12,7 @@ const H = 600;
 const CX = W / 2; // star centre x
 const CY = H / 2; // star centre y
 const PSIZE = 20; // default planet radius
-const STAR_R = 42; // star core radius
+const STAR_R = 46; // star core radius
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -119,7 +119,7 @@ const starfield = [
     <!-- The star: Sneat.app -->
     <a class="body-link" href={STAR.href} aria-label={`${STAR.name} — ${STAR.description}`}>
       <g class="star">
-        <circle class="star-glow" cx={CX} cy={CY} r={66} filter="url(#eco-soft)" />
+        <circle class="star-glow" cx={CX} cy={CY} r={72} filter="url(#eco-soft)" />
         <circle class="star-core" cx={CX} cy={CY} r={STAR_R} fill="url(#eco-star)" />
         <text class="star-name" x={CX} y={CY}>Sneat.app</text>
         <title>{STAR.name} — {STAR.description}</title>
@@ -206,16 +206,16 @@ const starfield = [
   /* Connections — spokes revolve rigidly with the planets they join */
   .links { transform-box: view-box; transform-origin: 480px 300px;
     animation: eco-orbit var(--rev) linear infinite; }
-  .spoke { stroke: #5a67a8; stroke-width: 1; stroke-dasharray: 1 6; opacity: 0.55;
+  .spoke { stroke: #6b78be; stroke-width: 1; stroke-dasharray: 1 6; opacity: 0.65;
     animation: eco-flow 34s linear infinite; }
-  .hexlink { stroke: #49518a; stroke-width: 1; stroke-dasharray: 2 7; opacity: 0.42;
+  .hexlink { stroke: #5a63a0; stroke-width: 1.1; stroke-dasharray: 2 6; opacity: 0.55;
     animation: eco-flow 44s linear infinite; }
 
   /* Star */
   .star-glow { fill: url(#eco-glow); transform-box: view-box; transform-origin: 480px 300px;
     animation: eco-starglow 6.5s ease-in-out infinite; }
   .star-core { stroke: #ffe6a0; stroke-width: 1.5; }
-  .star-name { fill: #3f2a05; font-family: var(--font-sans); font-weight: 800; font-size: 14px;
+  .star-name { fill: #3f2a05; font-family: var(--font-sans); font-weight: 800; font-size: 15.5px;
     text-anchor: middle; dominant-baseline: central; letter-spacing: -0.01em; }
 
   /* Planets — each family system revolves rigidly around the star */
