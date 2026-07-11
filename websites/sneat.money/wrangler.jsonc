@@ -9,10 +9,12 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Custom domains: `wrangler deploy` attaches these and creates/overrides the
-  // Cloudflare DNS records for the apex + www so the worker serves sneat.money.
+  // Apex-only custom domain (per site-hosting-pattern: www is a zone Redirect
+  // Rule, not a second custom domain). The FIRST attach of sneat.money needs a
+  // Zone:DNS:Edit-scoped token or a one-time dashboard step; the org CI token
+  // deploys the Worker but cannot create the domain record. Once attached, this
+  // deploy is idempotent and CI stays green.
   "routes": [
-    { "pattern": "sneat.money", "custom_domain": true },
-    { "pattern": "www.sneat.money", "custom_domain": true }
+    { "pattern": "sneat.money", "custom_domain": true }
   ]
 }
