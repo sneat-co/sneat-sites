@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import EcosystemHero from '../components/EcosystemHero.astro';
 import { products } from '../data/products';
 
 const saveTimeMoney = [products.renewon, products.requoter, products.taxcalc, products.formius];
@@ -23,12 +24,21 @@ const ecosystem = [
   <!-- Hero -->
   <section class="section hero">
     <div class="container">
+      <img
+        class="hero-mark"
+        src="/assets/img/sneat-mark.svg"
+        alt="Sneat"
+        width="76"
+        height="76"
+        style="display:block; width:76px; height:76px; margin:0 auto var(--space-sm); filter: drop-shadow(0 4px 10px rgba(67,97,238,0.18));"
+      />
       <h1>✨ Sweet &amp; neat apps for everyday life</h1>
       <p class="subtitle">A family of apps that work together — so you don't have to juggle a dozen.</p>
       <div class="hero-ctas">
         <a href="https://sneat.app" class="btn btn-primary">Get Sneat.app</a>
         <a href="https://sneat.work" class="btn btn-secondary">Try Sneat Work</a>
       </div>
+      <EcosystemHero />
     </div>
   </section>
 

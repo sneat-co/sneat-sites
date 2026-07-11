@@ -1,0 +1,287 @@
+---
+// Animated "Sneat universe" hero: Sneat.app is the central star, product
+// families orbit it as coloured planets, and some planets carry satellite
+// sub-products that revolve around them. Pure inline SVG + scoped CSS keyframes
+// (no JS, no SMIL) so it server-renders, works with JS disabled and is fully
+// neutralised under prefers-reduced-motion. Roster/colours/layout live in
+// src/data/ecosystem.ts — edit data there, not markup here.
+import { planets as planetData, STAR } from "../data/ecosystem";
+
+const W = 960;
+const H = 600;
+const CX = W / 2; // star centre x
+const CY = H / 2; // star centre y
+const PSIZE = 20; // default planet radius
+const STAR_R = 42; // star core radius
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const polar = (angle: number, radius: number) => ({
+  x: CX + radius * Math.cos(rad(angle)),
+  y: CY + radius * Math.sin(rad(angle)),
+});
+
+// Compute each planet's position, size and label placement. Labels radiate
+// outward (above the dot in the top half, below it in the bottom half) and,
+// for planets with moons, sit just beyond the satellite ring so a revolving
+// moon never crosses the text.
+const planets = planetData.map((p) => {
+  const pos = polar(p.angle, p.radius);
+  const r = p.size ?? PSIZE;
+  const above = pos.y < CY;
+  const reach = p.satellites?.length
+    ? Math.max(...p.satellites.map((s) => s.orbitR)) + 18
+    : r + 9;
+  return { ...p, ...pos, r, above, ly: above ? pos.y - reach : pos.y + reach };
+});
+
+// Spokes: star edge -> planet edge (trimmed so lines don't run under nodes).
+const spokes = planets.map((p) => {
+  const dx = p.x - CX;
+  const dy = p.y - CY;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+  return {
+    x1: CX + ux * (STAR_R + 6),
+    y1: CY + uy * (STAR_R + 6),
+    x2: p.x - ux * (p.r + 4),
+    y2: p.y - uy * (p.r + 4),
+  };
+});
+
+// Dim dotted links between neighbouring planets — the hexagon ring that (with
+// the spokes) mirrors the Sneat logo's outer ring + centre spokes.
+const hexlinks = planets.map((p, i) => {
+  const q = planets[(i + 1) % planets.length];
+  const dx = q.x - p.x;
+  const dy = q.y - p.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  return {
+    x1: p.x + ux * (p.r + 4),
+    y1: p.y + uy * (p.r + 4),
+    x2: q.x - ux * (q.r + 4),
+    y2: q.y - uy * (q.r + 4),
+  };
+});
+
+// Faint orbit rings that establish the "these sit on orbits" read.
+const rings = [110, 190];
+
+// Deterministic decorative starfield (no Math.random -> stable builds).
+const starfield = [
+  [70, 60], [150, 470], [210, 150], [300, 520], [360, 70], [430, 250],
+  [500, 540], [560, 90], [640, 500], [700, 180], [760, 400], [830, 110],
+  [880, 300], [110, 300], [250, 400], [820, 520], [900, 200], [40, 420],
+  [400, 40], [720, 60], [180, 560], [600, 560], [520, 30], [860, 440],
+].map(([x, y], i) => ({ x, y, r: (i % 3) * 0.5 + 0.8, delay: (i % 5) * 0.9 }));
+---
+
+<figure class="eco" aria-labelledby="eco-cap">
+  <svg
+    class="eco-svg"
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label="The Sneat universe — Sneat.app at the centre, with the Foundational, Sneat.Money, Sneat.Work, Open Source and Eventius product families orbiting around it, each with its apps as moons."
+  >
+    <defs>
+      <radialGradient id="eco-star" cx="42%" cy="38%" r="70%">
+        <stop offset="0%" stop-color="#fff4cc" />
+        <stop offset="42%" stop-color="#ffcf5a" />
+        <stop offset="100%" stop-color="#f39310" />
+      </radialGradient>
+      <radialGradient id="eco-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd66b" stop-opacity="0.55" />
+        <stop offset="55%" stop-color="#ffb52e" stop-opacity="0.20" />
+        <stop offset="100%" stop-color="#ffb52e" stop-opacity="0" />
+      </radialGradient>
+      <filter id="eco-soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="6" />
+      </filter>
+    </defs>
+
+    <!-- Backdrop: starfield + orbit rings -->
+    <g class="bg" aria-hidden="true">
+      {starfield.map((s) => (
+        <circle class="spark" cx={s.x} cy={s.y} r={s.r} style={`animation-delay:${s.delay}s`} />
+      ))}
+      {rings.map((r) => <circle class="ring" cx={CX} cy={CY} r={r} />)}
+    </g>
+
+    <!-- Connections: hexagon ring between neighbours + spokes to the star -->
+    <g class="links" aria-hidden="true">
+      {hexlinks.map((s) => <line class="hexlink" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />)}
+      {spokes.map((s) => <line class="spoke" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />)}
+    </g>
+
+    <!-- The star: Sneat.app -->
+    <a class="body-link" href={STAR.href} aria-label={`${STAR.name} — ${STAR.description}`}>
+      <g class="star">
+        <circle class="star-glow" cx={CX} cy={CY} r={66} filter="url(#eco-soft)" />
+        <circle class="star-core" cx={CX} cy={CY} r={STAR_R} fill="url(#eco-star)" />
+        <text class="star-name" x={CX} y={CY}>Sneat.app</text>
+        <title>{STAR.name} — {STAR.description}</title>
+      </g>
+    </a>
+
+    <!-- Planets + their satellites -->
+    {planets.map((p, i) => (
+      <g class="system" style={`--fd:${(i % 6) * 0.8}s`}>
+        {(p.satellites ?? []).map((s) => (
+          <circle class="sat-ring" cx={p.x} cy={p.y} r={s.orbitR} aria-hidden="true" />
+        ))}
+        {(p.satellites ?? []).map((s) => (
+          <g
+            class="sat-rot"
+            style={`transform-origin:${p.x}px ${p.y}px; animation-duration:${s.period}s; animation-delay:-${(s.period * s.phase) / 360}s`}
+          >
+            <a
+              class="body-link"
+              href={s.href}
+              target={isExternal(s.href) ? "_blank" : undefined}
+              rel={isExternal(s.href) ? "noopener" : undefined}
+              aria-label={s.name}
+            >
+              <g class="sat" style={`--c:${s.color}`}>
+                <circle class="sat-dot" cx={p.x + s.orbitR} cy={p.y} r={7} fill={s.color} />
+                <text class="sat-emoji" x={p.x + s.orbitR} y={p.y}>{s.emoji}</text>
+                <title>{s.name}</title>
+              </g>
+            </a>
+          </g>
+        ))}
+        <a
+          class="body-link"
+          href={p.href}
+          target={isExternal(p.href) ? "_blank" : undefined}
+          rel={isExternal(p.href) ? "noopener" : undefined}
+          aria-label={p.name}
+        >
+          <g class="planet" style={`--c:${p.color}`}>
+            <circle class="halo" cx={p.x} cy={p.y} r={p.r + 7} />
+            <circle class="dot" cx={p.x} cy={p.y} r={p.r} fill={p.color} />
+            <g class="spin-rev" style={`transform-origin:${p.x}px ${p.y}px`}>
+              <text class="emoji" x={p.x} y={p.y}>{p.emoji}</text>
+            </g>
+            <g class="spin-rev" style={`transform-origin:${p.x}px ${p.ly}px`}>
+              <text class="label hub-label" x={p.x} y={p.ly} style={`dominant-baseline:${p.above ? "auto" : "hanging"}`}>{p.name}</text>
+            </g>
+            <title>{p.name}</title>
+          </g>
+        </a>
+      </g>
+    ))}
+  </svg>
+  <figcaption id="eco-cap" class="sr-only">
+    Sneat.app at the centre of its family of apps — six planets (Eventius, Sneat.Work, Open Source, Foundational, Belongings and Sneat.Money) slowly revolve around it, each with its apps orbiting as moons.
+  </figcaption>
+</figure>
+
+<style>
+  .eco {
+    margin: var(--space-md) auto 0;
+    max-width: 900px;
+    width: 100%;
+    padding: 8px;
+    border-radius: 20px;
+    background: radial-gradient(circle at 50% 40%, #202a52 0%, #151b3a 46%, #0c1024 100%);
+    border: 1px solid #232a4d;
+    box-shadow: 0 24px 60px -24px rgba(10, 14, 40, 0.55), inset 0 0 60px rgba(90, 110, 220, 0.06);
+    overflow: hidden;
+  }
+  .eco-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    --rev: 90s; /* one slow revolution of the whole hexagon */
+  }
+
+  /* Backdrop */
+  .spark { fill: #cdd6ff; opacity: 0.5; animation: eco-twinkle 4s ease-in-out infinite; }
+  .ring { fill: none; stroke: #38416e; stroke-width: 1; stroke-dasharray: 2 8; opacity: 0.5; }
+
+  /* Connections — spokes revolve rigidly with the planets they join */
+  .links { transform-box: view-box; transform-origin: 480px 300px;
+    animation: eco-orbit var(--rev) linear infinite; }
+  .spoke { stroke: #5a67a8; stroke-width: 1; stroke-dasharray: 1 6; opacity: 0.55;
+    animation: eco-flow 34s linear infinite; }
+  .hexlink { stroke: #49518a; stroke-width: 1; stroke-dasharray: 2 7; opacity: 0.42;
+    animation: eco-flow 44s linear infinite; }
+
+  /* Star */
+  .star-glow { fill: url(#eco-glow); transform-box: view-box; transform-origin: 480px 300px;
+    animation: eco-starglow 6.5s ease-in-out infinite; }
+  .star-core { stroke: #ffe6a0; stroke-width: 1.5; }
+  .star-name { fill: #3f2a05; font-family: var(--font-sans); font-weight: 800; font-size: 14px;
+    text-anchor: middle; dominant-baseline: central; letter-spacing: -0.01em; }
+
+  /* Planets — each family system revolves rigidly around the star */
+  .system { transform-box: view-box; transform-origin: 480px 300px;
+    animation: eco-orbit var(--rev) linear infinite; }
+  /* Emoji + label counter-rotate around their own centre so they stay upright
+     while the system carries them around the sun. */
+  .spin-rev { transform-box: view-box; animation: eco-orbit-rev var(--rev) linear infinite; }
+  .halo { fill: var(--c); opacity: 0.16; transform-box: fill-box; transform-origin: center;
+    animation: eco-halo 5.5s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .dot { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.25;
+    transform-box: fill-box; transform-origin: center; transition: transform 0.22s ease; }
+  .emoji { font-size: 18px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .label { fill: #e7ebf9; font-family: var(--font-sans); font-weight: 700; font-size: 15px;
+    text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+  .hub-label { font-size: 15.5px; font-weight: 800; }
+
+  /* Satellites */
+  .sat-ring { fill: none; stroke: #3b4470; stroke-width: 1; stroke-dasharray: 1 5; opacity: 0.55; }
+  .sat-rot { transform-box: view-box; animation-name: eco-orbit; animation-timing-function: linear;
+    animation-iteration-count: infinite; }
+  .sat-dot { stroke: rgba(255, 255, 255, 0.28); stroke-width: 1;
+    transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+  .sat-emoji { font-size: 9px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+
+  /* Interaction */
+  .body-link { cursor: pointer; }
+  .body-link:hover .dot { transform: scale(1.15); }
+  .body-link:hover .halo { opacity: 0.42; }
+  .body-link:hover .label { fill: #fff; }
+  .body-link:hover .sat-dot { transform: scale(1.4); }
+  /* Hovering the map freezes all motion together (kept in sync) so nodes are
+     easy to read and click; it resumes on leave. */
+  .eco-svg:hover .system,
+  .eco-svg:hover .links,
+  .eco-svg:hover .spin-rev,
+  .eco-svg:hover .sat-rot { animation-play-state: paused; }
+  .body-link:focus-visible { outline: none; }
+  .body-link:focus-visible .dot,
+  .body-link:focus-visible .sat-dot,
+  .body-link:focus-visible .star-core { stroke: #fff; stroke-width: 2.5; }
+
+  /* Keyframes */
+  @keyframes eco-orbit { to { transform: rotate(360deg); } }
+  @keyframes eco-orbit-rev { to { transform: rotate(-360deg); } }
+  @keyframes eco-halo { 0%, 100% { opacity: 0.14; } 50% { opacity: 0.30; } }
+  @keyframes eco-starglow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.09); }
+  }
+  @keyframes eco-flow { to { stroke-dashoffset: -160; } }
+  @keyframes eco-twinkle { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.7; } }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Motion is decorative only — freeze everything when the user opts out. */
+  @media (prefers-reduced-motion: reduce) {
+    .spark, .spoke, .star-glow, .halo, .sat-rot, .system, .links, .spin-rev {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .eco { border-radius: 16px; }
+  }
+</style>
