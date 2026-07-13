@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+
+const links = [
+  { e: '🏡', href: '/', t: 'Home', d: 'Back to the start — one connected place for your family life.' },
+  { e: '🧩', href: '/features/', t: 'Features', d: 'See what sneat.family brings together.' },
+  { e: '👨‍👩‍👧', href: '/families/', t: 'For families', d: 'How it helps parents, children and elderly relatives.' },
+  { e: '🚀', href: SITE.appUrl, t: 'Open the app', d: 'The app lives on sneat.app.' },
+];
+---
+<BaseLayout
+  title="Page not found — sneat.family"
+  description="We couldn’t find that page. Here are some helpful links to get you back on track."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container narrow center">
+      <span class="eyebrow">404</span>
+      <h1>That page has wandered off</h1>
+      <p class="lede" style="margin-inline:auto;">
+        Even the best-organised families misplace things now and then. The page you were looking
+        for isn’t here — but here are a few good places to pick up from.
+      </p>
+      <div class="grid grid-2 mt-6 reveal">
+        {links.map((l) => (
+          <a class="card card-hover" href={l.href}>
+            <div class="card-icon">{l.e}</div>
+            <h3>{l.t}</h3>
+            <p>{l.d}</p>
+          </a>
+        ))}
+      </div>
+      <p class="mt-6">
+        Still stuck? <a href="/contact/">Get in touch</a> and we’ll point you the right way.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

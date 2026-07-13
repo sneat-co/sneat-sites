@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+
+const faqs = [
+  {
+    q: 'Do I pay anything during the private beta?',
+    a: 'No. sneat.family is free to use during the private beta. You can create a family space on sneat.app and use the features that are available today without paying.',
+  },
+  {
+    q: 'Will there be a free plan later?',
+    a: 'That’s the direction we’re leaning towards — keeping the everyday basics that families rely on available at no cost. We haven’t finalised the details, so we’d rather point to the intention than make a promise we can’t yet stand behind.',
+  },
+  {
+    q: 'Will it stay free?',
+    a: 'The private beta is free. Beyond the beta, some advanced or premium capabilities may sit in a paid tier while core family coordination stays free — but pricing isn’t finalised, and we won’t surprise beta families with charges for something they were already relying on. Any changes will be communicated clearly in advance.',
+  },
+];
+---
+<BaseLayout
+  title="Pricing — sneat.family (free during private beta)"
+  description="sneat.family is free to use during the private beta on sneat.app. Future pricing isn’t finalised — here’s our honest thinking about free and premium family plans."
+>
+  <PageHero
+    eyebrow="Pricing"
+    title="Free during the private beta"
+    lede="sneat.family is in private beta, so pricing isn’t finalised yet. What we can tell you honestly: it’s free to use right now, and we’re thinking carefully about how a fair, family-friendly plan should look."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="note reveal" style="max-width: var(--maxw-narrow); margin-inline:auto;">
+        <strong>Honest note:</strong> Pricing during the private beta is <strong>free</strong>.
+        The plans below describe the <em>direction</em> we’re exploring — they are not final
+        commercial terms, prices or feature guarantees. We’ll confirm the details before anything
+        changes, and beta families won’t be caught out.
+      </div>
+
+      <div class="grid grid-3 mt-6">
+        <!-- Available now -->
+        <div class="plan featured reveal">
+          <div class="tag-row"><StatusBadge status="now" /></div>
+          <h3 class="mt-2">Private beta</h3>
+          <div class="price">Free <small>while in beta</small></div>
+          <p>Everything that’s available today, at no cost — so you can bring your family life
+            together and help shape where it goes next.</p>
+          <ul>
+            <li>Shared family calendar</li>
+            <li>Children’s activities</li>
+            <li>Shared contacts &amp; relationships</li>
+            <li>Events &amp; occasions</li>
+            <li>Extended &amp; multi-household family</li>
+            <li>Your feedback helps set the direction</li>
+          </ul>
+          <a class="btn btn-primary btn-lg mt-4" href={SITE.signUpUrl} data-track="pricing_create_account">Create account</a>
+        </div>
+
+        <!-- Planned: free basics -->
+        <div class="plan reveal">
+          <div class="tag-row"><StatusBadge status="soon" /></div>
+          <h3 class="mt-2">Everyday basics</h3>
+          <div class="price">Planned <small>direction: free</small></div>
+          <p>The idea: keep the day-to-day essentials families rely on available for free,
+            for the long term. A direction we’re committed to exploring, not a finalised plan.</p>
+          <ul>
+            <li>Core shared calendar &amp; contacts</li>
+            <li>Basic reminders &amp; coordination</li>
+            <li>One family space</li>
+            <li>Intended to stay free — details to be confirmed</li>
+          </ul>
+          <p class="muted mt-4" style="font-size:0.85rem;">Planned direction. Not yet available and not a commitment on final scope.</p>
+        </div>
+
+        <!-- Planned: family / premium -->
+        <div class="plan reveal">
+          <div class="tag-row"><StatusBadge status="soon" /></div>
+          <h3 class="mt-2">Family &amp; premium</h3>
+          <div class="price">Planned <small>pricing TBC</small></div>
+          <p>The idea: an optional paid tier for families who want more — deeper administration,
+            richer coordination and the Sneat AI assistant as it matures.</p>
+          <ul>
+            <li>Family documents, renewals &amp; records</li>
+            <li>Household budgeting</li>
+            <li>Sneat AI assistant (in development)</li>
+            <li>More spaces &amp; advanced sharing</li>
+          </ul>
+          <p class="muted mt-4" style="font-size:0.85rem;">Planned direction. Features and price are not finalised.</p>
+        </div>
+      </div>
+
+      <p class="center mt-6"><a href="/private-beta/">What the private beta means →</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <div class="center"><span class="eyebrow">Pricing questions</span>
+        <h2>Honest answers about cost</h2></div>
+      <div class="faq mt-6">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

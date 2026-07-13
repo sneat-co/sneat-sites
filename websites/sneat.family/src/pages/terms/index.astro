@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<BaseLayout
+  title="Terms summary (draft) — sneat.family"
+  description="A short, plain-language summary of the terms for using sneat.family during private beta: provided as-is while it evolves, sensible acceptable use, and where the full binding terms live."
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Terms"
+    title="A short, plain-language summary of using sneat.family"
+    lede="This page explains, in everyday terms, what to expect while sneat.family is in private beta. It is a readable summary — the full, binding terms are maintained with the application on sneat.app."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="note">
+        <strong>Draft summary pending legal review.</strong> This is a plain-language overview,
+        not a contract, and it is still being reviewed. It does not replace the binding terms
+        maintained with the app on <a href="https://sneat.app">sneat.app</a>. If there is ever a
+        difference, the terms on sneat.app are the ones that apply.
+      </div>
+
+      <div class="prose">
+        <h2>A private-beta service, provided as-is</h2>
+        <p>
+          sneat.family and the app on <a href="https://sneat.app">sneat.app</a> are in private beta.
+          That means they are still being built and can change, and features may be added, altered
+          or removed as we learn. The service is provided as-is while it evolves, and you should not
+          rely on it as the sole record of anything critical during beta.
+        </p>
+
+        <h2>Sensible acceptable use</h2>
+        <p>
+          Please use the service lawfully and considerately: only share information you are entitled
+          to share, respect other people’s privacy within your family spaces, and do not attempt to
+          disrupt, misuse or gain unauthorised access to the service. A family space depends on the
+          people in it treating it, and each other, with care.
+        </p>
+
+        <h2>No commercial commitments during beta</h2>
+        <p>
+          While in private beta, we are not making commercial commitments or service-level
+          guarantees. The service is free during beta, and how it may be offered in future has not
+          been finalised. We will communicate clearly before anything about that changes.
+        </p>
+
+        <h2>Where the full terms live</h2>
+        <p>
+          The complete, binding terms of service are maintained with the application on
+          <a href="https://sneat.app">sneat.app</a>. This page is a friendly summary to set
+          expectations, not a substitute for those terms.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          If anything here is unclear, please <a href="/contact/">get in touch</a>. You can also
+          read our <a href="/privacy/">privacy summary</a> and
+          <a href="/security/">security &amp; trust</a> principles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

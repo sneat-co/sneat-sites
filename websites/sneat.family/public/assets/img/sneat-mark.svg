@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 108 108" role="img" aria-label="Sneat">
+  <g fill="none">
+    <line stroke="#8089a8" stroke-width="2.5" x1="102.4" y1="45" x2="66" y2="24"/>
+    <line stroke="#8089a8" stroke-width="2.5" x1="66" y1="24" x2="29.6" y2="45"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="29.6" y1="45" x2="29.6" y2="87"/>
+    <line stroke="#8089a8" stroke-width="2.5" x1="29.6" y1="87" x2="66" y2="108"/>
+    <line stroke="#8089a8" stroke-width="2.5" x1="66" y1="108" x2="102.4" y2="87"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="102.4" y1="87" x2="102.4" y2="45"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="66" y1="66" x2="66" y2="24"/>
+    <line stroke="#8089a8" stroke-width="2.5" x1="66" y1="66" x2="29.6" y2="45"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="66" y1="66" x2="29.6" y2="87"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="66" y1="66" x2="66" y2="108"/>
+    <line stroke="#8089a8" stroke-width="2.5" x1="66" y1="66" x2="102.4" y2="87"/>
+    <line stroke="#c9cfe0" stroke-width="2" x1="66" y1="66" x2="102.4" y2="45"/>
+  </g>
+  <circle cx="66" cy="24" r="9" fill="#e63946"/>
+  <circle cx="29.6" cy="45" r="9" fill="#f3722c"/>
+  <circle cx="29.6" cy="87" r="9" fill="#f9c74f"/>
+  <circle cx="66" cy="108" r="9" fill="#43aa8b"/>
+  <circle cx="102.4" cy="87" r="9" fill="#4cc9f0"/>
+  <circle cx="102.4" cy="45" r="9" fill="#9b5de5"/>
+  <circle cx="66" cy="66" r="13" fill="#4361ee"/>
+</svg>

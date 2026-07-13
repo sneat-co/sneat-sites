@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+
+const outcomes = [
+  { e: '📅', t: 'One calendar the family trusts', d: 'School terms, activities, appointments and events in one shared view — so “is anyone free on Saturday?” has an answer everyone can see.', status: 'now' as const },
+  { e: '🚗', t: 'Know who’s doing pick-up', d: 'Agree who’s on the school run or collecting from football, and make it visible — instead of a last-minute “can you get them?” text.', status: 'now' as const },
+  { e: '⚽', t: 'Children’s activities in order', d: 'Clubs, lessons, matches and kit kept alongside the child they belong to, not scattered across club apps and group chats.', status: 'now' as const },
+  { e: '📇', t: 'Everyone’s people in context', d: 'Teachers, coaches, doctors, other parents and carers in a shared contacts graph that remembers how they connect to your children.', status: 'now' as const },
+  { e: '🤝', t: 'Share the mental load', d: 'Turn reminders into responsibilities two parents or carers can pick up and hand over — so it doesn’t all live in one person’s head.', status: 'early' as const },
+  { e: '🎉', t: 'Events without the chaos', d: 'Birthdays, gatherings and trips planned with the people they involve already connected.', status: 'now' as const },
+  { e: '📄', t: 'Documents in one place', d: 'Store, request and share the paperwork a family needs — organised around the people it belongs to.', status: 'soon' as const },
+  { e: '🔔', t: 'Nothing lapses by surprise', d: 'Stay ahead of passports, insurance and subscriptions, so a renewal never catches you out.', status: 'soon' as const },
+];
+---
+<BaseLayout
+  title="For busy parents — coordinate family life | sneat.family"
+  description="A shared space for busy parents: coordinate children’s school, activities, health and transport, know who’s doing pick-up, and share the mental load between both parents."
+>
+  <PageHero
+    eyebrow="For families"
+    title="For busy parents"
+    lede="Coordinating a family is a real job — and it usually falls to one person’s memory. sneat.family gives two parents or carers one shared space, so the school run, the clubs, the appointments and the admin stop living in someone’s head."
+    crumbs={[{ label: 'For families', href: '/families/' }]}
+  />
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container narrow">
+      <p class="lede">
+        Between school, activities, health, transport, documents, events and the wider family, there’s
+        a lot to hold together — and most of it is invisible until it goes wrong. The aim isn’t another
+        app to check. It’s one shared place where both parents can see the same picture, pick up their
+        share, and trust that nothing important is being carried alone.
+      </p>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What changes day to day</span>
+        <h2>Fewer dropped balls. Less “I thought you had it.”</h2>
+        <p class="lede" style="margin-inline:auto;">Concrete things a shared family space takes off your plate.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {outcomes.map((o) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{o.e}</div>
+            <h3>{o.t}</h3>
+            <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={o.status} /></div>
+            <p>{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it fits together -->
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">How it fits together</span>
+        <h2>Sharing the load between two parents</h2>
+      </div>
+      <div class="steps mt-6 narrow" style="margin-inline:auto;">
+        <div class="step reveal">
+          <div>
+            <h3>Create one family space</h3>
+            <p>Add both parents or carers, and the children. Everyone sees the same calendar, contacts and activities — no more forwarding screenshots.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div>
+            <h3>Add the people who matter</h3>
+            <p>Teachers, coaches, doctors and other parents go into a shared contacts graph that remembers how each one connects to your children.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div>
+            <h3>Turn reminders into responsibilities</h3>
+            <p>Instead of one person remembering everything, pick-ups and tasks can be assigned, handed over and chased — so the load is genuinely shared.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honesty note -->
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Where things stand</span>
+      <h2>Honest about what’s ready today</h2>
+      <p class="mt-3">
+        We’d rather be clear than oversell. The shared calendar, children’s activities and contacts are
+        usable now in the private beta. Reminders and shared responsibilities are live but still early.
+        Family documents and renewals are on the way and clearly marked coming soon.
+      </p>
+      <div class="note mt-4">
+        <strong>Available now:</strong> calendar, activities, contacts. &nbsp;·&nbsp;
+        <strong>Early:</strong> reminders &amp; responsibilities. &nbsp;·&nbsp;
+        <strong>Coming soon:</strong> documents, renewals.
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start with one shared calendar"
+    sub="Create your family space on sneat.app, add the other parent, and put this weekend’s pick-ups where you can both see them. It grows from there."
+  />
+</BaseLayout>

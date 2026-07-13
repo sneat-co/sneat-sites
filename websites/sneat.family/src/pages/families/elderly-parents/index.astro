@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+
+const outcomes = [
+  { e: '📇', t: 'Shared contacts & important numbers', d: 'The GP, the pharmacy, the next-door neighbour, each sibling — in one shared list, so the right person can be reached in a moment that matters.', status: 'now' as const },
+  { e: '🆘', t: 'Emergency & trusted contacts', d: 'Keep the details that count close at hand, and make sure more than one person knows where to find them.', status: 'now' as const },
+  { e: '📅', t: 'Appointments & reminders', d: 'Medical appointments, repeat prescriptions and check-ins on a shared calendar, so nothing is missed and no one double-books a lift.', status: 'now' as const },
+  { e: '🤝', t: 'Coordinate care across siblings', d: 'See who visited, who’s taking the next appointment and what still needs doing — so care is shared fairly, not assumed.', status: 'early' as const },
+  { e: '📄', t: 'Documents & important records', d: 'Keep the paperwork a parent’s care involves organised around them, ready to share with the people who need it.', status: 'soon' as const },
+  { e: '🔔', t: 'Renewals & expirations', d: 'Stay ahead of the insurance, licences and subscriptions that are easy to lose track of on someone else’s behalf.', status: 'soon' as const },
+];
+---
+<BaseLayout
+  title="Helping elderly parents stay connected & supported | sneat.family"
+  description="For adults helping elderly parents: shared contacts and important numbers, appointments and reminders, documents and renewals, and care coordinated across siblings and carers — with warmth and dignity."
+>
+  <PageHero
+    eyebrow="For families"
+    title="Helping elderly parents"
+    lede="When you’re helping a parent as they get older, a lot lands on you quietly: appointments, prescriptions, paperwork, and the worry of being the only one who knows. sneat.family gives the family one shared, respectful place to keep a parent connected, organised and supported — together."
+    crumbs={[{ label: 'For families', href: '/families/' }]}
+  />
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container narrow">
+      <p class="lede">
+        Supporting an elderly parent is often shared unevenly — one adult child ends up holding the
+        contacts, the dates and the documents, while siblings help where they can but can’t see the full
+        picture. The point of a shared family space is practical: everyone who’s involved can see what’s
+        happening, take a turn, and keep the parent themselves at the centre — not managed from the
+        sidelines.
+      </p>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What it helps with</span>
+        <h2>The practical things, held together</h2>
+        <p class="lede" style="margin-inline:auto;">Contacts, appointments, documents and care — in one place the whole family can rely on.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {outcomes.map((o) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{o.e}</div>
+            <h3>{o.t}</h3>
+            <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={o.status} /></div>
+            <p>{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it fits together -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">How it fits together</span>
+          <h2>Care shared, with your parent still at the centre</h2>
+          <p class="lede">
+            An elderly parent can be part of their own family space — included, not just managed. Siblings
+            and trusted carers each get exactly the access that suits their role, so coordination happens
+            without anyone being cut out or overloaded.
+          </p>
+          <p class="mt-3">
+            Because contacts, appointments and documents share the same context, the sibling taking next
+            week’s appointment sees the GP’s number, the last visit and the forms that go with it — without
+            a flurry of texts to piece it together.
+          </p>
+          <p class="mt-4"><a class="btn btn-secondary" href="/families/">Back to all families</a></p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🧓 Keep a parent included</h3><p>Your parent can be part of the space at whatever level suits them — genuinely in the loop, not talked about behind a screen.</p></div>
+            <div class="card"><h3>👨‍👩‍👧 Access that fits each role</h3><p>A sibling, a carer or a neighbour can each see what’s appropriate for them, and nothing more.</p></div>
+            <div class="card"><h3>🔐 Sensitive by default</h3><p>Health and care details are among the most private there is — sharing is decided by your family, per space and per person.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accessibility & vulnerable-user care -->
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Care for those who need it</span>
+      <h2>Accessibility and vulnerable-user care</h2>
+      <p class="mt-3">
+        Older relatives may find small text, fiddly apps or unfamiliar sign-ins hard, and some are more
+        exposed to online scams. We take both seriously. sneat.family is built towards
+        WCAG 2.2 AA, and we design with the protection of children and vulnerable relatives in mind. A
+        parent never has to master the whole app for the family to keep them supported: an adult child can
+        do the coordinating while the parent stays included on their own terms.
+      </p>
+      <p class="mt-3">
+        <a href="/accessibility/">Our accessibility commitment</a> · <a href="/security/">Security &amp; trust</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Honesty note -->
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Where things stand</span>
+      <h2>Honest about what’s ready today</h2>
+      <p class="mt-3">
+        Shared contacts, emergency contacts and appointments are usable now in the private beta.
+        Coordinating care across siblings builds on reminders and responsibilities, which are live but
+        still early. Documents and renewals are on the way and clearly marked coming soon.
+      </p>
+      <div class="note mt-4">
+        <strong>Available now:</strong> contacts, emergency contacts, appointments. &nbsp;·&nbsp;
+        <strong>Early:</strong> shared care &amp; responsibilities. &nbsp;·&nbsp;
+        <strong>Coming soon:</strong> documents, renewals.
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start with the numbers that matter"
+    sub="Create a family space on sneat.app, add your parent’s key contacts and next appointment, and give a sibling access. It grows from there."
+  />
+</BaseLayout>

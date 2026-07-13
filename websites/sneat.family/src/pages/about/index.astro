@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+
+const domains = [
+  { d: 'sneat.family', k: 'This site', href: '/', ext: false,
+    t: 'Where families discover what the platform does — features, products, pricing and the story behind it. Marketing and discovery only; nothing runs here.' },
+  { d: 'sneat.app', k: 'The app', href: SITE.appUrl, ext: true,
+    t: 'The application itself, and where accounts live. Every action on this site — creating a space, signing in — happens on sneat.app.' },
+  { d: 'sneat.co', k: 'The company', href: SITE.companyUrl, ext: true,
+    t: 'The company and wider ecosystem: the team’s work, open source, and information for anyone following or investing in the project.' },
+];
+---
+<BaseLayout
+  title="About sneat.family and the Sneat platform"
+  description="Why sneat.family exists: to help families replace scattered tools and mental load with one connected system. An independent, founder-led project, currently in private beta."
+>
+  <!-- Hero -->
+  <section class="section-sm" style="background-image: var(--wash);">
+    <div class="container narrow">
+      <span class="eyebrow">About</span>
+      <h1 style="font-size: clamp(1.9rem, 4.6vw, 2.9rem);">One connected system for family life</h1>
+      <p class="lede mt-3">
+        sneat.family exists to help families replace scattered tools and quiet mental load with one
+        connected place. It’s the family-facing home of the Sneat platform — an independent,
+        founder-led project, currently in private beta.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">The mission</span>
+          <h2>Replace scattered tools and mental load with one shared system</h2>
+          <p class="lede">
+            Family life today is spread across calendars, chats, notes, spreadsheets, email, paper
+            and people’s memories. Each tool solves one task; none of them holds the whole picture —
+            so the work of coordinating a household quietly lands on one or two people.
+          </p>
+          <p class="mt-3">
+            The Sneat platform brings that picture together: the people, plans, reminders and
+            documents a family relies on, connected in one place and kept in the family’s control.
+            The longer-term ambition is to build the operating system for modern family life — not a
+            slogan, but a direction we work towards one honest feature at a time.
+          </p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🧠 Less mental load</h3><p>Fewer things to hold in one person’s head, because the system remembers.</p></div>
+            <div class="card"><h3>🤝 Shared, not siloed</h3><p>Coordination the whole family can see and take part in.</p></div>
+            <div class="card"><h3>🔒 In your control</h3><p>Family information stays private and is never sold or used as ad inventory.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three domains -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">How the pieces fit</span>
+        <h2>Three sites, one platform</h2>
+        <p class="lede" style="margin-inline:auto;">You don’t need to keep track of this — but if you’re curious, here’s how the parts relate.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {domains.map((x) => (
+          <div class="card reveal">
+            <span class="badge badge-early">{x.k}</span>
+            <h3 class="mt-2">{x.d}</h3>
+            <p>{x.t}</p>
+            <p class="mt-2">
+              {x.ext
+                ? <a href={x.href}>Visit {x.d} →</a>
+                : <a href={x.href}>You’re here →</a>}
+            </p>
+          </div>
+        ))}
+      </div>
+      <p class="center mt-6" style="color: var(--ink-soft);">
+        For company detail — the wider ecosystem, open source and information for anyone following or
+        investing in the project — see <a href={SITE.companyUrl}>sneat.co</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Where it is today -->
+  <section class="section">
+    <div class="container narrow">
+      <span class="eyebrow">Where it is today</span>
+      <h2>An independent, founder-led project in private beta</h2>
+      <div class="prose mt-3">
+        <p>
+          sneat.family is built by an independent, founder-led team and is currently in private beta.
+          That means it’s genuinely usable, actively developed, and honest about being early: some
+          parts are available now, others are clearly marked as coming soon.
+        </p>
+        <p>
+          We’d rather show you exactly where things stand than overstate them. Across the site, each
+          capability and product carries a status label, so you always know what’s live and what’s
+          still on the way.
+        </p>
+        <p>
+          Interested in the company, the open-source work, or following the project more closely?
+          That all lives on <a href={SITE.companyUrl}>sneat.co</a>. Want to try the app? It opens on
+          <a href={SITE.appUrl}>sneat.app</a>.
+        </p>
+      </div>
+      <div class="note mt-4">
+        This page describes an independent, founder-led project in private beta. It deliberately
+        makes no claims about team size, funding or usage numbers.
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="See where your family fits"
+    sub="Create your family space on sneat.app, or explore what the platform does today — each part honest about where it is."
+  />
+</BaseLayout>

@@ -1,0 +1,309 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config';
+---
+<BaseLayout
+  title="The sneat.family origin story — a familiar family story"
+  description="A short seven-panel story about a family holding everything together with seven tabs and a prayer. The Rushmores are fictional; the mental load is real."
+  bodyClass="gn-page"
+  ogTitle="The sneat.family origin story"
+  ogDescription="A familiar family story in seven panels — invented characters, real family chaos."
+  ogImage="/story/images/origin_4.webp"
+>
+
+  <section class="gn-hero">
+    <p class="gn-eyebrow">A familiar family story</p>
+    <h1>The sneat.family origin story</h1>
+    <p class="gn-subtitle">
+      Not literal history — a short story in seven panels. The Rushmores are invented,
+      but the scramble to hold a household together is something most families will recognise.
+    </p>
+  </section>
+
+  <div class="gn-strip">
+
+    <!-- Panel 1 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 1</span>
+      <img class="gn-panel-image" src="/story/images/origin_1.webp" width="2752" height="1536"
+           alt="Panel 1: Tala Rushmore stands at the kitchen counter late on a Sunday evening, surrounded by a wall calendar, her phone, a laptop and a scatter of sticky notes." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>Sunday, 8:47 PM. Tala Rushmore is doing what she does every week — holding the entire family together with seven tabs and a prayer.</blockquote>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 2 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 2</span>
+      <img class="gn-panel-image" src="/story/images/origin_2.webp" width="2752" height="1536"
+           alt="Panel 2: Dan leans against the kitchen doorframe with a coffee in hand, quietly watching Tala work, a look of dawning recognition on his face." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>Dan watched for a minute. Then another. Something clicked.</blockquote>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 3 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 3</span>
+      <img class="gn-panel-image" src="/story/images/origin_3.webp" width="2752" height="1536"
+           alt="Panel 3: A split view — Dan's work kanban board on the left mirrors Tala's cluttered kitchen counter on the right, the same coordination problem in two different worlds." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>Scheduling. Tasks. Communication. The same problems his dev team had — that’s exactly what was happening at home.</blockquote>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 4 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 4</span>
+      <img class="gn-panel-image" src="/story/images/origin_4.webp" width="2752" height="1536"
+           alt="Panel 4: Close-up of Dan and Tala in the kitchen — he looks excited, she has one eyebrow raised. Beky the dog watches from between them." loading="lazy">
+      <div class="gn-dialogue">
+        <p><span class="speaker">Dan:</span> <span class="line">“You know… I literally built something for this.”</span></p>
+        <p><span class="speaker">Tala:</span> <span class="line">“Then why am I still doing this?”</span></p>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 5 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 5</span>
+      <img class="gn-panel-image" src="/story/images/origin_5.webp" width="2752" height="1536"
+           alt="Panel 5: Dan sits alone coding at his desk at 2:17 AM, the monitor glowing in a dark room as he builds a prototype of a family app." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>He had a prototype on her phone by the following weekend.</blockquote>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 6 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 6</span>
+      <img class="gn-panel-image" src="/story/images/origin_6.webp" width="2752" height="1536"
+           alt="Panel 6: Saturday morning — Dan hands Tala his phone with the prototype. Her expression shifts from scepticism to genuine interest as Leo zooms past with his lion backpack." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>She expected a mess. What she found was a system that actually understood her week.</blockquote>
+      </div>
+    </div>
+
+    <hr class="gn-divider">
+
+    <!-- Panel 7 -->
+    <div class="gn-panel">
+      <span class="gn-panel-number">Panel 7</span>
+      <img class="gn-panel-image" src="/story/images/origin_7.webp" width="2752" height="1536"
+           alt="Panel 7: Tala sits at the now-clean kitchen table, phone in hand and completely in control, while Dan looks over her shoulder. A sticky note on the fridge reads: Bug report — snack duty reminder 1 day late." loading="lazy">
+      <div class="gn-panel-caption">
+        <blockquote>Tala took it over in three days. She hasn’t looked back since. Dan sometimes jokes that she should be the product manager. She doesn’t think it’s a joke.</blockquote>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- End CTA -->
+  <section class="gn-end">
+    <p>The Rushmores are fictional — but the chaos is real. sneat.family helps families like yours get, and stay, organised in one connected place.</p>
+    <a href={SITE.signUpUrl} class="btn btn-primary" data-track="story_create_account">Create your family space</a>
+    <p class="gn-end-meta">Private beta · Free while in beta · The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
+  </section>
+
+  <style is:global>
+    /* Graphic novel page overrides */
+    .gn-page {
+      background: #0d0d14;
+      color: #e8e6e1;
+    }
+
+    .gn-page .site-header {
+      border-bottom-color: rgba(255,255,255,0.08);
+      background: rgba(13,13,20,0.85);
+    }
+    .gn-page .brand { color: #e8e6e1; }
+    .gn-page .nav-links a { color: rgba(255,255,255,0.6); }
+    .gn-page .nav-links a:hover,
+    .gn-page .nav-links a[aria-current="page"] { color: #fff; }
+
+    /* Hero / title */
+    .gn-hero {
+      text-align: center;
+      padding: 80px 24px 48px;
+    }
+    .gn-hero .gn-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--color-accent, #4361ee);
+      margin-bottom: 14px;
+    }
+    .gn-hero h1 {
+      font-size: clamp(1.8em, 5vw, 3em);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+    .gn-hero .gn-subtitle {
+      font-size: clamp(1em, 2.5vw, 1.2em);
+      color: rgba(255,255,255,0.6);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Panel strip */
+    .gn-strip {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 80px;
+    }
+
+    /* Individual panel */
+    .gn-panel {
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .gn-panel.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* No-JS / reduced-motion fallback: never hide content */
+    :global(html:not(.js)) .gn-panel { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .gn-panel { opacity: 1; transform: none; transition: none; }
+    }
+
+    .gn-panel-number {
+      display: inline-block;
+      font-size: 0.75em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 12px;
+    }
+
+    .gn-panel-image {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    .gn-panel-caption {
+      margin-top: 20px;
+      padding: 0 4px;
+    }
+
+    .gn-panel-caption blockquote {
+      font-size: clamp(0.95em, 2vw, 1.15em);
+      font-style: italic;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      border-left: 3px solid var(--color-accent, #4361ee);
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    /* Dialogue */
+    .gn-dialogue {
+      margin-top: 16px;
+      padding: 0 4px;
+    }
+    .gn-dialogue p {
+      font-size: 1.05em;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .gn-dialogue .speaker {
+      font-weight: 700;
+      color: #fff;
+    }
+    .gn-dialogue .line {
+      color: rgba(255,255,255,0.82);
+      font-style: italic;
+    }
+
+    /* Divider between panels */
+    .gn-divider {
+      width: 48px;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      margin: 0 auto 56px;
+      border: none;
+    }
+
+    /* End section */
+    .gn-end {
+      text-align: center;
+      padding: 40px 24px 80px;
+    }
+    .gn-end p {
+      color: rgba(255,255,255,0.6);
+      font-size: 1em;
+      margin-bottom: 28px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+    .gn-end .gn-end-meta {
+      font-size: 0.85em;
+      color: rgba(255,255,255,0.4);
+      margin-top: 24px;
+      margin-bottom: 0;
+    }
+    .gn-end .gn-end-meta a { color: rgba(255,255,255,0.65); }
+
+    /* Footer on dark bg */
+    .gn-page .site-footer {
+      border-top-color: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.45);
+      background: #0a0a10;
+    }
+    .gn-page .site-footer .brand { color: rgba(255,255,255,0.8); }
+    .gn-page .footer-col h4 { color: rgba(255,255,255,0.72); }
+    .gn-page .site-footer a { color: rgba(255,255,255,0.5); }
+    .gn-page .site-footer a:hover { color: var(--color-accent, #4361ee); }
+    .gn-page .footer-bottom { border-top-color: rgba(255,255,255,0.08); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .gn-hero { padding: 56px 16px 32px; }
+      .gn-panel { margin-bottom: 40px; }
+      .gn-divider { margin-bottom: 40px; }
+      .gn-panel-image { border-radius: 8px; }
+    }
+  </style>
+
+  <script slot="scripts" is:inline>
+    // Scroll-triggered panel reveal
+    (function () {
+      var panels = document.querySelectorAll('.gn-panel');
+      if (!('IntersectionObserver' in window) || !panels.length) {
+        panels.forEach(function (p) { p.classList.add('visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      panels.forEach(function (panel) { observer.observe(panel); });
+    })();
+  </script>
+
+</BaseLayout>

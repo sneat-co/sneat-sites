@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { STATUS_LABEL } from '../../data/capabilities';
+
+const prompts = [
+  'Add Jane as a contact with her email.',
+  'Dentist next Thursday at 10 for Alisa.',
+  'Remind the family about the passport renewal.',
+  'What activities do the children have this weekend?',
+  'Who is Leo’s football coach?',
+  'Which documents expire this year?',
+  'Remind Dad about his appointment.',
+];
+
+const tiers = [
+  {
+    status: 'now' as const,
+    d: 'The connected family space the assistant works from — your calendar, contacts, activities and relationships — is usable today in the private beta.',
+  },
+  {
+    status: 'early' as const,
+    d: 'Some coordination features, like reminders and responsibilities, are live but still evolving as we learn what families need.',
+  },
+  {
+    status: 'soon' as const,
+    d: 'Sneat AI itself — the assistant that turns plain-language requests into actions across your family context — is in development and clearly marked coming soon.',
+  },
+];
+---
+<BaseLayout
+  title="Sneat AI — a family assistant across your own context (coming soon)"
+  description="Sneat AI is a planned assistant that works as a layer across your connected family information — practical, not magical, with the family in control. Coming soon and clearly marked as such."
+>
+  <PageHero
+    eyebrow="Sneat AI"
+    title="An assistant across your family’s own context — not another chatbot"
+  >
+    <div class="tag-row mt-3">
+      <StatusBadge status="soon" />
+      <span class="muted" style="font-size:0.9rem;">In development · not yet available</span>
+    </div>
+    <p class="lede mt-3">
+      Sneat AI is designed to be practical, not magical: a layer across the family information
+      you’ve already connected, rather than a separate chatbot you talk to in isolation. It will
+      help turn messages, dates, contacts, documents and family routines into useful actions —
+      while keeping your family in control.
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="ai-panel reveal">
+        <div class="split">
+          <div>
+            <h2>Ask in plain language</h2>
+            <p class="lede">
+              Because your family’s people, calendar, activities and contacts share one space, a
+              short request can become the right reminder, contact or calendar entry — without you
+              filling in forms or copying details between apps.
+            </p>
+            <p class="muted mt-3" style="font-size:0.9rem;">
+              Illustrative examples of what the assistant is being built to understand. The
+              assistant is coming soon and not yet available.
+            </p>
+          </div>
+          <div class="ai-prompts">
+            {prompts.map((p) => (
+              <div class="ai-prompt"><span class="q">{p}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <div class="center">
+        <span class="eyebrow">Not magic — connected context</span>
+        <h2>A layer across your family information, not a bolt-on</h2>
+        <p class="lede" style="margin-inline:auto;">
+          A standalone chatbot starts every conversation from nothing. Sneat AI is designed to work
+          from what your family has already connected — so a request like “who is Leo’s football
+          coach?” can be answered from your own contacts, and “dentist next Thursday at 10 for
+          Alisa” can become a real calendar entry for the right person.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What’s live vs planned</span>
+        <h2>Three status tiers, clearly marked</h2>
+        <p class="lede" style="margin-inline:auto;">So you always know what you can use today and what’s still to come.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {tiers.map((t) => (
+          <div class="card reveal">
+            <div class="tag-row" style="margin-bottom:10px;"><StatusBadge status={t.status} /></div>
+            <h3 style="margin-bottom:6px;">{STATUS_LABEL[t.status]}</h3>
+            <p>{t.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <div class="split">
+        <div>
+          <span class="eyebrow">In your family’s control</span>
+          <h2>Suggestions, not autonomous actions</h2>
+          <p class="lede">
+            Sneat AI is designed to operate within the context you control. It works from the
+            information your family has chosen to connect, it suggests rather than acting on its own,
+            and the family decides what to accept. It won’t sit outside your family space making
+            decisions for you — it helps inside it, on your terms.
+          </p>
+        </div>
+        <div class="split-media">
+          <ul class="trust-list">
+            <li><span class="tick">✓</span><span><strong>Works within your context.</strong> Only the family information you’ve connected and chosen to share.</span></li>
+            <li><span class="tick">✓</span><span><strong>Suggests, doesn’t act alone.</strong> Proposed reminders and entries wait for a person to confirm.</span></li>
+            <li><span class="tick">✓</span><span><strong>The family decides.</strong> You stay in control of what’s kept, shared and acted on.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start building your family space now"
+    sub="Sneat AI is coming soon — and it works best on a family space that’s already connected. Set up your calendar, contacts and activities on sneat.app today, and the assistant will have real context to help with when it arrives."
+  />
+</BaseLayout>

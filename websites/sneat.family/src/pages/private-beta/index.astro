@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { allCapabilities } from '../../data/capabilities';
+
+const now = allCapabilities.filter((c) => c.status === 'now');
+const early = allCapabilities.filter((c) => c.status === 'early');
+const soon = allCapabilities.filter((c) => c.status === 'soon');
+
+const expectations = [
+  { e: '✅', t: 'It’s genuinely usable today', d: 'Create a family space on sneat.app and start with a shared calendar, contacts and children’s activities — the core is ready to use now.' },
+  { e: '🌱', t: 'It’s evolving', d: 'We’re actively building. You’ll see new capabilities arrive and existing ones improve, guided in part by what beta families tell us.' },
+  { e: '🔜', t: 'Some things are coming soon', d: 'A few capabilities — documents, renewals, budgeting and the Sneat AI assistant — are clearly marked coming soon and aren’t available yet.' },
+  { e: '💬', t: 'Your feedback shapes it', d: 'This is the best time to influence the product. Tell us what works, what’s missing and what would help your family most.' },
+];
+---
+<BaseLayout
+  title="The private beta — sneat.family"
+  description="What the sneat.family private beta means: it’s free, usable today on sneat.app, actively evolving, and shaped by your feedback. Here’s what to expect and how to help."
+>
+  <PageHero
+    eyebrow="Private beta"
+    title="You’re early — and that’s a good thing"
+    lede="sneat.family is in private beta. That doesn’t mean fragile or unusable — it means the core is ready to use today, we’re building actively, and the families using it now help shape where it goes."
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="center narrow" style="margin-inline:auto;">
+        <span class="eyebrow">What “private beta” means here</span>
+        <h2>Ready to use, still growing</h2>
+        <p class="lede" style="margin-inline:auto;">
+          You can create an account and use the Sneat family platform right now on
+          <a href={SITE.appUrl}>sneat.app</a>. Some capabilities are complete, some are early and
+          evolving, and a few are clearly marked as coming soon. Nothing here is smoke and mirrors —
+          what’s marked available now genuinely works.
+        </p>
+      </div>
+
+      <div class="grid grid-4 mt-6">
+        {expectations.map((x) => (
+          <div class="card reveal">
+            <div class="card-icon">{x.e}</div>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability tiers -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center"><span class="eyebrow">Where things stand today</span>
+        <h2>What you can use now, and what’s on the way</h2>
+        <p class="lede" style="margin-inline:auto;">Every capability is labelled honestly, so you always know what to expect before you rely on it.</p></div>
+
+      <div class="grid grid-3 mt-6" style="align-items:start;">
+        <div class="card reveal">
+          <div class="tag-row"><StatusBadge status="now" /></div>
+          <h3 class="mt-2">Available now</h3>
+          <p>Ready to use today in your family space.</p>
+          <ul class="trust-list mt-3">
+            {now.map((c) => (
+              <li><span class="tick">✓</span><span>{c.emoji} {c.name}</span></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="tag-row"><StatusBadge status="early" /></div>
+          <h3 class="mt-2">Early access</h3>
+          <p>Live, but still early and evolving — your feedback matters most here.</p>
+          <ul class="trust-list mt-3">
+            {early.map((c) => (
+              <li><span class="tick">✓</span><span>{c.emoji} {c.name}</span></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="tag-row"><StatusBadge status="soon" /></div>
+          <h3 class="mt-2">Coming soon</h3>
+          <p>In development and clearly marked — not available just yet.</p>
+          <ul class="trust-list mt-3">
+            {soon.map((c) => (
+              <li><span class="tick">•</span><span>{c.emoji} {c.name}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p class="center mt-6"><a href="/features/">Explore all features</a> · <a href="/pricing/">Pricing during the beta</a></p>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Help shape it</span>
+          <h2>Telling us what you think is the whole point</h2>
+          <p class="lede">
+            The private beta is a two-way thing. You get to bring your family life together sooner;
+            we get to learn what real families actually need. If something’s confusing, missing or
+            not quite right, we want to hear it.
+          </p>
+          <ul class="trust-list mt-4">
+            <li><span class="tick">✓</span><span><strong>It’s lightweight.</strong> No forms to fill in before you can start — just use it and let us know how it goes.</span></li>
+            <li><span class="tick">✓</span><span><strong>Every message is read.</strong> We can’t promise a timeline, but feedback from beta families genuinely informs what we build next.</span></li>
+            <li><span class="tick">✓</span><span><strong>You stay in control.</strong> Using the beta doesn’t change our approach to privacy — your family decides what’s shared.</span></li>
+          </ul>
+          <p class="mt-4"><a class="btn btn-secondary" href="/contact/">Share feedback</a></p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🚀 Get started</h3><p>Create your family space on <a href={SITE.appUrl}>sneat.app</a> and begin with one thing — a shared calendar or your contacts.</p></div>
+            <div class="card"><h3>🗒️ Tell us how it went</h3><p>What helped, what didn’t, what you wished it did. That’s exactly the input a private beta is for.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Ready to try the private beta?" sub="It’s free while in beta. Create your family space on sneat.app and start with whatever’s most useful to your family today." />
+</BaseLayout>

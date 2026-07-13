@@ -1,0 +1,37 @@
+---
+import { SITE } from '../config';
+import { primaryNav } from '../data/site';
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/">
+      <img src="/assets/img/sneat-mark.svg" width="28" height="28" alt="" aria-hidden="true" />
+      sneat<span class="dot">.family</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">☰</button>
+    <div id="nav-menu">
+      <ul class="nav-links">
+        {primaryNav.map((i) => (
+          <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href={SITE.signInUrl} data-track="nav_sign_in">Sign in</a>
+        <a class="btn btn-primary btn-sm" href={SITE.signUpUrl} data-track="nav_create_account">Create account</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<script is:inline>
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>

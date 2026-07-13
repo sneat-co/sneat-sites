@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FamilyGraph from '../components/FamilyGraph.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
+import { capabilityGroups } from '../data/capabilities';
+import { products } from '../data/products';
+
+const outcomes = [
+  { e: '👀', t: 'Know what’s happening', d: 'One shared calendar the whole family can see and trust — school, activities, appointments and events.' },
+  { e: '🤝', t: 'Share the load', d: 'Turn reminders into responsibilities anyone can pick up, so it doesn’t all rest on one person’s memory.' },
+  { e: '🧭', t: 'Keep people in context', d: 'A shared contacts graph that remembers how family, schools, clubs, doctors and carers connect.' },
+  { e: '🗂️', t: 'Stay on top of admin', d: 'Documents, renewals and important dates in one place — nothing lapses by surprise.' },
+  { e: '👵', t: 'Support every generation', d: 'From children’s activities to helping an elderly parent stay connected and cared for.' },
+  { e: '🔒', t: 'Stay in control', d: 'Your family decides what’s shared and with whom. Private information isn’t advertising inventory.' },
+];
+
+const aiPrompts = [
+  'Dentist next Thursday at 10 for Alisa.',
+  'Remind the family about the passport renewal.',
+  'What activities do the children have this weekend?',
+  'Who is Leo’s football coach?',
+];
+
+const homeLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Sneat',
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Web, iOS, Android',
+  url: SITE.appUrl,
+  description: SITE.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP', description: 'Free during private beta' },
+};
+---
+<BaseLayout
+  title="sneat.family — One connected place for your family life"
+  description={SITE.description}
+  ogImage="/assets/img/og-home.png"
+  jsonld={[homeLd]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="tag-row">
+            <span class="badge badge-early">Private beta</span>
+            <span class="badge badge-soon">AI assistant coming soon</span>
+          </div>
+          <h1 class="mt-3">One connected place for your family life.</h1>
+          <p class="lede">
+            Bring calendars, children’s activities, contacts, reminders, documents and
+            family coordination together — instead of scattering them across a dozen apps.
+            The Sneat platform helps families replace mental load with one shared system.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href={SITE.signUpUrl} data-track="hero_create_account">Create account</a>
+            <a class="btn btn-secondary btn-lg" href={SITE.signInUrl} data-track="hero_sign_in">Sign in</a>
+          </div>
+          <p class="hero-meta">Free while in beta · The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
+        </div>
+        <div class="hero-visual">
+          <FamilyGraph />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The problem: scattered vs connected -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center narrow" style="margin-inline:auto;">
+        <span class="eyebrow">Why it feels so hard</span>
+        <h2>The problem isn’t effort. It’s that family life is scattered.</h2>
+        <p class="lede" style="margin-inline:auto;">
+          Calendars, chats, notes, spreadsheets, email, paper, school systems, club apps — and
+          people’s memories. Point tools each solve one task, but none of them hold the whole
+          picture. So one or two people end up carrying it all.
+        </p>
+      </div>
+      <div class="contrast mt-6 reveal">
+        <div class="panel before">
+          <h3>😵‍💫 Scattered</h3>
+          <div class="chiplist">
+            <span class="chip">Wall calendar</span><span class="chip">Group chat</span>
+            <span class="chip">Sticky notes</span><span class="chip">Spreadsheet</span>
+            <span class="chip">School app</span><span class="chip">Club emails</span>
+            <span class="chip">Paper documents</span><span class="chip">“Ask Mum”</span>
+          </div>
+        </div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="panel after">
+          <h3>🏡 Connected</h3>
+          <p>One shared family space where information, people, plans and responsibilities work together — and stay in your family’s control.</p>
+          <div class="chiplist">
+            <span class="chip">Calendar</span><span class="chip">Contacts</span>
+            <span class="chip">Reminders</span><span class="chip">Documents</span>
+            <span class="chip">Activities</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core outcomes -->
+  <section class="section">
+    <div class="container">
+      <div class="center"><span class="eyebrow">What changes for your family</span>
+        <h2>Less juggling. Less mental load. More shared clarity.</h2></div>
+      <div class="grid grid-3 mt-6">
+        {outcomes.map((o) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{o.e}</div>
+            <h3>{o.t}</h3>
+            <p>{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities by outcome -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center"><span class="eyebrow">What’s inside</span>
+        <h2>Built around family outcomes, not a feature grid</h2>
+        <p class="lede" style="margin-inline:auto;">Each part is useful on its own — and more useful because they share the same family context.</p></div>
+      <div class="stack mt-6" style="gap: var(--s6);">
+        {capabilityGroups.map((g) => (
+          <div class="reveal">
+            <div class="capgroup-head">
+              <h3>{g.emoji} {g.title}</h3><span>{g.summary}</span>
+            </div>
+            <div class="grid grid-4">
+              {g.items.map((c) => (
+                <div class="card card-hover">
+                  <div class="card-icon">{c.emoji}</div>
+                  <h3>{c.name}</h3>
+                  <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={c.status} /></div>
+                  <p>{c.blurb}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="center mt-6"><a class="btn btn-secondary" href="/features/">Explore all features</a></div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section class="section">
+    <div class="container">
+      <div class="ai-panel reveal">
+        <div class="split">
+          <div>
+            <div class="tag-row"><StatusBadge status="soon" /></div>
+            <h2 class="mt-2">An AI assistant across your family’s own context</h2>
+            <p class="lede">
+              Soon, Sneat AI will help turn messages, dates, contacts, documents and routines into
+              useful actions — while keeping your family in control. Not a separate chatbot novelty:
+              a layer across the family information you’ve connected.
+            </p>
+            <p class="mt-3"><a href="/ai/">How the assistant will work →</a></p>
+          </div>
+          <div class="ai-prompts">
+            {aiPrompts.map((p) => (
+              <div class="ai-prompt"><span class="q">{p}</span></div>
+            ))}
+            <p class="muted" style="font-size:0.82rem;">Illustrative examples. The assistant is in development and clearly marked coming soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extended family -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Family is broader than one household</span>
+          <h2>For the whole family — across homes and generations</h2>
+          <p class="lede">
+            Parents and children, grandparents and elderly parents, blended families, trusted
+            carers, and relatives in different homes or countries. sneat.family supports multiple
+            overlapping family and community spaces — without assuming every family looks the same.
+          </p>
+          <div class="grid grid-2 mt-4">
+            <a class="card card-hover" href="/families/parents/"><h3>👨‍👩‍👧 Busy parents</h3><p>Coordinate school, activities, health and transport in one place.</p></a>
+            <a class="card card-hover" href="/families/children-and-activities/"><h3>⚽ Children & activities</h3><p>Clubs, lessons and who’s on pick-up, linked to each child.</p></a>
+            <a class="card card-hover" href="/families/elderly-parents/"><h3>👵 Elderly parents</h3><p>Help an elderly parent stay connected, supported and cared for.</p></a>
+            <a class="card card-hover" href="/families/"><h3>🏘️ Extended family</h3><p>Grandparents, relatives and carers across households.</p></a>
+          </div>
+        </div>
+        <div class="split-media">
+          <FamilyGraph caption="One family space can connect several homes, generations and trusted people." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why connected matters -->
+  <section class="section">
+    <div class="container narrow center">
+      <span class="eyebrow">Why connected matters</span>
+      <h2>The value grows as more of family life connects</h2>
+      <p class="lede" style="margin-inline:auto;">
+        A calendar that knows who a child’s coach is. A reminder that knows which document is about
+        to expire. Contacts that understand relationships. Each part is helpful alone — together they
+        remove the quiet work of holding it all in your head.
+      </p>
+      <p class="mt-4"><a class="btn btn-secondary" href="/why-sneat/">Read “Why sneat.family”</a></p>
+    </div>
+  </section>
+
+  <!-- Origin story preview -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="split">
+        <div class="split-media" style="padding:0; overflow:hidden;">
+          <img src="/story/images/origin_1.webp" width="2752" height="1536"
+               alt="A parent at the kitchen counter surrounded by a wall calendar, phone, laptop and sticky notes — holding the family together on a Sunday evening." loading="lazy" style="border-radius: var(--radius-lg);" />
+        </div>
+        <div>
+          <span class="eyebrow">A familiar family story</span>
+          <h2>The chaos is fictional characters — the mental load is real</h2>
+          <p class="lede">
+            Meet the Rushmores: a short, seven-panel story about a family holding everything together
+            with “seven tabs and a prayer”. They’re invented — but the scramble to coordinate a
+            household with disconnected tools isn’t.
+          </p>
+          <p class="mt-4"><a class="btn btn-secondary" href="/story/">Read the origin story</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Trust & privacy</span>
+          <h2>Your family stays in control of its own information</h2>
+          <p class="lede">Family information is some of the most sensitive there is. Our starting principles:</p>
+          <ul class="trust-list mt-4">
+            <li><span class="tick">✓</span><span><strong>You control sharing.</strong> Permissions decide who sees what, per space and per person.</span></li>
+            <li><span class="tick">✓</span><span><strong>Not sold, not ad inventory.</strong> Private family information is never sold or used to target ads.</span></li>
+            <li><span class="tick">✓</span><span><strong>AI works within your context.</strong> The assistant operates on information you’ve connected — with you in control.</span></li>
+            <li><span class="tick">✓</span><span><strong>Built for families with children and vulnerable relatives</strong>, with their protection in mind.</span></li>
+          </ul>
+          <p class="mt-4"><a href="/security/">Security &amp; trust</a> · <a href="/privacy/">Privacy</a></p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🔐 Permissions & sharing</h3><p>Share a calendar with one household and documents with another — nothing is all-or-nothing.</p></div>
+            <div class="card"><h3>🧾 Your data, portable</h3><p>Export and portability are part of the plan — your family’s information belongs to your family.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product ecosystem -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center"><span class="eyebrow">More from the Sneat platform</span>
+        <h2>Focused products that connect to your family space</h2>
+        <p class="lede" style="margin-inline:auto;">Distinct utilities you can use on their own — each honest about where it is today.</p></div>
+      <div class="grid grid-4 mt-6">
+        {products.slice(0, 4).map((p) => (
+          <a class="card card-hover" href={p.href}>
+            <div class="card-icon">{p.emoji}</div>
+            <h3>{p.name}</h3>
+            <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={p.status} /></div>
+            <p>{p.description}</p>
+          </a>
+        ))}
+      </div>
+      <div class="center mt-6"><a class="btn btn-secondary" href="/products/">See all connected products</a></div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { footerCols } from '../data/site';
+import { SITE } from '../config';
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img src="/assets/img/sneat-mark.svg" width="26" height="26" alt="" aria-hidden="true" />
+          sneat<span class="dot">.family</span>
+        </a>
+        <p>One connected place for your family life. The app lives on <a href={SITE.appUrl}>sneat.app</a>.</p>
+        <div class="tag-row mt-3">
+          <span class="badge badge-early">Private beta</span>
+        </div>
+      </div>
+      {footerCols.map((col) => (
+        <div class="footer-col">
+          <h4>{col.title}</h4>
+          <ul>
+            {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2019&ndash;{year} Sneat Co. All rights reserved.</span>
+      <span class="footer-domains">
+        <a href="https://sneat.app">sneat.app — the app</a>
+        <a href="https://sneat.co">sneat.co — company</a>
+      </span>
+    </div>
+  </div>
+</footer>
