@@ -15,7 +15,8 @@ export const SITE = {
   signUpUrl: 'https://sneat.app/pwa/',
   signInUrl: 'https://sneat.app/pwa/',
   companyUrl: 'https://sneat.co',
-  // GA4 property for sneat.family. Left null until a dedicated property exists —
-  // GoogleAnalytics renders nothing when this is null, so no wrong data is sent.
-  gaId: null as string | null,
+  // GA4 property for sneat.family (dedicated property in the Sneat GA account).
+  // Wired into BaseLayout on every page via the consent-gated GoogleAnalytics
+  // component (EU/UK cookieless until consent; Google Signals + ads off).
+  gaId: 'G-9QBZDX0PHP' as string | null,
 } as const;
