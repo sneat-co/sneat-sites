@@ -6,9 +6,14 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 
-# Fingerprint-free static assets — safe to cache hard.
-/assets/*
+# Astro fingerprints these filenames — safe to cache forever.
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Hand-authored assets are NOT fingerprinted, so they must stay revalidatable —
+# otherwise a CSS/image edit can't propagate. One day + revalidate.
+/assets/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
 /story/images/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400, must-revalidate

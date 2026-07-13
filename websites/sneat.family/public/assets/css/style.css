@@ -114,6 +114,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spa
 }
 .skip-link:focus { left: 12px; top: 12px; }
 
+/* Grid children default to min-width:auto, which lets wide content (SVGs, long
+   words, pre) force horizontal overflow. Allow them to shrink everywhere. */
+.grid > *, .hero-grid > *, .split > *, .contrast > * { min-width: 0; }
+
 /* Layout */
 .container { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--s3); }
 .narrow { max-width: var(--maxw-narrow); margin-inline: auto; }
@@ -202,6 +206,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spa
 
 /* ---------- Family graph visual ---------- */
 .graph-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: var(--s4); }
+.graph-card svg { width: 100%; height: auto; } /* fluid — never force a min-content overflow */
 .graph-card figcaption { margin-top: var(--s2); text-align: center; color: var(--ink-faint); font-size: 0.85rem; }
 
 /* ---------- Cards & grids ---------- */
@@ -331,6 +336,17 @@ a.card:hover { text-decoration: none; }
 .muted { color: var(--ink-faint); }
 .stack > * + * { margin-top: var(--s2); }
 .tag-row { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
+
+/* Small-screen hardening — never let a panel force horizontal scroll */
+h1, h2, h3 { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .ai-panel { padding: var(--s3); }
+  .ai-prompt { padding: 11px 14px; }
+  .ai-prompt .q { font-size: 0.92rem; }
+  .cta-band { padding: var(--s4); }
+  .section, .section-sm { padding-block: var(--s5); }
+  .hero { padding-block: var(--s5); }
+}
 
 /* Reveal on scroll (progressive; visible by default without JS) */
 .reveal { opacity: 1; }
