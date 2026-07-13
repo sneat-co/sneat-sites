@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const principles = [
+  {
+    e: '🗝️',
+    t: 'You control sharing and permissions',
+    d: 'A family space is only useful if people trust what it does with their information. You decide what is shared, with whom, and across which households. Sharing is granular — a calendar can go to one household while documents stay with another — rather than all-or-nothing.',
+  },
+  {
+    e: '🔐',
+    t: 'Account security lives with the app',
+    d: 'Signing in, sessions and account settings are handled by the application on sneat.app. sneat.family is a marketing site and never asks for your password or account details. Always check you are on sneat.app before signing in.',
+  },
+  {
+    e: '🧾',
+    t: 'Your data is meant to be portable',
+    d: 'We believe your family’s information belongs to your family. Data export and portability are a stated intention for the platform. This is planned rather than fully available today, and we will describe what is supported as it ships.',
+  },
+  {
+    e: '🤖',
+    t: 'AI works within your context, and suggests rather than acts',
+    d: 'The assistant (coming soon) is designed to operate within the context you have connected and shared, not to reach beyond it. It is intended to propose actions — a reminder, a calendar entry, a contact — for you to confirm, rather than to take autonomous actions on your behalf.',
+  },
+  {
+    e: '📊',
+    t: 'Privacy-first analytics, never ads',
+    d: 'Any analytics we use are configured to be privacy-first. We intend to run consent-gated measurement in the EU and UK, and we do not use family information for advertising and do not sell it. See our privacy summary for how cookies and analytics behave.',
+  },
+  {
+    e: '👶',
+    t: 'Care for children and vulnerable relatives',
+    d: 'Families include children, elderly parents and other people who may need extra protection. We take that seriously in how sharing, visibility and defaults are designed, so that supporting someone does not mean over-exposing their information.',
+  },
+];
+---
+<BaseLayout
+  title="Security & trust — sneat.family"
+  description="How sneat.family approaches family data: your control over sharing and permissions, account security on sneat.app, data portability intentions, AI handling, privacy-first analytics, and care for children and vulnerable relatives."
+>
+  <PageHero
+    eyebrow="Security & trust"
+    title="Family information deserves genuine care"
+    lede="Family data is some of the most sensitive information there is — about children, health, money, relationships and daily routines. These are the principles and commitments that guide how we build sneat.family and the app on sneat.app. Where something is planned rather than available today, we say so."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="note">
+        <strong>Plain-language summary, not a contract.</strong> This page describes our
+        intentions and principles in everyday language. It is not a legal agreement, and some
+        items are still being built. The binding, detailed policies are maintained with the
+        application on <a href="https://sneat.app">sneat.app</a>. sneat.family is currently in
+        private beta and evolving.
+      </div>
+      <div class="prose">
+        <p class="lede">
+          The whole idea of sneat.family is to bring scattered family life into one connected
+          place. That only works if families trust the place. So control, transparency and
+          restraint are design goals, not afterthoughts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Our commitments</span>
+        <h2>Principles we build around</h2>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {principles.map((p) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{p.e}</div>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="prose reveal">
+        <h2>How connected products interact with your family graph</h2>
+        <p>
+          The Sneat platform includes focused products that can connect to your family space —
+          the shared graph of people, relationships, plans and information. Our principle is that
+          a connected product should share only what is appropriate for its job, rather than being
+          handed the whole family picture by default. A tool that helps with one task does not
+          need to see everything a family holds.
+        </p>
+        <p>
+          As more products connect, we intend to keep that boundary explicit: you should be able to
+          understand what a given product can see and do within your family context, and to keep
+          that scoped.
+        </p>
+
+        <h2>Cookies, analytics and advertising</h2>
+        <p>
+          We aim to keep measurement privacy-first. Where we use analytics, the intention is to run
+          in a cookieless mode until consent is given, and to gate cookies and personalised
+          measurement behind consent in the EU and UK. Family information is not used for
+          advertising, and it is not sold. Our <a href="/privacy/">privacy summary</a> explains this
+          in more detail.
+        </p>
+
+        <h2>Reporting a concern</h2>
+        <p>
+          If you believe you have found a security or privacy issue, please
+          <a href="/contact/">get in touch</a>. We would rather hear about a concern early than
+          late, and we will take it seriously.
+        </p>
+
+        <h2>What this page is not</h2>
+        <p>
+          To be honest about where we are: this is a private-beta product under active development.
+          We are deliberately not claiming security certifications, compliance accreditations or
+          absolute guarantees we cannot yet stand behind. As the platform matures, we will describe
+          specific protections and practices concretely rather than in slogans.
+        </p>
+      </div>
+
+      <div class="prose reveal mt-6">
+        <p><a href="/privacy/">Privacy summary</a> · <a href="/accessibility/">Accessibility</a> · <a href="/terms/">Terms summary</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

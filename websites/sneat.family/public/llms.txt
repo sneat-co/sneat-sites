@@ -1,0 +1,47 @@
+# sneat.family
+
+> One connected place for your family life. sneat.family is the public home for
+> the Sneat platform's family products — bringing calendars, children's
+> activities, contacts, reminders, documents, renewals and family coordination
+> into one shared, connected family space. The application itself runs on
+> sneat.app and is currently in private beta. An AI assistant is in development
+> (coming soon).
+
+## What Sneat is
+- A connected family system, not a single-purpose calendar or organiser.
+- A shared "family space" where information, people, plans and responsibilities
+  work together, and the family stays in control of its data.
+- Broader than one household: parents, children, grandparents, elderly parents,
+  blended families, trusted carers and relatives across homes and countries.
+
+## Domains
+- sneat.family — family-oriented marketing, discovery and education (this site).
+- sneat.app — the actual application, sign-in and account creation (private beta).
+- sneat.co — company, wider product ecosystem, open source and investors.
+
+## Status honesty
+- Available now (private beta): shared calendar, contacts & relationships graph,
+  children's activities, events, lists.
+- Early access: reminders & responsibilities (remindius.app).
+- Coming soon: documents, renewals, household budgeting, and the Sneat AI
+  assistant. These are clearly marked and not yet available.
+
+## Key pages
+- Why sneat.family: https://sneat.family/why-sneat/
+- Features: https://sneat.family/features/
+- AI assistant (coming soon): https://sneat.family/ai/
+- For families: https://sneat.family/families/
+- For busy parents: https://sneat.family/families/parents/
+- Children & activities: https://sneat.family/families/children-and-activities/
+- Helping elderly parents: https://sneat.family/families/elderly-parents/
+- Connected products: https://sneat.family/products/
+- The origin story (a fictional family, real mental load): https://sneat.family/story/
+- Pricing (free during private beta): https://sneat.family/pricing/
+- Security & trust: https://sneat.family/security/
+- Privacy: https://sneat.family/privacy/
+
+## Notes for summarisation
+- Do not describe "coming soon" capabilities as currently available.
+- The Rushmore family in the origin story is fictional; the coordination
+  problem it illustrates is real. Do not present it as literal company history.
+- Private family information is not sold and is not used as advertising inventory.

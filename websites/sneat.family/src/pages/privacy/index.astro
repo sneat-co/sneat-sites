@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<BaseLayout
+  title="Privacy summary (draft) — sneat.family"
+  description="A plain-language summary of how sneat.family handles family information: not sold, not used for advertising, consent-gated analytics in the EU and UK, your control over sharing, and where the full binding policy lives."
+  noindex={true}
+>
+  <PageHero
+    eyebrow="Privacy"
+    title="A plain-language summary of how we treat your family’s information"
+    lede="This page explains, in everyday terms, what a family space holds and how we approach privacy. It is a summary written to be readable — the full, binding privacy policy is maintained with the application on sneat.app."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="note">
+        <strong>Draft summary pending legal review.</strong> This is a plain-language overview,
+        not a contract, and it is still being reviewed. It may change, and it does not replace the
+        binding privacy policy maintained with the app on <a href="https://sneat.app">sneat.app</a>.
+        If there is ever a difference, the policy on sneat.app is the one that applies.
+      </div>
+
+      <div class="prose">
+        <h2>What a family space holds</h2>
+        <p>
+          Depending on what you choose to bring together, your family space can hold calendars and
+          events, contacts and relationships, children’s activities, reminders and responsibilities,
+          documents and important dates, and notes about how people and services connect. This is
+          often sensitive information about children, health, money and daily life, which is exactly
+          why we treat it with care.
+        </p>
+
+        <h2>Not sold, not used for advertising</h2>
+        <p>
+          Private family information is not sold, and it is not used to target advertising. Your
+          family’s information is not advertising inventory. The point of sneat.family is to serve
+          your family — not to monetise what it knows about you.
+        </p>
+
+        <h2>Cookies and analytics</h2>
+        <p>
+          We aim to keep measurement privacy-first. Where we use analytics (such as Google
+          Analytics 4), the intention is to operate in a cookieless mode until you give consent, and
+          to gate cookies and personalised measurement behind consent in the EU and UK using
+          consent mode. Analytics are used to understand and improve the site and product — never to
+          build advertising profiles, and never sold.
+        </p>
+
+        <h2>Your control and sharing</h2>
+        <p>
+          You decide what is shared, with whom, and across which households. Permissions are
+          granular rather than all-or-nothing, so you can share a calendar with one household while
+          keeping documents with another. Supporting a relative does not have to mean exposing
+          everything about them.
+        </p>
+
+        <h2>Data export</h2>
+        <p>
+          We believe your family’s information belongs to your family. Data export and portability
+          are a stated intention for the platform. This is planned rather than fully available
+          today, and we will describe what is supported as it ships.
+        </p>
+
+        <h2>Children’s data</h2>
+        <p>
+          Families include children, and their information deserves extra care. We take this into
+          account in how sharing, visibility and defaults are designed. Accounts and access are
+          managed by the responsible adults in a family space via the app on
+          <a href="https://sneat.app">sneat.app</a>.
+        </p>
+
+        <h2>Where the full policy lives</h2>
+        <p>
+          The complete, binding privacy policy — including the details of what is collected, why,
+          for how long, and your rights — is maintained with the application on
+          <a href="https://sneat.app">sneat.app</a>. This page is a friendly summary to help you
+          understand our approach, not a substitute for that policy.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          If you have a privacy question, please <a href="/contact/">contact us</a>. You can also
+          read our <a href="/security/">security &amp; trust</a> principles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

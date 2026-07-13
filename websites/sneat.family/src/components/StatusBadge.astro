@@ -1,0 +1,8 @@
+---
+import type { Status } from '../data/capabilities';
+import { STATUS_LABEL } from '../data/capabilities';
+interface Props { status: Status; }
+const { status } = Astro.props;
+const cls = status === 'now' ? 'badge-now' : status === 'early' ? 'badge-early' : 'badge-soon';
+---
+<span class={`badge ${cls}`}>{STATUS_LABEL[status]}</span>

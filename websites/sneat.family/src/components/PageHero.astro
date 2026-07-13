@@ -1,0 +1,21 @@
+---
+interface Crumb { label: string; href: string; }
+interface Props { eyebrow?: string; title: string; lede?: string; crumbs?: Crumb[]; }
+const { eyebrow, title, lede, crumbs } = Astro.props;
+---
+<section class="section-sm" style="background-image: var(--wash);">
+  <div class="container narrow">
+    {crumbs && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, i) => (
+          <>{i > 0 && <span> / </span>}<a href={c.href}>{c.label}</a></>
+        ))}
+        <span> / {title}</span>
+      </nav>
+    )}
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 style="font-size: clamp(1.9rem, 4.6vw, 2.9rem);">{title}</h1>
+    {lede && <p class="lede mt-3">{lede}</p>}
+    <slot />
+  </div>
+</section>

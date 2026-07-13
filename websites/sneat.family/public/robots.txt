@@ -1,0 +1,5 @@
+# sneat.family — marketing site. Crawlers welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://sneat.family/sitemap-index.xml

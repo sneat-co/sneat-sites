@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const practices = [
+  { e: '🧱', t: 'Semantic structure', d: 'Pages use proper landmarks and a single, ordered heading structure, so screen readers and assistive technology can navigate the page reliably.' },
+  { e: '⌨️', t: 'Keyboard navigation', d: 'Interactive elements are reachable and operable with a keyboard alone, in a logical order — no mouse required.' },
+  { e: '🎯', t: 'Visible focus', d: 'A clear focus indicator shows where you are as you move through links, buttons and menus with the keyboard.' },
+  { e: '🌗', t: 'Colour and contrast', d: 'We aim for text and essential controls to meet AA contrast, in both light and dark colour schemes.' },
+  { e: '🎞️', t: 'Reduced motion', d: 'Scroll-in and other motion effects respect the “reduce motion” setting in your operating system.' },
+  { e: '🖼️', t: 'Text alternatives', d: 'Meaningful images carry descriptive alt text; decorative images are hidden from assistive technology.' },
+  { e: '↪️', t: 'Skip links', d: 'A “skip to content” link lets keyboard and screen-reader users jump straight past the navigation.' },
+  { e: '📱', t: 'Accessible mobile navigation', d: 'The mobile menu is built to be operable with assistive technology and a keyboard, not just touch.' },
+];
+---
+<BaseLayout
+  title="Accessibility statement — sneat.family"
+  description="sneat.family targets WCAG 2.2 AA. Our accessibility practices — semantic structure, keyboard navigation, visible focus, contrast, reduced motion, alt text and skip links — plus how to report an issue."
+>
+  <PageHero
+    eyebrow="Accessibility"
+    title="Building sneat.family to work for everyone"
+    lede="Family life includes people of every age and ability, so the site and app should be usable by as many people as possible. We are working towards WCAG 2.2 AA, and treating accessibility as an ongoing responsibility rather than a one-off checkbox."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="prose">
+        <p class="lede">
+          Our goal is to conform to the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
+          This is a target we build towards and check against — not a claim that every page already
+          meets every criterion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What we do</span>
+        <h2>Accessibility practices we follow</h2>
+      </div>
+      <div class="grid grid-4 mt-6">
+        {practices.map((p) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{p.e}</div>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="prose reveal">
+        <h2>An ongoing effort</h2>
+        <p>
+          sneat.family is in private beta and changing frequently. New pages and features can
+          introduce accessibility gaps, and some areas will be stronger than others while we
+          improve them. We test as we build and fix issues as we find them, and we welcome being
+          told about the ones we have missed.
+        </p>
+
+        <h2>Reporting an accessibility issue</h2>
+        <p>
+          If you run into a barrier — something you cannot reach with the keyboard, text that is
+          hard to read, a control that does not work with your assistive technology — please
+          <a href="/contact/">let us know</a>. Tell us the page, what you were trying to do, and
+          the device or assistive technology you were using, and we will look into it. Your reports
+          directly help us prioritise fixes.
+        </p>
+
+        <h2>Related</h2>
+        <p>
+          <a href="/security/">Security &amp; trust</a> ·
+          <a href="/privacy/">Privacy summary</a> ·
+          <a href="/contact/">Contact</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

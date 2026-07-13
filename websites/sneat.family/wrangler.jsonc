@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sneat-family",
+  "compatibility_date": "2025-01-01",
+  // Static-only marketing site: Astro build output served as Workers Static Assets.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Apex is attached as a custom domain on deploy. www.sneat.family is handled by
+  // a Cloudflare Redirect Rule (301 -> apex), matching the sneat.money pattern.
+  "routes": [
+    { "pattern": "sneat.family", "custom_domain": true }
+  ]
+}

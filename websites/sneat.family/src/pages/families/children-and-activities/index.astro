@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+
+const outcomes = [
+  { e: '⚽', t: 'Every activity in one view', d: 'Football, swimming, music, drama, tutoring — all of a child’s clubs and lessons in one place, not spread across a dozen club apps.', status: 'now' as const },
+  { e: '🗓️', t: 'Timetables that live in the calendar', d: 'Training, matches and lessons sit in the shared family calendar, so an activity never clashes silently with an appointment.', status: 'now' as const },
+  { e: '🎒', t: 'Kit and what to bring', d: 'Keep track of the kit, uniform and bits each activity needs, so nobody arrives at the pitch without boots again.', status: 'now' as const },
+  { e: '📇', t: 'Who’s connected to each child', d: 'Coaches, teachers, tutors and friends’ parents in a shared contacts graph — you always know who runs the club and who to call.', status: 'now' as const },
+  { e: '🚗', t: 'Reminders & responsibilities', d: 'Turn “who’s taking her to Saturday’s match?” into an assigned responsibility a parent or carer can pick up and hand over.', status: 'early' as const },
+  { e: '📄', t: 'Consent forms & documents', d: 'Store and share the permission slips, medical notes and forms an activity asks for, kept with the child they belong to.', status: 'soon' as const },
+];
+---
+<BaseLayout
+  title="Children & activities — clubs, lessons & who’s connected | sneat.family"
+  description="Keep every child’s clubs, lessons, matches and timetables in one place — with kit, reminders, responsibilities and the coaches, schools and parents connected to each child."
+>
+  <PageHero
+    eyebrow="For families"
+    title="Children & activities"
+    lede="Clubs, lessons, matches and timetables — with the kit, the reminders and the people involved kept alongside the child each activity belongs to. So the week’s logistics stop living in six different apps and one parent’s memory."
+    crumbs={[{ label: 'For families', href: '/families/' }]}
+  />
+
+  <!-- Intro -->
+  <section class="section">
+    <div class="container narrow">
+      <p class="lede">
+        Children’s activities are where family logistics get genuinely hard: overlapping timetables,
+        kit to remember, forms to sign, and a different coach or teacher for each one. sneat.family keeps
+        every activity linked to the child it belongs to — so a match, its coach, its kit and the parent
+        on lift duty all sit together, not scattered.
+      </p>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What you can keep on top of</span>
+        <h2>Clubs, lessons, matches — and everything they need</h2>
+        <p class="lede" style="margin-inline:auto;">Each activity carries its own timetable, kit, contacts and responsibilities.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {outcomes.map((o) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{o.e}</div>
+            <h3>{o.t}</h3>
+            <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={o.status} /></div>
+            <p>{o.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it fits together -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">How it fits together</span>
+          <h2>Each activity linked to the child it belongs to</h2>
+          <p class="lede">
+            Rather than a flat list of events, an activity connects to a specific child — and to the
+            people, kit and dates it involves. Open a child, and you see their week; open an activity,
+            and you see who runs it and who’s responsible this Saturday.
+          </p>
+          <p class="mt-3">
+            Because activities share the same family calendar and contacts, a clash between swimming and
+            a dentist appointment is visible before it happens, and the coach’s number is never more than
+            a tap away.
+          </p>
+          <p class="mt-4"><a class="btn btn-secondary" href="/families/parents/">See it for busy parents</a></p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🧒 Per child</h3><p>Leo’s football, Alisa’s swimming — each child’s activities grouped under them, with their own coaches and kit.</p></div>
+            <div class="card"><h3>🔗 Connected people</h3><p>Coaches, schools and friends’ parents linked to the right child, so you always know who to contact.</p></div>
+            <div class="card"><h3>⏰ Shared responsibilities</h3><p>Pick-ups and lifts assigned and handed over, not remembered by one person.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honesty note -->
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Where things stand</span>
+      <h2>Honest about what’s ready today</h2>
+      <p class="mt-3">
+        Activities, timetables and the contacts connected to each child are usable now in the private
+        beta. Shared reminders and responsibilities are live but still early. Consent forms and activity
+        documents are on the way and clearly marked coming soon.
+      </p>
+      <div class="note mt-4">
+        <strong>Available now:</strong> activities, timetables, contacts. &nbsp;·&nbsp;
+        <strong>Early:</strong> reminders &amp; responsibilities. &nbsp;·&nbsp;
+        <strong>Coming soon:</strong> consent forms &amp; documents.
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Put this week’s activities in one place"
+    sub="Create your family space on sneat.app, add a child and their club, and see how the timetable, kit and coach come together. It grows from there."
+  />
+</BaseLayout>

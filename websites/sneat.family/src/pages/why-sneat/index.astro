@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const steps = [
+  {
+    t: 'Family life is scattered',
+    d: 'The information a household runs on lives in a dozen places at once — shared calendars, group chats, notes apps, spreadsheets, email threads, paper on the fridge, school portals, club apps, and, more than anyone admits, someone’s memory. No single place holds the whole picture.',
+  },
+  {
+    t: 'One or two people carry most of the load',
+    d: 'Because nothing connects, someone has to hold it together in their head: who needs collecting, what’s due, which form is outstanding, who to call. That quiet, invisible coordination — the mental load — tends to fall on one or two people, and it rarely gets shared evenly.',
+  },
+  {
+    t: 'Point tools solve single tasks, never the whole context',
+    d: 'A calendar app manages events. A notes app holds lists. A chat app carries messages. Each does its one job well, but none of them understands your family — who the people are, how they’re related, which child an activity belongs to, or which document is about to expire. The connections stay in your head.',
+  },
+  {
+    t: 'sneat.family connects the whole family context',
+    d: 'Instead of another single-purpose tool, sneat.family gives your family one shared space where information, people, plans, responsibilities and services work together. A reminder can know who it’s for. A calendar entry can know which child and which coach it involves. Context stops living only in memory.',
+  },
+  {
+    t: 'The value grows as more of family life connects',
+    d: 'Each part is useful on its own — but the real difference comes from the links between them. The more of your family’s calendar, contacts, activities and admin you bring together, the more the system can do the joining-up that a person used to do by hand.',
+  },
+  {
+    t: 'An AI assistant can help using your family’s own context',
+    d: 'Because the information is structured and connected, an assistant can work across it — turning a plain-language request into the right reminder, contact or calendar entry. It draws on your family’s own context rather than starting from a blank chat every time. This is coming soon and clearly marked as such.',
+  },
+  {
+    t: 'Your family stays in control',
+    d: 'A shared space only works if the family trusts it. You decide what is shared, with whom, and across which households. Private family information is not advertising inventory, and the assistant suggests rather than acts on its own. The family keeps control of its own data and relationships.',
+  },
+];
+---
+<BaseLayout
+  title="Why sneat.family — one connected place, not ten more apps"
+  description="The case for sneat.family: family life is scattered across a dozen tools, the mental load falls on one or two people, and point apps never connect the whole family context. Here’s the structural fix."
+>
+  <PageHero
+    eyebrow="Why sneat.family"
+    title="Families don’t have a task problem. They have a connection problem."
+    lede="Every app you already use solves one small piece of family life. None of them holds the whole picture — so the joining-up falls on the people, not the tools. Here’s why we think the answer is one connected place rather than another single-purpose app."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="prose">
+        <p class="lede">
+          Managing a family isn’t hard because families are disorganised. It’s hard because
+          the information that runs a household is spread across tools that were never designed
+          to know about each other.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <div class="center">
+        <span class="eyebrow">The argument, step by step</span>
+        <h2>From scattered information to a shared family space</h2>
+      </div>
+      <div class="steps mt-6 reveal">
+        {steps.map((s) => (
+          <div class="step">
+            <div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="prose reveal">
+        <h2>Why “more apps” isn’t the answer</h2>
+        <p>
+          The instinct, when something falls through the cracks, is to add another tool: a
+          better list, a shared note, one more reminder app. But each new app is one more place
+          to check and one more silo that doesn’t know about the others. Adding tools multiplies
+          the very fragmentation that made family life feel scattered in the first place.
+        </p>
+        <p>
+          The problem was never a missing feature. It’s that the pieces don’t connect. A calendar
+          that doesn’t know who a child’s coach is, a reminder that doesn’t know which document is
+          about to lapse, a contact list that doesn’t understand how people are related — these
+          gaps are where the mental load lives. Closing them isn’t about a cleverer single tool;
+          it’s about a shared context the whole family can rely on.
+        </p>
+
+        <h2>What a connected family space changes</h2>
+        <p>
+          When information, people, plans and responsibilities share the same space, the
+          coordination that used to live in one person’s head can be held by the system and shared
+          by the family. Reminders can become responsibilities anyone can pick up. Activities stay
+          linked to the children and the people they involve. Admin and important dates sit next to
+          the people they concern. The work of joining things up gets smaller for everyone.
+        </p>
+        <p>
+          And because the value comes from the connections, it compounds. The more of family life
+          you bring together, the more the system can do the quiet joining-up for you — and, in time,
+          the more an assistant working across that same context can genuinely help.
+        </p>
+      </div>
+
+      <div class="prose reveal mt-6" style="border-top:1px solid var(--border); padding-top: var(--s5);">
+        <p class="lede" style="max-width:none;">
+          Families don’t need ten more disconnected apps. They need one place where the important
+          parts of family life work together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

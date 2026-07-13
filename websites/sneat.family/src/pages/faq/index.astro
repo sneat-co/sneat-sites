@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+
+// Single source for the visible FAQ and the FAQPage JSON-LD, so they always match.
+const faqs = [
+  {
+    q: 'What is sneat.family?',
+    a: 'sneat.family is one connected place for your family life — bringing calendars, children’s activities, contacts, reminders, documents and family coordination together instead of scattering them across a dozen apps. It’s part of the wider Sneat platform and is currently in private beta.',
+  },
+  {
+    q: 'Is this the app, or a website about it?',
+    a: 'This site (sneat.family) is the marketing site — it explains what the family platform does. The actual application lives on sneat.app, where you create your account and family space. sneat.family never runs the app in a frame; the CTAs take you across to sneat.app.',
+  },
+  {
+    q: 'What can I use today, and what’s still coming?',
+    a: 'Available now: the shared family calendar, children’s activities, shared contacts and relationships, events and occasions, and extended or multi-household family. Early and evolving: reminders and shared responsibilities. Coming soon and clearly marked as such: family documents, renewals and expirations, household budgeting, important dates and records, and the Sneat AI assistant.',
+  },
+  {
+    q: 'Is it really free?',
+    a: 'Yes — sneat.family is free to use during the private beta. Longer-term pricing isn’t finalised yet. We’re leaning towards keeping everyday family basics free, with the possibility of an optional premium tier later, but we won’t surprise beta families with charges for something they were already relying on.',
+  },
+  {
+    q: 'Is my family’s data private, or do you sell it?',
+    a: 'Private family information is never sold and is not advertising inventory. You control what’s shared and with whom, per space and per person. These are our starting principles for handling some of the most sensitive information there is; you can read more on our privacy and security pages.',
+  },
+  {
+    q: 'Can I use it for extended family, elderly parents, or across households?',
+    a: 'Yes. Family is broader than one home, and the platform supports multiple overlapping family and community spaces. You can connect grandparents, relatives and trusted carers across different households and countries, and it’s designed to help support an elderly parent as well as coordinate busy parents and children.',
+  },
+  {
+    q: 'What about children’s data?',
+    a: 'The platform is built with families in mind, including children and vulnerable relatives, and with their protection as a design consideration. You decide what information about your children exists in your family space and who can see it — it isn’t sold or used to target advertising.',
+  },
+  {
+    q: 'When is the AI assistant coming?',
+    a: 'The Sneat AI assistant is in development and clearly marked as coming soon. The intention is a helpful layer across your connected family information — not a separate chatbot — that suggests actions while keeping you in control. We’re not putting a firm date on it yet.',
+  },
+  {
+    q: 'How do I give feedback?',
+    a: 'We’d genuinely like to hear it — feedback from private-beta families helps shape what we build next. The lightweight route is our contact page, which links to email and our other channels. We can’t promise response times, but every message is read.',
+  },
+  {
+    q: 'What’s the difference between sneat.family, sneat.app and sneat.co?',
+    a: 'sneat.family is this marketing site about the family platform. sneat.app is where the application itself runs and where you sign up. sneat.co is the company and ecosystem site for Sneat Co. Same platform, three different front doors.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="Frequently asked questions — sneat.family"
+  description="Answers about sneat.family: what it is, what you can use today, whether it’s free, how your family’s data is handled, the AI assistant, and how sneat.family, sneat.app and sneat.co relate."
+  jsonld={[faqLd]}
+>
+  <PageHero
+    eyebrow="FAQ"
+    title="Frequently asked questions"
+    lede="Straight answers about what sneat.family is, what’s ready today, how your family’s information is handled, and what’s still on the way."
+  />
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="note mt-6">
+        Still have a question? Our <a href="/contact/">contact page</a> lists the best ways to reach
+        us, and <a href="/private-beta/">the private beta page</a> explains what to expect while
+        the Sneat family platform is still growing.
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

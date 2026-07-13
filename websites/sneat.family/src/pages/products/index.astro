@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { products } from '../../data/products';
+
+const earlyProducts = products.filter((p) => p.status === 'early');
+const soonProducts = products.filter((p) => p.status === 'soon');
+---
+<BaseLayout
+  title="Connected products — the Sneat platform | sneat.family"
+  description="Focused, family-facing utilities from the Sneat platform — reminders, renewals, documents and more. Each connects to your family space, and each is honest about where it is today."
+>
+  <!-- Hero -->
+  <section class="section-sm" style="background-image: var(--wash);">
+    <div class="container narrow">
+      <span class="eyebrow">Connected products</span>
+      <h1 style="font-size: clamp(1.9rem, 4.6vw, 2.9rem);">Focused products that connect to your family space</h1>
+      <p class="lede mt-3">
+        Alongside the main app, the Sneat platform includes a small set of distinct, family-facing
+        utilities. Each does one job well — and each becomes more useful because it shares the same
+        family context: the same people, the same permissions, the same shared space.
+      </p>
+    </div>
+  </section>
+
+  <!-- Intro: what these are (and aren't) -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">What these are</span>
+          <h2>Not a catalogue of unrelated micro-apps</h2>
+          <p class="lede">
+            These aren’t random one-off tools that happen to share a look. They’re separate front
+            doors onto one connected family system — so a reminder can know who it’s for, a renewal
+            can sit next to the right document, and a size or a profile belongs to a real person in
+            your family.
+          </p>
+          <p class="mt-3">
+            You can use any of them on their own. But they’re built to connect to your family space
+            on <a href="https://sneat.app">sneat.app</a>, so the work you do in one is never stranded
+            from the rest of family life.
+          </p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🧩 One family context</h3><p>People, relationships and permissions are shared, not re-entered in every tool.</p></div>
+            <div class="card"><h3>🎯 Distinct, focused jobs</h3><p>Each product solves one clear task rather than becoming another do-everything app.</p></div>
+            <div class="card"><h3>🫱 Honest about status</h3><p>Every product below is labelled for where it genuinely is today — live and early, or coming soon.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early access -->
+  {earlyProducts.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">Live, but early</span>
+          <h2>Early access</h2>
+          <p class="lede" style="margin-inline:auto;">Available to use now, and still evolving. Expect rough edges as they mature.</p>
+        </div>
+        <div class="grid grid-3 mt-6">
+          {earlyProducts.map((p) => (
+            <a class="card card-hover reveal" href={p.href}>
+              <div class="card-icon">{p.emoji}</div>
+              <h3>{p.name}</h3>
+              <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={p.status} /></div>
+              <p>{p.description}</p>
+              <p class="muted mt-2" style="font-size:0.82rem;">{p.relation}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Coming soon -->
+  {soonProducts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="center">
+          <span class="eyebrow">In the works</span>
+          <h2>Coming soon</h2>
+          <p class="lede" style="margin-inline:auto;">Planned and in development, and clearly not yet available. We’d rather list them honestly than pretend they’re ready.</p>
+        </div>
+        <div class="grid grid-4 mt-6">
+          {soonProducts.map((p) => (
+            <a class="card card-hover reveal" href={p.href}>
+              <div class="card-icon">{p.emoji}</div>
+              <h3>{p.name}</h3>
+              <div class="tag-row mt-1" style="margin-bottom:8px;"><StatusBadge status={p.status} /></div>
+              <p>{p.description}</p>
+              <p class="muted mt-2" style="font-size:0.82rem;">{p.relation}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- How products relate to sneat.family -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">How it fits together</span>
+        <h2>How products relate to sneat.family</h2>
+        <p class="lede" style="margin-inline:auto;">Three simple ideas keep the platform coherent rather than sprawling.</p>
+      </div>
+      <div class="grid grid-3 mt-6">
+        <div class="card reveal">
+          <div class="card-icon">🏗️</div>
+          <h3>Part of the platform</h3>
+          <p>Every product here is built on the Sneat platform — the same foundations as the family app, not a separate company or stack.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🔗</div>
+          <h3>From the Sneat platform</h3>
+          <p>They share the platform’s model of people and relationships, so they speak the same language about your family.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🏡</div>
+          <h3>Connect to your family space</h3>
+          <p>Each one can plug into your space on <a href="https://sneat.app">sneat.app</a>, so a reminder, renewal or document lands with the right people.</p>
+        </div>
+      </div>
+      <div class="center mt-6">
+        <a class="btn btn-secondary" href="/features/">See what’s inside the family app</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start with your family space"
+    sub="Create your space on sneat.app, then connect the products that help — reminders, renewals, documents and more."
+  />
+</BaseLayout>

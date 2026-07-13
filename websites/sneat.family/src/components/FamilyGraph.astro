@@ -1,0 +1,47 @@
+---
+// Original "connected family" visual — echoes the Sneat mark (a node graph)
+// but reads as people and context around a shared family space. Deliberately
+// mixed: parents, a child, a grandparent, a coach, a school and a document —
+// so "family" never implies one fixed structure. Decorative; the caption and
+// aria-label carry the meaning for assistive tech.
+interface Props { caption?: string; }
+const { caption = 'Everyone and everything that matters, connected in one family space.' } = Astro.props;
+
+const nodes = [
+  { x: 150, y: 44,  e: '👵', l: 'Grandparent' },
+  { x: 300, y: 70,  e: '🏫', l: 'School' },
+  { x: 360, y: 190, e: '⚽', l: 'Activities' },
+  { x: 300, y: 312, e: '📄', l: 'Documents' },
+  { x: 150, y: 338, e: '🧒', l: 'Child' },
+  { x: 40,  y: 250, e: '🩺', l: 'Doctor' },
+  { x: 40,  y: 120, e: '🧑', l: 'Parent' },
+];
+const cx = 200, cy = 190;
+---
+<figure class="graph-card">
+  <svg viewBox="0 0 400 382" role="img" width="400" height="382"
+       aria-label="A diagram of a shared family space at the centre, connected to a parent, child, grandparent, doctor, school, children’s activities and documents.">
+    <defs>
+      <radialGradient id="fg-core" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="var(--brand-blue)" />
+        <stop offset="100%" stop-color="var(--brand-violet)" />
+      </radialGradient>
+    </defs>
+    {nodes.map((n) => (
+      <line x1={cx} y1={cy} x2={n.x} y2={n.y} stroke="var(--border-strong)" stroke-width="2" />
+    ))}
+    <!-- Central family space -->
+    <circle cx={cx} cy={cy} r="46" fill="url(#fg-core)" />
+    <circle cx={cx} cy={cy} r="46" fill="none" stroke="var(--brand-blue)" stroke-opacity="0.25" stroke-width="10" />
+    <text x={cx} y={cy - 4} text-anchor="middle" font-size="26">🏡</text>
+    <text x={cx} y={cy + 22} text-anchor="middle" font-size="12" fill="#fff" font-weight="700">Family space</text>
+    {nodes.map((n) => (
+      <g>
+        <circle cx={n.x} cy={n.y} r="26" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5" />
+        <text x={n.x} y={n.y + 7} text-anchor="middle" font-size="20">{n.e}</text>
+        <text x={n.x} y={n.y + 42} text-anchor="middle" font-size="10.5" fill="var(--ink-faint)" font-weight="600">{n.l}</text>
+      </g>
+    ))}
+  </svg>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
