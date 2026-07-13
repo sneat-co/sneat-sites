@@ -9,13 +9,15 @@ export interface Props {
   name: string;
   emoji: string;
   links: VerticalLink[];
+  /** Optional landing page — makes the vertical's title a link. */
+  href?: string;
 }
-const { name, emoji, links } = Astro.props;
+const { name, emoji, links, href } = Astro.props;
 ---
 
 <div class="product-item vertical-item">
   <div class="product-emoji">{emoji}</div>
-  <h4>{name}</h4>
+  <h4>{href ? <a class="vertical-title" href={href}>{name}</a> : name}</h4>
   <ul class="vertical-links">
     {links.map((l) => (
       <li><a href={l.href}>{l.label}</a></li>
@@ -25,6 +27,8 @@ const { name, emoji, links } = Astro.props;
 
 <style>
   .vertical-item h4 { color: var(--color-text); }
+  .vertical-title { color: inherit; text-decoration: none; }
+  .vertical-title:hover { color: var(--color-accent); text-decoration: underline; }
   .vertical-links { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
   .vertical-links a { font-size: 0.72em; font-weight: 600; color: var(--color-accent); text-decoration: none; white-space: nowrap; }
   .vertical-links a:hover { text-decoration: underline; }
