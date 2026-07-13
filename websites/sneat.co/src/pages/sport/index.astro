@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// The three headline surfaces of the Sneat Sports vertical — the live channel,
+// the management layer it sits on, and the competition layer around it.
+const headline = [
+  {
+    emoji: '🏀',
+    name: 'GameBoard.live',
+    href: 'https://gameboard.live',
+    tag: 'The live game',
+    description:
+      "Live scoring on any screen — phone, tablet, projector or big-screen TV. Share a no-login public scoreboard and let fans follow the team and its players. The viral front door to the whole vertical.",
+  },
+  {
+    emoji: '🏟️',
+    name: 'Sneat Club',
+    href: 'https://sneat.club',
+    tag: 'The club',
+    description:
+      "Your club's operating home — teams, seasons, rosters, coaches, members and registration on one shared relationship graph. The durable layer GameBoard.live sits on.",
+  },
+  {
+    emoji: '🏆',
+    name: 'MatchUps.center',
+    href: 'https://matchups.center',
+    tag: 'The competition',
+    description:
+      "Run the whole competition, not just one game — fixtures, standings, brackets and results for leagues, cups and tournaments. Each fixture links straight to a GameBoard.live game.",
+  },
+];
+
+// Supporting apps — existing Sneat engines the sports vertical composes, each a
+// focused door that also works on its own. Linked as live.
+const supporting = [
+  {
+    emoji: '✅',
+    name: 'RSVP.express',
+    href: 'https://rsvp.express',
+    description:
+      "Match-day and training RSVPs — who's playing, who's in the lineup, what role they're taking.",
+  },
+  {
+    emoji: '📏',
+    name: 'Sizeus',
+    href: 'https://sizechart.app',
+    description:
+      "Every player's kit sizes in one place — export a whole team's gear-order sheet in a click.",
+  },
+  {
+    emoji: '📆',
+    name: 'Bookius',
+    href: 'https://bookius.app',
+    description:
+      'Book courts, halls, pitches and coach sessions without the endless back-and-forth.',
+  },
+  {
+    emoji: '📅',
+    name: 'Calendarius',
+    href: 'https://calendarius.app',
+    description:
+      'The club calendar — every training and game as a shared happening, with reminders built in.',
+  },
+  {
+    emoji: '🤝',
+    name: 'Debtus',
+    href: 'https://debtus.app',
+    description:
+      'Subs, match fees, coach pay and prize money — track who owes what and settle up.',
+  },
+  {
+    emoji: '⏰',
+    name: 'Remindius',
+    href: 'https://remindius.app',
+    description:
+      "Nudges that matter: subs due, you're on Saturday's roster, collect the kit, renew registration.",
+  },
+  {
+    emoji: '🏘️',
+    name: 'Localius',
+    href: 'https://localius.app',
+    description:
+      'Put your club on the local map — open trials, fixtures and fundraisers in the neighbourhood feed.',
+  },
+];
+
+const domain = (href: string) => href.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+---
+
+<BaseLayout
+  title="Sport — Sneat"
+  description="Sneat for Sport — the relationship graph for community sport. GameBoard.live for live scoring, Sneat Club for club & team management, MatchUps.center for competitions, and the Sneat apps that surround them."
+  navContext="Sport"
+>
+
+  <!-- Hero -->
+  <section class="sport-hero">
+    <div class="container">
+      <div class="sport-hero-emoji" aria-hidden="true">🏀🥅🏆</div>
+      <h1 class="sport-wordmark">Sneat for <span class="accent">Sport</span></h1>
+      <p class="sport-tagline">One relationship graph for community sport.</p>
+      <p class="sport-subtag">A game is the perfect occasion. Following a team is the act that grows the graph — bridging the club (club&rarr;team&rarr;player&rarr;coach) to the family (parent&harr;child). GameBoard.live is the viral front door; Sneat Club is the home clubs graduate into; the rest of the Sneat ecosystem plugs in around them.</p>
+      <div class="hero-ctas" style="margin-top: 28px;">
+        <a href="https://gameboard.live" class="btn btn-primary">Start a live game</a>
+        <a href="https://sneat.club" class="btn btn-secondary">Set up your club</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three headline surfaces -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">Three surfaces, one engine</h2>
+      <p style="text-align: center; color: var(--color-text-secondary); max-width: 640px; margin-inline: auto;">The live game, the club it belongs to, and the competition around it &mdash; each a sharp standalone product, all sharing one graph and the Eventius occasion engine.</p>
+      <div class="headline-grid">
+        {headline.map((p) => (
+          <a class="headline-card" href={p.href}>
+            <span class="headline-emoji" aria-hidden="true">{p.emoji}</span>
+            <span class="headline-tag">{p.tag}</span>
+            <h3>{p.name} <span class="v-badge v-badge-live">Live</span></h3>
+            <p>{p.description}</p>
+            <span class="headline-go">Open {domain(p.href)} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Supporting apps -->
+  <section class="section section-alt">
+    <div class="container section-center">
+      <h2>The ecosystem plugs in</h2>
+      <p>Sneat Club curates &mdash; it never rebuilds. The nouns (club, team, season, roster) live in Sneat Club; the verbs are delegated to focused apps that each work on their own too.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        {supporting.map((p) => (
+          <a class="product-item" href={p.href}>
+            <div class="product-emoji">{p.emoji}</div>
+            <h4>{p.name}</h4>
+            <p>{p.description}</p>
+            <span class="sport-domain">{domain(p.href)} &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why it's different -->
+  <section class="section">
+    <div class="container">
+      <h2 style="text-align: center;">&#127793; The graph is the moat</h2>
+      <p style="text-align: center; color: var(--color-text-secondary); max-width: 700px; margin-inline: auto;">Scoreboard features are commodity &mdash; anyone can copy them. What no scoreboard competitor builds is a <strong>relationship graph</strong>, let alone a bridged one.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        <div class="product-item">
+          <div class="product-emoji">&#128241;</div>
+          <h4>Share, don't sign up</h4>
+          <p>Anyone watches and shares the live scoreboard with no account. Distribution is free; every shared link is acquisition.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#11088;</div>
+          <h4>Follow to grow the graph</h4>
+          <p>Following a team or player takes a one-tap sign-in &mdash; turning an engaged spectator into a real account and real relationship edges.</p>
+        </div>
+        <div class="product-item">
+          <div class="product-emoji">&#128104;&#8205;&#128105;&#8205;&#128103;&#8205;&#128102;</div>
+          <h4>Bridge club &harr; family</h4>
+          <p>A youth player is a roster entry <em>and</em> someone's child. Following your kid's team links the club graph to the family graph &mdash; the differentiator.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section section-alt section-center">
+    <div class="container">
+      <h2>&#127917; Run your club on Sneat</h2>
+      <p>Start with a live game, grow into a season. It's all one platform &mdash; part of the wider <a href="/verticals/">Sneat vertical</a> family.</p>
+      <div class="hero-ctas" style="margin-top: 24px;">
+        <a href="https://gameboard.live" class="btn btn-primary">Try GameBoard.live</a>
+        <a href="/products/" class="btn btn-secondary">Explore the ecosystem</a>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .section { padding: var(--space-lg) 0; }
+
+    /* Hero — echoes the sneat.money vertical landing, in the sneat.co palette */
+    .sport-hero {
+      background: linear-gradient(160deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+      color: #fff;
+      padding: 72px 0 84px;
+      text-align: center;
+    }
+    .sport-hero-emoji { font-size: 2.6rem; letter-spacing: 0.15em; margin-bottom: 12px; }
+    .sport-wordmark { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #fff; }
+    .sport-wordmark .accent { opacity: 0.85; }
+    .sport-tagline { font-size: clamp(1.15rem, 2.6vw, 1.45rem); font-weight: 600; margin: 14px 0 10px; }
+    .sport-subtag { margin: 0 auto; max-width: 46rem; opacity: 0.92; line-height: 1.6; }
+    .sport-hero .btn-secondary { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+    .sport-hero .btn-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Headline card grid — the three flagship surfaces */
+    .headline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 36px; }
+    .headline-card { display: flex; flex-direction: column; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 16px; padding: 26px 24px 22px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(16, 22, 47, 0.06); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .headline-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(16, 22, 47, 0.12); border-color: var(--color-accent); }
+    .headline-emoji { font-size: 2rem; line-height: 1; }
+    .headline-tag { display: inline-block; margin-top: 14px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-accent); }
+    .headline-card h3 { margin: 4px 0 0; }
+    .headline-card p { color: var(--color-text-secondary); margin: 10px 0 0; flex: 1; }
+    .headline-go { margin-top: 16px; font-weight: 600; color: var(--color-accent); font-size: 0.95rem; }
+
+    /* Live badge (matches the verticals page convention) */
+    .v-badge { display: inline-block; margin-left: 6px; font-size: 0.58em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; padding: 2px 7px; border-radius: 999px; background: var(--color-border); color: var(--color-text-secondary); }
+    .v-badge-live { background: var(--color-accent); color: #fff; }
+
+    /* Supporting card domain line */
+    .sport-domain { display: block; margin-top: 12px; font-weight: 600; font-size: 0.9rem; color: var(--color-accent); }
+  </style>
+
+</BaseLayout>
