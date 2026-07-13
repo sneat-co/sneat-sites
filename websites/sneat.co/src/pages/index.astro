@@ -14,6 +14,15 @@ const ecosystem = [
   products.calendarius,
   products.eventius,
 ];
+
+// Verticals — industries in a box. Each links to its own landing page or site,
+// never to individual product domains (that's what /products/ is for).
+const verticals = [
+  { name: 'Hospitality', emoji: '🏨', href: 'https://onlinecheckin.app', description: 'The digital guest journey for hotels, resorts & holiday parks.' },
+  { name: 'Sport', emoji: '🏆', href: '/sport/', description: 'Live scoring, club & team management, and competitions.' },
+  { name: 'Education', emoji: '🎓', href: 'https://school-portal.app', description: 'Language, music & tutoring centres — classes, timetables, fees.' },
+  { name: 'Family', emoji: '👨‍👩‍👧‍👦', href: 'https://sneat.app/for-families/', description: 'Everyday household life — calendar, documents, lists & expenses.' },
+];
 ---
 
 <BaseLayout
@@ -104,8 +113,26 @@ const ecosystem = [
     </div>
   </section>
 
-  <!-- Save time & money -->
+  <!-- Verticals -->
   <section class="section">
+    <div class="container section-center">
+      <h2>🏭 An industry, in a box</h2>
+      <p>Verticals bundle the right apps, roles and onboarding for a whole industry — pick one and your Space arrives pre-assembled.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        {verticals.map((v) => (
+          <a class="product-item" href={v.href}>
+            <div class="product-emoji">{v.emoji}</div>
+            <h4>{v.name}</h4>
+            <p>{v.description}</p>
+          </a>
+        ))}
+      </div>
+      <a href="/verticals/" class="btn btn-secondary" style="margin-top: 32px;">Explore all verticals</a>
+    </div>
+  </section>
+
+  <!-- Save time & money -->
+  <section class="section section-alt">
     <div class="container section-center">
       <h2>💰 Save time &amp; money with Sneat apps</h2>
       <p>Reuse what you already have — get insured for less and never fill the same form twice.</p>
