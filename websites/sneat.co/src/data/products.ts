@@ -25,6 +25,7 @@ export const products: Record<string, Product> = {
   bookius:     { id: "bookius",     name: "Bookius",     emoji: "📆", href: "https://bookius.app",     description: "Booking pages and reservations" },
   remindius:   { id: "remindius",   name: "Remindius",   emoji: "⏰", href: "https://remindius.app",   description: "Shared reminders & responsibilities" },
   yardius:     { id: "yardius",     name: "Yardius",     emoji: "🛠️", href: "https://yardius.app",     description: "Borrow, lend & share" },
+  localius:    { id: "localius",    name: "Localius",    emoji: "🏘️", href: "https://localius.app",    description: "Local context for the places you belong to" },
   formius:    { id: "formius",    name: "Formius",    emoji: "🪪", href: "https://formius.app",    description: "One reusable profile — you own your data" },
 
   // Revenue drivers — where the graph earns
