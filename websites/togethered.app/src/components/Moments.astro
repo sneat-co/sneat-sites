@@ -10,6 +10,7 @@
  * the feature does not exist yet and dressing invented stories up as real
  * community content would be a lie told to the exact people we want to trust us.
  */
+import { Image } from 'astro:assets';
 import { categories } from '../data/activities';
 import { momentsIn, momentKindLabel } from '../data/moments';
 
@@ -64,14 +65,33 @@ const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
           aria-labelledby={`mtab-${cat.slug}`}
           tabindex="0"
         >
-          {momentsIn(cat.slug).map((m) => (
-            <article class="moment" style={`transform: rotate(${m.tilt}deg)`}>
-              <span class="moment-kind">{momentKindLabel[m.kind]}</span>
-              <h3 class="moment-activity">{m.activity}</h3>
-              <p class="moment-caption">{m.caption}</p>
-              <p class="moment-meta">{m.meta}</p>
-            </article>
-          ))}
+          {momentsIn(cat.slug).map((m, mi) => {
+            // Placeholder imagery: each category ships three photographs and has
+            // three moments, so they pair off. Real Moments are contributed by
+            // the people who were there — these are stand-ins for layout only,
+            // which is why the same photo also appears elsewhere on the site.
+            const photo = cat.photos[mi % cat.photos.length];
+            return (
+              <article class="moment" style={`transform: rotate(${m.tilt}deg)`}>
+                <div class="moment-frame">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[300, 560]}
+                    sizes="(max-width: 720px) 90vw, 320px"
+                    format="webp"
+                    quality={70}
+                    loading="lazy"
+                    class="moment-photo"
+                  />
+                  <span class="moment-kind">{momentKindLabel[m.kind]}</span>
+                </div>
+                <h3 class="moment-activity">{m.activity}</h3>
+                <p class="moment-caption">{m.caption}</p>
+                <p class="moment-meta">{m.meta}</p>
+              </article>
+            );
+          })}
         </div>
       ))
     }

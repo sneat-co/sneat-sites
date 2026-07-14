@@ -401,7 +401,7 @@ a {
   z-index: 2;
   width: var(--container);
   margin-inline: auto;
-  padding: 140px 0 52px;
+  padding: 140px 0 124px;
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
   gap: 40px;
@@ -415,11 +415,6 @@ a {
   gap: 26px;
   align-content: end;
   justify-items: end;
-}
-
-.hero-question,
-.hero-mini {
-  display: none;
 }
 
 .hero h1 {
@@ -455,30 +450,37 @@ a {
 
 /* ---------- activity selector -------------------------------------------- */
 
-.selector {
-  position: relative;
-  z-index: 2;
-  background: var(--canvas);
-}
+/* One raised card straddling the hero/section seam, holding the question, the
+   tabs, and the panel they change. Half on the photograph, half on the paper —
+   so the control and the thing it controls read as a single object, and the
+   selector can never sit below the fold the way a full-height hero pushed it.
 
-.selector-inner {
-  width: var(--container);
-  margin-inline: auto;
-  padding: 14px 0 46px;
-}
-
-/* ---- the selector bar: one block, four possible homes ------------------- */
+   The hero pays for the overlap with bottom padding (.hero-body); without that,
+   this card lands on top of the calls to action. */
 
 .selector-bar {
   position: relative;
   z-index: 4;
-  background: var(--canvas);
+  /* Transparent for the 96px that overlaps the photo, paper below it. */
+  background: linear-gradient(to bottom, transparent 0 96px, var(--canvas) 96px);
+  padding-bottom: clamp(20px, 3vw, 34px);
 }
 
-.selector-bar-inner {
+.selector-card {
   width: var(--container);
   margin-inline: auto;
-  padding: 30px 0 22px;
+  margin-top: -96px;
+  background: var(--canvas);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 3vw, 40px) clamp(28px, 3.4vw, 40px);
+}
+
+.selector-head {
+  border-bottom: 1px solid var(--canvas-2);
+  padding-bottom: 22px;
+  margin-bottom: 26px;
 }
 
 .selector-q {
@@ -492,134 +494,6 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-}
-
-/* ===== Variant A — straddle the seam ====================================
-   The bar is a raised paper card pulled up over the hero's bottom edge, so it
-   physically belongs to both the photo and the section. Hardest to miss: it
-   sits exactly where the eye already is. */
-.v-a .selector-bar {
-  background: transparent;
-}
-.v-a .selector-bar-inner {
-  background: var(--canvas);
-  border: 1px solid var(--canvas-3);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  margin-top: -96px;
-  padding: 28px clamp(20px, 3vw, 38px);
-}
-/* The bar is pulled 96px up over the hero, so the hero must give back that
-   space at the bottom — otherwise it lands on top of the CTAs. */
-.v-a .hero-body {
-  padding-bottom: 124px;
-}
-
-/* ===== Variant B — question in the hero, tabs beneath ====================
-   The hero asks; the section answers. Cleanest separation, but the tabs are
-   still outside the photo, so the link between them is implied, not shown. */
-.v-b .hero-question {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 60, 'wght' 600;
-  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-  color: var(--canvas);
-  margin: 26px 0 0;
-}
-.v-b .hero-question-arrow {
-  color: var(--gold);
-  animation: nudge 1.8s var(--ease) infinite;
-}
-.v-b .selector-q {
-  display: none;
-}
-.v-b .selector-bar {
-  border-bottom: 1px solid var(--canvas-3);
-}
-
-@keyframes nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
-}
-
-/* ===== Variant C — everything over the photo =============================
-   Question and full tabs sit on the image. The connection is unmissable, but
-   the chips must fight the photograph for legibility. */
-.v-c .hero {
-  min-height: min(88vh, 880px);
-}
-.v-c .selector-bar {
-  background: transparent;
-  margin-top: -186px;
-}
-/* Same clearance rule as A, for a deeper overlap. */
-.v-c .hero-body {
-  padding-bottom: 210px;
-}
-.v-c .selector-q {
-  color: var(--canvas);
-  text-shadow: 0 2px 20px rgba(7, 46, 42, 0.6);
-}
-.v-c .selector-bar .chip {
-  background: rgba(251, 247, 240, 0.16);
-  border-color: rgba(251, 247, 240, 0.34);
-  color: var(--canvas);
-  backdrop-filter: blur(10px);
-}
-.v-c .selector-bar .chip:hover {
-  background: rgba(251, 247, 240, 0.28);
-  border-color: var(--gold-soft);
-}
-.v-c .selector-bar .chip[aria-selected='true'] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-
-/* ===== Variant D — mini pills in the hero, synced to the tabs ============
-   Gallery dots that say what they are. The hero stays a photograph, and the
-   full tabs below stay the primary control — two views of one state. */
-.v-d .hero-mini {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 28px;
-}
-.mini-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px 6px 8px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(251, 247, 240, 0.3);
-  background: rgba(7, 46, 42, 0.42);
-  backdrop-filter: blur(8px);
-  color: rgba(251, 247, 240, 0.82);
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-variation-settings: 'wght' 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.2s var(--ease);
-}
-.mini-pill .chip-emoji {
-  font-size: 0.95rem;
-  filter: saturate(0.4) opacity(0.7);
-  transition: filter 0.2s var(--ease);
-}
-.mini-pill:hover {
-  border-color: var(--gold-soft);
-  color: var(--canvas);
-}
-.mini-pill.is-active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-.mini-pill.is-active .chip-emoji {
-  filter: none;
 }
 
 .chip {
@@ -800,34 +674,21 @@ a {
   .hero-note {
     text-align: left;
   }
-  /* No room to straddle or float on a small screen: every variant collapses to
-     the honest stacked order. */
-  .v-a .selector-bar-inner,
-  .v-c .selector-bar {
-    margin-top: 0;
+  /* No room to straddle on a phone: the card becomes the section it was
+     overlapping, so the hero stops paying for an overlap that no longer
+     happens. */
+  .hero-body {
+    padding-bottom: 44px;
   }
-  .v-c .selector-bar {
+  .selector-bar {
     background: var(--canvas);
+    padding-bottom: 0;
   }
-  .v-c .selector-q {
-    color: var(--ink);
-    text-shadow: none;
-  }
-  .v-c .selector-bar .chip {
-    background: var(--white);
-    border-color: var(--canvas-3);
-    color: var(--ink-soft);
-    backdrop-filter: none;
-  }
-  .v-c .selector-bar .chip[aria-selected='true'] {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: var(--canvas);
-  }
-  .v-a .selector-bar-inner {
+  .selector-card {
+    margin-top: 0;
     border: 0;
-    box-shadow: none;
     border-radius: 0;
+    box-shadow: none;
     padding-inline: 0;
   }
 }
@@ -1010,7 +871,8 @@ a.card:hover {
   background: var(--canvas);
   color: var(--ink);
   border-radius: var(--radius-xs);
-  padding: 30px 24px 22px;
+  /* Polaroid proportions: even margins, deeper chin under the caption. */
+  padding: 14px 14px 18px;
   box-shadow: var(--shadow-lg);
   transition: transform 0.25s var(--ease);
 }
@@ -1031,24 +893,45 @@ a.card:hover {
   transform: rotate(0deg) translateY(-6px) !important;
 }
 
+/* With a photograph on top, the card becomes a polaroid — which is what a
+   keepsake should look like. The kind badge rides on the image corner so the
+   card below stays a caption, not a header. */
+.moment-frame {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.moment-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--canvas-2);
+  display: block;
+}
+
 .moment-kind {
-  display: inline-block;
-  font-size: 0.68rem;
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-variation-settings: 'wght' 750;
-  color: var(--pine);
-  background: var(--canvas-2);
+  color: var(--ink);
+  background: rgba(251, 247, 240, 0.94);
+  backdrop-filter: blur(6px);
   border-radius: var(--radius-pill);
-  padding: 5px 12px;
-  margin-bottom: 14px;
+  padding: 5px 11px;
 }
 
 .moment-activity {
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
   font-size: 1.15rem;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
+  padding-inline: 6px;
 }
 
 /* A Moment is a light card inside a dark section, so it must opt out of the
@@ -1056,16 +939,17 @@ a.card:hover {
    qualified to outrank `.section-dark p` — without that, cream text lands on a
    cream card and the caption silently disappears. */
 .moment .moment-caption {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--ink-soft);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  padding-inline: 6px;
 }
 
 .moment .moment-meta {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-faint);
   border-top: 1px dashed var(--canvas-3);
-  padding-top: 12px;
+  padding: 12px 6px 0;
   margin: 0;
 }
 

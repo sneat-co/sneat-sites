@@ -6,8 +6,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
-    // /og-card/ is the render source for the Open Graph image, not a page, and
-    // /preview/* is the internal hero-layout comparison. Neither is content.
-    sitemap({ filter: (page) => !page.includes('/og-card') && !page.includes('/preview/') }),
+    // /og-card/ is the render source for the Open Graph image, not a page.
+    sitemap({ filter: (page) => !page.includes('/og-card') }),
   ],
 });
