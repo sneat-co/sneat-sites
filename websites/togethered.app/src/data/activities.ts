@@ -104,7 +104,11 @@ export const categories: Category[] = [
       'Nobody wants to be the one nagging the group chat again. Say you are in, watch the number build, and when there are enough of you — play.',
     examples: ['Tuesday 5-a-side', 'Sunday pickup basketball', 'Winter hockey', 'Park kickabout'],
     overlay: { count: '8 likely', activity: 'Basketball · 18:00', lift: '2 seats from Northside' },
-    handoffs: [ecosystem.gameboard, ecosystem.rsvp],
+    // The full ladder, and the clearest example of it: a kickabout becomes a
+    // match (GameBoard.live), a match becomes a fixture people must commit to
+    // (RSVP.express), and a fixture becomes a cup with rounds, venues and a
+    // schedule (Eventius).
+    handoffs: [ecosystem.gameboard, ecosystem.rsvp, ecosystem.eventius],
     photos: [
       { src: fieldGames1, alt: 'Players in bibs mid-game on a neighbourhood pitch, one striking the ball towards goal' },
       { src: fieldGames2, alt: 'Four friends playing basketball together on an outdoor court' },

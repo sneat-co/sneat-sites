@@ -36,8 +36,10 @@ export const ecosystem: Record<string, EcosystemProduct> = {
     href: 'https://rsvp.express',
     emoji: '✅',
     role: 'confirms the plan',
+    // Category-neutral on purpose: this blurb is shown under every category, so
+    // a concrete example ("a bigger games night") reads wrong under football.
     blurb:
-      'When an informal gathering becomes structured — an organised tournament, a bigger games night — swap ambient "probably" for firm, countable RSVPs.',
+      'When an informal gathering becomes structured — a tournament, a fixture, anything people must commit to — swap ambient "probably" for firm, countable RSVPs.',
     carries: ['who was already interested', 'the spot', 'the date and time'],
   },
   eventius: {
