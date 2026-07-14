@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { pagePhotos } from '../data/page-photos';
 import { SITE } from '../config';
 ---
 
 <BaseLayout
   title="About"
   description="ToGethered exists because spending time together matters, and coordinating it is the part that quietly kills it. Part of the Sneat ecosystem."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="About"
     title="Spending time together matters."
     lede="That is the entire thesis. Everything else on this site is implementation detail."
+    photo={pagePhotos.moments}
   />
 
   <section class="section">

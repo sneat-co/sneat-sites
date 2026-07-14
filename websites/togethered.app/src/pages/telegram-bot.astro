@@ -1,20 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Sketch from '../components/Sketch.astro';
 import { getCategory } from '../data/activities';
+import { pagePhotos } from '../data/page-photos';
 import { SITE } from '../config';
 ---
 
 <BaseLayout
   title="Telegram bot"
   description="ToGethered works today as a Telegram bot — post an intent, follow a spot and get notified, without installing anything new."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="Telegram bot"
     title="It already works where your group already is."
     lede="Nobody wants another app for the Tuesday game. ToGethered runs as a Telegram bot, so the thing you use to argue about kick-off time is the thing you use to sort it."
+    photo={pagePhotos.telegram}
   />
 
   <section class="section">

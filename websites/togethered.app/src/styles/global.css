@@ -1088,6 +1088,15 @@ a.card:hover {
 .photo-hero .eyebrow {
   color: var(--gold);
 }
+.crumb {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s var(--ease);
+}
+.crumb:hover {
+  border-color: currentColor;
+}
 .photo-hero h1 {
   font-size: clamp(2.3rem, 5.4vw, 4.2rem);
   max-width: 20ch;
@@ -1311,16 +1320,25 @@ a.card:hover {
   height: 100%;
   object-fit: cover;
 }
-/* The stripes, over the photo. Translucent, so the scene reads through without
-   ever competing with the rows. */
+/* Two layers, and the order matters:
+     1. a flat paper wash that dims the photo to a backdrop, and
+     2. the stripes — barely there, just enough to say "diagram, not product".
+   The stripes used to carry the dimming too, which made them shout. The wash
+   dims; the stripes only signal. */
+.sketch-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(251, 247, 240, 0.72);
+}
 .sketch-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
     45deg,
-    rgba(242, 236, 224, 0.82) 0 12px,
-    rgba(251, 247, 240, 0.5) 12px 24px
+    rgba(230, 221, 205, 0.28) 0 12px,
+    rgba(230, 221, 205, 0) 12px 24px
   );
 }
 

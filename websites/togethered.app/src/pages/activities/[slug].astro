@@ -10,6 +10,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
 import { activities, getCategory, activitiesIn } from '../../data/activities';
@@ -40,23 +41,19 @@ const jsonld = [
 ];
 ---
 
-<BaseLayout title={activity.seoTitle} description={activity.seoDescription} jsonld={jsonld}>
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">
-        <a href="/activities/" style="text-decoration: none; color: inherit;">Activities</a>
-        <span aria-hidden="true"> / </span>
-        <a href={`/activities/#${category.slug}`} style="text-decoration: none; color: inherit;">
-          {category.name}
-        </a>
-      </p>
-      <h1>
-        <span aria-hidden="true">{activity.emoji}</span>
-        {activity.name}
-      </h1>
-      <p class="lede">{activity.tagline}</p>
-    </div>
-  </section>
+<BaseLayout
+  title={activity.seoTitle}
+  description={activity.seoDescription}
+  jsonld={jsonld}
+  transparentNav
+>
+  <PhotoHero title={activity.name} lede={activity.tagline} photo={category.photos[0]}>
+    <Fragment slot="eyebrow">
+      <a class="crumb" href="/activities/">Activities</a>
+      <span aria-hidden="true"> / </span>
+      <a class="crumb" href={`/activities/#${category.slug}`}>{category.name}</a>
+    </Fragment>
+  </PhotoHero>
 
   <section class="section">
     <div class="container">

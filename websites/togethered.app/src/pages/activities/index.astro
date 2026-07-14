@@ -1,19 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { categories, activitiesIn } from '../../data/activities';
+import { categories, activitiesIn, getCategory } from '../../data/activities';
+
+// The index covers every category, so its hero should not look like any one of
+// them. Kids playing street football is the least equipment-y, least niche
+// image we have — it reads as "people, playing", which is the whole page.
+const heroPhoto = getCategory('field-games')!.photos[2];
 ---
 
 <BaseLayout
   title="Activities"
   description="Pickup sports, watersports, board games, hiking and cycling — the recurring informal gatherings ToGethered is built for. Find yours."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="Activities"
     title="Whatever you keep coming back to."
     lede="ToGethered is built for the things you do again and again with roughly the same people — not for one-off events with a formal guest list."
+    photo={heroPhoto}
   />
 
   {
