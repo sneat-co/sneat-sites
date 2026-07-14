@@ -1,0 +1,21 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  image?: string;
+  imageAlt?: string;
+}
+const { eyebrow, title, lede, image, imageAlt = '' } = Astro.props;
+---
+<section class:list={['page-hero', image && 'page-hero-with-image']}>
+  <div class="container page-hero-grid">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      <slot />
+    </div>
+    {image && <img class="page-hero-image" src={image} alt={imageAlt} width="900" height="720" fetchpriority="high" />}
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EcosystemBridge from '../components/EcosystemBridge.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="How ToGethered works" description="Follow a spot, signal your intent and see when a recurring informal gathering is naturally coming together.">
+  <PageHero eyebrow="How it works" title="From “maybe” to meeting up — without the organising burden." lede="ToGethered is built for informal plans that happen often: the Saturday game, the windy-day session, the monthly table or the Sunday ride." image="/assets/photos/watersports.jpg" imageAlt="Kiteboarders preparing for a shared session by the sea" />
+
+  <section class="section section-paper-deep">
+    <div class="container step-grid step-grid-four">
+      <article class="step-card"><span class="step-number">01</span><h3>Spot</h3><p>The real place a community returns to: a court, beach, café, trailhead or park gate.</p></article>
+      <article class="step-card"><span class="step-number">02</span><h3>Intent</h3><p>A light signal that you are likely, interested or simply watching a particular spot-day.</p></article>
+      <article class="step-card"><span class="step-number">03</span><h3>Subscription</h3><p>Follow only the spots and activity communities you care about. Leave the noisy group chat behind.</p></article>
+      <article class="step-card"><span class="step-number">04</span><h3>Spot-Day</h3><p>The shared view of who might come, when they are thinking and whether a gathering has momentum.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="lifts">
+    <div class="container feature-split">
+      <div>
+        <p class="eyebrow">🚙 Lifts, kept human</p>
+        <h2>Sometimes getting there is the only hard part.</h2>
+        <p class="lede">Say you need a lift or can offer one. Add the number of seats, a pickup or departure area and an optional note.</p>
+        <ul class="feature-list">
+          <li>Need a lift</li>
+          <li>Can offer a lift</li>
+          <li>Seats available</li>
+          <li>Pickup or departure area</li>
+          <li>Optional note</li>
+        </ul>
+        <div class="note-box"><p><strong>Intentionally lightweight.</strong></p><p>No matching algorithm, route planning, navigation or payments. People make the final arrangement.</p></div>
+      </div>
+      <img class="portrait-focus" src="/assets/photos/outdoor.jpg" alt="Friends travelling together for a forest hike" width="1200" height="1800" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section section-paper-deep">
+    <div class="container feature-split feature-split-reverse">
+      <div>
+        <p class="eyebrow">Start in Telegram</p>
+        <h2>A useful first home for active communities.</h2>
+        <p class="lede">The ToGethered bot brings spot updates and intent signals into a place many groups already use. The website remains the public, discoverable view.</p>
+        <a class="button button-dark" href="/telegram-bot/">Explore the Telegram bot</a>
+      </div>
+      <img src="/assets/photos/board-games.jpg" alt="Friends gathered around a table for a game night" width="1800" height="1200" loading="lazy" />
+    </div>
+  </section>
+
+  <EcosystemBridge />
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { activities } from '../../data/activities';
+---
+<BaseLayout title="Activities that work with ToGethered" description="Discover how ToGethered helps pickup sports, watersports, board games, hiking and group rides happen more often.">
+  <PageHero eyebrow="🏀 Activities" title="Built for the things people love doing together." lede="Recurring, informal and better with the right people. ToGethered helps a community gather without turning every session into an event-planning project." />
+  <section class="section section-paper-deep">
+    <div class="container activity-card-grid">
+      {activities.map((activity) => (
+        <article class="activity-card">
+          <img src={activity.heroImage} alt={activity.heroAlt} width="900" height="650" loading="lazy" />
+          <div class="activity-card-copy">
+            <p class="eyebrow">{activity.emoji} {activity.kicker}</p>
+            <h2>{activity.title}</h2>
+            <p>{activity.summary}</p>
+            <a class="text-link" href={`/activities/${activity.primarySlug}/`}>See how it works <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Your activity already has a rhythm." copy="Give it a place to gather and let the next session take shape." />
+</BaseLayout>

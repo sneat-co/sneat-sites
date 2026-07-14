@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
+---
+<BaseLayout title="ToGethered Telegram bot" description="Use the ToGethered Telegram bot to follow spots, signal interest and see gathering momentum from your existing community chat.">
+  <PageHero eyebrow="🤖 Telegram bot" title="Meet your community where it already talks." lede="Start with the ToGethered bot. Follow familiar spots, share your intent and make gathering information easy to find again." image="/assets/photos/board-games.jpg" imageAlt="A community of friends sharing an informal games night">
+    <a class="button button-primary" href={SITE.botUrl} rel="external"><span aria-hidden="true">↗</span> Open ToGethered Bot</a>
+  </PageHero>
+  <section class="section section-paper-deep">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">What the bot is for</p><h2>Less polling. Less scrolling. A clearer signal.</h2></div>
+      <div class="step-grid step-grid-four">
+        <article class="step-card"><span class="step-number">01</span><h3>Choose a spot</h3><p>Find the place your group keeps returning to.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>Pick a day</h3><p>See what is emerging today or later in the week.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>Signal interest</h3><p>Show you are likely without making a formal commitment.</p></article>
+        <article class="step-card"><span class="step-number">04</span><h3>Share it</h3><p>Bring the useful summary back to your community.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="container prose"><h2>Designed to complement the public website</h2><p>The bot is a conversational way into ToGethered. Public activity and Spot pages provide a discoverable home outside the chat, while Telegram makes everyday updates quick.</p><div class="note-box"><p><strong>Product availability may evolve during the early release.</strong></p><p>The landing pages describe the intended lightweight experience without presenting concept interfaces as finished production screens.</p></div></div></section>
+  <CtaBand title="Bring a little momentum back to the group." />
+</BaseLayout>

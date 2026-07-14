@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "togethered-app",
+  "compatibility_date": "2026-07-14",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "togethered.app", "custom_domain": true },
+    { "pattern": "www.togethered.app", "custom_domain": true }
+  ]
+}

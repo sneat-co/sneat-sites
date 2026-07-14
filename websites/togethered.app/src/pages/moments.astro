@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MomentCarousel from '../components/MomentCarousel.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="ToGethered Moments — memories made together" description="ToGethered Moments is a future community space for the photos, stories, scorecards, routes and memories that follow real gatherings.">
+  <PageHero eyebrow="📸 ToGethered Moments" title="The moments people remember were never the admin." lede="A future community space for real memories made because people found a way to be together. Not a feed to win. Not a competition. A shared record of showing up." image="/assets/photos/cycling.jpg" imageAlt="Friends cycling together through the evening light" />
+  <section class="section section-paper-deep">
+    <div class="container"><div class="section-heading"><p class="eyebrow">A community memory</p><h2>Routes, scorecards, photos and the little stories in between.</h2><p>Moments can help a recurring community see its own history: who joined, where the route went, how the match ended and why everyone stayed for one more round.</p></div><MomentCarousel /></div>
+  </section>
+  <section class="section"><div class="container principle-grid">
+    <article class="principle-card"><span class="card-icon">📷</span><h3>Photos & short video</h3><p>Authentic glimpses of the people, place and feeling of a gathering.</p></article>
+    <article class="principle-card"><span class="card-icon">🗺️</span><h3>Routes & scorecards</h3><p>The path taken, the result played and the useful memory for next time.</p></article>
+    <article class="principle-card"><span class="card-icon">💬</span><h3>Stories & memories</h3><p>Small details that make a recurring community feel like it belongs to its people.</p></article>
+  </div></section>
+  <CtaBand title="First, make the gathering happen." copy="The story takes care of itself once people are together." />
+</BaseLayout>

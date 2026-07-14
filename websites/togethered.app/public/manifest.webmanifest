@@ -1,0 +1,9 @@
+{
+  "name": "ToGethered",
+  "short_name": "ToGethered",
+  "description": "Making it effortless to get together.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#ff4f2f"
+}

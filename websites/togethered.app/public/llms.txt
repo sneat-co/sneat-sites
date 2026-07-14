@@ -1,0 +1,18 @@
+# ToGethered.app
+
+> Making it effortless to get together. Less coordination. More together.
+
+ToGethered is for recurring informal gatherings: pickup sports, watersports, board games, hiking and group rides. It is not a generic event planner.
+
+Core model: Spot → Intent → Subscription → Spot-Day.
+
+- Home: https://togethered.app/
+- How it works: https://togethered.app/how-it-works/
+- Activities: https://togethered.app/activities/
+- Spots: https://togethered.app/spots/
+- Telegram bot: https://togethered.app/telegram-bot/
+- ToGethered Moments: https://togethered.app/moments/
+- FAQ: https://togethered.app/faq/
+- Privacy: https://togethered.app/privacy/
+
+Ecosystem: ToGethered assembles players; GameBoard.live runs the game. When a gathering becomes structured, RSVP.express confirms attendance. Eventius supports full event planning.

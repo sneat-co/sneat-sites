@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+import { primaryNav } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header">
+  <nav class="nav-shell" aria-label="Primary">
+    <a class="wordmark" href="/" aria-label="ToGethered home">
+      <span>ToGethered</span><span class="wordmark-dot">.app</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        {primaryNav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="button button-small button-dark" href={SITE.botUrl} data-track="nav-get" rel="external">Get ToGethered</a>
+    </div>
+  </nav>
+</header>
+<script is:inline>
+  (function () {
+    var button = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    if (!button || !menu) return;
+    button.addEventListener('click', function () {
+      var isOpen = menu.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  })();
+</script>

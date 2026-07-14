@@ -1,0 +1,5 @@
+# ToGethered.app — public marketing and activity discovery.
+User-agent: *
+Allow: /
+
+Sitemap: https://togethered.app/sitemap-index.xml

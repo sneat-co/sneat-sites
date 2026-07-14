@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="Spots — where communities come together" description="ToGethered Spots are the courts, beaches, cafés, trailheads and meeting points recurring communities return to.">
+  <PageHero eyebrow="📍 Spots" title="The place is often the best organiser." lede="A Spot is somewhere a community naturally returns to. Follow it once, then see the days when people are likely to gather there." image="/assets/photos/outdoor.jpg" imageAlt="Friends hiking through a familiar forest trail" />
+  <section class="section section-paper-deep">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Built around real places</p><h2>Not an address book. A shared point of gravity.</h2><p>A court means something to its regulars. So does a launch, a trailhead or the table in the back of the café.</p></div>
+      <div class="card-grid">
+        <article class="content-card"><span class="card-icon">🏀</span><h3>Courts & pitches</h3><p>Pickup basketball, football and hockey communities can see when a game has enough momentum.</p></article>
+        <article class="content-card"><span class="card-icon">🪁</span><h3>Launches & beaches</h3><p>Water users gather around conditions, a broad time window and a simple lift signal.</p></article>
+        <article class="content-card"><span class="card-icon">🥾</span><h3>Trailheads & crags</h3><p>Outdoor groups share where they are starting without making a fixed itinerary compulsory.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container feature-split">
+      <div><p class="eyebrow">Spot-Day</p><h2>Today’s momentum, without tomorrow’s clutter.</h2><p class="lede">Each day at a spot gets its own lightweight shared view: likely people, rough timing, notes and lift needs. The long-term Spot remains stable while every day stays fresh.</p></div>
+      <div class="principle-grid">
+        <article class="principle-card"><span class="step-number">01</span><h3>Who is likely?</h3><p>See interest without demanding a firm promise.</p></article>
+        <article class="principle-card"><span class="step-number">02</span><h3>Roughly when?</h3><p>Time windows fit informal plans better than rigid schedules.</p></article>
+        <article class="principle-card"><span class="step-number">03</span><h3>How do we get there?</h3><p>Lift offers and requests stay beside the gathering.</p></article>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Your community already has its places." copy="Follow the spot. Let the next shared day emerge." />
+</BaseLayout>

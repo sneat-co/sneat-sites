@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActivitySelector from '../components/ActivitySelector.astro';
+import EcosystemBridge from '../components/EcosystemBridge.astro';
+import MomentCarousel from '../components/MomentCarousel.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
+---
+<BaseLayout title="ToGethered — Making it effortless to get together" description={SITE.description}>
+  <section class="home-hero">
+    <div class="container">
+      <div class="home-hero-intro">
+        <p class="eyebrow">For the things you do again and again</p>
+        <h1>Making it effortless to get <em>together.</em></h1>
+        <p class="hero-tagline">Less coordination. More together.</p>
+        <div class="button-row">
+          <a class="button button-primary" href={SITE.botUrl} rel="external"><span aria-hidden="true">🤝</span> Get ToGethered</a>
+          <a class="button button-outline" href="/how-it-works/">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-photo-grid" aria-label="Friends getting together">
+        <figure class="hero-photo-main">
+          <img src="/assets/photos/field-games.jpg" alt="Friends playing an outdoor basketball game together" width="1800" height="1200" fetchpriority="high" />
+          <figcaption class="hero-photo-label">The group chat did not make this happen. People did.</figcaption>
+        </figure>
+        <figure class="hero-photo-side">
+          <img src="/assets/photos/cycling.jpg" alt="Cyclists sharing a ride on a scenic road" width="1200" height="1800" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="container truth-strip" aria-label="What makes ToGethered different">
+    <article><strong>Recurring, not one-off</strong><p>Built around the places and people you return to.</p></article>
+    <article><strong>Informal by design</strong><p>Signal interest without becoming the organiser.</p></article>
+    <article><strong>Lightweight lifts</strong><p>Ask for a lift or offer spare seats, simply.</p></article>
+  </div>
+
+  <ActivitySelector />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">The smallest useful signal</p>
+        <h2>No spreadsheet. No formal event. Just enough momentum.</h2>
+        <p>ToGethered lets a community converge around a familiar place and a day. Nobody has to own the plan for everyone else.</p>
+      </div>
+      <div class="step-grid step-grid-four">
+        <article class="step-card"><span class="step-number">01</span><h3>Follow a spot</h3><p>A court, launch, café, trailhead or meeting point your people already know.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>Signal intent</h3><p>Say you are likely, interested or watching. It is a signal, not a contract.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>See momentum</h3><p>Know when enough people are leaning toward the same moment.</p></article>
+        <article class="step-card"><span class="step-number">04</span><h3>Go together</h3><p>Offer seats, ask for a lift, then spend your energy on being there.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <EcosystemBridge />
+
+  <section class="section section-paper-deep">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">📸 ToGethered Moments</p>
+        <h2>The gathering is the beginning of the story.</h2>
+        <p>Photos, routes, scorecards and small memories from real time spent together. Not a contest — a living record of community.</p>
+      </div>
+      <MomentCarousel />
+      <a class="text-link" href="/moments/">Discover ToGethered Moments <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

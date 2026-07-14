@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const faqs = [
+  ['Is ToGethered an event planner?', 'No. It is designed for recurring informal gatherings where people converge around a familiar spot and a light signal of intent. When a gathering becomes structured, RSVP.express or Eventius can take over.'],
+  ['What kinds of activities is it for?', 'Pickup sports, watersports, hobby communities, board games, hiking, cycling and other casual social gatherings that happen more than once.'],
+  ['Do I have to organise everyone?', 'No. The point is to make shared momentum visible without making one person responsible for the whole plan.'],
+  ['Is intent a firm RSVP?', 'No. Intent is deliberately lighter than a firm attendance commitment. Use RSVP.express when you need confirmed numbers.'],
+  ['How do lifts work?', 'You can say that you need a lift or can offer one, add seats, an area and an optional note. ToGethered does not provide matching, routing, navigation or payments.'],
+  ['How does GameBoard.live connect?', 'When the gathering becomes a match, ToGethered can carry the players, location and date or time into a GameBoard.'],
+  ['What are ToGethered Moments?', 'A future community feature for photos, short videos, stories, scorecards, routes and memories from real gatherings. It is a celebration, not a competition.'],
+  ['Can I start in Telegram?', 'Yes. The Telegram bot is intended as a lightweight entry point for communities that already coordinate there.'],
+];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }];
+---
+<BaseLayout title="ToGethered FAQ" description="Answers about ToGethered, recurring informal gatherings, Spots, intent, lifts, Telegram and ecosystem integrations." jsonld={jsonld}>
+  <PageHero eyebrow="FAQ" title="A few useful answers before the next gathering." lede="ToGethered stays intentionally light. Here is where it fits — and where another tool may fit better." />
+  <section class="section section-paper-deep"><div class="container faq-list">{faqs.map(([question, answer], index) => <details open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+  <CtaBand />
+</BaseLayout>

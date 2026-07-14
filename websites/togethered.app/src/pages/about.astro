@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<BaseLayout title="About ToGethered" description="ToGethered exists because spending time together matters, and recurring informal gatherings should not require a dedicated organiser.">
+  <PageHero eyebrow="About ToGethered" title="Spending time together matters." lede="The best parts of community are often informal: the game after work, the windy afternoon, the long ride, the table that gets one chair bigger." image="/assets/photos/field-games.jpg" imageAlt="Friends enjoying an informal outdoor basketball game" />
+  <section class="section section-paper-deep"><div class="container feature-split"><div><p class="eyebrow">Why we are building it</p><h2>Coordination should not cost more energy than the gathering gives back.</h2><p class="lede">Most social tools start with an event and an organiser. ToGethered starts with a place, a recurring community and a light signal of intent.</p></div><div class="note-box"><p><strong>Our central belief</strong></p><p>People are the hero. The product should quietly remove friction, then get out of the way.</p></div></div></section>
+  <section class="section"><div class="container"><div class="section-heading"><p class="eyebrow">Part of Sneat</p><h2>A connected set of tools for real life together.</h2><p>ToGethered sits beside GameBoard.live, RSVP.express and Eventius. Each adds the right amount of structure at a different moment.</p></div><div class="principle-grid">
+    <article class="principle-card"><span class="step-number">01</span><h3>Informal first</h3><p>ToGethered assembles the people around a recurring activity.</p></article>
+    <article class="principle-card"><span class="step-number">02</span><h3>Purposeful handoffs</h3><p>Carry context into scores, firm RSVPs or full event operations when needed.</p></article>
+    <article class="principle-card"><span class="step-number">03</span><h3>Community over software</h3><p>The tools support the moment. They do not become the moment.</p></article>
+  </div></div></section>
+  <CtaBand />
+</BaseLayout>
