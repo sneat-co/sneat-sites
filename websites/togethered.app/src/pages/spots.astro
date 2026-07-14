@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Sketch from '../components/Sketch.astro';
+import { getCategory } from '../data/activities';
 import { pagePhotos } from '../data/page-photos';
 ---
 
@@ -17,49 +19,108 @@ import { pagePhotos } from '../data/page-photos';
     photo={pagePhotos.spots}
   />
 
+  <!-- The page's whole argument is a contrast, so show it as one. -->
   <section class="section">
-    <div class="container-narrow prose">
-      <h2>Why a place, and not an event</h2>
-      <p>
+    <div class="container">
+      <p class="eyebrow">Why a place, and not an event</p>
+      <h2 class="section-title" style="max-width: 17ch;">Events expire. Places don't.</h2>
+      <p class="lede" style="margin-bottom: 40px;">
         Almost every tool for getting people together starts with an occasion: pick a date, name it,
-        invite people, watch it expire. That shape is right for a wedding and wrong for a Tuesday.
-      </p>
-      <p>
-        Recurring gatherings have a centre of gravity, and it is nearly always physical. The pitch.
-        The break wall. The back table at the pub. ToGethered starts there instead: a<!--
-        --> <strong>spot</strong> is permanent, shared by everyone, and owned by no one. Sessions come and
-        go against it.
+        invite people, watch it die. That shape is right for a wedding and wrong for a Tuesday.
       </p>
 
-      <h2>What a spot carries</h2>
-      <ul>
-        <li>Where it is, and what people do there.</li>
-        <li>Its regulars — the people who follow it.</li>
-        <li>Every spot-day: who intends to be there, and when.</li>
-        <li>Whatever practical detail matters — the gate code, the parking, the good end of the beach.</li>
-      </ul>
-
-      <h2>Following a spot</h2>
-      <p>
-        Following is the entire social mechanic, and it is deliberately narrow. You pick the
-        activities and the weekdays you care about, and you hear about nothing else. Follow the
-        harbour for kitesurfing on any day; follow the sports hall for basketball but only on
-        Thursdays. Someone posting a Tuesday yoga session at the same hall does not reach you.
-      </p>
-      <p>
-        This is the inverse of an invitation. Nobody has to remember to include you, which means
-        nobody can forget to.
-      </p>
+      <div class="versus">
+        <div class="versus-panel versus-old">
+          <p class="versus-tag">The event shape</p>
+          <h3>Created, used once, gone.</h3>
+          <ul>
+            <li>📅 Starts with a date</li>
+            <li>✍️ Somebody has to make it</li>
+            <li>📨 Somebody has to invite you</li>
+            <li>🪦 Expires the morning after</li>
+            <li>🔁 Do it all again next week</li>
+          </ul>
+        </div>
+        <div class="versus-panel versus-new">
+          <p class="versus-tag">The spot shape</p>
+          <h3>Already there. Still there next Tuesday.</h3>
+          <ul>
+            <li>📍 Starts with a place</li>
+            <li>🌍 Shared — nobody owns it</li>
+            <li>🔔 You follow it; no invitation exists</li>
+            <li>♾️ Outlives every session on it</li>
+            <li>👋 Turn up whenever it suits</li>
+          </ul>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="container" style="margin-top: 48px;">
+  <!-- What a spot carries: an object, drawn as an object. -->
+  <section class="section section-tint">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div>
+          <p class="eyebrow">What a spot carries</p>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem);">
+            A place, and everything the regulars know about it. <span class="step-emoji" aria-hidden="true">📍</span>
+          </h2>
+          <p style="color: var(--ink-soft); max-width: 50ch;">
+            The gate code. Which end of the beach is any good. That the 6pm court is always taken.
+            All the stuff a group knows and a new person doesn't — attached to the place instead of
+            buried in a chat from March.
+          </p>
+        </div>
+        <Sketch photo={getCategory('field-games')!.photos[1]}>
+          <div class="sketch-row"><span class="sketch-emoji" aria-hidden="true">🏀</span> Northside courts · basketball, 5-a-side</div>
+          <div class="sketch-row"><span class="sketch-emoji" aria-hidden="true">👥</span> 38 regulars follow this spot</div>
+          <div class="sketch-row"><span class="sketch-emoji" aria-hidden="true">📅</span> Sat 14th · 6 likely · 2 maybe</div>
+          <div class="sketch-row"><span class="sketch-emoji" aria-hidden="true">💡</span> Gate code 1990 · far court has lights</div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <!-- Following: the mechanic, shown as two worked filters. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Following a spot</p>
+      <h2 class="section-title" style="max-width: 20ch;">The invitation, inverted.</h2>
+      <p class="lede">
+        Nobody has to remember to include you — which means nobody can forget to. You pick the
+        activities and the days you care about, and hear about nothing else.
+      </p>
+
+      <div class="grid grid-2" style="margin-top: 36px;">
+        <div class="card follow-card">
+          <p class="follow-place">🌊 The harbour</p>
+          <div class="follow-rules">
+            <span class="follow-chip">🪁 Kitesurfing</span>
+            <span class="follow-chip">Any day</span>
+          </div>
+          <p class="follow-result">→ Ping me whenever it blows, whoever's going.</p>
+        </div>
+        <div class="card follow-card">
+          <p class="follow-place">🏟️ The sports hall</p>
+          <div class="follow-rules">
+            <span class="follow-chip">🏀 Basketball</span>
+            <span class="follow-chip">Thursdays</span>
+          </div>
+          <p class="follow-result">→ The Tuesday yoga crowd never reaches me.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
       <div class="grid grid-3">
         <div class="card">
           <span class="card-emoji" aria-hidden="true">🌍</span>
           <h3>Shared, not owned</h3>
           <p>
-            Spots are global. Anyone can create one, and everyone uses the same one — so the beach
-            does not exist five times in five private groups.
+            Spots are global. Anyone can create one, everyone uses the same one — so the beach does
+            not exist five times in five private groups.
           </p>
         </div>
         <div class="card">
@@ -67,7 +128,7 @@ import { pagePhotos } from '../data/page-photos';
           <h3>Public enough to be useful</h3>
           <p>
             Anyone can see a spot is busy without an account. Only signed-in people see who is
-            actually going. Being findable should not mean being surveilled.
+            going. Being findable should not mean being surveilled.
           </p>
         </div>
         <div class="card">

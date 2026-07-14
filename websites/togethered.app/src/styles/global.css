@@ -998,6 +998,52 @@ a.card:hover {
   max-width: 68ch;
 }
 
+/* ---------- kinds / nope list (moments) ---------------------------------- */
+
+/* The kinds of keepsake, as objects rather than a bullet list. */
+.kinds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 1rem;
+  font-variation-settings: 'wght' 550;
+}
+.kinds span {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* The refusals. Deliberately as prominent as the promises — this is the part of
+   Moments most likely to be quietly dropped later, so it is stated loudly now. */
+.nope-list {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.nope-list li {
+  font-size: 0.98rem;
+  color: rgba(251, 247, 240, 0.86);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(251, 247, 240, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+}
+
 /* ---------- ecosystem ladder --------------------------------------------- */
 
 .ladder {
@@ -1290,6 +1336,110 @@ a.card:hover {
   letter-spacing: 0.06em;
   color: var(--gold-deep);
   font-variation-settings: 'wght' 750;
+}
+
+/* ---------- versus (spots: event shape vs spot shape) -------------------- */
+
+/* The page's argument is a contrast, so it is drawn as one: the old shape
+   receding, the new one solid. */
+.versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.versus-panel {
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 3vw, 36px);
+}
+.versus-panel h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8em;
+}
+.versus-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.versus-panel li {
+  font-size: 0.95rem;
+}
+.versus-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 700;
+  margin: 0 0 12px;
+}
+
+.versus-old {
+  background: var(--canvas-2);
+  border: 1px dashed var(--canvas-3);
+  color: var(--ink-faint);
+}
+.versus-old .versus-tag {
+  color: var(--ink-faint);
+}
+.versus-old h3 {
+  color: var(--ink-soft);
+}
+.versus-old li {
+  color: var(--ink-faint);
+}
+
+.versus-new {
+  background: var(--pine);
+  color: var(--canvas);
+  box-shadow: var(--shadow-md);
+}
+.versus-new .versus-tag {
+  color: var(--gold);
+}
+.versus-new li {
+  color: rgba(251, 247, 240, 0.86);
+}
+
+@media (max-width: 760px) {
+  .versus {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- follow rules (spots) ----------------------------------------- */
+
+.follow-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.card .follow-place {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0;
+}
+.follow-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.follow-chip {
+  font-size: 0.84rem;
+  font-variation-settings: 'wght' 600;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--pine);
+  color: var(--canvas);
+}
+.card .follow-result {
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  margin: 0;
+  border-top: 1px dashed var(--canvas-3);
+  padding-top: 12px;
 }
 
 /* ---------- plan privacy ------------------------------------------------- */
