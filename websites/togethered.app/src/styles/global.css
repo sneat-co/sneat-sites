@@ -14,7 +14,9 @@
   /* Ink — a green-black, so text on paper reads warm rather than cold. */
   --ink: #101f1c;
   --ink-soft: #3f534e;
-  --ink-faint: #6d817b;
+  /* 5.01:1 on --canvas. The obvious lighter grey (#6d817b) is 3.87:1 and fails
+     WCAG AA for the small print it is used on. */
+  --ink-faint: #5b6f69;
 
   /* Paper */
   --canvas: #fbf7f0;
@@ -26,6 +28,10 @@
   --pine-deep: #072e2a;
   --gold: #f0a830; /* golden hour — the hour people gather */
   --gold-soft: #f8d59a;
+  /* Gold is a joy on dark (4.98:1 on --pine, 7.22:1 on --pine-deep) and
+     unreadable on paper (2.03:1 on white — fails even the large-text 3:1 bar).
+     Use this on light backgrounds instead: 4.99:1 on white, 4.68:1 on canvas. */
+  --gold-deep: #9a6410;
   --clay: #c9503a; /* warmth + urgency, used sparingly */
 
   --white: #ffffff;
@@ -893,8 +899,12 @@ a.card:hover {
   font-family: var(--font-display);
   font-variation-settings: 'opsz' 100, 'wght' 700;
   font-size: 2rem;
-  color: var(--gold);
+  color: var(--gold-deep);
   line-height: 1;
+}
+/* The first rung is pine, so gold is both readable and correct there. */
+.rung-first .rung-step {
+  color: var(--gold);
 }
 .rung h3 {
   font-size: 1.3rem;
@@ -974,7 +984,9 @@ a.card:hover {
 .prose li {
   margin-bottom: 0.5em;
 }
-.prose a {
+/* :not(.btn) matters. A bare `.prose a` (0,1,1) outranks `.btn-ink` (0,1,0),
+   which repainted button labels pine-on-near-black at 1.68:1 — invisible. */
+.prose a:not(.btn) {
   color: var(--pine);
   text-decoration-color: var(--gold);
   text-underline-offset: 3px;

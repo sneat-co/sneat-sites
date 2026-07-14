@@ -1,0 +1,105 @@
+---
+/**
+ * Source for the Open Graph image.
+ *
+ * Rendered at 1200x630 and screenshotted into public/og.png by
+ * `scripts/make-og.mjs`. It exists as a real page so the card uses the real
+ * fonts and tokens — hand-authoring an SVG would fall back to a system serif
+ * and drift from the brand the moment a token changes.
+ *
+ * Excluded from the sitemap (astro.config.mjs) and noindexed.
+ */
+import { Image } from 'astro:assets';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { SITE } from '../config';
+import { categories } from '../data/activities';
+
+const photo = categories[0].photos[0];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OG card</title>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body style="margin: 0; background: var(--pine-deep);">
+    <div id="og-card">
+      <Image
+        src={photo.src}
+        alt=""
+        widths={[1200]}
+        sizes="1200px"
+        format="webp"
+        quality={82}
+        class="og-photo"
+      />
+      <div class="og-scrim"></div>
+      <div class="og-body">
+        <p class="og-brand">To<span style="color: var(--gold);">G</span>ethered</p>
+        <h1 class="og-title">{SITE.headline}</h1>
+        <p class="og-tagline">{SITE.tagline}</p>
+      </div>
+    </div>
+
+    <style>
+      #og-card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--pine-deep);
+      }
+      .og-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .og-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(7, 46, 42, 0.96) 8%,
+          rgba(7, 46, 42, 0.7) 48%,
+          rgba(7, 46, 42, 0.34) 100%
+        );
+      }
+      .og-body {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 0 68px 58px;
+      }
+      .og-brand {
+        font-family: var(--font-display);
+        font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 40, 'wght' 700;
+        font-size: 2rem;
+        color: var(--canvas);
+        margin: 0 0 18px;
+        letter-spacing: -0.03em;
+      }
+      .og-title {
+        font-family: var(--font-display);
+        font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 144, 'wght' 620;
+        font-size: 4.6rem;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: var(--canvas);
+        margin: 0 0 16px;
+        max-width: 18ch;
+      }
+      .og-tagline {
+        font-family: var(--font-body);
+        font-variation-settings: 'wght' 500;
+        font-size: 1.7rem;
+        color: var(--gold-soft);
+        margin: 0;
+      }
+    </style>
+  </body>
+</html>

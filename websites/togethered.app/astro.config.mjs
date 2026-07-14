@@ -5,5 +5,8 @@ export default defineConfig({
   site: 'https://togethered.app',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [
+    // /og-card/ is the render source for the Open Graph image, not a page.
+    sitemap({ filter: (page) => !page.includes('/og-card') }),
+  ],
 });

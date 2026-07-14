@@ -220,11 +220,21 @@ const heroes = await Promise.all(
     });
   });
 
-  // Backstop: pull the remaining photos in once the page is otherwise done.
-  const warmAll = () => photos.forEach(ensureLoaded);
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(warmAll, { timeout: 4000 });
-  } else {
-    setTimeout(warmAll, 2500);
+  // Warming every hero photo costs ~700kB to make four tab switches instant.
+  // That is a good trade on a desktop with a pointer, and a bad one on a phone
+  // where there is no hover to warm from, the connection may be metered, and
+  // most visitors will never switch tabs at all. So: preload on pointer devices,
+  // and let touch devices fetch the one photo they actually ask for (~100kB,
+  // already covered by the click handler).
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const shouldWarm = window.matchMedia('(hover: hover) and (min-width: 900px)').matches && !conn?.saveData;
+
+  if (shouldWarm) {
+    const warmAll = () => photos.forEach(ensureLoaded);
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(warmAll, { timeout: 4000 });
+    } else {
+      setTimeout(warmAll, 2500);
+    }
   }
 </script>
