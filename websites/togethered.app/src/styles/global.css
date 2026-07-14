@@ -579,6 +579,10 @@ h3 {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.activity-card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .step-card,
 .content-card,
 .activity-card,
@@ -616,6 +620,7 @@ h3 {
 
 .activity-card {
   display: flex;
+  min-width: 0;
   min-height: 380px;
   flex-direction: column;
   padding: 0;
@@ -635,10 +640,19 @@ h3 {
 
 .activity-card-copy {
   display: flex;
+  width: 100%;
+  min-width: 0;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
+}
+
+.activity-card h2 {
+  max-width: 100%;
+  font-size: clamp(2.25rem, 3.6vw, 3.35rem);
+  line-height: 1.03;
+  overflow-wrap: anywhere;
 }
 
 .activity-card-copy .text-link {
@@ -1004,6 +1018,12 @@ h3 {
   font-size: 0.75rem;
 }
 
+@media (max-width: 1080px) {
+  .activity-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 920px) {
   .nav-toggle {
     display: block;
@@ -1070,7 +1090,7 @@ h3 {
   }
 
   .activity-card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bridge-grid {
