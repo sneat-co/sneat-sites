@@ -2,18 +2,14 @@
   "hosting": [
     {
       "target": "togethered",
-      "public": "websites/togethered.app",
+      "public": "websites/togethered.app/dist",
       "ignore": [
         "firebase.json",
         "**/.*",
         "**/node_modules/**"
       ],
-      "rewrites": [
-        {
-          "source": "/pwa/**",
-          "destination": "/pwa/index.html"
-        }
-      ]
+      "cleanUrls": true,
+      "trailingSlash": true
     },
     {
       "target": "sneat-eu",

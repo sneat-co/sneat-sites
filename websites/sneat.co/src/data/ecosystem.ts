@@ -69,9 +69,10 @@ export const planets: Planet[] = [
     radius: R,
     size: P,
     satellites: [
-      { id: "gameboard", name: "Gameboard", emoji: "🎮", href: "https://gameboard.live", color: "#f1567f", orbitR: 40, period: 28, phase: 90 },
-      { id: "rsvp", name: "rsvp.express", emoji: "✉️", href: "https://rsvp.express", color: "#ff8fab", orbitR: 40, period: 33, phase: 270 },
-      { ...products.localius, color: "#ffb3c6", orbitR: 40, period: 37, phase: 180 },
+      { ...products.togethered, color: "#ff5538", orbitR: 43, period: 26, phase: 0 },
+      { id: "gameboard", name: "GameBoard.live", emoji: "🎮", href: "https://gameboard.live", color: "#f1567f", orbitR: 43, period: 29, phase: 90 },
+      { id: "rsvp", name: "RSVP.express", emoji: "✉️", href: "https://rsvp.express", color: "#ff8fab", orbitR: 43, period: 33, phase: 180 },
+      { ...products.localius, color: "#ffb3c6", orbitR: 43, period: 37, phase: 270 },
     ],
   },
   {
