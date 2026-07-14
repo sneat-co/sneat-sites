@@ -1,0 +1,35 @@
+---
+/**
+ * Preview-only route: the real homepage, with each hero-layout variant.
+ *
+ * Exists so a layout decision is made by looking at the actual page rather than
+ * at a description of it. Noindexed and excluded from the sitemap; delete this
+ * file, VariantSwitcher.astro and the losing variants' CSS once a winner is
+ * picked.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActivityHero from '../../components/ActivityHero.astro';
+import HomeSections from '../../components/HomeSections.astro';
+import VariantSwitcher from '../../components/VariantSwitcher.astro';
+import { SITE } from '../../config';
+
+export const getStaticPaths = (() =>
+  (['a', 'b', 'c', 'd'] as const).map((variant) => ({
+    params: { variant },
+    props: { variant },
+  }))) satisfies GetStaticPaths;
+
+const { variant } = Astro.props;
+---
+
+<BaseLayout
+  title={`Hero layout ${variant.toUpperCase()} (preview)`}
+  description="Internal preview of hero-selector layout variants."
+  transparentNav
+  noindex
+>
+  <ActivityHero variant={variant} />
+  <HomeSections />
+  <VariantSwitcher current={variant} />
+</BaseLayout>

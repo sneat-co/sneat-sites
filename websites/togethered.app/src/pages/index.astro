@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ActivityHero from '../components/ActivityHero.astro';
 import HomeSections from '../components/HomeSections.astro';
+import VariantSwitcher from '../components/VariantSwitcher.astro';
 import { SITE } from '../config';
 
 const jsonld = [
@@ -21,4 +22,13 @@ const jsonld = [
   <ActivityHero />
 
   <HomeSections />
+
+  {/*
+    Dev-only: the hero layout is still being chosen, and the homepage is where
+    you naturally land — so the switcher is here too, rather than only on
+    /preview/hero-*. `import.meta.env.DEV` is compiled to a constant, so this
+    cannot reach production. Remove with the rest of the preview scaffolding
+    once a variant is picked.
+  */}
+  {import.meta.env.DEV && <VariantSwitcher current="a" />}
 </BaseLayout>

@@ -136,7 +136,10 @@ export const categories: Category[] = [
       'The regular games night dies of scheduling, not of interest. Keep it alive with a standing spot and a light signal — no poll, no thread, no chasing.',
     examples: ['Catan night', 'Chess at the café', 'D&D campaign', 'Learn-to-play evening'],
     overlay: { count: '4 likely', activity: 'Board games · 19:30', lift: 'Bringing the big box' },
-    handoffs: [ecosystem.rsvp],
+    // A games night that grows into a tournament needs both rungs: firm numbers
+    // first (RSVP.express), then real planning — rounds, tables, timings —
+    // which is Eventius's job.
+    handoffs: [ecosystem.rsvp, ecosystem.eventius],
     photos: [
       { src: boardGames1, alt: 'Two friends playing a tabletop roleplaying game together at a table' },
       { src: boardGames2, alt: 'A group of friends sitting on the floor playing a game together' },
