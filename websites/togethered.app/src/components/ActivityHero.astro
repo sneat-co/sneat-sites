@@ -7,14 +7,32 @@
  * Adding a sixth category means adding an entry there and three photographs.
  * There is nothing to change in this file.
  *
+ * LAYOUT VARIANTS
+ * ---------------
+ * The selector must be visible at the same time as the photo it changes, or the
+ * mechanic is invisible. `variant` picks how that is solved. The DOM is
+ * identical in every case — only CSS moves the selector bar — so switching
+ * costs nothing and no variant can drift from the others.
+ *
+ *   'a' straddle   — selector sits on the hero/section seam, half on the photo
+ *   'b' below      — question in the hero, tabs in the section beneath it
+ *   'c' in-hero    — question and full tabs both over the photo
+ *   'd' mini       — small emoji pills in the hero, synced to the tabs below
+ *
  * Performance: only the initially-selected hero photograph is fetched eagerly.
  * The rest carry their optimised URLs in data-attributes and are attached on
- * first selection, or at idle after load — whichever comes first. That keeps
- * the LCP image uncontended on a slow phone while making a tab switch instant.
+ * first selection, or at idle after load on pointer devices — whichever comes
+ * first. That keeps the LCP image uncontended on a slow phone while making a
+ * tab switch instant on a desktop.
  */
 import { getImage } from 'astro:assets';
 import { SITE } from '../config';
 import { categories } from '../data/activities';
+
+interface Props {
+  variant?: 'a' | 'b' | 'c' | 'd';
+}
+const { variant = 'a' } = Astro.props;
 
 const heroes = await Promise.all(
   categories.map(async (cat) => ({
@@ -28,141 +46,178 @@ const heroes = await Promise.all(
     }),
   }))
 );
+
+const QUESTION = 'What do you love doing?';
 ---
 
-<section class="hero">
-  <div class="hero-media">
-    {
-      heroes.map(({ cat, img }, i) => (
-        <img
-          class:list={['hero-photo', i === 0 && 'is-active']}
-          id={`hero-photo-${cat.slug}`}
-          src={i === 0 ? img.src : undefined}
-          srcset={i === 0 ? img.srcSet.attribute : undefined}
-          data-src={img.src}
-          data-srcset={img.srcSet.attribute}
-          sizes="100vw"
-          width={cat.photos[0].src.width}
-          height={cat.photos[0].src.height}
-          alt={cat.photos[0].alt}
-          decoding="async"
-          loading={i === 0 ? 'eager' : undefined}
-          fetchpriority={i === 0 ? 'high' : undefined}
-        />
-      ))
-    }
-  </div>
+<div class:list={['hero-wrap', `v-${variant}`]}>
+  <section class="hero">
+    <div class="hero-media">
+      {
+        heroes.map(({ cat, img }, i) => (
+          <img
+            class:list={['hero-photo', i === 0 && 'is-active']}
+            id={`hero-photo-${cat.slug}`}
+            src={i === 0 ? img.src : undefined}
+            srcset={i === 0 ? img.srcSet.attribute : undefined}
+            data-src={img.src}
+            data-srcset={img.srcSet.attribute}
+            sizes="100vw"
+            width={cat.photos[0].src.width}
+            height={cat.photos[0].src.height}
+            alt={cat.photos[0].alt}
+            decoding="async"
+            loading={i === 0 ? 'eager' : undefined}
+            fetchpriority={i === 0 ? 'high' : undefined}
+          />
+        ))
+      }
+    </div>
 
-  <div class="hero-body">
-    <div class="hero-text">
-      <h1>{SITE.headline}</h1>
-      <p class="hero-tagline">{SITE.tagline}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="hero-get">{SITE.cta}</a>
-        <a class="btn btn-ghost btn-lg" href="/how-it-works/">See how it works</a>
+    <div class="hero-body">
+      <div class="hero-text">
+        <h1>{SITE.headline}</h1>
+        <p class="hero-tagline">{SITE.tagline}</p>
+
+        {/* Variant B: the question lives in the hero, the tabs live below it. */}
+        <p class="hero-question">
+          {QUESTION}
+          <span class="hero-question-arrow" aria-hidden="true">↓</span>
+        </p>
+
+        {/* Variant D: compact synced pills — gallery dots that say what they are. */}
+        <div class="hero-mini" role="group" aria-label="Choose an activity">
+          {
+            categories.map((cat, i) => (
+              <button
+                type="button"
+                class:list={['mini-pill', i === 0 && 'is-active']}
+                data-mini={cat.slug}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                <span class="chip-emoji" aria-hidden="true">
+                  {cat.emoji}
+                </span>
+                <span class="mini-label">{cat.name}</span>
+              </button>
+            ))
+          }
+        </div>
       </div>
-      <p class="hero-note">Free to use · Works in Telegram today</p>
-    </div>
 
-    {/* Illustrative signal — the shape of what a spot tells you, not a screenshot. */}
-    <div class="overlay-stack" aria-hidden="true">
-      {
-        categories.map((cat, i) => (
-          <div class:list={['overlay-group', i === 0 && 'is-active']} data-overlay={cat.slug}>
-            <div class="overlay-card">
-              <span class="overlay-dot going" />
-              <div>
-                <p class="overlay-label">Who's in</p>
-                <p class="overlay-value">{cat.overlay.count}</p>
+      <div class="hero-side">
+        {/* Illustrative signal — the shape of what a spot tells you, not a screenshot. */}
+        <div class="overlay-stack" aria-hidden="true">
+          {
+            categories.map((cat, i) => (
+              <div class:list={['overlay-group', i === 0 && 'is-active']} data-overlay={cat.slug}>
+                <div class="overlay-card">
+                  <span class="overlay-dot going" />
+                  <div>
+                    <p class="overlay-label">Who's in</p>
+                    <p class="overlay-value">{cat.overlay.count}</p>
+                  </div>
+                </div>
+                <div class="overlay-card">
+                  <span class="overlay-dot what" />
+                  <div>
+                    <p class="overlay-label">What & when</p>
+                    <p class="overlay-value">{cat.overlay.activity}</p>
+                  </div>
+                </div>
+                <div class="overlay-card">
+                  <span class="overlay-dot lift" />
+                  <div>
+                    <p class="overlay-label">Lift</p>
+                    <p class="overlay-value">{cat.overlay.lift}</p>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="overlay-card">
-              <span class="overlay-dot what" />
-              <div>
-                <p class="overlay-label">What & when</p>
-                <p class="overlay-value">{cat.overlay.activity}</p>
-              </div>
-            </div>
-            <div class="overlay-card">
-              <span class="overlay-dot lift" />
-              <div>
-                <p class="overlay-label">Lift</p>
-                <p class="overlay-value">{cat.overlay.lift}</p>
-              </div>
-            </div>
-          </div>
-        ))
-      }
+            ))
+          }
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="hero-get">{SITE.cta}</a>
+          <a class="btn btn-ghost btn-lg" href="/how-it-works/">See how it works</a>
+          <p class="hero-note">Free to use · Works in Telegram today</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* The single source of selector truth. CSS decides where it sits. */}
+  <div class="selector-bar" id="selector">
+    <div class="selector-bar-inner">
+      <h2 class="selector-q">{QUESTION}</h2>
+      <div class="selector-tabs" role="tablist" aria-label="Choose an activity">
+        {
+          categories.map((cat, i) => (
+            <button
+              class="chip"
+              role="tab"
+              type="button"
+              id={`tab-${cat.slug}`}
+              aria-controls={`panel-${cat.slug}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-cat={cat.slug}
+            >
+              <span class="chip-emoji" aria-hidden="true">
+                {cat.emoji}
+              </span>
+              {cat.name}
+            </button>
+          ))
+        }
+      </div>
     </div>
   </div>
-</section>
 
-<section class="selector" id="selector">
-  <div class="selector-inner">
-    <h2 class="selector-q">What do you love doing?</h2>
+  <section class="selector">
+    <div class="selector-inner">
+      <div class="selector-panels">
+        {
+          categories.map((cat, i) => (
+            <div
+              class:list={['panel', i === 0 && 'is-active']}
+              id={`panel-${cat.slug}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${cat.slug}`}
+              tabindex="0"
+            >
+              <div>
+                <p class="panel-lead">{cat.lead}</p>
+                <p class="panel-copy">{cat.copy}</p>
+                <ul class="panel-examples">
+                  {cat.examples.map((ex) => (
+                    <li>{ex}</li>
+                  ))}
+                </ul>
+                <a class="link-arrow" href={`/activities/#${cat.slug}`}>
+                  All {cat.name.toLowerCase()} activities →
+                </a>
+              </div>
 
-    <div class="selector-tabs" role="tablist" aria-label="Choose an activity">
-      {
-        categories.map((cat, i) => (
-          <button
-            class="chip"
-            role="tab"
-            type="button"
-            id={`tab-${cat.slug}`}
-            aria-controls={`panel-${cat.slug}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            data-cat={cat.slug}
-          >
-            <span class="chip-emoji" aria-hidden="true">
-              {cat.emoji}
-            </span>
-            {cat.name}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="selector-panels">
-      {
-        categories.map((cat, i) => (
-          <div
-            class:list={['panel', i === 0 && 'is-active']}
-            id={`panel-${cat.slug}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${cat.slug}`}
-            tabindex="0"
-          >
-            <div>
-              <p class="panel-lead">{cat.lead}</p>
-              <p class="panel-copy">{cat.copy}</p>
-              <ul class="panel-examples">
-                {cat.examples.map((ex) => (
-                  <li>{ex}</li>
+              <div class="panel-handoffs">
+                <p class="overlay-label">When it grows</p>
+                {cat.handoffs.map((h) => (
+                  <p class="handoff-line">
+                    <strong>{h.name}</strong> {h.role} — {h.blurb}
+                  </p>
                 ))}
-              </ul>
-              <a class="link-arrow" href={`/activities/#${cat.slug}`}>
-                All {cat.name.toLowerCase()} activities →
-              </a>
+              </div>
             </div>
-
-            <div class="panel-handoffs">
-              <p class="overlay-label">When it grows</p>
-              {cat.handoffs.map((h) => (
-                <p class="handoff-line">
-                  <strong>{h.name}</strong> {h.role} — {h.blurb}
-                </p>
-              ))}
-            </div>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <script>
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.selector-tabs .chip'));
+  const minis = Array.from(document.querySelectorAll<HTMLButtonElement>('.mini-pill'));
   const photos = Array.from(document.querySelectorAll<HTMLImageElement>('.hero-photo'));
   const overlays = Array.from(document.querySelectorAll<HTMLElement>('.overlay-group'));
 
@@ -174,6 +229,7 @@ const heroes = await Promise.all(
     if (src) img.src = src;
   }
 
+  /** One state, two controls (tabs + mini pills). Both always agree. */
   function select(slug: string) {
     ensureLoaded(photos.find((p) => p.id === `hero-photo-${slug}`));
 
@@ -181,6 +237,11 @@ const heroes = await Promise.all(
       const on = tab.dataset.cat === slug;
       tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
+    }
+    for (const mini of minis) {
+      const on = mini.dataset.mini === slug;
+      mini.classList.toggle('is-active', on);
+      mini.setAttribute('aria-pressed', String(on));
     }
     for (const photo of photos) {
       photo.classList.toggle('is-active', photo.id === `hero-photo-${slug}`);
@@ -192,6 +253,14 @@ const heroes = await Promise.all(
       panel.classList.toggle('is-active', panel.id === `panel-${slug}`);
     }
   }
+
+  const warm = (slug: string | undefined) =>
+    ensureLoaded(photos.find((p) => p.id === `hero-photo-${slug}`));
+
+  minis.forEach((mini) => {
+    mini.addEventListener('click', () => mini.dataset.mini && select(mini.dataset.mini));
+    mini.addEventListener('pointerenter', () => warm(mini.dataset.mini));
+  });
 
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => {
@@ -214,20 +283,17 @@ const heroes = await Promise.all(
       tabs[next].focus();
     });
 
-    // Warm the photo on intent, so the swap is instant.
-    tab.addEventListener('pointerenter', () => {
-      ensureLoaded(photos.find((p) => p.id === `hero-photo-${tab.dataset.cat}`));
-    });
+    tab.addEventListener('pointerenter', () => warm(tab.dataset.cat));
   });
 
-  // Warming every hero photo costs ~700kB to make four tab switches instant.
-  // That is a good trade on a desktop with a pointer, and a bad one on a phone
-  // where there is no hover to warm from, the connection may be metered, and
-  // most visitors will never switch tabs at all. So: preload on pointer devices,
-  // and let touch devices fetch the one photo they actually ask for (~100kB,
-  // already covered by the click handler).
+  // Warming every hero photo costs ~700kB to make four switches instant. That is
+  // a good trade on a desktop with a pointer, and a bad one on a phone where
+  // there is no hover, the connection may be metered, and most visitors will
+  // never switch at all. So: preload on pointer devices; let touch devices fetch
+  // the one photo they actually ask for (already covered by the click handler).
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  const shouldWarm = window.matchMedia('(hover: hover) and (min-width: 900px)').matches && !conn?.saveData;
+  const shouldWarm =
+    window.matchMedia('(hover: hover) and (min-width: 900px)').matches && !conn?.saveData;
 
   if (shouldWarm) {
     const warmAll = () => photos.forEach(ensureLoaded);

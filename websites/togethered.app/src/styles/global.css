@@ -351,7 +351,9 @@ a {
 
 .hero {
   position: relative;
-  min-height: min(94vh, 900px);
+  /* Deliberately NOT full-height. The selector has to share the screen with the
+     photo it changes, or nobody ever discovers that it changes it. */
+  min-height: min(82vh, 820px);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -399,11 +401,25 @@ a {
   z-index: 2;
   width: var(--container);
   margin-inline: auto;
-  padding: 150px 0 56px;
+  padding: 140px 0 52px;
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
   gap: 40px;
   align-items: end;
+}
+
+/* Right-hand column: the illustrative signal, with the calls to action beneath
+   it. Headline left, action right. */
+.hero-side {
+  display: grid;
+  gap: 26px;
+  align-content: end;
+  justify-items: end;
+}
+
+.hero-question,
+.hero-mini {
+  display: none;
 }
 
 .hero h1 {
@@ -426,11 +442,15 @@ a {
   flex-wrap: wrap;
   gap: 14px;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .hero-note {
   font-size: 0.9rem;
   color: rgba(251, 247, 240, 0.62);
+  flex-basis: 100%;
+  text-align: right;
+  margin: 0;
 }
 
 /* ---------- activity selector -------------------------------------------- */
@@ -439,13 +459,26 @@ a {
   position: relative;
   z-index: 2;
   background: var(--canvas);
-  border-top: 1px solid var(--canvas-3);
 }
 
 .selector-inner {
   width: var(--container);
   margin-inline: auto;
-  padding: 34px 0 42px;
+  padding: 14px 0 46px;
+}
+
+/* ---- the selector bar: one block, four possible homes ------------------- */
+
+.selector-bar {
+  position: relative;
+  z-index: 4;
+  background: var(--canvas);
+}
+
+.selector-bar-inner {
+  width: var(--container);
+  margin-inline: auto;
+  padding: 30px 0 22px;
 }
 
 .selector-q {
@@ -459,7 +492,134 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 30px;
+}
+
+/* ===== Variant A — straddle the seam ====================================
+   The bar is a raised paper card pulled up over the hero's bottom edge, so it
+   physically belongs to both the photo and the section. Hardest to miss: it
+   sits exactly where the eye already is. */
+.v-a .selector-bar {
+  background: transparent;
+}
+.v-a .selector-bar-inner {
+  background: var(--canvas);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  margin-top: -96px;
+  padding: 28px clamp(20px, 3vw, 38px);
+}
+/* The bar is pulled 96px up over the hero, so the hero must give back that
+   space at the bottom — otherwise it lands on top of the CTAs. */
+.v-a .hero-body {
+  padding-bottom: 124px;
+}
+
+/* ===== Variant B — question in the hero, tabs beneath ====================
+   The hero asks; the section answers. Cleanest separation, but the tabs are
+   still outside the photo, so the link between them is implied, not shown. */
+.v-b .hero-question {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 60, 'wght' 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  color: var(--canvas);
+  margin: 26px 0 0;
+}
+.v-b .hero-question-arrow {
+  color: var(--gold);
+  animation: nudge 1.8s var(--ease) infinite;
+}
+.v-b .selector-q {
+  display: none;
+}
+.v-b .selector-bar {
+  border-bottom: 1px solid var(--canvas-3);
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ===== Variant C — everything over the photo =============================
+   Question and full tabs sit on the image. The connection is unmissable, but
+   the chips must fight the photograph for legibility. */
+.v-c .hero {
+  min-height: min(88vh, 880px);
+}
+.v-c .selector-bar {
+  background: transparent;
+  margin-top: -186px;
+}
+/* Same clearance rule as A, for a deeper overlap. */
+.v-c .hero-body {
+  padding-bottom: 210px;
+}
+.v-c .selector-q {
+  color: var(--canvas);
+  text-shadow: 0 2px 20px rgba(7, 46, 42, 0.6);
+}
+.v-c .selector-bar .chip {
+  background: rgba(251, 247, 240, 0.16);
+  border-color: rgba(251, 247, 240, 0.34);
+  color: var(--canvas);
+  backdrop-filter: blur(10px);
+}
+.v-c .selector-bar .chip:hover {
+  background: rgba(251, 247, 240, 0.28);
+  border-color: var(--gold-soft);
+}
+.v-c .selector-bar .chip[aria-selected='true'] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* ===== Variant D — mini pills in the hero, synced to the tabs ============
+   Gallery dots that say what they are. The hero stays a photograph, and the
+   full tabs below stay the primary control — two views of one state. */
+.v-d .hero-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 28px;
+}
+.mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(251, 247, 240, 0.3);
+  background: rgba(7, 46, 42, 0.42);
+  backdrop-filter: blur(8px);
+  color: rgba(251, 247, 240, 0.82);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-variation-settings: 'wght' 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.mini-pill .chip-emoji {
+  font-size: 0.95rem;
+  filter: saturate(0.4) opacity(0.7);
+  transition: filter 0.2s var(--ease);
+}
+.mini-pill:hover {
+  border-color: var(--gold-soft);
+  color: var(--canvas);
+}
+.mini-pill.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.mini-pill.is-active .chip-emoji {
+  filter: none;
 }
 
 .chip {
@@ -620,14 +780,55 @@ a {
   margin-right: clamp(0px, 6vw, 80px);
 }
 
-/* The hero is the people. Below the fold of a phone, the overlays are noise —
-   the headline and the CTA are what matter. */
+/* The hero is the people. On a phone the overlays are noise — the headline and
+   the CTA are what matter — but the CTA itself must never inherit the desktop
+   right-alignment, so .hero-side unwinds rather than disappearing. */
 @media (max-width: 900px) {
   .hero-body {
     grid-template-columns: 1fr;
+    gap: 26px;
   }
   .overlay-stack {
     display: none;
+  }
+  .hero-side {
+    justify-items: start;
+  }
+  .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero-note {
+    text-align: left;
+  }
+  /* No room to straddle or float on a small screen: every variant collapses to
+     the honest stacked order. */
+  .v-a .selector-bar-inner,
+  .v-c .selector-bar {
+    margin-top: 0;
+  }
+  .v-c .selector-bar {
+    background: var(--canvas);
+  }
+  .v-c .selector-q {
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .v-c .selector-bar .chip {
+    background: var(--white);
+    border-color: var(--canvas-3);
+    color: var(--ink-soft);
+    backdrop-filter: none;
+  }
+  .v-c .selector-bar .chip[aria-selected='true'] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: var(--canvas);
+  }
+  .v-a .selector-bar-inner {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding-inline: 0;
   }
 }
 
