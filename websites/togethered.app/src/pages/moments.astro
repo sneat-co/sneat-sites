@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import Moments from '../components/Moments.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { pagePhotos } from '../data/page-photos';
 ---
 
 <BaseLayout
   title="ToGethered Moments"
   description="ToGethered Moments celebrates the real moments people shared because they got together — photos, clips, stories, scorecards and routes. Not a competition."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="ToGethered Moments"
     title="The bit you actually remember."
     lede="Nobody looks back fondly on a well-run poll. They remember the swell that came good, the table that finally formed, the ride everyone bailed on except three people."
+    photo={pagePhotos.moments}
   />
 
   <section class="section">

@@ -1,17 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { pagePhotos } from '../data/page-photos';
 ---
 
 <BaseLayout
   title="Spots"
   description="A spot is a real place that keeps existing — a court, a beach, a café, a trailhead. Follow the ones you care about and see who is going."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="Spots"
     title="The place is the thing that lasts."
     lede="Events end. Group chats rot. The court is still there next Tuesday — and so are the people who play on it."
+    photo={pagePhotos.spots}
   />
 
   <section class="section">

@@ -1,14 +1,18 @@
 ---
 /**
- * Everything on the homepage below the hero.
- *
- * Extracted so the hero-layout preview variants can render the real page
- * rather than a mock — the whole question is how the hero meets the section
- * under it, which you cannot judge against a stub.
+ * Everything on the homepage below the hero. Split out so index.astro stays a
+ * page (metadata + composition) rather than a wall of markup.
  */
 import EcosystemLadder from './EcosystemLadder.astro';
 import Moments from './Moments.astro';
 import CtaBand from './CtaBand.astro';
+import Sketch from './Sketch.astro';
+import PlanPrivacy from './PlanPrivacy.astro';
+import { getCategory } from '../data/activities';
+
+// A scene behind each illustration: the gathering the UI would be about.
+const gatheringPhoto = getCategory('field-games')!.photos[1];
+const liftPhoto = getCategory('watersports')!.photos[2];
 ---
 
 <!-- Why this exists. Stated plainly, before any mechanics. -->
@@ -28,17 +32,13 @@ import CtaBand from './CtaBand.astro';
             same thing.
           </p>
         </div>
-        <div class="sketch">
-          <span class="sketch-tag">Illustration · not a screenshot</span>
+        <Sketch photo={gatheringPhoto} note="That is the whole product. Everything else is optional.">
           <div class="sketch-row">
-            <span class="sketch-avatar"></span> Saturday · the usual spot
+            <span class="sketch-avatar" /> Saturday · the usual spot
           </div>
-          <div class="sketch-row"><span class="sketch-avatar"></span> 6 likely · 2 maybe</div>
-          <div class="sketch-row"><span class="sketch-avatar"></span> 2 seats going from Northside</div>
-          <p style="font-size: 0.84rem; color: var(--ink-faint); margin: 4px 0 0;">
-            That is the whole product. Everything else is optional.
-          </p>
-        </div>
+          <div class="sketch-row"><span class="sketch-avatar" /> 6 likely · 2 maybe</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> 2 seats going from Northside</div>
+        </Sketch>
       </div>
     </div>
   </section>
@@ -55,21 +55,21 @@ import CtaBand from './CtaBand.astro';
 
       <div class="steps">
         <div class="step">
-          <h3>Follow a spot</h3>
+          <h3>Follow a spot <span class="step-emoji" aria-hidden="true">📍</span></h3>
           <p>
             The court, the beach, the café, the trailhead. A spot is permanent — it outlives any one
             session, and the regulars are already there.
           </p>
         </div>
         <div class="step">
-          <h3>Say you're going</h3>
+          <h3>Say you're going <span class="step-emoji" aria-hidden="true">🙋</span></h3>
           <p>
             A date, roughly when, and how likely you are — from <em>maybe</em> to <em>yes</em>.
             Honest beats definite. Change it whenever you like.
           </p>
         </div>
         <div class="step">
-          <h3>See who else is in</h3>
+          <h3>See who else is in <span class="step-emoji" aria-hidden="true">👀</span></h3>
           <p>
             Everyone following that spot finds out. Enough people say yes, and the thing happens —
             without anyone having run it.
@@ -106,19 +106,19 @@ import CtaBand from './CtaBand.astro';
             <li>No payments</li>
           </ul>
         </div>
-        <div class="sketch">
-          <span class="sketch-tag">Illustration · not a screenshot</span>
+        <Sketch photo={liftPhoto}>
           <div class="sketch-row">
-            <span class="sketch-avatar"></span> Can offer a lift · 3 seats · from Northside
+            <span class="sketch-avatar" /> Can offer a lift · 3 seats · from Northside
           </div>
           <div class="sketch-row">
-            <span class="sketch-avatar"></span> Need a lift · board + kite · near the station
+            <span class="sketch-avatar" /> Need a lift · board + kite · near the station
           </div>
-        </div>
+        </Sketch>
       </div>
     </div>
   </section>
 
+  <PlanPrivacy />
   <EcosystemLadder />
   <Moments />
   <CtaBand />

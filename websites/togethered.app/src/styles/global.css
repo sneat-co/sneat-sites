@@ -461,17 +461,10 @@ a {
    lands on top of the calls to action. */
 
 .hero-wrap {
-  --overlap: 96px; /* A: straddle the seam */
-}
-.v-b,
-.v-d {
-  --overlap: 0px; /* selector sits wholly on the paper */
-}
-.v-c {
-  /* Exactly the head's height (question + tabs + rule ≈ 148px), so the head
-     rides on the photograph and the panel still starts on the paper. Overshoot
-     this and the panel's text lands on the image, unreadable. */
-  --overlap: 148px;
+  /* How far the selector card rides up over the hero photograph. The gradient
+     below and the hero's compensating bottom padding both derive from it, so
+     the card can never half-move. */
+  --overlap: 96px;
 }
 
 .selector-bar {
@@ -541,131 +534,6 @@ a {
 .chip-emoji {
   font-size: 1.15rem;
   line-height: 1;
-}
-
-/* Hidden unless their variant asks for them. */
-.hero-question,
-.hero-mini {
-  display: none;
-}
-
-/* ===== Variant B — question in the hero, tabs + panel beneath ============
-   Cleanest separation, but the link between the tabs and the photo is implied
-   rather than shown. */
-.v-b .hero-question {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 60, 'wght' 600;
-  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-  color: var(--canvas);
-  margin: 26px 0 0;
-}
-.v-b .hero-question-arrow {
-  color: var(--gold);
-  animation: nudge 1.8s var(--ease) infinite;
-}
-.v-b .selector-q {
-  display: none;
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(4px);
-  }
-}
-
-/* ===== Variant C — question + tabs over the photo ========================
-   The connection is unmissable, but the chips must fight the photograph for
-   legibility. The panel still lands on paper: --overlap is sized to clear the
-   head, so only the head rides on the image. */
-.v-c .hero {
-  min-height: min(88vh, 880px);
-}
-.v-c .selector-q {
-  color: var(--canvas);
-  text-shadow: 0 2px 20px rgba(7, 46, 42, 0.6);
-}
-.v-c .selector-head {
-  border-bottom-color: rgba(251, 247, 240, 0.24);
-}
-.v-c .selector-head .chip {
-  background: rgba(251, 247, 240, 0.16);
-  border-color: rgba(251, 247, 240, 0.34);
-  color: var(--canvas);
-  backdrop-filter: blur(10px);
-}
-.v-c .selector-head .chip:hover {
-  background: rgba(251, 247, 240, 0.28);
-  border-color: var(--gold-soft);
-}
-.v-c .selector-head .chip[aria-selected='true'] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-
-/* ===== Variant D — mini pills in the hero, synced to the tabs ============
-   The hero stays a photograph; the full tabs below stay the primary control.
-   Two views of one state. */
-.v-d .hero-mini {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 28px;
-}
-.mini-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px 6px 8px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(251, 247, 240, 0.3);
-  background: rgba(7, 46, 42, 0.42);
-  backdrop-filter: blur(8px);
-  color: rgba(251, 247, 240, 0.82);
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-variation-settings: 'wght' 600;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: all 0.2s var(--ease);
-}
-.mini-pill .chip-emoji {
-  font-size: 0.95rem;
-  filter: saturate(0.4) opacity(0.7);
-  transition: filter 0.2s var(--ease);
-}
-.mini-pill:hover {
-  border-color: var(--gold-soft);
-  color: var(--canvas);
-}
-.mini-pill.is-active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-.mini-pill.is-active .chip-emoji {
-  filter: none;
-}
-
-/* Only A wants a raised card. */
-.v-b .selector-card,
-.v-c .selector-card,
-.v-d .selector-card {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  border-radius: 0;
-  padding-inline: 0;
-}
-.v-c .selector-card {
-  padding-top: 0;
 }
 
 /* The panel that swaps with the selection. */
@@ -830,9 +698,9 @@ a {
   .hero-note {
     text-align: left;
   }
-  /* No room to straddle or float on a phone, so every variant collapses to the
-     same honest stacked order. Zeroing --overlap does most of the work: the
-     gradient, the card's pull-up and the hero's clearance all derive from it. */
+  /* No room to straddle on a phone, so the card becomes the section it was
+     overlapping. Zeroing --overlap does most of the work: the gradient, the
+     card's pull-up and the hero's clearance all derive from it. */
   .hero-wrap {
     --overlap: 0px;
   }
@@ -843,72 +711,12 @@ a {
     background: var(--canvas);
     padding-bottom: 0;
   }
-  .selector-card,
-  .v-c .selector-card {
+  .selector-card {
     border: 0;
     border-radius: 0;
     box-shadow: none;
     padding-inline: 0;
-    padding-top: clamp(24px, 3vw, 36px);
   }
-  /* Nothing is over a photograph any more, so C's glass chips go back to ink
-     on paper — they would be unreadable otherwise. */
-  .v-c .selector-q {
-    color: var(--ink);
-    text-shadow: none;
-  }
-  .v-c .selector-head {
-    border-bottom-color: var(--canvas-2);
-  }
-  .v-c .selector-head .chip {
-    background: var(--white);
-    border-color: var(--canvas-3);
-    color: var(--ink-soft);
-    backdrop-filter: none;
-  }
-  .v-c .selector-head .chip[aria-selected='true'] {
-    background: var(--pine);
-    border-color: var(--pine);
-    color: var(--canvas);
-  }
-}
-
-.overlay-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex: none;
-}
-.overlay-dot.going {
-  background: var(--pine);
-}
-.overlay-dot.what {
-  background: var(--gold);
-}
-.overlay-dot.lift {
-  background: var(--clay);
-}
-
-.overlay-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  font-variation-settings: 'wght' 700;
-  margin: 0 0 2px;
-}
-.overlay-value {
-  font-size: 1rem;
-  font-variation-settings: 'wght' 620;
-  margin: 0;
-  color: var(--ink);
-}
-
-.overlay-caption {
-  font-size: 0.8rem;
-  color: var(--ink-faint);
-  margin: 6px 0 0;
-  font-style: italic;
 }
 
 /* ---------- generic cards ------------------------------------------------ */
@@ -994,6 +802,13 @@ a.card:hover {
 }
 .step h3 {
   font-size: 1.35rem;
+}
+/* Trails the title rather than leading it — the words carry the meaning, the
+   emoji is a warm full stop. aria-hidden, so it is never read aloud. */
+.step-emoji {
+  font-size: 1.1rem;
+  margin-left: 2px;
+  vertical-align: 2px;
 }
 .step p {
   color: var(--ink-soft);
@@ -1229,6 +1044,174 @@ a.card:hover {
   margin-bottom: 0;
 }
 
+/* ---------- photographic page hero --------------------------------------- */
+
+.photo-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(62vh, 620px);
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+}
+
+.photo-hero-media {
+  position: absolute;
+  inset: 0;
+}
+.photo-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Same two-stop scrim as the homepage: dark where the words are, open at the
+   top so the people stay the subject. */
+.photo-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(7, 46, 42, 0.94) 0%,
+    rgba(7, 46, 42, 0.72) 38%,
+    rgba(7, 46, 42, 0.26) 72%,
+    rgba(7, 46, 42, 0.52) 100%
+  );
+}
+
+.photo-hero-body {
+  position: relative;
+  z-index: 2;
+  padding: 150px 0 52px;
+}
+.photo-hero .eyebrow {
+  color: var(--gold);
+}
+.photo-hero h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.2rem);
+  max-width: 20ch;
+}
+.photo-hero .lede {
+  color: rgba(251, 247, 240, 0.84);
+  margin-bottom: 0;
+}
+
+/* ---------- plan privacy ------------------------------------------------- */
+
+.privacy-band {
+  background: var(--canvas-2);
+}
+
+.privacy-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 6vw, 76px);
+  align-items: center;
+}
+
+.privacy-side {
+  display: grid;
+  gap: 24px;
+}
+
+.audience-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.audience {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--canvas);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+.audience-icon {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  flex: none;
+}
+.audience-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.05rem;
+  margin: 0 0 2px;
+}
+.audience-line {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.privacy-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 900px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- photo band --------------------------------------------------- */
+
+.photo-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(52vh, 480px);
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  text-align: center;
+}
+.photo-band-media {
+  position: absolute;
+  inset: 0;
+}
+.photo-band-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-band-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 46, 42, 0.66);
+}
+.photo-band-body {
+  position: relative;
+  z-index: 2;
+  padding: 56px 0;
+}
+.photo-band-quote {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 60, 'WONK' 1, 'opsz' 100, 'wght' 600;
+  font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  margin: 0 auto 0.4em;
+  text-wrap: balance;
+}
+.photo-band-attr {
+  font-size: 0.92rem;
+  color: var(--gold-soft);
+  margin: 0;
+}
+
 /* ---------- prose -------------------------------------------------------- */
 
 .prose h2 {
@@ -1296,8 +1279,14 @@ a.card:hover {
 /* ---------- placeholder (no screenshots yet) ----------------------------- */
 
 /* Deliberately schematic. It illustrates the shape of the experience and must
-   never be mistaken for a screenshot of a product that does not exist yet. */
+   never be mistaken for a screenshot of a product that does not exist yet.
+
+   A photograph may sit underneath — the gathering the UI would be about — but
+   the stripes always lie ON TOP of it. That ordering is the whole point: scene
+   first, diagram over it, never a convincing interface. */
 .sketch {
+  position: relative;
+  overflow: hidden;
   border: 2px dashed var(--canvas-3);
   border-radius: var(--radius-md);
   background: repeating-linear-gradient(
@@ -1308,17 +1297,63 @@ a.card:hover {
     var(--canvas) 24px
   );
   padding: 30px;
+  min-height: 260px;
+  display: grid;
+  align-content: center;
+}
+
+.sketch-bg {
+  position: absolute;
+  inset: 0;
+}
+.sketch-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The stripes, over the photo. Translucent, so the scene reads through without
+   ever competing with the rows. */
+.sketch-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(242, 236, 224, 0.82) 0 12px,
+    rgba(251, 247, 240, 0.5) 12px 24px
+  );
+}
+
+.sketch-body {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 14px;
-  align-content: center;
-  min-height: 260px;
 }
+
+/* Both of these sit over stripes over a photograph, so they carry their own
+   paper. The label especially: it is the honesty promise, and it has to be
+   readable every time, not just over a calm patch of image. */
 .sketch-tag {
+  justify-self: start;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font-variation-settings: 'wght' 700;
+  background: rgba(251, 247, 240, 0.92);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+}
+
+.sketch-note {
+  justify-self: start;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin: 0;
+  background: rgba(251, 247, 240, 0.92);
+  border-radius: var(--radius-sm);
+  padding: 6px 11px;
 }
 .sketch-row {
   background: var(--white);
@@ -1330,6 +1365,7 @@ a.card:hover {
   gap: 12px;
   font-size: 0.92rem;
   color: var(--ink-soft);
+  box-shadow: var(--shadow-sm);
 }
 .sketch-avatar {
   width: 30px;

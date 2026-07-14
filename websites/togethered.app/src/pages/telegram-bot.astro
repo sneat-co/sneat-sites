@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Sketch from '../components/Sketch.astro';
+import { getCategory } from '../data/activities';
 import { SITE } from '../config';
 ---
 
@@ -35,15 +37,14 @@ import { SITE } from '../config';
           </p>
         </div>
 
-        <div class="sketch">
-          <span class="sketch-tag">Illustration · not a screenshot</span>
-          <div class="sketch-row"><span class="sketch-avatar"></span> /spots — what's near me</div>
-          <div class="sketch-row"><span class="sketch-avatar"></span> /going — I'll be there Saturday</div>
-          <div class="sketch-row"><span class="sketch-avatar"></span> /follow — tell me about this place</div>
-          <p style="font-size: 0.84rem; color: var(--ink-faint); margin: 4px 0 0;">
-            The bot is in active development; commands shown here are indicative.
-          </p>
-        </div>
+        <Sketch
+          photo={getCategory('cycling')!.photos[1]}
+          note="The bot is in active development; commands shown here are indicative."
+        >
+          <div class="sketch-row"><span class="sketch-avatar" /> /spots — what's near me</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> /going — I'll be there Saturday</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> /follow — tell me about this place</div>
+        </Sketch>
       </div>
     </div>
   </section>

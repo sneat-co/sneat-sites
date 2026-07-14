@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import EcosystemLadder from '../components/EcosystemLadder.astro';
+import PhotoBand from '../components/PhotoBand.astro';
+import { pagePhotos } from '../data/page-photos';
+import { getCategory } from '../data/activities';
 ---
 
 <BaseLayout
   title="How it works"
   description="ToGethered has four ideas: spots, intents, subscriptions and spot-days. No host, no guest list, no invitations. Here is how a gathering actually comes together."
+  transparentNav
 >
-  <PageHero
+  <PhotoHero
     eyebrow="How it works"
     title="No host. No guest list. No invitations."
     lede="Most tools for getting people together assume someone is in charge. Recurring informal gatherings do not work that way — so ToGethered does not either."
+    photo={pagePhotos.howItWorks}
   />
 
   <section class="section">
@@ -70,6 +75,12 @@ import EcosystemLadder from '../components/EcosystemLadder.astro';
       </div>
     </div>
   </section>
+
+  <PhotoBand
+    photo={getCategory('outdoor')!.photos[1]}
+    quote="Four ideas, so that nobody has to be in charge of Saturday."
+    attribution="That is the entire trick."
+  />
 
   <section class="section section-tint">
     <div class="container-narrow prose">

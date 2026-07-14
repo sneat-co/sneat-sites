@@ -44,3 +44,16 @@ as good practice.
 - An aerial paddleboarding photo (Jess Loiterton) was sourced but rejected at final review as it
   read mostly as empty turquoise ocean with one solo paddler in the foreground; swapped for a
   three-friends-in-a-marina shot (Kindel Media) that more clearly shows people together.
+
+---
+
+## Page-hero photographs (`src/assets/photos/page-*.jpg`)
+
+# Photo Credits
+
+| File | Source site | Photo page URL | Photographer | License |
+|---|---|---|---|---|
+| `spots.jpg` | Unsplash | https://unsplash.com/photos/people-playing-basketball-at-court-during-sunset-yw2P3ONJO6g | Matteo Paganelli | Unsplash License (free, no attribution required) |
+| `how-it-works.jpg` | Unsplash | https://unsplash.com/photos/a-group-of-people-standing-around-with-their-bikes-yu79Q2BpU58 | Tuvalum | Unsplash License (free, no attribution required) |
+| `moments.jpg` | Unsplash | https://unsplash.com/photos/friends-are-laughing-on-the-waterfront-at-sunset-FkpQkpZZp_A | Yanhao Fang | Unsplash License (free, no attribution required) |
+| `telegram.jpg` | Pexels | https://www.pexels.com/photo/man-showing-his-mobile-phone-to-his-friends-7149136/ | Kindel Media | Pexels License (free, no attribution required) |
