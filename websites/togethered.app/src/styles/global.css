@@ -770,6 +770,7 @@ a.card:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 34px;
 }
 .moments-tabs .chip {
   padding: 9px 16px;
@@ -843,13 +844,17 @@ a.card:hover {
   margin: 0 0 8px;
 }
 
-.moment-caption {
+/* A Moment is a light card inside a dark section, so it must opt out of the
+   section's light-on-dark text colour. These selectors are deliberately
+   qualified to outrank `.section-dark p` — without that, cream text lands on a
+   cream card and the caption silently disappears. */
+.moment .moment-caption {
   font-size: 0.95rem;
   color: var(--ink-soft);
   margin: 0 0 16px;
 }
 
-.moment-meta {
+.moment .moment-meta {
   font-size: 0.78rem;
   color: var(--ink-faint);
   border-top: 1px dashed var(--canvas-3);
