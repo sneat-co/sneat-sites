@@ -1200,9 +1200,21 @@ a.card:hover {
 .ai-copy {
   padding: clamp(28px, 3.4vw, 46px);
 }
+/* Qualified with .ai-band, or `.ai-band p` (0,1,1) outranks it and repaints the
+   kicker cream. Third time this trap has bitten on this site — any <p> that
+   wants its own colour inside a dark block must out-specify the block. */
+.ai-band .ai-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 700;
+  color: var(--gold);
+  margin: 16px 0 6px;
+  max-width: none;
+}
 .ai-title {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  margin: 16px 0 0.5em;
+  margin: 0 0 0.5em;
   max-width: 22ch;
 }
 .ai-band p {
@@ -1242,6 +1254,42 @@ a.card:hover {
     grid-row: 1;
     max-height: 220px;
   }
+}
+
+/* Heard → offered. Shows the assistant rather than describing it: the message
+   it picks up, and the question it comes back with. The tap targets are drawn,
+   not real — this is an illustration, and the label says so. */
+.heard-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.card .heard {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  background: var(--canvas-2);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+  padding: 14px 16px;
+  margin: 0;
+  font-style: italic;
+}
+.card .offered {
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
+  padding: 14px 16px;
+  margin: 0;
+  font-variation-settings: 'wght' 550;
+}
+.tap {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+  font-variation-settings: 'wght' 750;
 }
 
 /* ---------- plan privacy ------------------------------------------------- */

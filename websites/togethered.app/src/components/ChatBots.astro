@@ -41,6 +41,15 @@ const channels: { icon: string; name: string; status: Status; line: string }[] =
     status: 'planned',
     line: 'Where most groups actually argue about kick-off time. Same bot, same account — we want it, and it is not built yet.',
   },
+  {
+    // A different shape from the two above: not our bot in your chat app, but
+    // your agent driving ToGethered. It still belongs here — ChatGPT and Claude
+    // are chat apps, so "lives in the chat you're already in" covers it.
+    icon: '🧩',
+    name: 'AI skill',
+    status: 'planned',
+    line: 'Add ToGethered to ChatGPT, Claude or whichever agent you already talk to, and make the plan from there.',
+  },
 ];
 ---
 
@@ -76,16 +85,19 @@ const channels: { icon: string; name: string; status: Status; line: string }[] =
     <div class="ai-band">
       <div class="ai-copy">
         <span class="status status-soon">{statusLabel.soon}</span>
-        <h3 class="ai-title">It reads the thread, so you don't have to chase it.</h3>
+        <p class="ai-kicker">AI assistant</p>
+        <h3 class="ai-title">Just say it. No commands to remember.</h3>
         <p>
-          Half the coordination already happens in the chat — "can't do Thursday", "Friday works",
-          "I can take three in the car". Today somebody has to notice that and update the plan.
-          Soon the bot will notice instead.
+          Two ways to use it. <strong>Add it to the group</strong> and it follows along with the
+          thread everyone is already having. Or <strong>message the bot on its own</strong> and just
+          tell it what you are doing — "at the courts Saturday around six, probably" — the way you
+          would tell a person.
         </p>
         <p>
-          It sees <em>"can't make Thursday, Friday works?"</em> and offers to move the session. It
-          sees <em>"I'm out this week"</em> and offers to drop you off the list. It sees an offer of
-          a lift and offers to attach it.
+          Half the coordination already happens in the chat: <em>"can't do Thursday"</em>,
+          <em>"Friday works"</em>, <em>"I can take three in the car"</em>. Today someone has to
+          notice that and update the plan. Soon it will notice, and offer to move the session, drop
+          you off the list, or attach the lift.
         </p>
         <ul class="ai-rules">
           <li>
