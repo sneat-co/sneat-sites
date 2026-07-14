@@ -1,13 +1,27 @@
-export const primaryNav = [
+import { SITE } from '../config';
+
+export interface NavLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+/** Primary navigation. Kept to four — the CTA is the fifth thing. */
+export const primaryNav: NavLink[] = [
   { label: 'How it works', href: '/how-it-works/' },
   { label: 'Activities', href: '/activities/' },
   { label: 'Spots', href: '/spots/' },
   { label: 'Moments', href: '/moments/' },
 ];
 
-export const footerGroups = [
+export interface FooterGroup {
+  title: string;
+  links: NavLink[];
+}
+
+export const footerGroups: FooterGroup[] = [
   {
-    title: 'Explore',
+    title: 'Product',
     links: [
       { label: 'How it works', href: '/how-it-works/' },
       { label: 'Activities', href: '/activities/' },
@@ -17,12 +31,20 @@ export const footerGroups = [
     ],
   },
   {
+    title: 'When it grows',
+    links: [
+      { label: 'GameBoard.live', href: 'https://gameboard.live', external: true },
+      { label: 'RSVP.express', href: 'https://rsvp.express', external: true },
+      { label: 'Eventius', href: 'https://eventius.app', external: true },
+    ],
+  },
+  {
     title: 'About',
     links: [
-      { label: 'Our story', href: '/about/' },
-      { label: 'FAQ', href: '/faq/' },
+      { label: 'About ToGethered', href: '/about/' },
+      { label: 'Questions', href: '/faq/' },
       { label: 'Privacy', href: '/privacy/' },
-      { label: 'Sneat ecosystem', href: 'https://sneat.co' },
+      { label: 'Sneat Co.', href: SITE.companyUrl, external: true },
     ],
   },
 ];

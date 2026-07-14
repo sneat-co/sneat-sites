@@ -1,11 +1,46 @@
-# Temporary launch photography
+# Hero Photo Credits
 
-These temporary photographs are used under the [Pexels licence](https://www.pexels.com/license/). They should be replaced progressively by consented, community-contributed ToGethered Moments.
+All photos sourced from Unsplash and Pexels. Both platforms' license terms permit free use
+for commercial purposes with no attribution legally required. Credits are listed below anyway
+as good practice.
 
-| Local asset | Photographer | Source |
-|---|---|---|
-| `field-games.jpg` | maina shot | https://www.pexels.com/photo/outdoor-basketball-game-with-friends-at-court-32852911/ |
-| `watersports.jpg` | Pexels contributor (see source) | https://www.pexels.com/photo/group-of-kiteboarders-looking-up-13871840/ |
-| `board-games.jpg` | Pavel Danilyuk | https://www.pexels.com/photo/friends-playing-on-the-table-8111359/ |
-| `outdoor.jpg` | Gustavo Denuncio | https://www.pexels.com/photo/group-of-friends-hiking-in-forest-trail-30273507/ |
-| `cycling.jpg` | Samuel Vogl | https://www.pexels.com/photo/people-riding-bicycle-on-the-road-5644629/ |
+- Unsplash License: https://unsplash.com/license
+- Pexels License: https://www.pexels.com/license/
+
+| File | Source | Photo page URL | Photographer | License |
+|---|---|---|---|---|
+| field-games/soccer-pickup-1.jpg | Unsplash | https://unsplash.com/photos/a-group-of-people-playing-a-game-of-soccer-ycFoVI4o6bg | Age Cymru | Unsplash License |
+| field-games/basketball-group-2.jpg | Pexels | https://www.pexels.com/photo/young-diverse-friends-playing-basketball-on-park-court-5384609/ | Monstera Production | Pexels License |
+| field-games/kids-soccer-3.jpg | Pexels | https://www.pexels.com/photo/a-group-of-friends-playing-football-5648177/ | Mo Liban | Pexels License |
+| watersports/kitesurfing-lesson-1.jpg | Pexels | https://www.pexels.com/photo/people-engaged-in-kitesurfing-13871475/ | Serg Alesenko | Pexels License |
+| watersports/paddleboarding-group-2.jpg | Pexels | https://www.pexels.com/photo/people-riding-sup-boards-on-sea-7426230/ | Kindel Media | Pexels License |
+| watersports/kiteboarding-group-3.jpg | Pexels | https://www.pexels.com/photo/group-of-kiteboarders-on-a-sunny-beach-day-36528065/ | Yasin Aydın | Pexels License |
+| board-games/dnd-friends-1.jpg | Unsplash | https://unsplash.com/photos/two-men-sitting-at-a-table-playing-a-board-game-d0K2RBIT_XU | 2H Media | Unsplash License |
+| board-games/floor-game-group-2.jpg | Pexels | https://www.pexels.com/photo/a-group-of-people-sitting-on-the-floor-while-playing-wooden-blocks-9068979/ | Yan Krukau | Pexels License |
+| board-games/jenga-faces-3.jpg | Pexels | https://www.pexels.com/photo/a-group-of-friends-playing-jenga-9068987/ | Yan Krukau | Pexels License |
+| outdoor/hiking-trail-group-1.jpg | Unsplash | https://unsplash.com/photos/a-group-of-people-hiking-up-a-trail-in-the-mountains-X0eo9fDkXRA | Tristan Frank | Unsplash License |
+| outdoor/hikers-backpacks-2.jpg | Pexels | https://www.pexels.com/photo/a-group-of-friends-hiking-together-11724800/ | Tanya Kash | Pexels License |
+| outdoor/five-friends-hiking-3.jpg | Pexels | https://www.pexels.com/photo/people-hiking-together-9630181/ | Ivan S | Pexels License |
+| cycling/urban-group-ride-1.jpg | Pexels | https://www.pexels.com/photo/group-of-friends-riding-a-bike-together-7706517/ | tretty GmbH Bike & Scooter Sharing | Pexels License |
+| cycling/group-break-2.jpg | Pexels | https://www.pexels.com/photo/group-of-cyclists-enjoying-sunny-outdoor-adventure-35594448/ | Hani Salama | Pexels License |
+| cycling/hilltop-group-3.jpg | Pexels | https://www.pexels.com/photo/women-and-men-with-bikes-on-hilltop-20027515/ | Juan J. Morales-Trejo | Pexels License |
+
+## Notes on selection
+
+- Every Unsplash candidate was checked for premium/Unsplash+ status before download; several
+  strong candidates (e.g. beach football by "Getty Images", a chess-on-table shot, a curvy-road
+  cyclists shot) were rejected because they were `plus.unsplash.com` premium photos, not free.
+- `watersports/kiteboarding-group-3.jpg` and `outdoor/hiking-trail-group-1.jpg` were re-fetched
+  with explicit crop dimensions because the default Unsplash CDN response was portrait-oriented;
+  both are now confirmed landscape.
+- `board-games/floor-game-group-2.jpg` and `board-games/jenga-faces-3.jpg` are two different
+  frames from the same Yan Krukau photoshoot (only overlap in the set); no other free,
+  non-premium "board game with visible faces" alternative of comparable quality was found in
+  the time available. Both were kept because they are visually distinct enough (wide action shot
+  vs. seated group shot) to work as separate hero images.
+- A close-up "hands playing chess" photo (William Fortunato) was sourced but rejected at final
+  review since it reads as an equipment/board close-up rather than "people together," per the
+  creative brief; it was swapped for the Jenga faces shot.
+- An aerial paddleboarding photo (Jess Loiterton) was sourced but rejected at final review as it
+  read mostly as empty turquoise ocean with one solo paddler in the foreground; swapped for a
+  three-friends-in-a-marina shot (Kindel Media) that more clearly shows people together.

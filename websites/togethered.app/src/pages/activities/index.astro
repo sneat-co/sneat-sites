@@ -1,25 +1,76 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { activities } from '../../data/activities';
+import { categories, activitiesIn } from '../../data/activities';
 ---
-<BaseLayout title="Activities that work with ToGethered" description="Discover how ToGethered helps pickup sports, watersports, board games, hiking and group rides happen more often.">
-  <PageHero eyebrow="🏀 Activities" title="Built for the things people love doing together." lede="Recurring, informal and better with the right people. ToGethered helps a community gather without turning every session into an event-planning project." />
-  <section class="section section-paper-deep">
-    <div class="container activity-card-grid">
-      {activities.map((activity) => (
-        <article class="activity-card">
-          <img src={activity.heroImage} alt={activity.heroAlt} width="900" height="650" loading="lazy" />
-          <div class="activity-card-copy">
-            <p class="eyebrow">{activity.emoji} {activity.kicker}</p>
-            <h2>{activity.title}</h2>
-            <p>{activity.summary}</p>
-            <a class="text-link" href={`/activities/${activity.primarySlug}/`}>See how it works <span aria-hidden="true">→</span></a>
+
+<BaseLayout
+  title="Activities"
+  description="Pickup sports, watersports, board games, hiking and cycling — the recurring informal gatherings ToGethered is built for. Find yours."
+>
+  <PageHero
+    eyebrow="Activities"
+    title="Whatever you keep coming back to."
+    lede="ToGethered is built for the things you do again and again with roughly the same people — not for one-off events with a formal guest list."
+  />
+
+  {
+    categories.map((cat) => (
+      <section class="section" id={cat.slug} style="padding-block: clamp(44px, 5vw, 72px);">
+        <div class="container">
+          <div
+            class="grid grid-2"
+            style="align-items: center; gap: clamp(28px, 5vw, 64px); margin-bottom: 30px;"
+          >
+            <div>
+              <p class="eyebrow">
+                <span aria-hidden="true">{cat.emoji}</span> {cat.name}
+              </p>
+              <h2 class="section-title" style="font-size: clamp(1.8rem, 3.4vw, 2.6rem);">
+                {cat.lead}
+              </h2>
+              <p style="color: var(--ink-soft); max-width: 50ch;">{cat.copy}</p>
+            </div>
+            <Image
+              src={cat.photos[1].src}
+              alt={cat.photos[1].alt}
+              widths={[400, 700, 1000]}
+              sizes="(max-width: 900px) 100vw, 46vw"
+              format="webp"
+              quality={72}
+              loading="lazy"
+              style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); aspect-ratio: 3/2; object-fit: cover; width: 100%; height: auto;"
+            />
           </div>
-        </article>
-      ))}
+
+          <div class="grid grid-3">
+            {activitiesIn(cat.slug).map((a) => (
+              <a class="card" href={`/activities/${a.slug}/`}>
+                <span class="card-emoji" aria-hidden="true">
+                  {a.emoji}
+                </span>
+                <h3>{a.name}</h3>
+                <p>{a.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section-tint">
+    <div class="container-narrow prose" style="text-align: center;">
+      <h2>Not on the list?</h2>
+      <p>
+        The list is not the product. A spot is just a place, and an activity is just a label on it —
+        if people gather somewhere regularly, ToGethered works. Book clubs, sea swims, birdwatching,
+        skateparks, running clubs, choir practice.
+      </p>
     </div>
   </section>
-  <CtaBand title="Your activity already has a rhythm." copy="Give it a place to gather and let the next session take shape." />
+
+  <CtaBand />
 </BaseLayout>

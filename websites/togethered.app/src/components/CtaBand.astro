@@ -1,21 +1,20 @@
 ---
 import { SITE } from '../config';
-interface Props { title?: string; copy?: string; }
+
+interface Props {
+  heading?: string;
+  copy?: string;
+}
 const {
-  title = 'Your next gathering is closer than it feels.',
-  copy = 'Pick a spot, share your intent and let the right people find the moment.',
+  heading = 'Spending time together matters.',
+  copy = 'Everything else here is just plumbing. Pick a spot, say when you are going, and let the people who would have come anyway find you.',
 } = Astro.props;
 ---
-<section class="section">
+
+<section class="cta-band">
   <div class="container">
-    <div class="cta-band">
-      <p class="eyebrow eyebrow-light">Less coordination. More together.</p>
-      <h2>{title}</h2>
-      <p>{copy}</p>
-      <div class="button-row button-row-centred">
-        <a class="button button-light" href={SITE.botUrl} rel="external">Get ToGethered</a>
-        <a class="button button-outline-light" href="/how-it-works/">See how it works</a>
-      </div>
-    </div>
+    <h2>{heading}</h2>
+    <p>{copy}</p>
+    <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="cta-band-get">{SITE.cta}</a>
   </div>
 </section>

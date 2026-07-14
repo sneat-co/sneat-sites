@@ -1,64 +1,136 @@
 ---
+/**
+ * One page per activity, generated from src/data/activities.ts.
+ *
+ * This is the SEO surface, and it is meant to scale: adding /activities/padel/
+ * is adding one object to the `activities` array. No new file, no new route, no
+ * new component. The page reuses its category's photography and handoffs, so a
+ * new activity in an existing category costs nothing but copy.
+ */
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import EcosystemBridge from '../../components/EcosystemBridge.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { activityPages, type Activity } from '../../data/activities';
+import { SITE } from '../../config';
+import { activities, getCategory, activitiesIn } from '../../data/activities';
 
-export function getStaticPaths() {
-  return activityPages;
-}
+export const getStaticPaths = (() =>
+  activities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: { activity },
+  }))) satisfies GetStaticPaths;
 
-interface Props { activity: Activity; }
 const { activity } = Astro.props;
-const title = `${activity.title} with ToGethered`;
-const jsonld = [{
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: title,
-  description: activity.summary,
-  about: activity.examples.map((name) => ({ '@type': 'Thing', name })),
-}];
----
-<BaseLayout title={title} description={activity.summary} ogImage={activity.heroImage} jsonld={jsonld}>
-  <PageHero eyebrow={`${activity.emoji} ${activity.kicker}`} title={activity.headline} lede={activity.summary} image={activity.heroImage} imageAlt={activity.heroAlt}>
-    <div class="button-row">
-      <a class="button button-primary" href="https://t.me/ToGetheredBot" rel="external"><span aria-hidden="true">🤝</span> Get ToGethered</a>
-      <a class="button button-outline" href="/how-it-works/">How it works</a>
-    </div>
-  </PageHero>
+const category = getCategory(activity.category)!;
+const siblings = activitiesIn(activity.category).filter((a) => a.slug !== activity.slug);
 
-  <section class="section section-paper-deep">
-    <div class="container feature-split">
-      <div>
-        <p class="eyebrow">A familiar spot, a shared signal</p>
-        <h2>{activity.spot}</h2>
-        <p class="lede">{activity.spotMeta}. That is often all people need to know before deciding to join.</p>
-        <div class="chip-row">{activity.examples.map((example) => <span class="chip">{example}</span>)}</div>
-      </div>
-      <div class="principle-grid">
-        {activity.why.map((reason, index) => <article class="principle-card"><span class="step-number">0{index + 1}</span><h3>{reason}</h3></article>)}
-      </div>
+const jsonld = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Activities', item: `${SITE.url}/activities/` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: activity.name,
+        item: `${SITE.url}/activities/${activity.slug}/`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={activity.seoTitle} description={activity.seoDescription} jsonld={jsonld}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">
+        <a href="/activities/" style="text-decoration: none; color: inherit;">Activities</a>
+        <span aria-hidden="true"> / </span>
+        <a href={`/activities/#${category.slug}`} style="text-decoration: none; color: inherit;">
+          {category.name}
+        </a>
+      </p>
+      <h1>
+        <span aria-hidden="true">{activity.emoji}</span>
+        {activity.name}
+      </h1>
+      <p class="lede">{activity.tagline}</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container feature-split feature-split-reverse">
-      <div>
-        <p class="eyebrow">A future ToGethered Moment</p>
-        <h2>{activity.moment}</h2>
-        <p class="lede">{activity.momentDetail}</p>
-        <a class="text-link" href="/moments/">See the Moments vision <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="content-card">
-        <span class="card-icon" aria-hidden="true">{activity.emoji}</span>
-        <h3>{activity.integration.name}</h3>
-        <p>{activity.integration.copy}</p>
-        <a class="text-link" href={activity.integration.href}>Explore the connection <span aria-hidden="true">→</span></a>
+    <div class="container">
+      <div class="grid grid-2" style="align-items: start; gap: clamp(32px, 5vw, 72px);">
+        <div class="prose">
+          <p class="lede" style="color: var(--ink);">{activity.intro}</p>
+
+          <h2>Why ToGethered fits</h2>
+          <ul>
+            {activity.why.map((w) => <li>{w}</li>)}
+          </ul>
+
+          <p style="margin-top: 30px;">
+            <a class="btn btn-ink" href={SITE.botUrl} data-track={`activity-get-${activity.slug}`}>
+              {SITE.cta}
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <Image
+            src={category.photos[2].src}
+            alt={category.photos[2].alt}
+            widths={[400, 700, 1000]}
+            sizes="(max-width: 900px) 100vw, 46vw"
+            format="webp"
+            quality={72}
+            loading="lazy"
+            style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); aspect-ratio: 4/3; object-fit: cover; width: 100%; height: auto;"
+          />
+
+          <div class="panel-handoffs" style="margin-top: 30px;">
+            <p class="overlay-label">If it gets serious</p>
+            {
+              category.handoffs.map((h) => (
+                <p class="handoff-line">
+                  <strong>
+                    <a href={h.href} rel="noopener" style="color: var(--pine);">
+                      {h.name}
+                    </a>
+                  </strong>{' '}
+                  {h.role} — {h.blurb}
+                </p>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <EcosystemBridge />
-  <CtaBand title={`Make the next ${activity.examples[0].toLowerCase()} session easier to join.`} />
+  {
+    siblings.length > 0 && (
+      <section class="section section-tint">
+        <div class="container">
+          <p class="eyebrow">Also in {category.name}</p>
+          <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">
+            The same idea, somewhere else.
+          </h2>
+          <div class="grid grid-3" style="margin-top: 28px;">
+            {siblings.map((s) => (
+              <a class="card" href={`/activities/${s.slug}/`}>
+                <span class="card-emoji" aria-hidden="true">
+                  {s.emoji}
+                </span>
+                <h3>{s.name}</h3>
+                <p>{s.tagline}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
 </BaseLayout>

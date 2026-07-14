@@ -1,16 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config';
 ---
-<BaseLayout title="ToGethered privacy" description="The ToGethered privacy notice explains how information may be used to provide and improve the service.">
-  <PageHero eyebrow="Privacy" title="Privacy should be clear, proportionate and human." lede="This notice covers the ToGethered public website and early service experience. It will evolve as the product does." />
-  <section class="section section-paper-deep"><article class="container prose">
-    <p class="eyebrow">Last updated 14 July 2026</p>
-    <h2>Information we process</h2><p>When you use ToGethered, we may process account and contact details, the Spots and activities you follow, intent signals you share, lift information you choose to post, and technical information needed to operate and secure the service.</p>
-    <h2>How we use it</h2><p>We use information to provide ToGethered, show relevant gathering signals, support community features, prevent abuse, understand service performance and communicate important service updates.</p>
-    <h2>Information you share with a community</h2><p>Intent, notes and lift details are designed to be visible to the relevant community. Share only the location detail needed to coordinate safely. Do not post sensitive personal information in free-text notes.</p>
-    <h2>Service providers and ecosystem handoffs</h2><p>We may use trusted infrastructure and service providers to operate ToGethered. If you choose to continue a gathering in GameBoard.live, RSVP.express or another Sneat product, the relevant gathering context may be carried across with your direction.</p>
-    <h2>Retention and your choices</h2><p>We keep information only for as long as needed for the service, legal obligations, safety and legitimate operational needs. Product controls for editing or removing information will evolve with the early release.</p>
-    <h2>Contact</h2><p>For privacy questions, email <a href="mailto:privacy@sneat.co">privacy@sneat.co</a>. ToGethered is part of the Sneat ecosystem.</p>
-  </article></section>
+
+<BaseLayout
+  title="Privacy"
+  description="What ToGethered records, who can see it, and what it will never do. Plain English."
+>
+  <PageHero
+    eyebrow="Privacy"
+    title="Where you'll be is sensitive. We treat it that way."
+    lede="This page describes the privacy model ToGethered is built to. It is a summary in plain English, not a legal notice."
+  />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>The short version</h2>
+      <ul>
+        <li>Anonymous visitors never see who you are. They see counts and activities.</li>
+        <li>Your identity on a spot-day is visible only to signed-in people.</li>
+        <li>We do not sell your data, and we never post on your behalf.</li>
+        <li>You can delete an intent at any time.</li>
+      </ul>
+
+      <h2>What ToGethered records</h2>
+      <p>
+        The product is "who else is going to be here?", so it necessarily records where you intend to
+        be and when, which spots you follow, and the activities and weekdays you want to hear about.
+        Your account comes from Sneat Co. — the same identity used across the ecosystem, so there is
+        no separate ToGethered password.
+      </p>
+
+      <h2>Who can see what</h2>
+      <p>
+        Spot discovery and spot-day pages are public, because a gathering nobody can find is not a
+        gathering. But public does not mean identifiable: a signed-out visitor sees coarse presence
+        only — "four people, two swimming" — with no full identities. Signing in reveals who is
+        going, to people who are themselves accountable.
+      </p>
+      <p>
+        This asymmetry is the point. It keeps the useful, viral signal ("this place is alive on
+        Saturdays") while refusing to broadcast an identifiable person's location and schedule to
+        strangers.
+      </p>
+
+      <h2>Co-presence and the relationship graph</h2>
+      <p>
+        When two people are both likely to be at the same spot-day within overlapping time windows,
+        ToGethered records that they were probably in the same place — a relationship edge in the
+        Sneat graph. It is why the ecosystem can stop asking you to re-enter the same people over and
+        over.
+      </p>
+      <p>
+        Two limits are deliberate. Only high-confidence intents count, so a "maybe" never creates an
+        edge. And a co-presence edge <strong>never</strong> adds you to anyone's space, group or
+        membership — it records a relationship, it does not grant access.
+      </p>
+
+      <h2>Notifications</h2>
+      <p>
+        You only hear about spots and people you chose to follow, filtered to your activities and
+        weekdays. Following a spot and a person who posts there gets one notification, not two. You
+        can unfollow anything at any time.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        This website measures page views to understand what people find useful. Analytics storage is
+        denied by default and is only enabled outside the EEA and UK; visitors in those regions are
+        not measured without consent. No advertising signals or cross-site personalisation are
+        enabled.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        ToGethered is operated by Sneat Co. For privacy questions, or to ask for your data to be
+        removed, see <a href={SITE.companyUrl} rel="noopener">sneat.co</a>.
+      </p>
+
+      <p style="font-size: 0.88rem; color: var(--ink-faint); border-top: 1px solid var(--canvas-3); padding-top: 20px; margin-top: 36px;">
+        ToGethered is in active development. This page describes the model the product is being built
+        to; it will be replaced by a full privacy notice before general availability.
+      </p>
+    </div>
+  </section>
 </BaseLayout>

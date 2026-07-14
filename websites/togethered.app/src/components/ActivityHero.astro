@@ -1,0 +1,230 @@
+---
+/**
+ * The homepage hero and its activity selector — one component, because they
+ * share a single piece of state: the selected category.
+ *
+ * Everything shown here is driven by `categories` in src/data/activities.ts.
+ * Adding a sixth category means adding an entry there and three photographs.
+ * There is nothing to change in this file.
+ *
+ * Performance: only the initially-selected hero photograph is fetched eagerly.
+ * The rest carry their optimised URLs in data-attributes and are attached on
+ * first selection, or at idle after load — whichever comes first. That keeps
+ * the LCP image uncontended on a slow phone while making a tab switch instant.
+ */
+import { getImage } from 'astro:assets';
+import { SITE } from '../config';
+import { categories } from '../data/activities';
+
+const heroes = await Promise.all(
+  categories.map(async (cat) => ({
+    cat,
+    img: await getImage({
+      src: cat.photos[0].src,
+      widths: [640, 960, 1440, 2000],
+      sizes: '100vw',
+      format: 'webp',
+      quality: 72,
+    }),
+  }))
+);
+---
+
+<section class="hero">
+  <div class="hero-media">
+    {
+      heroes.map(({ cat, img }, i) => (
+        <img
+          class:list={['hero-photo', i === 0 && 'is-active']}
+          id={`hero-photo-${cat.slug}`}
+          src={i === 0 ? img.src : undefined}
+          srcset={i === 0 ? img.srcSet.attribute : undefined}
+          data-src={img.src}
+          data-srcset={img.srcSet.attribute}
+          sizes="100vw"
+          width={cat.photos[0].src.width}
+          height={cat.photos[0].src.height}
+          alt={cat.photos[0].alt}
+          decoding="async"
+          loading={i === 0 ? 'eager' : undefined}
+          fetchpriority={i === 0 ? 'high' : undefined}
+        />
+      ))
+    }
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-text">
+      <h1>{SITE.headline}</h1>
+      <p class="hero-tagline">{SITE.tagline}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href={SITE.botUrl} data-track="hero-get">{SITE.cta}</a>
+        <a class="btn btn-ghost btn-lg" href="/how-it-works/">See how it works</a>
+      </div>
+      <p class="hero-note">Free to use · Works in Telegram today</p>
+    </div>
+
+    {/* Illustrative signal — the shape of what a spot tells you, not a screenshot. */}
+    <div class="overlay-stack" aria-hidden="true">
+      {
+        categories.map((cat, i) => (
+          <div class:list={['overlay-group', i === 0 && 'is-active']} data-overlay={cat.slug}>
+            <div class="overlay-card">
+              <span class="overlay-dot going" />
+              <div>
+                <p class="overlay-label">Who's in</p>
+                <p class="overlay-value">{cat.overlay.count}</p>
+              </div>
+            </div>
+            <div class="overlay-card">
+              <span class="overlay-dot what" />
+              <div>
+                <p class="overlay-label">What & when</p>
+                <p class="overlay-value">{cat.overlay.activity}</p>
+              </div>
+            </div>
+            <div class="overlay-card">
+              <span class="overlay-dot lift" />
+              <div>
+                <p class="overlay-label">Lift</p>
+                <p class="overlay-value">{cat.overlay.lift}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="selector" id="selector">
+  <div class="selector-inner">
+    <h2 class="selector-q">What do you love doing?</h2>
+
+    <div class="selector-tabs" role="tablist" aria-label="Choose an activity">
+      {
+        categories.map((cat, i) => (
+          <button
+            class="chip"
+            role="tab"
+            type="button"
+            id={`tab-${cat.slug}`}
+            aria-controls={`panel-${cat.slug}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-cat={cat.slug}
+          >
+            <span class="chip-emoji" aria-hidden="true">
+              {cat.emoji}
+            </span>
+            {cat.name}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="selector-panels">
+      {
+        categories.map((cat, i) => (
+          <div
+            class:list={['panel', i === 0 && 'is-active']}
+            id={`panel-${cat.slug}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${cat.slug}`}
+            tabindex="0"
+          >
+            <div>
+              <p class="panel-lead">{cat.lead}</p>
+              <p class="panel-copy">{cat.copy}</p>
+              <ul class="panel-examples">
+                {cat.examples.map((ex) => (
+                  <li>{ex}</li>
+                ))}
+              </ul>
+              <a class="link-arrow" href={`/activities/#${cat.slug}`}>
+                All {cat.name.toLowerCase()} activities →
+              </a>
+            </div>
+
+            <div class="panel-handoffs">
+              <p class="overlay-label">When it grows</p>
+              {cat.handoffs.map((h) => (
+                <p class="handoff-line">
+                  <strong>{h.name}</strong> {h.role} — {h.blurb}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.selector-tabs .chip'));
+  const photos = Array.from(document.querySelectorAll<HTMLImageElement>('.hero-photo'));
+  const overlays = Array.from(document.querySelectorAll<HTMLElement>('.overlay-group'));
+
+  /** Attach the real (already-optimised) URLs the first time a photo is needed. */
+  function ensureLoaded(img: HTMLImageElement | undefined) {
+    if (!img || img.src) return;
+    const { src, srcset } = img.dataset;
+    if (srcset) img.srcset = srcset;
+    if (src) img.src = src;
+  }
+
+  function select(slug: string) {
+    ensureLoaded(photos.find((p) => p.id === `hero-photo-${slug}`));
+
+    for (const tab of tabs) {
+      const on = tab.dataset.cat === slug;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    }
+    for (const photo of photos) {
+      photo.classList.toggle('is-active', photo.id === `hero-photo-${slug}`);
+    }
+    for (const overlay of overlays) {
+      overlay.classList.toggle('is-active', overlay.dataset.overlay === slug);
+    }
+    for (const panel of document.querySelectorAll<HTMLElement>('.panel')) {
+      panel.classList.toggle('is-active', panel.id === `panel-${slug}`);
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      const slug = tab.dataset.cat;
+      if (slug) select(slug);
+    });
+
+    // Roving tabindex — expected keyboard behaviour for a tablist.
+    tab.addEventListener('keydown', (e) => {
+      const key = e.key;
+      let next = -1;
+      if (key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (key === 'Home') next = 0;
+      else if (key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      const slug = tabs[next].dataset.cat;
+      if (slug) select(slug);
+      tabs[next].focus();
+    });
+
+    // Warm the photo on intent, so the swap is instant.
+    tab.addEventListener('pointerenter', () => {
+      ensureLoaded(photos.find((p) => p.id === `hero-photo-${tab.dataset.cat}`));
+    });
+  });
+
+  // Backstop: pull the remaining photos in once the page is otherwise done.
+  const warmAll = () => photos.forEach(ensureLoaded);
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(warmAll, { timeout: 4000 });
+  } else {
+    setTimeout(warmAll, 2500);
+  }
+</script>

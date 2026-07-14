@@ -1,4 +1,3 @@
-# ToGethered.app — public marketing and activity discovery.
 User-agent: *
 Allow: /
 

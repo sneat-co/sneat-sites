@@ -2,33 +2,29 @@
 import { SITE } from '../config';
 import { primaryNav } from '../data/site';
 
+interface Props {
+  transparent?: boolean;
+}
+const { transparent = false } = Astro.props;
 const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
-<header class="site-header">
-  <nav class="nav-shell" aria-label="Primary">
-    <a class="wordmark" href="/" aria-label="ToGethered home">
-      <span>ToGethered</span><span class="wordmark-dot">.app</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
-    <div class="nav-menu" id="nav-menu">
+
+<header class:list={['nav', !transparent && 'nav-solid']}>
+  <div class="container nav-inner">
+    <a class="brand" href="/">To<span class="brand-g">G</span>ethered</a>
+    <nav aria-label="Primary">
       <ul class="nav-links">
-        {primaryNav.map((item) => (
-          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
-        ))}
+        {
+          primaryNav.map((link) => (
+            <li>
+              <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
-      <a class="button button-small button-dark" href={SITE.botUrl} data-track="nav-get" rel="external">Get ToGethered</a>
-    </div>
-  </nav>
+    </nav>
+    <a class="btn btn-primary nav-cta" href={SITE.botUrl} data-track="nav-get">{SITE.cta}</a>
+  </div>
 </header>
-<script is:inline>
-  (function () {
-    var button = document.querySelector('.nav-toggle');
-    var menu = document.getElementById('nav-menu');
-    if (!button || !menu) return;
-    button.addEventListener('click', function () {
-      var isOpen = menu.classList.toggle('is-open');
-      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-  })();
-</script>

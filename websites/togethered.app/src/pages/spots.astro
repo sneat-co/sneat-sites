@@ -3,27 +3,84 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 ---
-<BaseLayout title="Spots — where communities come together" description="ToGethered Spots are the courts, beaches, cafés, trailheads and meeting points recurring communities return to.">
-  <PageHero eyebrow="📍 Spots" title="The place is often the best organiser." lede="A Spot is somewhere a community naturally returns to. Follow it once, then see the days when people are likely to gather there." image="/assets/photos/outdoor.jpg" imageAlt="Friends hiking through a familiar forest trail" />
-  <section class="section section-paper-deep">
-    <div class="container">
-      <div class="section-heading"><p class="eyebrow">Built around real places</p><h2>Not an address book. A shared point of gravity.</h2><p>A court means something to its regulars. So does a launch, a trailhead or the table in the back of the café.</p></div>
-      <div class="card-grid">
-        <article class="content-card"><span class="card-icon">🏀</span><h3>Courts & pitches</h3><p>Pickup basketball, football and hockey communities can see when a game has enough momentum.</p></article>
-        <article class="content-card"><span class="card-icon">🪁</span><h3>Launches & beaches</h3><p>Water users gather around conditions, a broad time window and a simple lift signal.</p></article>
-        <article class="content-card"><span class="card-icon">🥾</span><h3>Trailheads & crags</h3><p>Outdoor groups share where they are starting without making a fixed itinerary compulsory.</p></article>
-      </div>
-    </div>
-  </section>
+
+<BaseLayout
+  title="Spots"
+  description="A spot is a real place that keeps existing — a court, a beach, a café, a trailhead. Follow the ones you care about and see who is going."
+>
+  <PageHero
+    eyebrow="Spots"
+    title="The place is the thing that lasts."
+    lede="Events end. Group chats rot. The court is still there next Tuesday — and so are the people who play on it."
+  />
+
   <section class="section">
-    <div class="container feature-split">
-      <div><p class="eyebrow">Spot-Day</p><h2>Today’s momentum, without tomorrow’s clutter.</h2><p class="lede">Each day at a spot gets its own lightweight shared view: likely people, rough timing, notes and lift needs. The long-term Spot remains stable while every day stays fresh.</p></div>
-      <div class="principle-grid">
-        <article class="principle-card"><span class="step-number">01</span><h3>Who is likely?</h3><p>See interest without demanding a firm promise.</p></article>
-        <article class="principle-card"><span class="step-number">02</span><h3>Roughly when?</h3><p>Time windows fit informal plans better than rigid schedules.</p></article>
-        <article class="principle-card"><span class="step-number">03</span><h3>How do we get there?</h3><p>Lift offers and requests stay beside the gathering.</p></article>
+    <div class="container-narrow prose">
+      <h2>Why a place, and not an event</h2>
+      <p>
+        Almost every tool for getting people together starts with an occasion: pick a date, name it,
+        invite people, watch it expire. That shape is right for a wedding and wrong for a Tuesday.
+      </p>
+      <p>
+        Recurring gatherings have a centre of gravity, and it is nearly always physical. The pitch.
+        The break wall. The back table at the pub. ToGethered starts there instead: a
+        <strong>spot</strong> is permanent, shared by everyone, and owned by no one. Sessions come and
+        go against it.
+      </p>
+
+      <h2>What a spot carries</h2>
+      <ul>
+        <li>Where it is, and what people do there.</li>
+        <li>Its regulars — the people who follow it.</li>
+        <li>Every spot-day: who intends to be there, and when.</li>
+        <li>Whatever practical detail matters — the gate code, the parking, the good end of the beach.</li>
+      </ul>
+
+      <h2>Following a spot</h2>
+      <p>
+        Following is the entire social mechanic, and it is deliberately narrow. You pick the
+        activities and the weekdays you care about, and you hear about nothing else. Follow the
+        harbour for kitesurfing on any day; follow the sports hall for basketball but only on
+        Thursdays. Someone posting a Tuesday yoga session at the same hall does not reach you.
+      </p>
+      <p>
+        This is the inverse of an invitation. Nobody has to remember to include you, which means
+        nobody can forget to.
+      </p>
+    </div>
+
+    <div class="container" style="margin-top: 48px;">
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🌍</span>
+          <h3>Shared, not owned</h3>
+          <p>
+            Spots are global. Anyone can create one, and everyone uses the same one — so the beach
+            does not exist five times in five private groups.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">👀</span>
+          <h3>Public enough to be useful</h3>
+          <p>
+            Anyone can see a spot is busy without an account. Only signed-in people see who is
+            actually going. Being findable should not mean being surveilled.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-emoji" aria-hidden="true">🔗</span>
+          <h3>Shareable</h3>
+          <p>
+            A spot is a link. Drop it into whatever chat your people already use — they can look
+            before they commit to anything, including us.
+          </p>
+        </div>
       </div>
     </div>
   </section>
-  <CtaBand title="Your community already has its places." copy="Follow the spot. Let the next shared day emerge." />
+
+  <CtaBand
+    heading="Somewhere you keep going back to?"
+    copy="That's a spot. Put it in, follow it, and see who turns up."
+  />
 </BaseLayout>

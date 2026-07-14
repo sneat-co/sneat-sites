@@ -4,21 +4,69 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
 ---
-<BaseLayout title="ToGethered Telegram bot" description="Use the ToGethered Telegram bot to follow spots, signal interest and see gathering momentum from your existing community chat.">
-  <PageHero eyebrow="🤖 Telegram bot" title="Meet your community where it already talks." lede="Start with the ToGethered bot. Follow familiar spots, share your intent and make gathering information easy to find again." image="/assets/photos/board-games.jpg" imageAlt="A community of friends sharing an informal games night">
-    <a class="button button-primary" href={SITE.botUrl} rel="external"><span aria-hidden="true">↗</span> Open ToGethered Bot</a>
-  </PageHero>
-  <section class="section section-paper-deep">
+
+<BaseLayout
+  title="Telegram bot"
+  description="ToGethered works today as a Telegram bot — post an intent, follow a spot and get notified, without installing anything new."
+>
+  <PageHero
+    eyebrow="Telegram bot"
+    title="It already works where your group already is."
+    lede="Nobody wants another app for the Tuesday game. ToGethered runs as a Telegram bot, so the thing you use to argue about kick-off time is the thing you use to sort it."
+  />
+
+  <section class="section">
     <div class="container">
-      <div class="section-heading"><p class="eyebrow">What the bot is for</p><h2>Less polling. Less scrolling. A clearer signal.</h2></div>
-      <div class="step-grid step-grid-four">
-        <article class="step-card"><span class="step-number">01</span><h3>Choose a spot</h3><p>Find the place your group keeps returning to.</p></article>
-        <article class="step-card"><span class="step-number">02</span><h3>Pick a day</h3><p>See what is emerging today or later in the week.</p></article>
-        <article class="step-card"><span class="step-number">03</span><h3>Signal interest</h3><p>Show you are likely without making a formal commitment.</p></article>
-        <article class="step-card"><span class="step-number">04</span><h3>Share it</h3><p>Bring the useful summary back to your community.</p></article>
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div class="prose">
+          <h2>Why a bot first</h2>
+          <p>
+            The hardest part of a gathering tool is not the software — it is getting eight people to
+            install something. A bot skips that entirely. It lives in the app they already have open,
+            and the friction of saying "I'm in" drops to a tap.
+          </p>
+          <p>
+            The web app does the things chat genuinely cannot: browsing spots on a map, reading a
+            spot-day at a glance, and sharing a link with someone who does not use Telegram. The two
+            are the same product, and neither replaces the other.
+          </p>
+          <p>
+            <a class="btn btn-ink" href={SITE.botUrl} data-track="bot-page-open">Open the bot</a>
+          </p>
+        </div>
+
+        <div class="sketch">
+          <span class="sketch-tag">Illustration · not a screenshot</span>
+          <div class="sketch-row"><span class="sketch-avatar"></span> /spots — what's near me</div>
+          <div class="sketch-row"><span class="sketch-avatar"></span> /going — I'll be there Saturday</div>
+          <div class="sketch-row"><span class="sketch-avatar"></span> /follow — tell me about this place</div>
+          <p style="font-size: 0.84rem; color: var(--ink-faint); margin: 4px 0 0;">
+            The bot is in active development; commands shown here are indicative.
+          </p>
+        </div>
       </div>
     </div>
   </section>
-  <section class="section"><div class="container prose"><h2>Designed to complement the public website</h2><p>The bot is a conversational way into ToGethered. Public activity and Spot pages provide a discoverable home outside the chat, while Telegram makes everyday updates quick.</p><div class="note-box"><p><strong>Product availability may evolve during the early release.</strong></p><p>The landing pages describe the intended lightweight experience without presenting concept interfaces as finished production screens.</p></div></div></section>
-  <CtaBand title="Bring a little momentum back to the group." />
+
+  <section class="section section-tint">
+    <div class="container-narrow prose">
+      <h2>What you can do from chat</h2>
+      <ul>
+        <li>Find spots near you and follow the ones you care about.</li>
+        <li>Post an intent — date, rough time, activity, how likely you are.</li>
+        <li>Get told when someone posts at a spot you follow, filtered to your activities and days.</li>
+        <li>Say you need a lift, or that you have seats.</li>
+        <li>Share a spot with people who are not on Telegram — the link opens on the web.</li>
+      </ul>
+
+      <h2>Same account, either way</h2>
+      <p>
+        The bot and <a href="/">togethered.app</a> are one product with one account. Follow a spot in
+        chat and it is there on the web. There is no import, no sync and no second profile to keep
+        tidy.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
 </BaseLayout>

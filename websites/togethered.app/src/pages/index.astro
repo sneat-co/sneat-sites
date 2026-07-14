@@ -1,72 +1,136 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ActivitySelector from '../components/ActivitySelector.astro';
-import EcosystemBridge from '../components/EcosystemBridge.astro';
-import MomentCarousel from '../components/MomentCarousel.astro';
+import ActivityHero from '../components/ActivityHero.astro';
+import EcosystemLadder from '../components/EcosystemLadder.astro';
+import Moments from '../components/Moments.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config';
+
+const jsonld = [
+  {
+    '@type': 'SoftwareApplication',
+    name: SITE.name,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Web, Telegram',
+    url: SITE.url,
+    description: SITE.description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
 ---
-<BaseLayout title="ToGethered — Making it effortless to get together" description={SITE.description}>
-  <section class="home-hero">
-    <div class="container">
-      <div class="home-hero-intro">
-        <p class="eyebrow">For the things you do again and again</p>
-        <h1>Making it effortless to get <em>together.</em></h1>
-        <p class="hero-tagline">Less coordination. More together.</p>
-        <div class="button-row">
-          <a class="button button-primary" href={SITE.botUrl} rel="external"><span aria-hidden="true">🤝</span> Get ToGethered</a>
-          <a class="button button-outline" href="/how-it-works/">See how it works</a>
-        </div>
-      </div>
-      <div class="hero-photo-grid" aria-label="Friends getting together">
-        <figure class="hero-photo-main">
-          <img src="/assets/photos/field-games.jpg" alt="Friends playing an outdoor basketball game together" width="1800" height="1200" fetchpriority="high" />
-          <figcaption class="hero-photo-label">The group chat did not make this happen. People did.</figcaption>
-        </figure>
-        <figure class="hero-photo-side">
-          <img src="/assets/photos/cycling.jpg" alt="Cyclists sharing a ride on a scenic road" width="1200" height="1800" />
-        </figure>
-      </div>
-    </div>
-  </section>
 
-  <div class="container truth-strip" aria-label="What makes ToGethered different">
-    <article><strong>Recurring, not one-off</strong><p>Built around the places and people you return to.</p></article>
-    <article><strong>Informal by design</strong><p>Signal interest without becoming the organiser.</p></article>
-    <article><strong>Lightweight lifts</strong><p>Ask for a lift or offer spare seats, simply.</p></article>
-  </div>
+<BaseLayout title={SITE.name} description={SITE.description} transparentNav jsonld={jsonld}>
+  <ActivityHero />
 
-  <ActivitySelector />
-
+  <!-- Why this exists. Stated plainly, before any mechanics. -->
   <section class="section">
     <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">The smallest useful signal</p>
-        <h2>No spreadsheet. No formal event. Just enough momentum.</h2>
-        <p>ToGethered lets a community converge around a familiar place and a day. Nobody has to own the plan for everyone else.</p>
-      </div>
-      <div class="step-grid step-grid-four">
-        <article class="step-card"><span class="step-number">01</span><h3>Follow a spot</h3><p>A court, launch, café, trailhead or meeting point your people already know.</p></article>
-        <article class="step-card"><span class="step-number">02</span><h3>Signal intent</h3><p>Say you are likely, interested or watching. It is a signal, not a contract.</p></article>
-        <article class="step-card"><span class="step-number">03</span><h3>See momentum</h3><p>Know when enough people are leaning toward the same moment.</p></article>
-        <article class="step-card"><span class="step-number">04</span><h3>Go together</h3><p>Offer seats, ask for a lift, then spend your energy on being there.</p></article>
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2 class="section-title">The game was never the hard part.</h2>
+          <p class="lede">
+            Twenty messages to find out four people are free. A poll nobody answers. One person
+            quietly doing all the organising until they stop, and then it just… stops happening.
+          </p>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            Recurring informal gatherings do not need a project. They need a shared place to say
+            <em>I'll probably be there around six</em> — and to see that five other people said the
+            same thing.
+          </p>
+        </div>
+        <div class="sketch">
+          <span class="sketch-tag">Illustration · not a screenshot</span>
+          <div class="sketch-row">
+            <span class="sketch-avatar"></span> Saturday · the usual spot
+          </div>
+          <div class="sketch-row"><span class="sketch-avatar"></span> 6 likely · 2 maybe</div>
+          <div class="sketch-row"><span class="sketch-avatar"></span> 2 seats going from Northside</div>
+          <p style="font-size: 0.84rem; color: var(--ink-faint); margin: 4px 0 0;">
+            That is the whole product. Everything else is optional.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <EcosystemBridge />
-
-  <section class="section section-paper-deep">
+  <!-- How it works, in three moves. -->
+  <section class="section section-dark">
     <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">📸 ToGethered Moments</p>
-        <h2>The gathering is the beginning of the story.</h2>
-        <p>Photos, routes, scorecards and small memories from real time spent together. Not a contest — a living record of community.</p>
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">Three things. That's it.</h2>
+      <p class="lede" style="margin-bottom: 52px;">
+        No host. No guest list. No invitations to chase. You are not organising an event — you are
+        telling the people who already care where you will be.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Follow a spot</h3>
+          <p>
+            The court, the beach, the café, the trailhead. A spot is permanent — it outlives any one
+            session, and the regulars are already there.
+          </p>
+        </div>
+        <div class="step">
+          <h3>Say you're going</h3>
+          <p>
+            A date, roughly when, and how likely you are — from <em>maybe</em> to <em>yes</em>.
+            Honest beats definite. Change it whenever you like.
+          </p>
+        </div>
+        <div class="step">
+          <h3>See who else is in</h3>
+          <p>
+            Everyone following that spot finds out. Enough people say yes, and the thing happens —
+            without anyone having run it.
+          </p>
+        </div>
       </div>
-      <MomentCarousel />
-      <a class="text-link" href="/moments/">Discover ToGethered Moments <span aria-hidden="true">→</span></a>
+
+      <p style="margin-top: 44px;">
+        <a class="link-arrow" href="/how-it-works/">The longer version →</a>
+      </p>
     </div>
   </section>
 
+  <!-- Lift: in the MVP, and deliberately dumb. -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
+        <div>
+          <p class="eyebrow">Lifts</p>
+          <h2 class="section-title">Getting there is half of whether you go.</h2>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            A board that will not fit in a hatchback. A trailhead with no bus. Three bikes and one
+            rack. Say <strong>I need a lift</strong> or <strong>I can offer one</strong>, add the
+            area you are leaving from, how many seats, and a note if it helps.
+          </p>
+          <p style="color: var(--ink-soft); max-width: 52ch;">
+            Then two humans sort it out between themselves — which they were always going to do
+            better than an algorithm.
+          </p>
+          <ul class="panel-examples" style="margin-top: 20px;">
+            <li>No matching</li>
+            <li>No routing</li>
+            <li>No navigation</li>
+            <li>No payments</li>
+          </ul>
+        </div>
+        <div class="sketch">
+          <span class="sketch-tag">Illustration · not a screenshot</span>
+          <div class="sketch-row">
+            <span class="sketch-avatar"></span> Can offer a lift · 3 seats · from Northside
+          </div>
+          <div class="sketch-row">
+            <span class="sketch-avatar"></span> Need a lift · board + kite · near the station
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EcosystemLadder />
+  <Moments />
   <CtaBand />
 </BaseLayout>

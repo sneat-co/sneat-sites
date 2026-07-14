@@ -1,84 +1,88 @@
 ---
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/figtree';
 import '../styles/global.css';
+import { SITE } from '../config';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../config';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
   title: string;
   description: string;
-  ogImage?: string;
+  /** Set on the homepage, where the nav sits over the photographic hero. */
+  transparentNav?: boolean;
   noindex?: boolean;
-  jsonld?: unknown[];
-  bodyClass?: string;
+  /** Extra JSON-LD graph nodes for this page. */
+  jsonld?: Record<string, unknown>[];
 }
 
-const {
-  title,
-  description,
-  ogImage = '/assets/photos/field-games.jpg',
-  noindex = false,
-  jsonld = [],
-  bodyClass,
-} = Astro.props;
+const { title, description, transparentNav = false, noindex = false, jsonld = [] } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const resolvedOgImage = new URL(ogImage, Astro.site).toString();
-const allLd = [
+const ogImage = new URL('/og.png', Astro.site);
+const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.headline}` : `${title} · ${SITE.name}`;
+
+const graph = [
   {
-    '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'ToGethered',
-    url: SITE.url,
-    parentOrganization: { '@type': 'Organization', name: 'Sneat', url: SITE.companyUrl },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
+    '@id': `${SITE.url}/#org`,
     name: SITE.name,
     url: SITE.url,
     description: SITE.description,
+    parentOrganization: { '@type': 'Organization', name: 'Sneat Co.', url: SITE.companyUrl },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#site`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    publisher: { '@id': `${SITE.url}/#org` },
   },
   ...jsonld,
 ];
 ---
+
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
     <link rel="alternate" hreflang="en" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
-    <meta name="theme-color" content="#ff5538" />
-    <meta name="color-scheme" content="light" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ToGethered.app" />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={resolvedOgImage} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#072e2a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline set:html={JSON.stringify(allLd)} type="application/ld+json" />
+
+    <set:html
+      value={`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`}
+    />
+
+    <Analytics id={SITE.gaId} />
     <slot name="head" />
   </head>
-  <body class={bodyClass}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Nav />
+    <Nav transparent={transparentNav} />
     <main id="main">
       <slot />
     </main>

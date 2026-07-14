@@ -4,19 +4,83 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 const faqs = [
-  ['Is ToGethered an event planner?', 'No. It is designed for recurring informal gatherings where people converge around a familiar spot and a light signal of intent. When a gathering becomes structured, RSVP.express or Eventius can take over.'],
-  ['What kinds of activities is it for?', 'Pickup sports, watersports, hobby communities, board games, hiking, cycling and other casual social gatherings that happen more than once.'],
-  ['Do I have to organise everyone?', 'No. The point is to make shared momentum visible without making one person responsible for the whole plan.'],
-  ['Is intent a firm RSVP?', 'No. Intent is deliberately lighter than a firm attendance commitment. Use RSVP.express when you need confirmed numbers.'],
-  ['How do lifts work?', 'You can say that you need a lift or can offer one, add seats, an area and an optional note. ToGethered does not provide matching, routing, navigation or payments.'],
-  ['How does GameBoard.live connect?', 'When the gathering becomes a match, ToGethered can carry the players, location and date or time into a GameBoard.'],
-  ['What are ToGethered Moments?', 'A future community feature for photos, short videos, stories, scorecards, routes and memories from real gatherings. It is a celebration, not a competition.'],
-  ['Can I start in Telegram?', 'Yes. The Telegram bot is intended as a lightweight entry point for communities that already coordinate there.'],
+  {
+    q: 'Is ToGethered an event planner?',
+    a: 'No, and deliberately not. Event planners assume someone is hosting, someone is invited, and the date is fixed. ToGethered is for recurring informal gatherings where none of that is true. If your gathering does need invitations, schedules and a firm guest list, it should graduate to RSVP.express or Eventius — that handoff is built in.',
+  },
+  {
+    q: 'Do I need an account?',
+    a: 'Not to look. Browsing spots and seeing that a place is busy works with no account at all. You need one to post an intent or follow a spot — because both put you in front of other people, and that should be a real person rather than a throwaway.',
+  },
+  {
+    q: 'Can strangers see where I will be?',
+    a: 'A signed-out visitor sees only coarse presence: how many people, doing what. Never who. Your identity is shown only to signed-in members. Broadcasting an identifiable person’s location and schedule to anonymous strangers is not something we are willing to ship.',
+  },
+  {
+    q: 'What if I am not sure I can make it?',
+    a: 'Then say so. There are five honest levels — no, unlikely, maybe, likely, yes — because "probably, if the wind holds" is real information and forcing it into a yes makes the headcount useless. Only maybe, likely and yes notify anyone. Change your mind whenever; that is expected, not rude.',
+  },
+  {
+    q: 'Will I get spammed with notifications?',
+    a: 'You choose the activities and the weekdays you care about, and hear about nothing else. Following both a spot and a person who posts there gets you one notification, not two. Edits only re-notify when something material changes — a fixed typo does not ping fifteen people.',
+  },
+  {
+    q: 'How do lifts work?',
+    a: 'Simply, on purpose. Say you need a lift or can offer one, add the area you are leaving from, how many seats, and a note. That is the whole feature. There is no matching algorithm, no routing, no navigation and no payments — two people who want to share a car have never needed software to negotiate it.',
+  },
+  {
+    q: 'Does it cost anything?',
+    a: 'No. There is no paid tier today and nothing is gated behind one.',
+  },
+  {
+    q: 'Do I have to use Telegram?',
+    a: 'No. The bot is where ToGethered works today, and it is genuinely the lowest-friction way in because your group is already there. The web app covers what chat cannot do well — maps, browsing, shareable links — and both use the same account.',
+  },
+  {
+    q: 'What happens to my data?',
+    a: 'ToGethered records where you intend to be and which spots you follow, because that is the product. It never sells that, and it never posts on your behalf. See the privacy page for the detail.',
+  },
+  {
+    q: 'What is a spot-day?',
+    a: 'Everyone’s intents for one place on one date, in a single view — the answer to "who else is going to be at the beach on Saturday?" It is the thing you open, and the thing you share.',
+  },
 ];
-const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }];
+
+const jsonld = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
-<BaseLayout title="ToGethered FAQ" description="Answers about ToGethered, recurring informal gatherings, Spots, intent, lifts, Telegram and ecosystem integrations." jsonld={jsonld}>
-  <PageHero eyebrow="FAQ" title="A few useful answers before the next gathering." lede="ToGethered stays intentionally light. Here is where it fits — and where another tool may fit better." />
-  <section class="section section-paper-deep"><div class="container faq-list">{faqs.map(([question, answer], index) => <details open={index === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
+
+<BaseLayout
+  title="Questions"
+  description="Common questions about ToGethered — accounts, privacy, notifications, lifts, and why it is not an event planner."
+  jsonld={jsonld}
+>
+  <PageHero
+    eyebrow="Questions"
+    title="Reasonable things to ask."
+    lede="If something here is unclear or sounds like marketing, tell us — that is a bug in the writing."
+  />
+
+  <section class="section">
+    <div class="container-narrow">
+      {
+        faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
   <CtaBand />
 </BaseLayout>

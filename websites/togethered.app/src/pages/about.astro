@@ -2,14 +2,77 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config';
 ---
-<BaseLayout title="About ToGethered" description="ToGethered exists because spending time together matters, and recurring informal gatherings should not require a dedicated organiser.">
-  <PageHero eyebrow="About ToGethered" title="Spending time together matters." lede="The best parts of community are often informal: the game after work, the windy afternoon, the long ride, the table that gets one chair bigger." image="/assets/photos/field-games.jpg" imageAlt="Friends enjoying an informal outdoor basketball game" />
-  <section class="section section-paper-deep"><div class="container feature-split"><div><p class="eyebrow">Why we are building it</p><h2>Coordination should not cost more energy than the gathering gives back.</h2><p class="lede">Most social tools start with an event and an organiser. ToGethered starts with a place, a recurring community and a light signal of intent.</p></div><div class="note-box"><p><strong>Our central belief</strong></p><p>People are the hero. The product should quietly remove friction, then get out of the way.</p></div></div></section>
-  <section class="section"><div class="container"><div class="section-heading"><p class="eyebrow">Part of Sneat</p><h2>A connected set of tools for real life together.</h2><p>ToGethered sits beside GameBoard.live, RSVP.express and Eventius. Each adds the right amount of structure at a different moment.</p></div><div class="principle-grid">
-    <article class="principle-card"><span class="step-number">01</span><h3>Informal first</h3><p>ToGethered assembles the people around a recurring activity.</p></article>
-    <article class="principle-card"><span class="step-number">02</span><h3>Purposeful handoffs</h3><p>Carry context into scores, firm RSVPs or full event operations when needed.</p></article>
-    <article class="principle-card"><span class="step-number">03</span><h3>Community over software</h3><p>The tools support the moment. They do not become the moment.</p></article>
-  </div></div></section>
+
+<BaseLayout
+  title="About"
+  description="ToGethered exists because spending time together matters, and coordinating it is the part that quietly kills it. Part of the Sneat ecosystem."
+>
+  <PageHero
+    eyebrow="About"
+    title="Spending time together matters."
+    lede="That is the entire thesis. Everything else on this site is implementation detail."
+  />
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>The observation</h2>
+      <p>
+        Almost nobody stops playing football because they stopped enjoying football. The games night
+        does not end because the games got worse. What actually happens is that the coordination cost
+        creeps up, one person absorbs it, and eventually they get tired — and the thing quietly stops
+        without anyone deciding to stop it.
+      </p>
+      <p>
+        The activity was never the hard part. The <em>arranging</em> was. And it is a strange thing
+        to lose something you all like because of admin.
+      </p>
+
+      <h2>The position</h2>
+      <p>
+        ToGethered is for <strong>recurring informal gatherings</strong>: pickup sports, outdoor
+        sessions, hobby communities, casual social gatherings. Things that happen again and again,
+        with roughly the same people, where nobody is really in charge.
+      </p>
+      <p>
+        It is <strong>not a generic event planner</strong>, and we will keep saying so. Event
+        planners assume a host, a guest list and a date that matters. Add those to a Tuesday
+        kickabout and you have not helped — you have added the exact overhead that kills it. When a
+        gathering genuinely does need that structure, it should graduate to a tool built for it, and
+        <a href="/how-it-works/">it can</a>. Most never will.
+      </p>
+
+      <h2>The bet</h2>
+      <p>
+        The interesting thing about a beach regular versus a birthday party is frequency. A birthday
+        happens once a year. Someone who swims every Saturday shows up fifty times — with the same
+        handful of people, over and over. That repetition is what turns "people who were at the same
+        place" into something closer to a community, and it is why we think the humble end of the
+        social calendar is the part worth building for.
+      </p>
+
+      <h2>Who makes it</h2>
+      <p>
+        ToGethered is built by Sneat Co. and is part of the <a href={SITE.companyUrl} rel="noopener"
+          >Sneat ecosystem</a
+        > — a family of products that share one account and one relationship graph, so the people you
+        already know do not have to be re-entered in every app. Its siblings handle what happens when
+        a gathering grows: <a href="https://gameboard.live" rel="noopener">GameBoard.live</a> for
+        running the game, <a href="https://rsvp.express" rel="noopener">RSVP.express</a> for firm
+        attendance, and <a href="https://eventius.app" rel="noopener">Eventius</a> for full events.
+      </p>
+
+      <h2>Where it is</h2>
+      <p>
+        Honestly: early. The <a href="/telegram-bot/">Telegram bot</a> works today. The web app and
+        <a href="/moments/">Moments</a> are being built. This site describes where ToGethered is going
+        as much as where it is, and we have tried to be clear throughout about which is which — including
+        labelling the illustrations on this site as illustrations rather than passing them off as a product
+        that does not exist yet.
+      </p>
+    </div>
+  </section>
+
   <CtaBand />
 </BaseLayout>
