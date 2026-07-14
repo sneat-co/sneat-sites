@@ -1146,6 +1146,104 @@ a.card:hover {
   margin-bottom: 0;
 }
 
+/* ---------- chat bots ---------------------------------------------------- */
+
+/* Three states, three words, three colours. "Live now" must never be confusable
+   with "Coming soon", and "In plans" is deliberately the quietest of the three —
+   it is the one with no date behind it. */
+.status {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variation-settings: 'wght' 750;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.status-live {
+  background: var(--pine);
+  color: var(--canvas);
+}
+.status-soon {
+  background: var(--gold);
+  color: var(--ink);
+}
+.status-planned {
+  background: transparent;
+  color: var(--ink-faint);
+  border: 1px dashed var(--canvas-3);
+}
+
+.channel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.channel-head h3 {
+  font-size: 1.25rem;
+}
+
+.ai-band {
+  margin-top: 22px;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  gap: 0;
+}
+.ai-copy {
+  padding: clamp(28px, 3.4vw, 46px);
+}
+.ai-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  margin: 16px 0 0.5em;
+  max-width: 22ch;
+}
+.ai-band p {
+  color: rgba(251, 247, 240, 0.78);
+  max-width: 54ch;
+  font-size: 0.98rem;
+}
+.ai-rules {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ai-rules li {
+  font-size: 0.92rem;
+  color: rgba(251, 247, 240, 0.74);
+  border-left: 3px solid var(--gold);
+  padding-left: 14px;
+}
+.ai-rules strong {
+  color: var(--canvas);
+  font-variation-settings: 'wght' 700;
+}
+.ai-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 260px;
+}
+
+@media (max-width: 900px) {
+  .ai-band {
+    grid-template-columns: 1fr;
+  }
+  .ai-photo {
+    grid-row: 1;
+    max-height: 220px;
+  }
+}
+
 /* ---------- plan privacy ------------------------------------------------- */
 
 .privacy-band {

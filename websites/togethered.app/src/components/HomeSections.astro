@@ -8,6 +8,7 @@ import Moments from './Moments.astro';
 import CtaBand from './CtaBand.astro';
 import Sketch from './Sketch.astro';
 import PlanPrivacy from './PlanPrivacy.astro';
+import ChatBots from './ChatBots.astro';
 import { getCategory } from '../data/activities';
 
 // A scene behind each illustration: the gathering the UI would be about.
@@ -82,6 +83,8 @@ const liftPhoto = getCategory('watersports')!.photos[2];
       </p>
     </div>
   </section>
+
+  <ChatBots />
 
   <!-- Lift: in the MVP, and deliberately dumb. -->
   <section class="section">

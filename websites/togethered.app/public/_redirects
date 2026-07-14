@@ -1,0 +1,6 @@
+# /telegram-bot/ was the page's URL while Telegram was the only channel. It is
+# /chat-bots/ now that WhatsApp and the AI assistant share it — but the old URL
+# shipped on the live site, so it may be indexed or linked. 301, not 302: the
+# move is permanent.
+/telegram-bot/  /chat-bots/  301
+/telegram-bot   /chat-bots/  301

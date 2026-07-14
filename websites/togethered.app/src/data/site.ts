@@ -6,11 +6,19 @@ export interface NavLink {
   external?: boolean;
 }
 
-/** Primary navigation. Kept to four — the CTA is the fifth thing. */
+/**
+ * Primary navigation, in story order: what it is → what you do → where →
+ * how you use it → what you keep.
+ *
+ * "Chat bots" earns a slot because it is the only surface that exists today,
+ * and because the CTA sends people to it — a nav that omitted it would hide the
+ * live product behind the promised one.
+ */
 export const primaryNav: NavLink[] = [
   { label: 'How it works', href: '/how-it-works/' },
   { label: 'Activities', href: '/activities/' },
   { label: 'Spots', href: '/spots/' },
+  { label: 'Chat bots', href: '/chat-bots/' },
   { label: 'Moments', href: '/moments/' },
 ];
 
@@ -26,7 +34,7 @@ export const footerGroups: FooterGroup[] = [
       { label: 'How it works', href: '/how-it-works/' },
       { label: 'Activities', href: '/activities/' },
       { label: 'Spots', href: '/spots/' },
-      { label: 'Telegram bot', href: '/telegram-bot/' },
+      { label: 'Chat bots', href: '/chat-bots/' },
       { label: 'ToGethered Moments', href: '/moments/' },
     ],
   },

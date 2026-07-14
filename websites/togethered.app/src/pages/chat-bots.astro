@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Sketch from '../components/Sketch.astro';
+import { getCategory } from '../data/activities';
+import { pagePhotos } from '../data/page-photos';
+import { SITE } from '../config';
+---
+
+<BaseLayout
+  title="Chat bots — Telegram, WhatsApp and the AI assistant"
+  description="ToGethered works today as a Telegram bot: post an intent, follow a spot, get notified — without installing anything new. WhatsApp is in plans; an AI assistant that reads the thread and proposes changes is coming soon."
+  transparentNav
+>
+  <PhotoHero
+    eyebrow="Chat bots"
+    title="It already works where your group already is."
+    lede="Nobody wants another app for the Tuesday game. ToGethered runs as a bot in the chat you are already in — so the thing you use to argue about kick-off time is the thing you use to sort it."
+    photo={pagePhotos.telegram}
+  />
+
+  <!-- Status first: three claims at three levels of truth, said plainly. -->
+  <section class="section" style="padding-bottom: 0;">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="channel-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">✈️</span>
+            <h3 style="margin: 0;">Telegram</h3>
+            <span class="status status-live">Live now</span>
+          </div>
+          <p>The bot works today. It is the only thing on this page that does.</p>
+        </div>
+        <div class="card">
+          <div class="channel-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">💬</span>
+            <h3 style="margin: 0;">WhatsApp</h3>
+            <span class="status status-planned">In plans</span>
+          </div>
+          <p>Where most groups actually coordinate. We want it; there is no date behind it yet.</p>
+        </div>
+        <div class="card">
+          <div class="channel-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">✨</span>
+            <h3 style="margin: 0;">AI assistant</h3>
+            <span class="status status-soon">Coming soon</span>
+          </div>
+          <p>Reads the thread and proposes changes. Not built yet — see below for what it will and will not do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 72px);">
+        <div class="prose">
+          <h2>Why a bot first</h2>
+          <p>
+            The hardest part of a gathering tool is not the software — it is getting eight people to
+            install something. A bot skips that entirely. It lives in the app they already have open,
+            and the friction of saying "I'm in" drops to a tap.
+          </p>
+          <p>
+            The web app does the things chat genuinely cannot: browsing spots on a map, reading a
+            spot-day at a glance, and sharing a link with someone who does not use Telegram. The two
+            are the same product, and neither replaces the other.
+          </p>
+          <p>
+            <a class="btn btn-ink" href={SITE.botUrl} data-track="bot-page-open">Open the bot</a>
+          </p>
+        </div>
+
+        <Sketch
+          photo={getCategory('cycling')!.photos[1]}
+          note="The bot is in active development; commands shown here are indicative."
+        >
+          <div class="sketch-row"><span class="sketch-avatar" /> /spots — what's near me</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> /going — I'll be there Saturday</div>
+          <div class="sketch-row"><span class="sketch-avatar" /> /follow — tell me about this place</div>
+        </Sketch>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container-narrow prose">
+      <h2>What you can do from chat</h2>
+      <ul>
+        <li>Find spots near you and follow the ones you care about.</li>
+        <li>Post an intent — date, rough time, activity, how likely you are.</li>
+        <li>Get told when someone posts at a spot you follow, filtered to your activities and days.</li>
+        <li>Say you need a lift, or that you have seats.</li>
+        <li>Share a spot with people who are not on Telegram — the link opens on the web.</li>
+      </ul>
+
+      <h2>Same account, either way</h2>
+      <p>
+        The bot and <a href="/">togethered.app</a> are one product with one account. Follow a spot in
+        chat and it is there on the web. There is no import, no sync and no second profile to keep
+        tidy. When the WhatsApp bot lands, it will be the same account again — a channel, not a
+        second product.
+      </p>
+
+      <h2>The AI assistant <span class="status status-soon">Coming soon</span></h2>
+      <p>
+        Half the coordination already happens in the chat: <em>"can't do Thursday"</em>,
+        <em>"Friday works"</em>, <em>"I can take three in the car"</em>. Today a human has to read
+        that and update the plan. Soon the bot will read it and offer to.
+      </p>
+      <p>It sees the message, works out what it implies, and asks. Two rules make that safe:</p>
+      <ul>
+        <li>
+          <strong>It proposes; you decide.</strong> Nothing moves until someone taps yes. An
+          assistant that quietly edits your Saturday because it misread a message is worse than no
+          assistant at all.
+        </li>
+        <li>
+          <strong>It only reads chats you added it to.</strong> It is a bot in a group. You put it
+          there; it reads that group, and nothing else.
+        </li>
+      </ul>
+      <p>
+        This is the one place on the site where we are describing something not yet built, in a
+        product whose central promise is that <a href="/privacy/">you decide who knows where you'll
+        be</a>. So: it is not shipped, it is next, and it will never act without you.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
