@@ -1,5 +1,16 @@
 packages: []
+
+# pnpm 11 refuses to install unless every dependency with a build script is
+# explicitly allowed or denied — ERR_PNPM_IGNORED_BUILDS, exit 1. These three
+# were left as the literal placeholder text ("set this to true or false"), which
+# is why CI could never get past install and togethered.app has never deployed.
+#
+# All three are required, and match the sites that do deploy (sneat.co,
+# sneat.family):
+#   esbuild — Astro's bundler
+#   sharp   — image optimisation (every WebP on this site)
+#   workerd — wrangler's local Workers runtime
 allowBuilds:
-  esbuild: set this to true or false
-  sharp: set this to true or false
-  workerd: set this to true or false
+  esbuild: true
+  sharp: true
+  workerd: true
