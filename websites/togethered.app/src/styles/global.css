@@ -719,6 +719,46 @@ a {
   }
 }
 
+.overlay-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.overlay-dot.going {
+  background: var(--pine);
+}
+.overlay-dot.what {
+  background: var(--gold);
+}
+.overlay-dot.lift {
+  background: var(--clay);
+}
+
+/* These sit on a paper card inside a dark hero, so they must state their own
+   colour — otherwise they inherit the hero's cream and vanish into the card. */
+.overlay-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variation-settings: 'wght' 700;
+  margin: 0 0 2px;
+}
+.overlay-value {
+  font-size: 1rem;
+  font-variation-settings: 'wght' 620;
+  margin: 0;
+  color: var(--ink);
+}
+
+.overlay-caption {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin: 6px 0 0;
+  font-style: italic;
+}
+
 /* ---------- generic cards ------------------------------------------------ */
 
 .grid {
@@ -1391,6 +1431,19 @@ a.card:hover {
   border-radius: 50%;
   background: var(--canvas-3);
   flex: none;
+}
+
+/* Used where the row's *kind* is the point (offer vs request), rather than
+   "some person". */
+.sketch-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--canvas-2);
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
 }
 
 /* ---------- cta band ----------------------------------------------------- */

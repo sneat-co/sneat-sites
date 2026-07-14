@@ -89,7 +89,7 @@ const liftPhoto = getCategory('watersports')!.photos[2];
       <div class="grid grid-2" style="align-items: center; gap: clamp(32px, 6vw, 80px);">
         <div>
           <p class="eyebrow">Lifts</p>
-          <h2 class="section-title">Getting there is half of whether you go.</h2>
+          <h2 class="section-title">Getting there is half of whether you go. <span class="step-emoji" aria-hidden="true">🚗</span></h2>
           <p style="color: var(--ink-soft); max-width: 52ch;">
             A board that will not fit in a hatchback. A trailhead with no bus. Three bikes and one
             rack. Say <strong>I need a lift</strong> or <strong>I can offer one</strong>, add the
@@ -100,18 +100,20 @@ const liftPhoto = getCategory('watersports')!.photos[2];
             better than an algorithm.
           </p>
           <ul class="panel-examples" style="margin-top: 20px;">
-            <li>No matching</li>
-            <li>No routing</li>
-            <li>No navigation</li>
-            <li>No payments</li>
+            <li>🚫 No matching</li>
+            <li>🚫 No routing</li>
+            <li>🚫 No navigation</li>
+            <li>🚫 No payments</li>
           </ul>
         </div>
         <Sketch photo={liftPhoto}>
           <div class="sketch-row">
-            <span class="sketch-avatar" /> Can offer a lift · 3 seats · from Northside
+            <span class="sketch-emoji" aria-hidden="true">🚗</span> Can offer a lift · 3 seats · from
+            Northside
           </div>
           <div class="sketch-row">
-            <span class="sketch-avatar" /> Need a lift · board + kite · near the station
+            <span class="sketch-emoji" aria-hidden="true">🙋</span> Need a lift · board + kite · near
+            the station
           </div>
         </Sketch>
       </div>
