@@ -1,16 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-
-  // NOTE: this is the `togethered-opus` alternative-design branch.
-  //
-  // The worker is deliberately named `togethered-opus` and declares NO custom
-  // domain, so `wrangler deploy` publishes only to
-  //   https://togethered-opus.<account-subdomain>.workers.dev
-  // and cannot take over the live togethered.app. Production is deployed from
-  // `main` as the `togethered-app` worker.
-  "name": "togethered-opus",
+  "name": "togethered-app",
   "compatibility_date": "2026-07-14",
-  "workers_dev": true,
 
   // Pure static assets — no Worker script. There is no Angular SPA to
   // root-mount, so the edge-router worker.js convention used by
@@ -19,5 +10,16 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+
+  // NOTE: `www` is attached as a second custom domain, which serves duplicate
+  // content at two hostnames. The documented house rule (see
+  // sneat-club/landings/wrangler.jsonc and sneat-ext-template) is to attach the
+  // apex only and add a zone Redirect Rule www -> apex (301) instead. Kept as-is
+  // here because it is how the live site is already configured, and changing it
+  // without the redirect rule in place would take www down. Worth fixing.
+  "routes": [
+    { "pattern": "togethered.app", "custom_domain": true },
+    { "pattern": "www.togethered.app", "custom_domain": true }
+  ]
 }
