@@ -1,60 +1,105 @@
 /**
  * Regenerate the Open Graph cards into public/og/*.jpg.
  *
- *   pnpm build
- *   npx http-server dist -p 4399 &
- *   node scripts/make-og.mjs http://127.0.0.1:4399
- *   pnpm build          # copies the new public/og/*.jpg into dist
- *   npx playwright install chromium   # first run only
+ *   pnpm build && pnpm og:generate          # writes public/og/, commit it
+ *   node scripts/make-og.mjs --dist         # writes dist/og/, what CI does
  *
- * Rendering each card as a real page (/og-card/<slug>/) keeps it on the site's
- * own fonts and design tokens, so it cannot drift from the brand. Social
- * previewers never screenshot a page for you — they fetch og:image or show
- * nothing — and a shrunken homepage screenshot is unreadable at the ~360px a
- * Slack card actually renders, so these are designed for the size instead.
+ * Serves dist/ itself, so there is no separate server step to forget. Requires
+ * Playwright's chromium (`npx playwright install chromium`).
  *
- * JPEG, not PNG: these are photographs. ~70kB vs ~840kB, visually identical.
+ * Design notes, since they are easy to undo by accident:
  *
- * Requires playwright + sharp. Playwright is intentionally NOT a dependency of
- * this site — this is a rare, manual, commit-the-output step. Install it ad hoc.
+ * - Each card is a real page (/og-card/<slug>/), so it uses the site's own
+ *   fonts and design tokens and cannot drift from the brand. Hand-authoring an
+ *   SVG would fall back to a system serif the moment a token changed.
+ * - It is a designed card, not a screenshot of the site. Social previewers do
+ *   not screenshot anything for you — they fetch og:image or show nothing — and
+ *   at the ~360px a Slack card actually renders, a shrunken page is mush.
+ * - JPEG, not PNG: these are photographs. ~70kB against ~840kB, identical.
+ * - The slug list comes from the built routes, never a second list that could
+ *   drift from src/data.
+ *
+ * This is deliberately NOT part of `pnpm build`: putting a browser download on
+ * the critical path of deploying the site trades a rare human mistake for a
+ * recurring infrastructure risk. `scripts/check-og.mjs` covers the human
+ * mistake instead, and .github/workflows/og-cards.yml runs this automatically.
  */
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { mkdir, readdir } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createReadStream } from 'node:fs';
+import { mkdir, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const base = process.argv[2] ?? 'http://127.0.0.1:4399';
-const outDir = fileURLToPath(new URL('../public/og/', import.meta.url));
-const distCards = fileURLToPath(new URL('../dist/og-card/', import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = `${root}dist/`;
 
-await mkdir(outDir, { recursive: true });
+// --dist writes straight into the build artefact instead of the repo. CI uses
+// it so production cards are always freshly rendered, without committing
+// anything; humans omit it and commit the result.
+const intoDist = process.argv.includes('--dist');
+const outDir = intoDist ? `${dist}og/` : `${root}public/og/`;
 
-// The built routes are the source of truth for which cards exist — no second
-// list to fall out of sync with src/data.
-const slugs = (await readdir(distCards, { withFileTypes: true }))
+const distCards = `${dist}og-card/`;
+const slugs = (await readdir(distCards, { withFileTypes: true }).catch(() => []))
   .filter((e) => e.isDirectory())
   .map((e) => e.name);
 
-if (slugs.length === 0) throw new Error('No /og-card/* routes in dist — run `pnpm build` first.');
+if (slugs.length === 0) {
+  console.error('make-og: no /og-card/* routes in dist — run `pnpm build` first.');
+  process.exit(1);
+}
+
+await mkdir(outDir, { recursive: true });
+
+const TYPES = {
+  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png',
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff',
+};
+
+// A static server just big enough to render the cards. The pages use absolute
+// /_astro/... paths and webfonts, so file:// would not do.
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]);
+  let file = `${dist}${p.replace(/^\//, '')}`;
+  const isDir = await stat(file).then((s) => s.isDirectory()).catch(() => false);
+  if (isDir || p.endsWith('/')) file = `${file.replace(/\/$/, '')}/index.html`;
+  const ext = file.slice(file.lastIndexOf('.'));
+  const ok = await stat(file).then(() => true).catch(() => false);
+  if (!ok) {
+    res.writeHead(404).end('not found');
+    return;
+  }
+  res.writeHead(200, { 'content-type': TYPES[ext] ?? 'application/octet-stream' });
+  createReadStream(file).pipe(res);
+});
+
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 
 let total = 0;
-for (const slug of slugs) {
-  const url = `${base}/og-card/${slug}/`;
-  const res = await page.goto(url, { waitUntil: 'networkidle' });
-  if (!res || !res.ok()) throw new Error(`${url} -> ${res ? res.status() : 'no response'}`);
-  await page.waitForTimeout(250);
+try {
+  for (const slug of slugs) {
+    const url = `${base}/og-card/${slug}/`;
+    const res = await page.goto(url, { waitUntil: 'networkidle' });
+    if (!res || !res.ok()) throw new Error(`${url} -> ${res ? res.status() : 'no response'}`);
+    await page.waitForTimeout(250);
 
-  const png = await page.locator('#og-card').screenshot();
-  const info = await sharp(png)
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(`${outDir}${slug}.jpg`);
+    const card = page.locator('#og-card');
+    if ((await card.count()) !== 1) throw new Error(`${url} -> no #og-card element`);
 
-  total += info.size;
-  console.log(`  ${slug}.jpg — ${Math.round(info.size / 1024)}kB`);
+    const png = await card.screenshot();
+    const info = await sharp(png).jpeg({ quality: 82, mozjpeg: true }).toFile(`${outDir}${slug}.jpg`);
+    total += info.size;
+    console.log(`  ${slug}.jpg — ${Math.round(info.size / 1024)}kB`);
+  }
+} finally {
+  await browser.close();
+  server.close();
 }
 
-await browser.close();
-console.log(`\nwrote ${slugs.length} cards to public/og/ — ${Math.round(total / 1024)}kB total`);
+console.log(`\nmake-og: wrote ${slugs.length} cards to ${intoDist ? 'dist/og/' : 'public/og/'} — ${Math.round(total / 1024)}kB total`);

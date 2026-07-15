@@ -5,11 +5,13 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/check-og.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy",
-    "deploy:preview": "astro build && wrangler versions upload"
+    "deploy": "pnpm build && wrangler deploy",
+    "deploy:preview": "pnpm build && wrangler versions upload",
+    "og:generate": "node scripts/make-og.mjs",
+    "build:ci": "astro check && astro build && (npx --yes playwright install chromium && node scripts/make-og.mjs --dist || echo \"og: generation unavailable \u2014 falling back to committed cards\") && node scripts/check-og.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.2.6",
@@ -21,6 +23,7 @@
     "@astrojs/sitemap": "^3.7.3",
     "sharp": "^0.35.3",
     "typescript": "^5.9.3",
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.0.0",
+    "playwright": "^1.56.0"
   }
 }
