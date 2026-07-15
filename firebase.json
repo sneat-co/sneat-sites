@@ -12,51 +12,6 @@
       "trailingSlash": true
     },
     {
-      "target": "sneat-eu",
-      "public": "websites/sneat.app",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "rewrites": [
-        {
-          "source": "/pwa/**",
-          "destination": "/pwa/index.html"
-        }
-      ]
-    },
-    {
-      "target": "sneatapp",
-      "public": "websites/sneat.app",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "rewrites": [
-        {
-          "source": "/pwa/**",
-          "destination": "/pwa/index.html"
-        }
-      ]
-    },
-    {
-      "target": "sneat-app-eur3-1",
-      "public": "websites/sneat.app",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "rewrites": [
-        {
-          "source": "/pwa/**",
-          "destination": "/pwa/index.html"
-        }
-      ]
-    },
-    {
       "target": "logistus",
       "public": "websites/logistus.app",
       "ignore": [
