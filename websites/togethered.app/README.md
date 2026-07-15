@@ -77,17 +77,43 @@ The product is early, and the site says so. Two rules exist to stop it drifting:
 
 ## Photography
 
-15 photographs, 3 per category, all free-for-commercial-use from Unsplash/Pexels.
-Sources, photographers and licences: [`PHOTO_CREDITS.md`](./PHOTO_CREDITS.md).
-They are imported from `src/assets/` (not `public/`) so Astro emits responsive
-WebP — the hero drops from ~410kB to ~39kB at mobile widths.
+All free-for-commercial-use from Unsplash/Pexels; sources, photographers and
+licences in [`PHOTO_CREDITS.md`](./PHOTO_CREDITS.md).
+
+- `src/assets/photos/<category>-{1,2,3}.jpg` — three per category: the hero, the
+  `/activities/` card, and the activity pages.
+- `src/assets/photos/moments/<activity>.jpg` — one per Moment, **named for its
+  activity**. Moments used to borrow a photo from their category by array index,
+  which put a football photo on the Hockey card; a name cannot drift out of order.
+- `src/assets/photos/page-*.jpg` — interior page heroes.
+
+Imported from `src/assets/` (not `public/`) so Astro emits responsive WebP — the
+hero drops from ~410kB to ~39kB at mobile widths.
+
+## Open Graph cards
+
+Every page has its own card, so sharing `/activities/kitesurfing/` shows
+kitesurfing rather than the homepage. Each is a real page (`/og-card/<slug>/`)
+screenshotted to `public/og/<slug>.jpg`, so it uses the site's own fonts and
+tokens and cannot drift from the brand.
+
+```sh
+pnpm og:generate     # rebuild public/og/ after adding an activity
+```
+
+Social previewers never screenshot a page for you — they fetch `og:image` or show
+nothing, which is why these files must exist. `scripts/check-og.mjs` runs inside
+`pnpm build` and fails if anything ships without its card; CI additionally
+re-renders them into the artefact (best-effort — a Playwright hiccup must never
+block a deploy), and `og-cards-togethered.yml` commits refreshed cards when their
+source changes.
 
 ## Deployment
 
 CI deploys production from `main` via `.github/workflows/deploy-togethered.yml`
-(reusable `sneat-co/cicd` workflow) to the `togethered-app` worker.
+(reusable `sneat-co/cicd` workflow) to the `togethered-app` worker, on any push
+touching `websites/togethered.app/**`.
 
-**This branch (`togethered-opus`) is an alternative design.** Its `wrangler.jsonc`
-names the worker `togethered-opus` and declares no custom domain, so it publishes
-only to `togethered-opus.<subdomain>.workers.dev` and cannot take over the live
-site.
+The previous design is archived on the **`design/sol-xhigh`** branch — restore it
+by deploying that branch if this one ever needs to be walked back.
+

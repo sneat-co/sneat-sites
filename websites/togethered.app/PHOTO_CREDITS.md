@@ -78,7 +78,7 @@ All photos sourced from Pexels (free to use, no attribution required). Attributi
 | windsurfing.jpg | Pexels | https://www.pexels.com/photo/four-person-riding-wind-sailboard-on-body-of-water-1076992/ | Dariusz Grosa | Pexels License |
 | paddleboarding.jpg | Pexels | https://www.pexels.com/photo/man-and-woman-paddle-boarding-at-sea-2885904/ | Tiana | Pexels License |
 | hiking.jpg | Pexels | https://www.pexels.com/photo/people-hiking-together-9630181/ | Ivan S | Pexels License |
-| climbing.jpg | Pexels | https://www.pexels.com/photo/anonymous-strong-climber-ascending-wall-in-gym-5384283/ | Allan Mas | Pexels License |
+| climbing.jpg | Pexels | https://www.pexels.com/photo/climbers-on-vertical-rock-19592700/ | mermoz lionel | Pexels License (free for commercial use, no attribution required) |
 | trail-running.jpg | Pexels | https://www.pexels.com/photo/trail-runners-enjoying-a-forest-race-32132278/ | Cristian Camilo Estrada | Pexels License |
 | road-cycling.jpg | Pexels | https://www.pexels.com/photo/a-group-of-cyclists-riding-down-a-road-17272207/ | Stephen Noulton | Pexels License |
 | gravel-cycling.jpg | Pexels | https://www.pexels.com/photo/a-person-riding-a-road-bike-13799193/ | Markus Spiske | Pexels License |
@@ -99,3 +99,23 @@ Pexels License summary: free to use for commercial and non-commercial purposes, 
 | candidate-3.jpg | Pexels | https://www.pexels.com/photo/silhouette-of-people-playing-volleyball-on-the-beach-during-sunset-5477834/ | Julia Sakelli | Pexels License (free for commercial use, no attribution required) |
 
 All three downloaded directly from images.unsplash.com / images.pexels.com CDN URLs. None are Unsplash+ / premium.
+
+---
+
+## Known compromises (kept honest rather than oversold)
+
+- **`moments/dnd.jpg`** — shows a real miniatures/terrain tabletop session with
+  people, not a literal Dungeons & Dragons game. Two independent searches
+  (~50 queries across Unsplash and Pexels; Pixabay returns Cloudflare bot
+  challenges and could not be searched) found the same wall every time: every
+  photo with true RPG signifiers — a d20, character sheets, a DM screen — has
+  **no people in it**, and every photo of people at a table is a generic board
+  or card game. The card's alt text describes what the photo actually shows
+  ("people around a tabletop game with miniatures, terrain and dice") and does
+  not claim D&D. Replace it the day a real one exists.
+
+- ~~**`moments/climbing.jpg`**~~ — **fixed 2026-07-15.** Was two parallel
+  climbers on an indoor gym wall, which also contradicted the card's own
+  "Crag · after work" meta. Now a genuine climber-and-belayer pair on an outdoor
+  crag, which is what the caption ("the person who belayed it every attempt") is
+  actually about.

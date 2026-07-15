@@ -162,7 +162,7 @@ export const moments: Moment[] = [
     caption: 'A project finally sent, with the person who belayed it every attempt.',
     meta: 'Crag · after work',
     tilt: -2.4,
-    photo: { src: climbing, alt: 'Two climbers roped up on a climbing wall' },
+    photo: { src: climbing, alt: 'A climber on a rock face while her partner belays her from above' },
   },
   {
     category: 'outdoor',
