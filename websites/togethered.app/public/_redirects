@@ -4,3 +4,7 @@
 # move is permanent.
 /telegram-bot/  /chat-bots/  301
 /telegram-bot   /chat-bots/  301
+
+# /og.jpg was the single site-wide card before each page got its own. Social
+# platforms cache og:image hard, so anything already shared keeps resolving.
+/og.jpg  /og/default.jpg  301
