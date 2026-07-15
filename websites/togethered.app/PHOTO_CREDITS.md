@@ -57,3 +57,45 @@ as good practice.
 | `how-it-works.jpg` | Unsplash | https://unsplash.com/photos/a-group-of-people-standing-around-with-their-bikes-yu79Q2BpU58 | Tuvalum | Unsplash License (free, no attribution required) |
 | `moments.jpg` | Unsplash | https://unsplash.com/photos/friends-are-laughing-on-the-waterfront-at-sunset-FkpQkpZZp_A | Yanhao Fang | Unsplash License (free, no attribution required) |
 | `telegram.jpg` | Pexels | https://www.pexels.com/photo/man-showing-his-mobile-phone-to-his-friends-7149136/ | Kindel Media | Pexels License (free, no attribution required) |
+
+---
+
+## Moments photographs (`src/assets/photos/moments/`)
+
+# Photo credits
+
+All photos sourced from Pexels (free to use, no attribution required). Attribution given below anyway per Pexels convention.
+
+| File | Source site | Photo page URL | Photographer | Licence |
+|---|---|---|---|---|
+| football.jpg | Pexels | https://www.pexels.com/photo/soccer-players-in-action-during-a-match-on-a-field-16588259/ | Franco Monsalvo | Pexels License (free for commercial use, no attribution required) |
+| basketball.jpg | Pexels | https://www.pexels.com/photo/basketball-players-in-a-game-2304351/ | Muhammad-Taha Ibrahim | Pexels License |
+| hockey.jpg | Pexels | https://www.pexels.com/photo/people-playing-ice-hockey-on-ice-rink-8974835/ | Ron Lach | Pexels License |
+| catan.jpg | Pexels | https://www.pexels.com/photo/a-group-of-people-playing-board-game-8111367/ | Pavel Danilyuk | Pexels License |
+| chess.jpg | Pexels | https://www.pexels.com/photo/people-playing-chess-6817705/ | Yan Krukov | Pexels License |
+| dnd.jpg | Pexels | https://www.pexels.com/photo/men-playing-board-game-on-tournament-19228380/ | Vladimir Srajber | Pexels License |
+| kitesurfing.jpg | Pexels | https://www.pexels.com/photo/man-kite-surfing-on-the-ocean-10087027/ | Harold Granados | Pexels License |
+| windsurfing.jpg | Pexels | https://www.pexels.com/photo/four-person-riding-wind-sailboard-on-body-of-water-1076992/ | Dariusz Grosa | Pexels License |
+| paddleboarding.jpg | Pexels | https://www.pexels.com/photo/man-and-woman-paddle-boarding-at-sea-2885904/ | Tiana | Pexels License |
+| hiking.jpg | Pexels | https://www.pexels.com/photo/people-hiking-together-9630181/ | Ivan S | Pexels License |
+| climbing.jpg | Pexels | https://www.pexels.com/photo/anonymous-strong-climber-ascending-wall-in-gym-5384283/ | Allan Mas | Pexels License |
+| trail-running.jpg | Pexels | https://www.pexels.com/photo/trail-runners-enjoying-a-forest-race-32132278/ | Cristian Camilo Estrada | Pexels License |
+| road-cycling.jpg | Pexels | https://www.pexels.com/photo/a-group-of-cyclists-riding-down-a-road-17272207/ | Stephen Noulton | Pexels License |
+| gravel-cycling.jpg | Pexels | https://www.pexels.com/photo/a-person-riding-a-road-bike-13799193/ | Markus Spiske | Pexels License |
+| mtb.jpg | Pexels | https://www.pexels.com/photo/men-riding-mountain-bike-in-the-forest-9994221/ | Danny Bor | Pexels License |
+
+Pexels License summary: free to use for commercial and non-commercial purposes, no attribution required, may be modified. See https://www.pexels.com/license/ for full terms.
+
+---
+
+## Idea-band photograph (`src/assets/photos/page-idea-band.jpg` = candidate-2)
+
+# Band photo candidates — credits
+
+| File | Source | Photo page URL | Photographer | Licence |
+|---|---|---|---|---|
+| candidate-1.jpg | Unsplash | https://unsplash.com/photos/7noZJ_4nhU8 | Kevin Delvecchio | Unsplash License (free for commercial use, no attribution required) |
+| candidate-2.jpg | Pexels | https://www.pexels.com/photo/silhouette-of-people-playing-volleyball-on-the-beach-during-sunset-5477835/ | Julia Sakelli | Pexels License (free for commercial use, no attribution required) |
+| candidate-3.jpg | Pexels | https://www.pexels.com/photo/silhouette-of-people-playing-volleyball-on-the-beach-during-sunset-5477834/ | Julia Sakelli | Pexels License (free for commercial use, no attribution required) |
+
+All three downloaded directly from images.unsplash.com / images.pexels.com CDN URLs. None are Unsplash+ / premium.

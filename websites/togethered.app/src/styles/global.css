@@ -1351,10 +1351,10 @@ a.card:hover {
   padding: clamp(56px, 8vw, 110px) 0;
 }
 /* The photograph runs the whole band — it is not brushed out behind the cards.
-   The image is chosen for its empty foreground: sunset and palms up top,
-   players in the middle distance, and a wide empty court exactly where the
-   cards land. Every other photo in the set fills its foreground with people,
-   and cards over faces is the one thing this site will not do. */
+   The image is chosen for its empty foreground: sky up top, silhouetted players
+   in the middle distance, and open sand exactly where the cards land — and
+   nothing vertical to collide with the first card. Cards over faces is the one
+   thing this site will not do. */
 .idea-band-media {
   position: absolute;
   inset: 0;
@@ -1363,7 +1363,7 @@ a.card:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center 42%;
 }
 .idea-band-media::after {
   content: '';

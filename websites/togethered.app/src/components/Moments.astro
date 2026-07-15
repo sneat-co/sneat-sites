@@ -65,12 +65,11 @@ const { heading = 'ToGethered Moments', showNote = true } = Astro.props;
           aria-labelledby={`mtab-${cat.slug}`}
           tabindex="0"
         >
-          {momentsIn(cat.slug).map((m, mi) => {
-            // Placeholder imagery: each category ships three photographs and has
-            // three moments, so they pair off. Real Moments are contributed by
-            // the people who were there — these are stand-ins for layout only,
-            // which is why the same photo also appears elsewhere on the site.
-            const photo = cat.photos[mi % cat.photos.length];
+          {momentsIn(cat.slug).map((m) => {
+            // Each moment carries its OWN photo, named for its activity — see
+            // the note in data/moments.ts. Borrowing one from the category by
+            // index is what put a football photo on the Hockey card.
+            const photo = m.photo;
             return (
               <article class="moment" style={`transform: rotate(${m.tilt}deg)`}>
                 <div class="moment-frame">
