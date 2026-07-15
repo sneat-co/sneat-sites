@@ -24,9 +24,13 @@ export const SITE = {
   companyUrl: 'https://sneat.co',
 
   /**
-   * GA4 measurement id. Null until a property is provisioned for togethered.app
-   * (see backstage: GA4 properties rollout). The analytics component renders
-   * nothing while this is null, so the wiring can land ahead of the id.
+   * GA4 measurement id. Property 544328311 under the Sneat account
+   * (134258358) — provisioned in the 2026-07-06 GA4 rollout, before this site
+   * existed, which is why it sat unwired. Canonical map:
+   * sneat-ops/data/ga-properties.json.
+   *
+   * Set to null to switch analytics off entirely: the component then renders
+   * nothing at all, rather than loading a tag that does nothing.
    */
-  gaId: null as string | null,
+  gaId: 'G-4MFDMSE5NR' as string | null,
 } as const;
