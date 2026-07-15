@@ -1338,6 +1338,107 @@ a.card:hover {
   font-variation-settings: 'wght' 750;
 }
 
+/* ---------- idea band (how it works: the four primitives, on a scene) ----- */
+
+/* The four ideas laid over the thing they exist for. Heavier scrim than the
+   heroes: this band carries real body copy, not a headline, so the photograph
+   has to sit further back. */
+.idea-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--pine-deep);
+  color: var(--canvas);
+  padding: clamp(56px, 8vw, 110px) 0;
+}
+/* The photo takes the TOP of the band and the cards sit below it on solid pine.
+   Laying cards over the walkers buried the people — which is the one thing this
+   site does not do. The scene reads whole; the ideas sit under it. */
+.idea-band-media {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(240px, 34vw, 420px);
+}
+.idea-band-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.idea-band-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Light at the top so the walk is genuinely visible, resolving to solid pine
+     at the bottom so the cards below have something to sit on. */
+  background: linear-gradient(
+    rgba(7, 46, 42, 0.35) 0%,
+    rgba(7, 46, 42, 0.62) 55%,
+    rgba(7, 46, 42, 1) 100%
+  );
+}
+.idea-band-body {
+  position: relative;
+  z-index: 2;
+}
+/* The head sits on the photo; the cards start below it. */
+.idea-band-head {
+  min-height: clamp(190px, 27vw, 330px);
+  display: grid;
+  align-content: center;
+  margin-bottom: clamp(26px, 3vw, 40px);
+}
+/* px, not ch: `ch` resolves against THIS element's font size (body-sized), not
+   the 3.5rem title inside it — 34ch collapsed the headline to five stub lines. */
+.idea-band .section-title {
+  margin-bottom: 0.24em;
+  max-width: 900px;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+.idea-band-sub {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--gold-soft);
+  margin: 0;
+}
+
+/* Four ideas: all four in one row, or 2×2 — never the auto-fit 3+1 the shared
+   .grid-2 produces at this width, which strands the fourth as an afterthought. */
+.idea-band .grid-2 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+@media (max-width: 1080px) {
+  .idea-band .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .idea-band .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.idea-card {
+  background: rgba(251, 247, 240, 0.06);
+  border: 1px solid rgba(251, 247, 240, 0.16);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+.idea-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4em;
+}
+.idea-card p {
+  color: rgba(251, 247, 240, 0.78);
+  font-size: 0.96rem;
+  margin: 0;
+}
+.idea-card .card-emoji {
+  font-size: 1.7rem;
+  line-height: 1;
+  display: block;
+  margin-bottom: 12px;
+}
+
 /* ---------- likelihood scale (how it works) ------------------------------ */
 
 /* Five values, drawn as five values, warming left to right. The two silent
