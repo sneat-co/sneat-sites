@@ -42,8 +42,8 @@ import { getCategory } from '../data/activities';
   <section class="idea-band">
     <div class="idea-band-media">
       <Image
-        src={getCategory('outdoor')!.photos[2].src}
-        alt={getCategory('outdoor')!.photos[2].alt}
+        src={pagePhotos.spots.src}
+        alt={pagePhotos.spots.alt}
         widths={[640, 960, 1440, 2000]}
         sizes="100vw"
         format="webp"
@@ -60,8 +60,7 @@ import { getCategory } from '../data/activities';
 
       <div class="grid grid-2">
         <div class="idea-card">
-          <span class="card-emoji" aria-hidden="true">📍</span>
-          <h3>Spot</h3>
+          <h3><span class="card-emoji" aria-hidden="true">📍</span>Spot</h3>
           <p>
             A real place, permanently. Not an event location that evaporates afterwards — a spot
             accumulates its regulars, its activities and its history. Anyone can create one;
@@ -69,8 +68,7 @@ import { getCategory } from '../data/activities';
           </p>
         </div>
         <div class="idea-card">
-          <span class="card-emoji" aria-hidden="true">🙋</span>
-          <h3>Intent</h3>
+          <h3><span class="card-emoji" aria-hidden="true">🙋</span>Intent</h3>
           <p>
             "I plan to be at the beach on Saturday, around ten, swimming — likely." You publish it
             yourself. Nobody invited you, and you are not inviting anyone. Edit or delete it any
@@ -78,8 +76,7 @@ import { getCategory } from '../data/activities';
           </p>
         </div>
         <div class="idea-card">
-          <span class="card-emoji" aria-hidden="true">🔔</span>
-          <h3>Subscription</h3>
+          <h3><span class="card-emoji" aria-hidden="true">🔔</span>Subscription</h3>
           <p>
             Follow a spot or a person, filtered to the activities and weekdays you actually care
             about. This is the invitation, inverted: instead of a host pushing invites at you, you
@@ -87,8 +84,7 @@ import { getCategory } from '../data/activities';
           </p>
         </div>
         <div class="idea-card">
-          <span class="card-emoji" aria-hidden="true">📅</span>
-          <h3>Spot-day</h3>
+          <h3><span class="card-emoji" aria-hidden="true">📅</span>Spot-day</h3>
           <p>
             Everyone's intents for one spot on one date, in one view. This is the thing you open,
             the thing you share, and the thing that tells you whether it is worth the drive.

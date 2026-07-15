@@ -1350,31 +1350,28 @@ a.card:hover {
   color: var(--canvas);
   padding: clamp(56px, 8vw, 110px) 0;
 }
-/* The photo takes the TOP of the band and the cards sit below it on solid pine.
-   Laying cards over the walkers buried the people — which is the one thing this
-   site does not do. The scene reads whole; the ideas sit under it. */
+/* The photograph runs the whole band — it is not brushed out behind the cards.
+   The image is chosen for its empty foreground: sunset and palms up top,
+   players in the middle distance, and a wide empty court exactly where the
+   cards land. Every other photo in the set fills its foreground with people,
+   and cards over faces is the one thing this site will not do. */
 .idea-band-media {
   position: absolute;
-  inset: 0 0 auto;
-  height: clamp(240px, 34vw, 420px);
+  inset: 0;
 }
 .idea-band-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 34%;
 }
 .idea-band-media::after {
   content: '';
   position: absolute;
   inset: 0;
-  /* Light at the top so the walk is genuinely visible, resolving to solid pine
-     at the bottom so the cards below have something to sit on. */
-  background: linear-gradient(
-    rgba(7, 46, 42, 0.35) 0%,
-    rgba(7, 46, 42, 0.62) 55%,
-    rgba(7, 46, 42, 1) 100%
-  );
+  /* Gentle and even — just enough for the headline to hold. The cards carry
+     their own contrast, so the scrim does not have to. */
+  background: linear-gradient(rgba(7, 46, 42, 0.42) 0%, rgba(7, 46, 42, 0.6) 100%);
 }
 .idea-band-body {
   position: relative;
@@ -1417,26 +1414,35 @@ a.card:hover {
   }
 }
 
+/* Each card frosts the photo behind it rather than hiding it — the bokeh is the
+   scene, defocused, not a flat panel. Pine tint carries the text contrast so
+   the scrim above can stay light. */
 .idea-card {
-  background: rgba(251, 247, 240, 0.06);
-  border: 1px solid rgba(251, 247, 240, 0.16);
+  background: rgba(7, 46, 42, 0.52);
+  border: 1px solid rgba(251, 247, 240, 0.2);
+  backdrop-filter: blur(14px) saturate(1.15);
   border-radius: var(--radius-md);
   padding: 24px;
 }
+/* Emoji on the title's line: it is a label for the word next to it, so it reads
+   as one thing. Stacked, it was just an orphan glyph buying a line of height. */
 .idea-card h3 {
   font-size: 1.3rem;
-  margin-bottom: 0.4em;
+  margin-bottom: 0.5em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .idea-card p {
-  color: rgba(251, 247, 240, 0.78);
+  color: rgba(251, 247, 240, 0.82);
   font-size: 0.96rem;
   margin: 0;
 }
 .idea-card .card-emoji {
-  font-size: 1.7rem;
+  font-size: 1.35rem;
   line-height: 1;
-  display: block;
-  margin-bottom: 12px;
+  margin: 0;
+  flex: none;
 }
 
 /* ---------- likelihood scale (how it works) ------------------------------ */
