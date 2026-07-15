@@ -82,38 +82,151 @@ import { getCategory } from '../data/activities';
     attribution="That is the entire trick."
   />
 
+  <!-- The scale itself. It is five values; show five values. -->
   <section class="section section-tint">
-    <div class="container-narrow prose">
-      <h2>Likelihood, not commitment</h2>
-      <p>
-        Most tools give you yes, no and maybe — and then quietly judge you for maybe. ToGethered
-        gives you five honest options: <strong>no · unlikely · maybe · likely · yes</strong>.
-      </p>
-      <p>
-        This matters more than it sounds. "Probably, if the wind holds" is real information. Forcing
-        it into a yes makes the headcount a lie, and a headcount that lies is worse than none. Only
-        <em>maybe</em>, <em>likely</em> and <em>yes</em> notify anybody — announcing that you are not
-        coming should not ping fifteen people.
+    <div class="container">
+      <p class="eyebrow">Likelihood, not commitment</p>
+      <h2 class="section-title" style="max-width: 20ch;">Five honest answers, not three polite ones.</h2>
+      <p class="lede" style="margin-bottom: 38px;">
+        "Probably, if the wind holds" is real information. Force it into a <em>yes</em> and the
+        headcount becomes a lie — and a headcount that lies is worse than no headcount.
       </p>
 
-      <h2>Flexible by design</h2>
-      <p>
-        Your intent carries a rough window, and how much you could bend at each end of it —
-        separately. Happy to start an hour early but must be gone by two? Say exactly that. Two
-        people at 1–3pm and 4–6pm are not a scheduling failure; they are two people who might shift
-        an hour and end up in the same place. ToGethered's job is to notice that and tell them.
+      <ol class="scale">
+        <li class="scale-step scale-no">
+          <span class="scale-face" aria-hidden="true">🙅</span>
+          <span class="scale-name">No</span>
+        </li>
+        <li class="scale-step scale-unlikely">
+          <span class="scale-face" aria-hidden="true">🤔</span>
+          <span class="scale-name">Unlikely</span>
+        </li>
+        <li class="scale-step scale-maybe">
+          <span class="scale-face" aria-hidden="true">🤷</span>
+          <span class="scale-name">Maybe</span>
+        </li>
+        <li class="scale-step scale-likely">
+          <span class="scale-face" aria-hidden="true">👍</span>
+          <span class="scale-name">Likely</span>
+        </li>
+        <li class="scale-step scale-yes">
+          <span class="scale-face" aria-hidden="true">🙌</span>
+          <span class="scale-name">Yes</span>
+        </li>
+      </ol>
+
+      <div class="scale-legend">
+        <p><span class="legend-dot legend-silent"></span> <strong>No</strong> and <strong>unlikely</strong> are silent — announcing that you are <em>not</em> coming should not ping fifteen people.</p>
+        <p><span class="legend-dot legend-loud"></span> <strong>Maybe</strong> upward reaches the people following the spot. That is the whole notification rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flex: a time problem, drawn on a timeline. -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Flexible by design</p>
+      <h2 class="section-title" style="max-width: 22ch;">1–3pm and 4–6pm is not a failure. It's an hour apart.</h2>
+      <p class="lede">
+        Your plan carries a rough window, and how far you'd bend at each end — separately. Happy to
+        start early but must be gone by two? Say exactly that.
       </p>
 
-      <h2>You can look before you sign up</h2>
-      <p>
-        Browsing spots and spot-days needs no account. But an anonymous visitor only sees coarse
-        presence — "four people, two swimming" — never who. Broadcasting an identifiable person's
-        location and schedule to strangers is not a feature. Seeing who is going requires signing in,
-        and so does posting.
+      <div class="timeline">
+        <div class="tl-hours" aria-hidden="true">
+          <span>12</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+        </div>
+
+        {/*
+          The track is 8 hours wide (12→7), so one hour is 12.5% and time t maps
+          to (t - 12) * 12.5%. Ana 1–3pm = 12.5%→37.5%; Sam 4–6pm = 50%→75%.
+          Each flex points TOWARDS the other — that is the whole picture: they
+          bend until they nearly touch at half three.
+        */}
+        <div class="tl-row">
+          <span class="tl-who">Ana</span>
+          <div class="tl-track">
+            <span class="tl-bar" style="left: 12.5%; width: 25%;">1–3pm</span>
+            <span class="tl-flex" style="left: 37.5%; width: 6.25%;"></span>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <span class="tl-who">Sam</span>
+          <div class="tl-track">
+            <span class="tl-flex" style="left: 43.75%; width: 6.25%;"></span>
+            <span class="tl-bar" style="left: 50%; width: 25%;">4–6pm</span>
+          </div>
+        </div>
+
+        <div class="tl-row tl-verdict">
+          <span class="tl-who"></span>
+          <div class="tl-track">
+            {/* Centred on 3:30 (43.75%), where the two flexes meet. */}
+            <span class="tl-overlap" style="left: 38%;">↔ close enough</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="tl-note">
+        Solid is the window they gave. Faded is how far they said they'd bend. ToGethered's job is to
+        notice these two nearly touch — and tell them, so one of them shifts an hour and the
+        afternoon happens.
       </p>
-      <p>
-        You can fill anything in before you have an account. You will be asked to sign in when you
-        submit, and what you typed will still be there. <a href="/faq/">More on that in the FAQ.</a>
+      <p class="sketch-tag" style="display: inline-block; margin-top: 6px;">Illustration · not a screenshot</p>
+    </div>
+  </section>
+
+  <!-- Two states of one page: what a stranger sees vs what a member sees. -->
+  <section class="section section-tint">
+    <div class="container">
+      <p class="eyebrow">You can look before you sign up</p>
+      <h2 class="section-title" style="max-width: 22ch;">The same page, seen two ways.</h2>
+      <p class="lede" style="margin-bottom: 38px;">
+        Browsing needs no account — a gathering nobody can find is not a gathering. But being
+        findable should never mean being identifiable.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="card seen-card">
+          <div class="seen-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">🕶️</span>
+            <h3 style="margin: 0;">Signed out</h3>
+          </div>
+          <div class="seen-body">
+            <p class="seen-line">🏖️ The harbour · Saturday</p>
+            <p class="seen-line">👥 4 people · 2 swimming, 2 kitesurfing</p>
+            {/*
+              A drawn redaction, not text — deliberately low contrast, which is
+              the point and also an axe failure if it is exposed. Hidden from
+              assistive tech, with the fact stated in words instead: a screen
+              reader should learn that names are withheld, not read blocks.
+            */}
+            <p class="seen-line seen-blur" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </p>
+            <p class="visually-hidden">Names are hidden from signed-out visitors.</p>
+          </div>
+          <p class="seen-verdict">Enough to know it's alive. Nothing that says who.</p>
+        </div>
+
+        <div class="card seen-card">
+          <div class="seen-head">
+            <span class="card-emoji" aria-hidden="true" style="margin: 0;">🪪</span>
+            <h3 style="margin: 0;">Signed in</h3>
+          </div>
+          <div class="seen-body">
+            <p class="seen-line">🏖️ The harbour · Saturday</p>
+            <p class="seen-line">👥 4 people · 2 swimming, 2 kitesurfing</p>
+            <p class="seen-line">🙋 Ana, Sam, Ravi and Jo — 2 need a lift</p>
+          </div>
+          <p class="seen-verdict">Names shown to people who are themselves accountable.</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 30px; color: var(--ink-soft); max-width: 58ch;">
+        You can fill anything in before you have an account. You'll be asked to sign in when you
+        submit — and what you typed will still be there. <a class="link-arrow" href="/faq/">More in the FAQ →</a>
       </p>
     </div>
   </section>

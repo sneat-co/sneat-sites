@@ -1338,6 +1338,244 @@ a.card:hover {
   font-variation-settings: 'wght' 750;
 }
 
+/* ---------- likelihood scale (how it works) ------------------------------ */
+
+/* Five values, drawn as five values, warming left to right. The two silent
+   steps are visibly cooler — the notification rule is the design, not a caption. */
+.scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  counter-reset: none;
+}
+.scale-step {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--canvas-3);
+  background: var(--white);
+  text-align: center;
+}
+.scale-face {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.scale-name {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 50, 'WONK' 1, 'opsz' 40, 'wght' 650;
+  font-size: 1.02rem;
+}
+/* Silent */
+.scale-no,
+.scale-unlikely {
+  background: var(--canvas-2);
+  border-style: dashed;
+  color: var(--ink-faint);
+}
+/* Notifies — warms towards "yes" */
+.scale-maybe {
+  background: rgba(240, 168, 48, 0.14);
+  border-color: var(--gold-soft);
+}
+.scale-likely {
+  background: rgba(240, 168, 48, 0.3);
+  border-color: var(--gold);
+}
+.scale-yes {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.scale-legend {
+  margin-top: 26px;
+  display: grid;
+  gap: 8px;
+}
+.scale-legend p {
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 66ch;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.legend-silent {
+  background: var(--canvas-3);
+}
+.legend-loud {
+  background: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .scale {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .scale-yes {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- flex timeline (how it works) --------------------------------- */
+
+/* The flex idea is about time, so it is drawn on a clock. Solid = the window
+   given; faded = how far they said they'd bend. */
+.timeline {
+  margin-top: 38px;
+  background: var(--white);
+  border: 1px solid var(--canvas-3);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 2.4vw, 30px);
+}
+.tl-hours {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin-left: 76px;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  font-variation-settings: 'wght' 650;
+  margin-bottom: 8px;
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.tl-who {
+  width: 62px;
+  flex: none;
+  font-size: 0.9rem;
+  font-variation-settings: 'wght' 650;
+  color: var(--ink-soft);
+}
+.tl-track {
+  position: relative;
+  flex: 1;
+  height: 42px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--canvas-2) 0 1px,
+    transparent 1px 12.5%
+  );
+  border-radius: var(--radius-sm);
+}
+.tl-bar,
+.tl-flex,
+.tl-overlap {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-variation-settings: 'wght' 650;
+}
+.tl-bar {
+  background: var(--pine);
+  color: var(--canvas);
+}
+.tl-flex {
+  background: rgba(13, 74, 68, 0.16);
+  border: 1px dashed rgba(13, 74, 68, 0.4);
+}
+.tl-verdict .tl-track {
+  background: none;
+  height: 30px;
+}
+.tl-overlap {
+  background: var(--gold);
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 0.74rem;
+  padding: 0 8px;
+  width: auto !important;
+}
+.tl-note {
+  margin: 18px 0 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+@media (max-width: 700px) {
+  .tl-hours {
+    margin-left: 0;
+  }
+  .tl-row {
+    display: grid;
+    gap: 4px;
+  }
+  .tl-who {
+    width: auto;
+  }
+}
+
+/* ---------- two views (how it works: signed out vs signed in) ------------ */
+
+.seen-card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.seen-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.seen-body {
+  display: grid;
+  gap: 8px;
+  background: var(--canvas-2);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+.card .seen-line {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+/* Drawn bars, not glyphs. As text this was low-contrast by design — which is
+   the whole point of a redaction, and an unfixable axe failure. Shapes have no
+   contrast rule to fail, and the fact is carried in words for screen readers. */
+.seen-blur {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 21px;
+}
+.seen-blur span {
+  display: block;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--canvas-3);
+}
+.seen-blur span:nth-child(1) {
+  width: 62px;
+}
+.seen-blur span:nth-child(2) {
+  width: 78px;
+}
+.seen-blur span:nth-child(3) {
+  width: 44px;
+}
+.card .seen-verdict {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
 /* ---------- versus (spots: event shape vs spot shape) -------------------- */
 
 /* The page's argument is a contrast, so it is drawn as one: the old shape
