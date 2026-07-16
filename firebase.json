@@ -1,17 +1,6 @@
 {
   "hosting": [
     {
-      "target": "togethered",
-      "public": "websites/togethered.app/dist",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "cleanUrls": true,
-      "trailingSlash": true
-    },
-    {
       "target": "logistus",
       "public": "websites/logistus.app",
       "ignore": [
