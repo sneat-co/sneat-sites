@@ -31,6 +31,7 @@ export const products: Record<string, Product> = {
 
   // Revenue drivers — where the graph earns
   renewon:     { id: "renewon",     name: "RenewOn",     emoji: "🔔", href: "https://renewon.app",     description: "All your renewals in one place — never let anything expire" },
+  sourcer:     { id: "sourcer",     name: "Sourcer",     emoji: "🔎", href: "https://sourcer.express", description: "Hard to find? Tell Sourcer — AI sources it for you" },
   requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🔁", href: "https://requoter.app",    description: "Better quotes for insurance & utilities — right on time" },
   taxcalc:     { id: "taxcalc",     name: "TaxCalc",     emoji: "🧮", href: "https://taxcalc.pro",     description: "Tax calculations and optimization" },
 
