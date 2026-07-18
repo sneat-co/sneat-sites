@@ -15,6 +15,12 @@ export default {
 		const target = ORIGIN + url.pathname + url.search;
 		// new Request(target, request) copies method/headers/body and sets the
 		// Host from `target` (the run.app host). redirect:manual passes 3xx through.
-		return fetch(new Request(target, request), { redirect: 'manual' });
+		const proxied = new Request(target, request);
+		// We rewrote Host to the run.app origin, which loses the public hostname the
+		// caller actually reached (api.sneat.cloud). Preserve it in X-Forwarded-Host
+		// so the backend can build public-facing URLs (e.g. the Telegram webhook URL
+		// in /bot/tg/set-webhook) that point at api.sneat.cloud, not the run.app host.
+		proxied.headers.set('X-Forwarded-Host', url.host);
+		return fetch(proxied, { redirect: 'manual' });
 	},
 };
