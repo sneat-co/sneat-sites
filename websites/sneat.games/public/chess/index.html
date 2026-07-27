@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTS Multi-layer Chess — Rules &amp; How to Play | sneat.games</title>
+    <meta name="description" content="RTS Multi-layer Chess is real-time team chess for Telegram. No turns, any number of players per side, simultaneous moves, prisoner convoys, and a captured-king delivery win condition.">
+    <link rel="canonical" href="https://sneat.games/chess/">
+    <meta property="og:title" content="RTS Multi-layer Chess — Rules &amp; How to Play">
+    <meta property="og:description" content="Chess you recognise, played in real time with your whole Telegram group. No turns. Capture the enemy king and deliver it home to win.">
+    <meta property="og:url" content="https://sneat.games/chess/">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand: #3880ff;
+            --brand-dark: #2b62c6;
+            --ink: #10162f;
+            --muted: #5b6478;
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --line: #e6e9f2;
+            --accent-bg: #eef3ff;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.65;
+        }
+        a { color: var(--brand); }
+
+        /* ── Nav ── */
+        .sitenav {
+            background: var(--brand-dark);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        .sitenav a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 600; }
+        .sitenav a:hover { color: #fff; }
+        .sitenav .sep { color: rgba(255,255,255,0.4); margin: 0 6px; }
+
+        /* ── Hero ── */
+        .hero {
+            background: radial-gradient(1200px 500px at 50% -10%, #4f90ff 0%, var(--brand) 45%, var(--brand-dark) 100%);
+            color: #fff;
+            padding: 60px 20px 80px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            border: 1.5px solid rgba(255,255,255,0.4);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 4px 14px;
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 5.5vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 16px;
+            line-height: 1.15;
+        }
+        .hero-sub {
+            font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+            opacity: 0.92;
+            max-width: 36rem;
+            margin: 0 auto 28px;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 13px 28px;
+            background: #fff;
+            color: var(--brand-dark);
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 4px 16px rgba(16,22,47,0.18);
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16,22,47,0.24);
+            color: var(--brand-dark);
+        }
+
+        /* ── Layout ── */
+        .container { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+        .content { padding: 56px 0 64px; }
+
+        /* ── Section headings ── */
+        .section { margin-bottom: 48px; }
+        .section h2 {
+            font-size: clamp(1.3rem, 3vw, 1.7rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            margin: 0 0 16px;
+            color: var(--ink);
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 22px 0 6px;
+            color: var(--ink);
+        }
+        .section p { margin: 0 0 14px; }
+        .section ul, .section ol {
+            margin: 0 0 14px;
+            padding-left: 1.5rem;
+        }
+        .section li { margin-bottom: 6px; }
+
+        /* ── Callout boxes ── */
+        .callout {
+            background: var(--accent-bg);
+            border-left: 4px solid var(--brand);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 0.97rem;
+        }
+        .callout strong { color: var(--brand-dark); }
+        .callout.win {
+            background: #e9f8f0;
+            border-left-color: #0a7a4b;
+        }
+        .callout.win strong { color: #0a7a4b; }
+
+        /* ── Cooldown table ── */
+        .cd-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin: 16px 0 24px;
+        }
+        .cd-table th {
+            text-align: left;
+            padding: 8px 12px;
+            background: var(--accent-bg);
+            color: var(--brand-dark);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--line);
+        }
+        .cd-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+        }
+        .cd-table tr:last-child td { border-bottom: none; }
+        .cd-table tr:hover td { background: #f8f9fe; }
+        .cd-table .piece-sym {
+            font-size: 1.25rem;
+            line-height: 1;
+            display: inline-block;
+            width: 1.6rem;
+        }
+        .cd-table .sec {
+            font-weight: 700;
+            color: var(--brand);
+        }
+
+        /* ── Capture mode pills ── */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin: 14px 0 20px;
+        }
+        .mode-card {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .mode-card h4 {
+            margin: 0 0 6px;
+            font-size: 0.93rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .mode-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+        /* ── Step list ── */
+        .steps { list-style: none; padding: 0; margin: 0 0 16px; counter-reset: step; }
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+        .steps li::before {
+            content: counter(step);
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        /* ── Bottom CTA ── */
+        .bottom-cta {
+            background: radial-gradient(800px 300px at 50% 120%, #4f90ff 0%, var(--brand-dark) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 52px 20px 64px;
+        }
+        .bottom-cta h2 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+        .bottom-cta p { opacity: 0.9; margin: 0 auto 24px; max-width: 30rem; }
+
+        /* ── TOC ── */
+        .toc {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 40px;
+            font-size: 0.92rem;
+        }
+        .toc h3 {
+            margin: 0 0 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+        .toc ol { margin: 0; padding-left: 1.3rem; }
+        .toc li { margin-bottom: 4px; }
+        .toc a { color: var(--brand); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 8px 20px 48px;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--muted); text-decoration: underline; }
+
+        @media (max-width: 540px) {
+            .mode-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sitenav" aria-label="Site navigation">
+        <a href="/">sneat.games</a>
+        <span class="sep" aria-hidden="true">&#8250;</span>
+        <span>RTS Multi-layer Chess</span>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-badge">Game Rules</div>
+        <h1>&#9822; RTS Multi-layer Chess</h1>
+        <p class="hero-sub">Real-time team chess for Telegram. Chess you already know&#8202;—&#8202;played like you never have.</p>
+        <a class="cta-btn" href="https://t.me/SneatBot" rel="noopener">Play now via @SneatBot &#8594;</a>
+    </header>
+
+    <main class="container">
+        <div class="content">
+
+            <nav class="toc" aria-label="Page contents">
+                <h3>On this page</h3>
+                <ol>
+                    <li><a href="#what-it-is">What it is</a></li>
+                    <li><a href="#cooldowns">Cooldowns</a></li>
+                    <li><a href="#objective">Objective: capture &amp; deliver the king</a></li>
+                    <li><a href="#capture-modes">Capture modes</a></li>
+                    <li><a href="#convoys">Prisoner convoys</a></li>
+                    <li><a href="#unloading">Unloading prisoners</a></li>
+                    <li><a href="#refitting">Refitting</a></li>
+                    <li><a href="#king-delivery">King delivery &amp; victory</a></li>
+                    <li><a href="#classic-moves">Classic moves kept</a></li>
+                    <li><a href="#strategy">Strategy notes</a></li>
+                    <li><a href="#quickstart">Quickstart &amp; etiquette</a></li>
+                </ol>
+            </nav>
+
+            <!-- ── 1. What it is ── -->
+            <section class="section" id="what-it-is">
+                <h2>1. What it is</h2>
+                <p>RTS Multi-layer Chess is played on a standard 8&#215;8 board with all the pieces you already know. But the similarities end there:</p>
+                <ul>
+                    <li><strong>No turns.</strong> Both teams move simultaneously. The moment your piece's cooldown expires, you can move again — even if the opponent just moved.</li>
+                    <li><strong>Any number of players per side.</strong> 1v1, 2v3, 5v10, unequal teams — all supported and intentional. Everyone on a team controls the whole army together.</li>
+                    <li><strong>No check, no checkmate.</strong> Your king can move onto an attacked square freely. The game ends when you <em>capture</em> the enemy king and <em>deliver</em> it home.</li>
+                    <li><strong>Played inside Telegram.</strong> The board is an 8&#215;8 inline keyboard. No app to download; just add @SneatBot to a group and start a game.</li>
+                </ul>
+                <div class="callout">
+                    <strong>One sentence:</strong> Chess you recognise, but no turns — both teams move simultaneously, any number of players per team, and you win by capturing the enemy king and escorting it home.
+                </div>
+            </section>
+
+            <!-- ── 2. Cooldowns ── -->
+            <section class="section" id="cooldowns">
+                <h2>2. Cooldowns</h2>
+                <p>Each piece has a cooldown that starts the moment it moves. While a piece is cooling down, <em>nobody on the team</em> can move it — cooldowns are per-piece and shared across the whole team.</p>
+                <p>You also have a personal 1-second player cooldown between any two commands you submit.</p>
+
+                <table class="cd-table" aria-label="Default cooldown table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Piece</th>
+                            <th scope="col">Symbol</th>
+                            <th scope="col">Cooldown</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Player (personal)</td>
+                            <td class="piece-sym">&#128100;</td>
+                            <td><span class="sec">1 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>King</td>
+                            <td class="piece-sym">&#9818;</td>
+                            <td><span class="sec">1 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pawn</td>
+                            <td class="piece-sym">&#9817;</td>
+                            <td><span class="sec">2 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Knight</td>
+                            <td class="piece-sym">&#9816;</td>
+                            <td><span class="sec">3 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bishop</td>
+                            <td class="piece-sym">&#9815;</td>
+                            <td><span class="sec">3 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Rook</td>
+                            <td class="piece-sym">&#9814;</td>
+                            <td><span class="sec">4 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Queen</td>
+                            <td class="piece-sym">&#9813;</td>
+                            <td><span class="sec">5 s</span></td>
+                        </tr>
+                        <tr>
+                            <td>Loaded convoy</td>
+                            <td class="piece-sym">&#128666;</td>
+                            <td><span class="sec">1 s</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout">
+                    <strong>Cooldown after a capture:</strong> when a piece captures into a convoy, the new convoy is frozen for that piece's own cooldown — not the flat 1 s convoy cooldown. A queen capturing a bishop freezes the resulting convoy for 5 s, creating a wide interception window for the opponent.
+                </div>
+            </section>
+
+            <!-- ── 3. Objective ── -->
+            <section class="section" id="objective">
+                <h2>3. Objective: capture &amp; deliver the king</h2>
+                <p>There is no checkmate. The win condition is two steps:</p>
+                <ol>
+                    <li><strong>Capture the enemy king.</strong> Move any of your pieces onto the enemy king's square. The king becomes special cargo in a convoy you now escort. The game continues — neither side has won yet.</li>
+                    <li><strong>Deliver it home.</strong> Escort the convoy to a valid base square for your escort piece's rank (see <a href="#king-delivery">King delivery &amp; victory</a> below). The moment you step onto that square, your team wins instantly.</li>
+                </ol>
+                <div class="callout win">
+                    <strong>Win condition in one sentence:</strong> capture the enemy king, then walk the convoy onto a home base square without letting the opponent steal it back.
+                </div>
+            </section>
+
+            <!-- ── 4. Capture modes ── -->
+            <section class="section" id="capture-modes">
+                <h2>4. Capture modes</h2>
+                <p>Every match is set to one of three capture modes, chosen before the game starts:</p>
+                <div class="mode-grid">
+                    <div class="mode-card">
+                        <h4>Kill only</h4>
+                        <p>Captures remove the piece from the board. No convoys are created. (The king is always captured, never killed — see below.)</p>
+                    </div>
+                    <div class="mode-card">
+                        <h4>Capture only</h4>
+                        <p>Every capture creates a prisoner convoy. Killing is impossible; you must escort all prizes home.</p>
+                    </div>
+                    <div class="mode-card">
+                        <h4>Kill or capture</h4>
+                        <p>You choose per capture: kill the piece outright, or take it prisoner. Your choice is submitted with the move — the game never pauses to ask.</p>
+                    </div>
+                </div>
+                <p>Regardless of mode: <strong>capturing the enemy king is always Capture</strong> — the king is never killed. Attacking a loaded convoy is always <strong>interception</strong> (see <a href="#convoys">Prisoner convoys</a>).</p>
+            </section>
+
+            <!-- ── 5. Prisoner convoys ── -->
+            <section class="section" id="convoys">
+                <h2>5. Prisoner convoys</h2>
+                <p>When you capture a piece (in a capture mode), your piece doesn't just take the square — it becomes the <em>escort</em> of a convoy. The captured piece is demoted to a neutral captive pawn in your cargo hold.</p>
+
+                <h3>What a convoy can and cannot do</h3>
+                <ul>
+                    <li>&#10003; Moves one square at a time — sideways or toward your home rank. Never forward toward the enemy.</li>
+                    <li>&#10003; Blocks movement for everyone.</li>
+                    <li>&#10003; Can be moved by any teammate.</li>
+                    <li>&#10007; Cannot attack or capture.</li>
+                    <li>&#10007; Cannot move toward the enemy side.</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>Dead ends are intentional.</strong> A convoy can move into a corner with no exit. That's a legal result — there is no rescue, teleport, or escape. Trapped convoys are a strategic outcome, not a bug.
+                </div>
+
+                <h3>Interception</h3>
+                <p>Any enemy piece — including their king — can move onto your convoy's square. This is called an <strong>interception</strong>, and it always happens regardless of capture mode (there is no Kill option against a convoy).</p>
+                <p>When a convoy is intercepted:</p>
+                <ul>
+                    <li>The attacker becomes the new escort (with their piece's rank as metadata).</li>
+                    <li>The convoy changes ownership and stays on the same square.</li>
+                    <li>All existing cargo — every captive pawn and any captured king — transfers intact.</li>
+                    <li>The previous escort is demoted into <em>one more</em> captive pawn. The convoy grows.</li>
+                </ul>
+                <p>Interceptions chain without limit. Each one adds a prisoner. The longer a convoy survives interceptions, the more valuable — and dangerous — it becomes.</p>
+            </section>
+
+            <!-- ── 6. Unloading ── -->
+            <section class="section" id="unloading">
+                <h2>6. Unloading prisoners</h2>
+                <p>Captive pawns (not the enemy king) can be freed — but only at your pawn-starting rank:</p>
+                <ul>
+                    <li>White: rank 2 (squares a2–h2)</li>
+                    <li>Black: rank 7 (squares a7–h7)</li>
+                </ul>
+
+                <div class="callout">
+                    <strong>The unloading trigger is departure, not arrival.</strong> Entering a pawn-rank square does nothing on its own — you can still be intercepted with all your cargo intact. One captive pawn is released only when the convoy <em>leaves</em> that square by a legal move.
+                </div>
+
+                <p>When the convoy departs:</p>
+                <ul>
+                    <li>One captive pawn is placed on the square you just left — a fresh pawn in your colour, active and ready.</li>
+                    <li>The convoy continues to its destination with one fewer prisoner.</li>
+                    <li>Captives unload first-in-first-out.</li>
+                    <li>The captured king <strong>never unloads</strong> this way.</li>
+                </ul>
+                <p>You can pass through multiple pawn-rank squares in sequence to unload several prisoners. Boards can eventually hold more than eight pawns per side.</p>
+            </section>
+
+            <!-- ── 7. Refitting ── -->
+            <section class="section" id="refitting">
+                <h2>7. Refitting</h2>
+                <p>When a convoy departs a pawn-rank square and its <em>last</em> captive pawn unloads, the convoy ceases to exist. The escort becomes a free piece again — but in a <strong>refitting</strong> state:</p>
+                <ul>
+                    <li>It moves with its normal movement rules.</li>
+                    <li>It <strong>cannot attack or capture</strong> until it refits.</li>
+                    <li>It <strong>can be intercepted</strong> by the enemy.</li>
+                </ul>
+                <p>Refitting completes the instant the piece steps onto its own base square (or is already standing on one when the last prisoner is freed). Base squares by rank:</p>
+
+                <table class="cd-table" aria-label="Refit base squares">
+                    <thead>
+                        <tr>
+                            <th scope="col">Piece</th>
+                            <th scope="col">White base squares</th>
+                            <th scope="col">Black base squares</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>&#9814; Rook</td>
+                            <td>a1, h1</td>
+                            <td>a8, h8</td>
+                        </tr>
+                        <tr>
+                            <td>&#9816; Knight</td>
+                            <td>b1, g1</td>
+                            <td>b8, g8</td>
+                        </tr>
+                        <tr>
+                            <td>&#9815; Bishop</td>
+                            <td>c1, f1</td>
+                            <td>c8, f8</td>
+                        </tr>
+                        <tr>
+                            <td>&#9813; Queen</td>
+                            <td>d1</td>
+                            <td>d8</td>
+                        </tr>
+                        <tr>
+                            <td>&#9818; King</td>
+                            <td>e1</td>
+                            <td>e8</td>
+                        </tr>
+                        <tr>
+                            <td>&#9817; Pawn</td>
+                            <td>Any rank-2 square</td>
+                            <td>Any rank-7 square</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout">
+                    <strong>Pawns refit instantly.</strong> Because the final unload always happens on the pawn rank, a pawn escort is already standing on an eligible base square — it refits the moment it drops its last prisoner and never needs to wander home.
+                </div>
+            </section>
+
+            <!-- ── 8. King delivery & victory ── -->
+            <section class="section" id="king-delivery">
+                <h2>8. King delivery &amp; victory</h2>
+                <p>The captured enemy king is unique cargo. It differs from ordinary captive pawns in two ways:</p>
+                <ul>
+                    <li>It <strong>never unloads</strong> during pawn-rank departures — it stays in the convoy until delivery or interception.</li>
+                    <li>It <strong>survives every interception intact</strong>: when a convoy is stolen, the king transfers to the new owner along with all other cargo.</li>
+                </ul>
+
+                <div class="callout win">
+                    <strong>Victory:</strong> your team wins the instant a convoy carrying the captured <em>enemy</em> king arrives on a valid base square for your current escort's rank — whether you moved there, or were intercepted directly onto one. The win triggers immediately; all further moves are rejected.
+                </div>
+
+                <p>The remaining cargo (captive pawns) doesn't matter for victory — delivering the king wins instantly regardless of how many other prisoners are on board.</p>
+                <p><strong>Recapturing your own king</strong> does not trigger a win. If you intercept a convoy carrying your own king, you hold it as protected cargo — reaching a base square with your own king doesn't win and doesn't release it. The enemy must re-intercept if they want a delivery chance.</p>
+            </section>
+
+            <!-- ── 9. Classic moves kept ── -->
+            <section class="section" id="classic-moves">
+                <h2>9. Classic moves kept</h2>
+
+                <h3>&#9818; Castling</h3>
+                <p>Works the same as classical chess with one change: attacked squares are irrelevant (there is no check concept). Castling is legal when neither the king nor the chosen rook has ever moved, both are active and off cooldown, and the squares between them are free. Both pieces move in one atomic command; both start their own cooldowns.</p>
+
+                <h3>&#9817; En passant</h3>
+                <p>A pawn that completes a double-step opening move is vulnerable to en passant for <strong>2 seconds</strong> — the same duration as the pawn's own cooldown. During that window, an adjacent enemy pawn can capture onto the passed-over square with classical geometry. The window closes early if the double-stepped pawn is moved, captured, or transformed. In capture modes, en passant creates a convoy on the destination square.</p>
+
+                <h3>&#9817; Promotion</h3>
+                <p>A pawn moving onto the last rank promotes immediately. Your promotion choice (queen, rook, bishop, or knight) must be included in the move command — there's no intermediate "awaiting promotion" pause. The promoted piece keeps the pawn's history, adopts the new rank's movement and cooldown, and is eligible for its new rank's base squares for refit and king delivery.</p>
+            </section>
+
+            <!-- ── 10. Strategy notes ── -->
+            <section class="section" id="strategy">
+                <h2>10. Strategy notes</h2>
+                <ul>
+                    <li><strong>Coordinate cooldowns.</strong> Your queen is offline for 5 seconds after every move. Against a real-time opponent, that gap is actionable. Keep multiple pieces warmed up.</li>
+                    <li><strong>Intercept high-value convoys early.</strong> The longer you let a convoy travel, the closer it gets to a base square. A fresh interception resets the ownership clock but the cargo grows — an escort that's been intercepted twice carries three prisoners, which your team now controls.</li>
+                    <li><strong>Block convoy routes deliberately.</strong> Convoys can only move sideways or toward home. A single piece placed on the right square can trap a convoy permanently.</li>
+                    <li><strong>Traffic jams are strategy.</strong> Convoys block squares, refitting pieces block squares, cooled-down pieces can't move. Plan your routes so your own army doesn't box itself in.</li>
+                    <li><strong>Guard your pawn rank.</strong> Opponent convoys entering your rank 2 (or 7 for Black) are about to manufacture new pawns. Intercepting before departure denies those pieces.</li>
+                    <li><strong>Watch the refitting window.</strong> A refitting piece cannot attack — but it's still a valid interception target. A high-value escort (queen, rook) wandering home is a juicy target.</li>
+                    <li><strong>Unequal teams are a design feature.</strong> A larger team has more hands but potentially more confusion. A smaller team can be tighter and faster. Exploit team-size asymmetry deliberately.</li>
+                </ul>
+            </section>
+
+            <!-- ── 11. Quickstart ── -->
+            <section class="section" id="quickstart">
+                <h2>11. Quickstart &amp; etiquette</h2>
+                <ol class="steps">
+                    <li>Add <strong>@SneatBot</strong> to a Telegram group (or open it in a direct message).</li>
+                    <li>Start a new RTS Chess game. The bot posts a <strong>lobby message</strong> in the chat.</li>
+                    <li>Players tap to <strong>join White or join Black</strong>. Unequal teams are allowed — the lobby never rejects an imbalanced roster.</li>
+                    <li>Choose your <strong>capture mode</strong> (Kill only / Capture only / Kill or capture) before starting.</li>
+                    <li>Every joined player taps <strong>Ready</strong>. The match starts automatically when both sides are non-empty and everyone has voted ready. If anyone joins, leaves, or switches sides, all ready votes reset.</li>
+                    <li>The board appears. Tap a piece to select it, tap a destination to move. <strong>There are no turns</strong> — move as soon as your piece's cooldown bar clears.</li>
+                    <li>Coordinate in the group chat. Narrated events (captures, convoy updates, king sightings) appear in the chat automatically.</li>
+                </ol>
+
+                <div class="callout">
+                    <strong>Etiquette tip:</strong> call out what you plan to move in the group chat before doing it — real-time coordination wins games. Two teammates accidentally moving toward the same square wastes precious cooldown seconds.
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <section class="bottom-cta">
+        <h2>Ready to play?</h2>
+        <p>Add @SneatBot to any Telegram group and start a game in seconds. No download, no account, just chess — reimagined.</p>
+        <a class="cta-btn" href="https://t.me/SneatBot" rel="noopener">Open @SneatBot on Telegram &#8594;</a>
+    </section>
+
+    <footer>
+        <a href="/">sneat.games</a> &mdash; Part of the <a href="https://sneat.co" rel="noopener">Sneat</a> ecosystem.
+    </footer>
+
+</body>
+</html>

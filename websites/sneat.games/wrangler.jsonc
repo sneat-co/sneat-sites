@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sneat-games",
+  "compatibility_date": "2025-01-01",
+  // Static-only umbrella site: serve ./dist (public/ copied by `pnpm build`)
+  // as Workers Static Assets.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Apex-only custom domain (per site-hosting-pattern: www is a zone Redirect
+  // Rule, not a second custom domain). The FIRST attach of sneat.games needs a
+  // Zone:DNS:Edit-scoped token or a one-time dashboard step; the org CI token
+  // deploys the Worker but cannot create the domain record. Once attached, this
+  // deploy is idempotent and CI stays green.
+  "routes": [
+    { "pattern": "sneat.games", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sneat.games — Telegram-native multiplayer games by Sneat</title>
+    <meta name="description" content="sneat.games is the home for Sneat's Telegram-native multiplayer games — Preferans, Poker, RTS Multi-layer Chess, and more. Play with your group, right in the chat.">
+    <link rel="canonical" href="https://sneat.games/">
+    <meta property="og:title" content="sneat.games — Telegram-native multiplayer games by Sneat">
+    <meta property="og:description" content="Multiplayer games that live inside your Telegram group. No app switch, no account, just play.">
+    <meta property="og:url" content="https://sneat.games/">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand: #3880ff;
+            --brand-dark: #2b62c6;
+            --ink: #10162f;
+            --muted: #5b6478;
+            --bg: #f4f6fb;
+            --card: #ffffff;
+            --line: #e6e9f2;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+        a { color: var(--brand); }
+        .hero {
+            background: radial-gradient(1200px 500px at 50% -10%, #4f90ff 0%, var(--brand) 45%, var(--brand-dark) 100%);
+            color: #fff;
+            padding: 72px 20px 88px;
+            text-align: center;
+        }
+        .wordmark {
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .wordmark .dot { opacity: 0.7; }
+        .tagline {
+            font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+            font-weight: 500;
+            margin: 14px 0 6px;
+        }
+        .subtag {
+            margin: 0 auto;
+            max-width: 40rem;
+            opacity: 0.9;
+        }
+        .tg-link {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 24px;
+            background: rgba(255,255,255,0.18);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            border-radius: 999px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.97rem;
+            letter-spacing: 0.01em;
+            transition: background 0.15s ease;
+        }
+        .tg-link:hover { background: rgba(255,255,255,0.28); }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+        .games {
+            margin-top: -48px;
+            padding-bottom: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .game {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px 22px 20px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 8px 24px rgba(16, 22, 47, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        a.game:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(16, 22, 47, 0.12);
+            border-color: var(--brand);
+        }
+        .game.featured {
+            border-color: #c5d6ff;
+            background: linear-gradient(135deg, #fff 70%, #eef3ff 100%);
+        }
+        a.game.featured:hover { border-color: var(--brand); }
+        .game .emoji { font-size: 1.9rem; line-height: 1; }
+        .game .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+        .game h2 { font-size: 1.2rem; margin: 0; }
+        .game p { color: var(--muted); margin: 8px 0 0; flex: 1; }
+        .badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .badge.live    { color: #0a7a4b; background: #e2f6ec; }
+        .badge.soon    { color: #8a6d00; background: #fbf3d6; }
+        .badge.featured { color: #2b62c6; background: #dde8ff; }
+        .game.soon { cursor: default; opacity: 0.85; }
+        .go { margin-top: 14px; font-weight: 600; color: var(--brand); font-size: 0.95rem; }
+        .game.soon .go { color: var(--muted); }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 8px 20px 56px;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--muted); text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1 class="wordmark">sneat<span class="dot">.games</span></h1>
+        <p class="tagline">Multiplayer, right in your Telegram group.</p>
+        <p class="subtag">Sneat's Telegram-native games — no app switch, no separate account, no waiting for a turn. Just open a group, start a game, and play.</p>
+        <a class="tg-link" href="https://t.me/SneatBot" rel="noopener">Play via @SneatBot &#8594;</a>
+    </header>
+
+    <main class="container">
+        <section class="games" aria-label="Sneat games">
+            <div class="game">
+                <span class="emoji" aria-hidden="true">&#127137;</span>
+                <div class="row"><h2>Preferans</h2><span class="badge live">Live</span></div>
+                <p>The classic Eastern European card game. Bid, play tricks, settle scores — all in Telegram.</p>
+                <span class="go">Available via @SneatBot</span>
+            </div>
+
+            <div class="game soon">
+                <span class="emoji" aria-hidden="true">&#127183;</span>
+                <div class="row"><h2>Poker</h2><span class="badge soon">Coming soon</span></div>
+                <p>Texas Hold'em with your group. Chips, blinds, bluffs — no casino account required.</p>
+                <span class="go">In the works</span>
+            </div>
+
+            <a class="game featured" href="/chess">
+                <span class="emoji" aria-hidden="true">&#9822;</span>
+                <div class="row"><h2>RTS Multi-layer Chess</h2><span class="badge featured">Featured</span></div>
+                <p>Real-time team chess for Telegram. No turns, any number of players per side, simultaneous moves, prisoner convoys, and a captured-king delivery win condition. Chess you already know — played like you never have.</p>
+                <span class="go">Read the rules &#8594;</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        Part of the <a href="https://sneat.co" rel="noopener">Sneat</a> ecosystem &#8212; one super-app, decomposed into focused doors.
+    </footer>
+</body>
+</html>
