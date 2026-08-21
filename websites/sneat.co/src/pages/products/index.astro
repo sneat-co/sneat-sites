@@ -13,7 +13,7 @@ const rows = productsAlphabetical.map((p) => ({
   haystack: [p.name, p.description, p.category, ...(p.tags ?? [])].join(' ').toLowerCase(),
 }));
 
-const liveCount = rows.filter((r) => !r.soon).length;
+const soonCount = rows.filter((r) => r.soon).length;
 ---
 
 <BaseLayout
@@ -26,7 +26,7 @@ const liveCount = rows.filter((r) => !r.soon).length;
     <div class="container section-center">
       <h1>&#128230; Every Sneat door, in one place</h1>
       <p class="p-lead">
-        {rows.length} products &mdash; {liveCount} with a live door and {rows.length - liveCount} on the way.
+        {rows.length} products across the ecosystem, {soonCount} of them still on the way.
         Search it, filter it by what it&rsquo;s for, or click a tag to narrow down.
         To see how these compose into whole industries, visit <a href="/verticals/">Verticals</a>.
       </p>
