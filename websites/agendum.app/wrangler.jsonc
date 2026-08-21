@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agendum-app",
+  "compatibility_date": "2025-01-01",
+  // Static-only placeholder: serve ./dist (public/ copied by `pnpm build`) as
+  // Workers Static Assets, matching websites/sneat.money.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Apex-only custom domain (per the sneat.money site-hosting pattern: www is a
+  // zone Redirect Rule, not a second custom domain). Attaching agendum.app
+  // replaces the stale A records that pointed at a dead Fastly origin and made
+  // the domain answer 526. The FIRST attach needs a Zone:DNS:Edit-scoped token
+  // or a one-time dashboard step; afterwards this deploy is idempotent.
+  "routes": [
+    { "pattern": "agendum.app", "custom_domain": true }
+  ]
+}

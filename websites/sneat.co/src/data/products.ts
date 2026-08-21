@@ -20,6 +20,7 @@ export const CATEGORIES = [
   "Everyday",
   "Money",
   "Business",
+  "Games",
   "Teams",
   "Developer",
 ] as const;
@@ -64,6 +65,8 @@ export const products: Record<string, Product> = {
   formius:     { id: "formius",     name: "Formius",      emoji: "🪪", href: "https://formius.app",     category: "Everyday", tags: ["Privacy"],               description: "One reusable profile — you own your data" },
   motorius:    { id: "motorius",    name: "Motorius",     emoji: "🚗", href: "https://motorius.app",    category: "Everyday", tags: ["Vehicles"],              description: "Everything about your vehicles in one place" },
   yachtius:    { id: "yachtius",    name: "Yachtius",     emoji: "⛵", href: "https://yachtius.com",    category: "Everyday", tags: ["Vehicles"],              description: "Everything about your boat in one place" },
+  anymeter:    { id: "anymeter",    name: "AnyMeter",     emoji: "📈", href: "https://anymeter.app",    category: "Everyday",                                  description: "Measure anything that matters, over time" },
+  sizechart:   { id: "sizechart",   name: "SizeChart",    emoji: "📏", href: "https://sizechart.app",   category: "Everyday", tags: ["Family"],                description: "Everyone's sizes, one shared record" },
 
   // ── Money — where the graph earns ──────────────────────────────────────────
   debtus:       { id: "debtus",       name: "Debtus",       emoji: "💸", href: "https://debtus.app",       category: "Money",                           description: "Track who owes whom" },
@@ -73,8 +76,10 @@ export const products: Record<string, Product> = {
   sourcer:      { id: "sourcer",      name: "Sourcer",      emoji: "🔎", href: "https://sourcer.express",  category: "Money", tags: ["AI"],             description: "Hard to find? Tell Sourcer — AI sources it for you" },
   taxcalc:      { id: "taxcalc",      name: "TaxCalc",      emoji: "🧮", href: "https://taxcalc.pro",      category: "Money",                           description: "Tax calculations and optimization" },
   surpriseless: { id: "surpriseless", name: "Surpriseless", emoji: "🎁", href: "https://surpriseless.com", category: "Money", soon: true,               description: "Prevent financial surprises" },
+  committed:    { id: "committed",    name: "Committed",    emoji: "🤞", href: "https://committedme.com",  category: "Money",                           description: "Keep your promises with a stake and a witness" },
   budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat way" },
-  trackus:      { id: "trackus",      name: "Trackus",      emoji: "📈",                                   category: "Money", soon: true,               description: "Track habits and expenses" },
+  // Trackus is the extension/engine; AnyMeter.app is its product door and is
+  // live — so the catalogue lists AnyMeter (Everyday) rather than a Trackus row.
 
   // ── Business — industry apps sold to an operator ───────────────────────────
   onlinecheckin:     { id: "onlinecheckin",     name: "OnlineCheckin",     emoji: "🏨", href: "https://onlinecheckin.app",     category: "Business", tags: ["Hospitality"],                     description: "The digital guest journey for hotels, resorts & holiday parks" },
@@ -88,18 +93,35 @@ export const products: Record<string, Product> = {
   sneatClub:         { id: "sneatClub",         name: "Sneat Club",        emoji: "⚽", href: "https://sneat.club",            category: "Business", tags: ["Sport"],                           description: "Management software and a members' app for sports clubs" },
   gametable:         { id: "gametable",         name: "GameTable",         emoji: "🎲", href: "https://gametable.space",       category: "Business", tags: ["Gaming", "Community", "Bookings"], description: "Run your gaming venue — tables, game nights, libraries & tournaments" },
   noticeboard:       { id: "noticeboard",       name: "NoticeBoard",       emoji: "📌", href: "https://noticeboard.cc",        category: "Business", tags: ["Community", "Bookings"],           description: "Run your community centre in one place" },
+  competios:         { id: "competios",         name: "Competios",         emoji: "🏆", href: "https://competios.com",         category: "Business", tags: ["Sport", "Gaming", "Community"],    description: "Run the competition — we'll run the bracket" },
+  logistus:          { id: "logistus",          name: "Logistus",          emoji: "🚢", href: "https://logistus.app",          category: "Business",                                            description: "Freight & container logistics, orchestrated" },
+
+  // ── Games — playable, not tooling ─────────────────────────────────────────
+  sneatGames:   { id: "sneatGames",   name: "Sneat Games",   emoji: "🕹️", href: "https://sneat.games",      category: "Games", tags: ["Gaming"], description: "Casual games in Telegram and your browser" },
+  chessraiders: { id: "chessraiders", name: "Chess Raiders", emoji: "♟️", href: "https://chessraiders.com", category: "Games", tags: ["Gaming"], description: "Real-time team strategy on a chessboard" },
 
   // ── Teams — team & engineering tools ──────────────────────────────────────
   sneatWork:   { id: "sneatWork",   name: "Sneat.Work",  emoji: "💼", href: "https://sneat.work",      category: "Teams",                        description: "Software delivery from idea to release — AI-native" },
   sneatTeam:   { id: "sneatTeam",   name: "Sneat.Team",  emoji: "👥", href: "https://sneat.team",      category: "Teams",                        description: "Team rituals — sprints & retros, standups, mood pulse" },
   issuenumber: { id: "issuenumber", name: "IssueNumber", emoji: "🎯", href: "https://issuenumber.one", category: "Teams", tags: ["Open source"], description: "Identify & address the single top-priority issue" },
-  datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.app",     category: "Teams",                        description: "Explore and document your data sources" },
+  // datatug.io is the product site; datatug.app is the app shell it links into.
+  datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.io",      category: "Teams",                        description: "Explore, share and automate your data" },
+  agendum:     { id: "agendum",     name: "Agendum",     emoji: "🗒️", href: "https://agendum.app",     category: "Teams", tags: ["Events"], soon: true, description: "Meeting & meetup agendas, managed" },
 
   // ── Developer — the open foundations (see /open-source/) ──────────────────
   openvaultdb: { id: "openvaultdb", name: "OpenVaultDB", emoji: "🗄️", href: "https://openvaultdb.com", category: "Developer", tags: ["Open source", "Privacy"], description: "An open protocol for user-owned application databases" },
   ingitdb:     { id: "ingitdb",     name: "inGitDB",     emoji: "🔖", href: "https://ingitdb.com",     category: "Developer", tags: ["Open source"],           description: "A Git-backed, versioned database — full history and revert" },
   dalgo:       { id: "dalgo",       name: "DALgo",       emoji: "🔀", href: "https://dalgo.io",        category: "Developer", tags: ["Open source"],           description: "Database abstraction layer for Go — one interface, many stores" },
   specscore:   { id: "specscore",   name: "SpecScore",   emoji: "📐", href: "https://specscore.md",    category: "Developer", tags: ["Open source", "AI"],     description: "A lintable spec format for AI-assisted development" },
+  specstudio:  { id: "specstudio",  name: "SpecScore Studio", emoji: "🎛️", href: "https://specscore.studio", category: "Developer", tags: ["AI"],           description: "The authoring surface for the SpecScore format" },
+  rehearse:    { id: "rehearse",    name: "Rehearse",    emoji: "🎬", href: "https://rehearse.ink",    category: "Developer", tags: ["AI"],                    description: "Markdown scenarios that run real commands as proof" },
+  polymodel:   { id: "polymodel",   name: "PolyModel",   emoji: "🧬", href: "https://polymodel.org",   category: "Developer", tags: ["Open source"],           description: "Define data models once. Generate everywhere." },
+  dtql:        { id: "dtql",        name: "DTQL",        emoji: "⌨️", href: "https://dtql.org",        category: "Developer",                                  description: "One portable query language across Git, SQLite, Postgres & Firestore" },
+  codegrapher: { id: "codegrapher", name: "CodeGrapher", emoji: "🕸️", href: "https://codegrapher.dev", category: "Developer", tags: ["AI"],                    description: "Sub-millisecond code intelligence in one pure-Go binary" },
+  ingr:        { id: "ingr",        name: "INGR",        emoji: "🗜️", href: "https://ingr.io",         category: "Developer",                                  description: "A compact, Git-friendly record format" },
+  cover100:    { id: "cover100",    name: "cover100",    emoji: "🛡️", href: "https://cover100.dev",    category: "Developer", tags: ["AI"],                    description: "100% test coverage, or a documented reason why not" },
+  synchestra:  { id: "synchestra",  name: "Synchestra",  emoji: "🎼", href: "https://synchestra.io",   category: "Developer", tags: ["AI"],                    description: "Spec-driven coordination for AI agents & humans" },
+  chatwright:  { id: "chatwright",  name: "Chatwright",  emoji: "💬", href: "https://chatwright.dev",  category: "Developer", tags: ["Open source", "AI"],     description: "Learn, design, test and compare conversational UX" },
 };
 
 /** Every product, sorted alphabetically by name — the order /products/ renders. */
