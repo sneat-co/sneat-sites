@@ -9,8 +9,9 @@ const builtOnIt = [products.listus, products.debtus, products.splitus, products.
 // ReQuoter gets a bespoke, richer card on the investor page (built inline
 // below); the consumer pages use the shared products.ts one-liner.
 
-// The lightest verticals are paired two-per-column (stacked) to keep the row
-// balanced: Education+Sports share one column, Vehicles+Small Business another.
+// The lightest verticals are stacked two- or three-per-column to keep the row
+// balanced: Education+Sports+Teams share one column, Vehicles+Small Business a
+// second, Gaming Venues+Community Centres a third.
 const vEducation = { name: 'Education', emoji: '🎓', links: [
   { label: 'school-portal.app', href: 'https://school-portal.app' },
 ] };
@@ -28,6 +29,12 @@ const vVehicles = { name: 'Vehicles', emoji: '🚗', links: [
 ] };
 const vSmallBusiness = { name: 'Small Business', emoji: '🏪', links: [
   { label: 'book-online.app', href: 'https://book-online.app' },
+] };
+const vGaming = { name: 'Gaming Venues', emoji: '🎲', links: [
+  { label: 'GameTable.space', href: 'https://gametable.space' },
+] };
+const vCommunity = { name: 'Community Centres', emoji: '📌', links: [
+  { label: 'NoticeBoard.cc', href: 'https://noticeboard.cc' },
 ] };
 // The heavier verticals each get their own column.
 const verticals = [
@@ -189,6 +196,10 @@ const superApp = [products.sneat];
           <div class="vertical-stack">
             <VerticalCard {...vVehicles} />
             <VerticalCard {...vSmallBusiness} />
+          </div>
+          <div class="vertical-stack">
+            <VerticalCard {...vGaming} />
+            <VerticalCard {...vCommunity} />
           </div>
         </div>
       </div>
@@ -358,7 +369,7 @@ const superApp = [products.sneat];
        Vehicles+Small Business). */
     .vertical-stack { display: grid; gap: var(--space-sm); align-content: start; }
     @media (min-width: 992px) {
-      .eco-cards-verticals { grid-template-columns: repeat(4, 1fr); }
+      .eco-cards-verticals { grid-template-columns: repeat(5, 1fr); }
     }
     .whynow-list { list-style: none; padding: 0; }
     .whynow-list li { padding-left: 24px; position: relative; margin-bottom: 12px; color: var(--color-text-secondary); }

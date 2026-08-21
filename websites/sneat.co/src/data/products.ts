@@ -1,40 +1,113 @@
-// Single source of truth for Sneat product cards, reused across the home,
-// products and for-investors pages via <ProductCard>. Add or edit a product
-// here and every page that lists it updates.
+// Single source of truth for every Sneat door — the apps, industry products,
+// developer tools and umbrella front doors. Used two ways:
+//
+//   1. /products/ renders ALL of them as one alphabetical, filterable table.
+//   2. <ProductCard> renders a chosen few as cards on the home, verticals and
+//      for-investors pages: <ProductCard {...products.debtus} />
+//
+// Add a door here and it appears in the table automatically. Entries are grouped
+// by category below purely for editing sanity — the table sorts alphabetically
+// at render time, so the order in this file does not matter.
+//
+// `category` is exactly one per product and drives the filter chips. `tags` are
+// free secondary labels, rendered as chips and matched by the search box — keep
+// the vocabulary small or the filter stops being useful.
+
+/** Filter chips on /products/, in the order they are shown. */
+export const CATEGORIES = [
+  "Front door",
+  "Foundation",
+  "Everyday",
+  "Money",
+  "Business",
+  "Teams",
+  "Developer",
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export interface Product {
   id: string;
   name: string;
   emoji: string;
-  href: string;
+  /** Omitted only for doors that have no landing page yet (see `soon`). */
+  href?: string;
   description: string;
+  category: Category;
+  tags?: string[];
+  /** The site describes these as upcoming — a landing may exist, the product doesn't. */
+  soon?: boolean;
 }
 
 export const products: Record<string, Product> = {
-  // Foundation — the graph primitives (who · what · when & where)
-  calendarius: { id: "calendarius", name: "Calendarius", emoji: "📅", href: "https://calendarius.app", description: "Your shared calendar" },
-  contactius:  { id: "contactius",  name: "Contactius",  emoji: "📇", href: "https://contactius.app",  description: "Contacts graph management" },
-  assetus:     { id: "assetus",     name: "Assetus",     emoji: "📦", href: "https://assetus.app",     description: "The OS for ownership" },
+  // ── Front doors — the umbrella entry points ────────────────────────────────
+  sneat:       { id: "sneat",       name: "Sneat",        emoji: "🏡", href: "https://sneat.app",       category: "Front door", tags: ["Family"],      description: "The personal super-app for everyday life" },
+  sneatFamily: { id: "sneatFamily", name: "Sneat.Family", emoji: "👨‍👩‍👧‍👦", href: "https://sneat.family",    category: "Front door", tags: ["Family"],      description: "One connected place for family life" },
+  sneatMoney:  { id: "sneatMoney",  name: "Sneat.Money",  emoji: "💰", href: "https://sneat.money",     category: "Front door", tags: ["Money"],       description: "The money & finance side of the Sneat graph" },
+  sneatDev:    { id: "sneatDev",    name: "Sneat.Dev",    emoji: "🧰", href: "https://sneat.dev",       category: "Front door", tags: ["Open source"], description: "The tools we built to ship an entire ecosystem" },
 
-  // Built on it — everyday jobs on the graph
-  listus:      { id: "listus",      name: "Listus",      emoji: "📋", href: "https://listus.app",      description: "Shared lists, instantly" },
-  documentus:  { id: "documentus",  name: "Documentus",  emoji: "📄", href: "https://documentus.app",  description: "Family documents, organized" },
-  debtus:      { id: "debtus",      name: "Debtus",      emoji: "💸", href: "https://debtus.app",      description: "Track who owes whom" },
-  splitus:     { id: "splitus",     name: "Splitus",     emoji: "➗", href: "https://splitus.app",     description: "Split bills fairly" },
-  eventius:    { id: "eventius",    name: "Eventius",    emoji: "🎉", href: "https://eventius.app",    description: "Relationship-aware events" },
-  togethered:  { id: "togethered",  name: "ToGethered",  emoji: "🤝", href: "https://togethered.app",  description: "Less coordination. More together." },
-  bookius:     { id: "bookius",     name: "Bookius",     emoji: "📆", href: "https://bookius.app",     description: "Booking pages and reservations" },
-  remindius:   { id: "remindius",   name: "Remindius",   emoji: "⏰", href: "https://remindius.app",   description: "Shared reminders & responsibilities" },
-  yardius:     { id: "yardius",     name: "Yardius",     emoji: "🛠️", href: "https://yardius.app",     description: "Borrow, lend & share" },
-  localius:    { id: "localius",    name: "Localius",    emoji: "🏘️", href: "https://localius.app",    description: "Local context for the places you belong to" },
-  formius:    { id: "formius",    name: "Formius",    emoji: "🪪", href: "https://formius.app",    description: "One reusable profile — you own your data" },
+  // ── Foundation — the graph primitives (who · what · when & where) ──────────
+  calendarius: { id: "calendarius", name: "Calendarius",  emoji: "📅", href: "https://calendarius.app", category: "Foundation", tags: ["Events"],      description: "Your shared calendar" },
+  contactius:  { id: "contactius",  name: "Contactius",   emoji: "📇", href: "https://contactius.app",  category: "Foundation",                        description: "Contacts graph management" },
+  assetus:     { id: "assetus",     name: "Assetus",      emoji: "📦", href: "https://assetus.app",     category: "Foundation",                        description: "The OS for ownership" },
 
-  // Revenue drivers — where the graph earns
-  renewon:     { id: "renewon",     name: "RenewOn",     emoji: "🔔", href: "https://renewon.app",     description: "All your renewals in one place — never let anything expire" },
-  sourcer:     { id: "sourcer",     name: "Sourcer",     emoji: "🔎", href: "https://sourcer.express", description: "Hard to find? Tell Sourcer — AI sources it for you" },
-  requoter:    { id: "requoter",    name: "ReQuoter",    emoji: "🔁", href: "https://requoter.app",    description: "Better quotes for insurance & utilities — right on time" },
-  taxcalc:     { id: "taxcalc",     name: "TaxCalc",     emoji: "🧮", href: "https://taxcalc.pro",     description: "Tax calculations and optimization" },
+  // ── Everyday — everyday jobs on the graph ─────────────────────────────────
+  listus:      { id: "listus",      name: "Listus",       emoji: "📋", href: "https://listus.app",      category: "Everyday", tags: ["Open source"],           description: "Shared lists, instantly" },
+  documentus:  { id: "documentus",  name: "Documentus",   emoji: "📄", href: "https://documentus.app",  category: "Everyday", tags: ["Family"],                description: "Family documents, organized" },
+  eventius:    { id: "eventius",    name: "Eventius",     emoji: "🎉", href: "https://eventius.app",    category: "Everyday", tags: ["Events"],                description: "Relationship-aware events" },
+  togethered:  { id: "togethered",  name: "ToGethered",   emoji: "🤝", href: "https://togethered.app",  category: "Everyday", tags: ["Events", "Community"],   description: "Less coordination. More together." },
+  rsvp:        { id: "rsvp",        name: "RSVP",         emoji: "✉️", href: "https://rsvp.express",    category: "Everyday", tags: ["Events"],                description: "Channel-neutral RSVP links — no account needed" },
+  bookius:     { id: "bookius",     name: "Bookius",      emoji: "📆", href: "https://bookius.app",     category: "Everyday", tags: ["Bookings"],              description: "Booking pages and reservations" },
+  remindius:   { id: "remindius",   name: "Remindius",    emoji: "⏰", href: "https://remindius.app",   category: "Everyday",                                  description: "Shared reminders & responsibilities" },
+  yardius:     { id: "yardius",     name: "Yardius",      emoji: "🛠️", href: "https://yardius.app",     category: "Everyday", tags: ["Community"],             description: "Borrow, lend & share" },
+  localius:    { id: "localius",    name: "Localius",     emoji: "🏘️", href: "https://localius.app",    category: "Everyday", tags: ["Community"],             description: "Local context for the places you belong to" },
+  formius:     { id: "formius",     name: "Formius",      emoji: "🪪", href: "https://formius.app",     category: "Everyday", tags: ["Privacy"],               description: "One reusable profile — you own your data" },
+  motorius:    { id: "motorius",    name: "Motorius",     emoji: "🚗", href: "https://motorius.app",    category: "Everyday", tags: ["Vehicles"],              description: "Everything about your vehicles in one place" },
+  yachtius:    { id: "yachtius",    name: "Yachtius",     emoji: "⛵", href: "https://yachtius.com",    category: "Everyday", tags: ["Vehicles"],              description: "Everything about your boat in one place" },
 
-  // Super app — the consumer front door
-  sneat:       { id: "sneat",       name: "Sneat",       emoji: "🏡", href: "https://sneat.app",       description: "The personal super-app for everyday life" },
+  // ── Money — where the graph earns ──────────────────────────────────────────
+  debtus:       { id: "debtus",       name: "Debtus",       emoji: "💸", href: "https://debtus.app",       category: "Money",                           description: "Track who owes whom" },
+  splitus:      { id: "splitus",      name: "Splitus",      emoji: "➗", href: "https://splitus.app",      category: "Money",                           description: "Split bills fairly" },
+  renewon:      { id: "renewon",      name: "RenewOn",      emoji: "🔔", href: "https://renewon.app",      category: "Money",                           description: "All your renewals in one place — never let anything expire" },
+  requoter:     { id: "requoter",     name: "ReQuoter",     emoji: "🔁", href: "https://requoter.app",     category: "Money",                           description: "Better quotes for insurance & utilities — right on time" },
+  sourcer:      { id: "sourcer",      name: "Sourcer",      emoji: "🔎", href: "https://sourcer.express",  category: "Money", tags: ["AI"],             description: "Hard to find? Tell Sourcer — AI sources it for you" },
+  taxcalc:      { id: "taxcalc",      name: "TaxCalc",      emoji: "🧮", href: "https://taxcalc.pro",      category: "Money",                           description: "Tax calculations and optimization" },
+  surpriseless: { id: "surpriseless", name: "Surpriseless", emoji: "🎁", href: "https://surpriseless.com", category: "Money", soon: true,               description: "Prevent financial surprises" },
+  budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat way" },
+  trackus:      { id: "trackus",      name: "Trackus",      emoji: "📈",                                   category: "Money", soon: true,               description: "Track habits and expenses" },
+
+  // ── Business — industry apps sold to an operator ───────────────────────────
+  onlinecheckin:     { id: "onlinecheckin",     name: "OnlineCheckin",     emoji: "🏨", href: "https://onlinecheckin.app",     category: "Business", tags: ["Hospitality"],                     description: "The digital guest journey for hotels, resorts & holiday parks" },
+  precheckin:        { id: "precheckin",        name: "PreCheckIn",        emoji: "🛎️", href: "https://precheckin.app",        category: "Business", tags: ["Hospitality"],                     description: "The shortest way to check in before you arrive" },
+  guestregistration: { id: "guestregistration", name: "GuestRegistration", emoji: "📝", href: "https://guestregistration.app", category: "Business", tags: ["Hospitality"],                     description: "Free guest-registration forms for your reception iPad" },
+  accommops:         { id: "accommops",         name: "AccommOps",         emoji: "🛏️", href: "https://accommops.com",         category: "Business", tags: ["Hospitality"],                     description: "The operating system for accommodation operators" },
+  kidsclub:          { id: "kidsclub",          name: "Kids-Club",         emoji: "🧒", href: "https://kids-club.app",         category: "Business", tags: ["Hospitality", "Education"],        description: "Paperless kids-club registration" },
+  schoolPortal:      { id: "schoolPortal",      name: "School-Portal",     emoji: "🏫", href: "https://school-portal.app",     category: "Business", tags: ["Education"],                       description: "Students, classes, timetables, attendance & fees" },
+  bookOnline:        { id: "bookOnline",        name: "book-online",       emoji: "🗓️", href: "https://book-online.app",       category: "Business", tags: ["Bookings"],                        description: "Book online with local vendors, teams and services" },
+  gameboard:         { id: "gameboard",         name: "GameBoard",         emoji: "🎮", href: "https://gameboard.live",        category: "Business", tags: ["Sport", "Gaming"],                 description: "Live scoreboards for every game" },
+  sneatClub:         { id: "sneatClub",         name: "Sneat Club",        emoji: "⚽", href: "https://sneat.club",            category: "Business", tags: ["Sport"],                           description: "Management software and a members' app for sports clubs" },
+  gametable:         { id: "gametable",         name: "GameTable",         emoji: "🎲", href: "https://gametable.space",       category: "Business", tags: ["Gaming", "Community", "Bookings"], description: "Run your gaming venue — tables, game nights, libraries & tournaments" },
+  noticeboard:       { id: "noticeboard",       name: "NoticeBoard",       emoji: "📌", href: "https://noticeboard.cc",        category: "Business", tags: ["Community", "Bookings"],           description: "Run your community centre in one place" },
+
+  // ── Teams — team & engineering tools ──────────────────────────────────────
+  sneatWork:   { id: "sneatWork",   name: "Sneat.Work",  emoji: "💼", href: "https://sneat.work",      category: "Teams",                        description: "Software delivery from idea to release — AI-native" },
+  sneatTeam:   { id: "sneatTeam",   name: "Sneat.Team",  emoji: "👥", href: "https://sneat.team",      category: "Teams",                        description: "Team rituals — sprints & retros, standups, mood pulse" },
+  issuenumber: { id: "issuenumber", name: "IssueNumber", emoji: "🎯", href: "https://issuenumber.one", category: "Teams", tags: ["Open source"], description: "Identify & address the single top-priority issue" },
+  datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.app",     category: "Teams",                        description: "Explore and document your data sources" },
+
+  // ── Developer — the open foundations (see /open-source/) ──────────────────
+  openvaultdb: { id: "openvaultdb", name: "OpenVaultDB", emoji: "🗄️", href: "https://openvaultdb.com", category: "Developer", tags: ["Open source", "Privacy"], description: "An open protocol for user-owned application databases" },
+  ingitdb:     { id: "ingitdb",     name: "inGitDB",     emoji: "🔖", href: "https://ingitdb.com",     category: "Developer", tags: ["Open source"],           description: "A Git-backed, versioned database — full history and revert" },
+  dalgo:       { id: "dalgo",       name: "DALgo",       emoji: "🔀", href: "https://dalgo.io",        category: "Developer", tags: ["Open source"],           description: "Database abstraction layer for Go — one interface, many stores" },
+  specscore:   { id: "specscore",   name: "SpecScore",   emoji: "📐", href: "https://specscore.md",    category: "Developer", tags: ["Open source", "AI"],     description: "A lintable spec format for AI-assisted development" },
 };
+
+/** Every product, sorted alphabetically by name — the order /products/ renders. */
+export const productsAlphabetical: Product[] = Object.values(products).sort((a, b) =>
+  a.name.localeCompare(b.name),
+);
+
+/** Tag vocabulary actually in use, alphabetical — derived, never hand-maintained. */
+export const TAGS: string[] = [
+  ...new Set(Object.values(products).flatMap((p) => p.tags ?? [])),
+].sort((a, b) => a.localeCompare(b));
