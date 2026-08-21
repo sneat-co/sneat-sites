@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendum — agendas for meetings &amp; meetups</title>
+    <meta name="description" content="Agendum is an upcoming Sneat app for managing meeting and meetup agendas — build the agenda together, keep time, and leave with decisions written down.">
+    <link rel="canonical" href="https://agendum.app/">
+    <meta property="og:title" content="Agendum — agendas for meetings &amp; meetups">
+    <meta property="og:description" content="Build the agenda together, keep time, and leave with the decisions written down.">
+    <meta property="og:url" content="https://agendum.app/">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --brand: #4361ee;
+            --brand-dark: #2f49bd;
+            --ink: #10162f;
+            --muted: #5b6478;
+            --bg: #f4f6fb;
+            --line: #e6e9f2;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+        a { color: var(--brand); }
+        .hero {
+            background: radial-gradient(1200px 500px at 50% -10%, #6a86ff 0%, var(--brand) 45%, var(--brand-dark) 100%);
+            color: #fff;
+            padding: 78px 20px 84px;
+            text-align: center;
+        }
+        .wordmark {
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .wordmark .dot { opacity: 0.7; }
+        .tagline {
+            font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+            font-weight: 500;
+            margin: 14px 0 6px;
+        }
+        .subtag { margin: 0 auto; max-width: 40rem; opacity: 0.92; }
+        .status {
+            display: inline-block;
+            margin-top: 22px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .container { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+        .card {
+            margin-top: -44px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 30px 30px 26px;
+            box-shadow: 0 8px 24px rgba(16, 22, 47, 0.06);
+        }
+        .card h2 { margin: 0 0 14px; font-size: 1.25rem; }
+        .card p { color: var(--muted); margin: 0 0 14px; }
+        ul { color: var(--muted); margin: 0; padding-left: 22px; }
+        li { margin-bottom: 7px; }
+        .cta { margin-top: 22px; font-weight: 600; }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 34px 20px 56px;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--muted); text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1 class="wordmark">agendum<span class="dot">.app</span></h1>
+        <p class="tagline">Agendas for meetings &amp; meetups.</p>
+        <p class="subtag">Build the agenda together before the room fills, keep to time while it runs, and leave with the decisions written down.</p>
+        <span class="status">Coming soon</span>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h2>What Agendum is for</h2>
+            <p>Most meetings fail before they start: no agenda, or one that lived in a single person&rsquo;s head. Agendum makes the agenda the shared artefact &mdash; for a team stand-up, a committee, a club night or a community meetup.</p>
+            <ul>
+                <li>Collect items from everyone ahead of time, not just the organiser</li>
+                <li>Timebox each item, and see the clock while the meeting runs</li>
+                <li>Capture decisions and follow-ups against the item that produced them</li>
+                <li>Carry unfinished items into the next meeting automatically</li>
+            </ul>
+            <p class="cta">Not open yet. In the meantime, the rest of the ecosystem is at <a href="https://sneat.co/products/">sneat.co/products</a>.</p>
+        </div>
+    </main>
+
+    <footer>
+        Part of the <a href="https://sneat.co" rel="noopener">Sneat</a> ecosystem &mdash; focused apps on one shared graph.
+    </footer>
+</body>
+</html>
