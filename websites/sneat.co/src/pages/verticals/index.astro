@@ -1,5 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../data/products';
+
+// The apps that make the abstract "Extensions" tier concrete. The complete,
+// filterable index of every door lives on /products/ — this is the curated
+// subset that shows what composing actually looks like.
+const focusedApps = [
+  products.listus,
+  products.documentus,
+  products.debtus,
+  products.splitus,
+  products.calendarius,
+  products.eventius,
+  products.togethered,
+  products.assetus,
+  products.yardius,
+  products.localius,
+  products.remindius,
+];
 ---
 
 <BaseLayout
@@ -36,6 +55,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <p>Platform primitives available in every Space &mdash; identity, contacts, documents, calendar, assets, lists, spaces, permissions, payments, notifications.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- The ecosystem those tiers are made of -->
+  <section class="section">
+    <div class="container section-center">
+      <h2>The Sneat Ecosystem</h2>
+      <p>Two core Sneat products and a growing family of focused apps.</p>
+      <div class="cards" style="margin-top: 32px;">
+        <div class="card">
+          <h3>Sneat.app</h3>
+          <p>The Sneat super-app for your personal life. Manage your family calendar, split bills with friends, plan meals, organize documents &mdash; all in one place, with one Sneat account. Pick the modules you need, ignore the rest.</p>
+          <a href="https://sneat.app" class="btn btn-primary">Get Sneat.app</a>
+        </div>
+        <div class="card">
+          <h3>Sneat Work</h3>
+          <p>An AI-native engineering platform &mdash; software delivery from idea to release. Its flagship capability, <strong>Flow</strong>, runs your whole engineering workflow: ideas, specs, planning, reviews and releases, with AI at every step. Not another Jira clone.</p>
+          <a href="https://sneat.work" class="btn btn-primary">Try Sneat Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focused apps — the Extensions tier, made concrete -->
+  <section class="section section-alt">
+    <div class="container section-center">
+      <h2>Focused Apps</h2>
+      <p>Each Sneat app does one thing well. A Vertical is a curated selection of these, pre-assembled for an industry.</p>
+      <div class="product-grid" style="margin-top: 32px;">
+        {focusedApps.map((p) => <ProductCard {...p} />)}
+      </div>
+      <a href="/products/" class="btn btn-secondary" style="margin-top: 32px;">Browse all products</a>
     </div>
   </section>
 
@@ -103,6 +154,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <h4>Sport <span class="v-badge v-badge-live">Live</span></h4>
           <p>Club &rarr; team &rarr; player &rarr; coach &mdash; live scoring, scheduling and competitions bridged with the family graph. GameBoard.live, Sneat Club &amp; more.</p>
         </a>
+        <a class="product-item" href="https://gametable.space">
+          <div class="product-emoji">&#127922;</div>
+          <h4>Gaming Venues <span class="v-badge v-badge-live">New</span></h4>
+          <p>Game stores, board game caf&eacute;s, tabletop clubs and wargaming venues &mdash; tables, game nights, game libraries and tournaments, via GameTable.space.</p>
+        </a>
+        <a class="product-item" href="https://noticeboard.cc">
+          <div class="product-emoji">&#128204;</div>
+          <h4>Community Centres <span class="v-badge v-badge-live">New</span></h4>
+          <p>Halls, sports centres and parish or neighbourhood centres &mdash; calendar, rooms, bookings, people and local competitions, via NoticeBoard.cc.</p>
+        </a>
         <div class="product-item">
           <div class="product-emoji">&#127970;</div>
           <h4>Property Management</h4>
@@ -146,11 +207,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <tr><td>Guest Registration</td><td>Hospitality</td></tr>
             <tr><td>Kids Club</td><td>Hospitality, Family, Education</td></tr>
             <tr><td>Dining</td><td>Hospitality</td></tr>
-            <tr><td>Activities</td><td>Hospitality, Sports Club</td></tr>
+            <tr><td>Activities</td><td>Hospitality, Sports Club, Community Centres</td></tr>
             <tr><td>School Portal</td><td>Education</td></tr>
             <tr><td>Taxes (Taxus)</td><td>Hospitality, Business, Automotive</td></tr>
             <tr><td>Eventius</td><td>Hospitality, Sports Club, Family</td></tr>
-            <tr><td>Assetus</td><td>Property Management, Hospitality, Automotive</td></tr>
+            <tr><td>Assetus</td><td>Property Management, Hospitality, Automotive, Gaming Venues, Community Centres</td></tr>
+            <tr><td>Bookius</td><td>Gaming Venues, Community Centres, Small Business</td></tr>
+            <tr><td>Calendarius</td><td>Community Centres, Gaming Venues, Family</td></tr>
+            <tr><td>Competios</td><td>Gaming Venues, Community Centres, Sports Club</td></tr>
+            <tr><td>ToGethered</td><td>Gaming Venues, Community Centres, Family</td></tr>
             <tr><td>ReQuoter</td><td>Family, Business, Automotive</td></tr>
             <tr><td>Auto Service</td><td>Automotive</td></tr>
           </tbody>

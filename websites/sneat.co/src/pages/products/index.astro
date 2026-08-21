@@ -1,121 +1,96 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProductCard from '../../components/ProductCard.astro';
-import { products } from '../../data/products';
+import { productsAlphabetical, CATEGORIES } from '../../data/products';
 
-const focusedApps = [
-  products.listus,
-  products.documentus,
-  products.debtus,
-  products.splitus,
-  products.calendarius,
-  products.eventius,
-  products.togethered,
-  products.assetus,
-  products.yardius,
-  products.localius,
-  products.remindius,
-];
+// The complete index of Sneat doors — one alphabetical, filterable table.
+// The narrative view (how these compose into industries) lives on /verticals/.
+// Rows render server-side; the inline script only filters what is already there,
+// so the full catalogue is present with JavaScript disabled and for crawlers.
+const rows = productsAlphabetical.map((p) => ({
+  ...p,
+  domain: p.href ? p.href.replace(/^https?:\/\//, '').replace(/\/+$/, '') : '',
+  // Everything the search box matches, lower-cased once at build time.
+  haystack: [p.name, p.description, p.category, ...(p.tags ?? [])].join(' ').toLowerCase(),
+}));
 
-const saveTimeMoney = [products.renewon, products.sourcer, products.requoter, products.taxcalc, products.formius];
+const soonCount = rows.filter((r) => r.soon).length;
 ---
 
 <BaseLayout
   title="Products — Sneat"
-  description="Explore the Sneat ecosystem: consumer apps, business tools, and focused niche apps that all work together."
+  description={`All ${rows.length} Sneat products in one filterable index — consumer apps, industry apps, developer tools and front doors, each with its tags and what it does.`}
 >
 
-  <!-- Hero Products -->
+  <!-- Hero -->
   <section class="section">
     <div class="container section-center">
-      <h2>The Sneat Ecosystem</h2>
-      <p>Two core Sneat products and a growing family of focused apps.</p>
-      <div class="cards" style="margin-top: 32px;">
-        <div class="card">
-          <h3>Sneat.app</h3>
-          <p>The Sneat super-app for your personal life. Manage your family calendar, split bills with friends, plan meals, organize documents — all in one place, with one Sneat account. Pick the modules you need, ignore the rest.</p>
-          <a href="https://sneat.app" class="btn btn-primary">Get Sneat.app</a>
-        </div>
-        <div class="card">
-          <h3>Sneat Work</h3>
-          <p>An AI-native engineering platform — software delivery from idea to release. Its flagship capability, <strong>Flow</strong>, runs your whole engineering workflow: ideas, specs, planning, reviews and releases, with AI at every step. Not another Jira clone.</p>
-          <a href="https://sneat.work" class="btn btn-primary">Try Sneat Work</a>
-        </div>
-      </div>
+      <h1>&#128230; Every Sneat door, in one place</h1>
+      <p class="p-lead">
+        {rows.length} products across the ecosystem, {soonCount} of them still on the way.
+        Search it, filter it by what it&rsquo;s for, or click a tag to narrow down.
+        To see how these compose into whole industries, visit <a href="/verticals/">Verticals</a>.
+      </p>
     </div>
   </section>
 
-  <!-- Niche Apps -->
+  <!-- The table -->
   <section class="section section-alt">
-    <div class="container section-center">
-      <h2>Focused Apps</h2>
-      <p>Each Sneat app does one thing well. All part of the ecosystem.</p>
-      <div class="product-grid" style="margin-top: 32px;">
-        {focusedApps.map((p) => <ProductCard {...p} />)}
-      </div>
-    </div>
-  </section>
+    <div class="container">
 
-  <!-- Save time & money -->
-  <section class="section">
-    <div class="container section-center">
-      <h2>Save time &amp; money with Sneat apps</h2>
-      <p>Reuse what you already have — get insured for less and never fill the same form twice.</p>
-      <div class="product-grid" style="margin-top: 32px; max-width: 520px; margin-inline: auto;">
-        {saveTimeMoney.map((p) => <ProductCard {...p} />)}
+      <div class="pt-controls">
+        <div class="pt-search">
+          <label class="pt-sr" for="ptSearch">Search products</label>
+          <input
+            id="ptSearch"
+            type="search"
+            placeholder="Search by name, tag or what it does&hellip;"
+            autocomplete="off"
+          />
+        </div>
+        <div class="pt-chips" id="ptChips" role="group" aria-label="Filter by category">
+          <button type="button" class="pt-chip is-on" data-cat="">All</button>
+          {CATEGORIES.map((c) => <button type="button" class="pt-chip" data-cat={c}>{c}</button>)}
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Gathering and event journey -->
-  <section class="section">
-    <div class="container section-center">
-      <h2>From an informal gathering to a full event</h2>
-      <p>Start with the lightest useful tool. Carry the people and context forward when the moment needs more structure.</p>
-      <div class="cards" style="margin-top: 32px;">
-        <div class="card">
-          <h3>🤝 ToGethered assembles the people</h3>
-          <p>Recurring pickup games, outdoor sessions, hobby communities and casual gatherings — without appointing an organiser.</p>
-          <a href="https://togethered.app" class="btn btn-primary">Explore ToGethered</a>
-        </div>
-        <div class="card">
-          <h3>🎮 GameBoard.live runs the game</h3>
-          <p>Carry the players, location and date or time into a live scoreboard when the gathering becomes a match.</p>
-          <a href="https://gameboard.live" class="btn btn-primary">Open GameBoard.live</a>
-        </div>
-        <div class="card">
-          <h3>✅ RSVP.express confirms the plan</h3>
-          <p>Collect firm attendance when a casual gathering becomes a tournament, larger games night or organised occasion.</p>
-          <a href="https://rsvp.express" class="btn btn-primary">Open RSVP.express</a>
-        </div>
-        <div class="card">
-          <h3>🎉 Eventius runs the full event</h3>
-          <p>Add schedules, participants, places and operational detail when the occasion grows beyond a simple gathering.</p>
-          <a href="https://eventius.app" class="btn btn-primary">Open Eventius</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p class="pt-count" id="ptCount" aria-live="polite"></p>
 
-  <!-- Coming Soon -->
-  <section class="section section-alt">
-    <div class="container section-center">
-      <h2>What's Next</h2>
-      <p>We're building toward a full ecosystem. Here's what's on the horizon.</p>
-      <div class="coming-soon-grid" style="margin-top: 32px;">
-        <div class="coming-soon-item">
-          <h4>Surpriseless</h4>
-          <p>Prevent financial surprises</p>
-        </div>
-        <div class="coming-soon-item">
-          <h4>Budgetus</h4>
-          <p>Budgeting, the Sneat way</p>
-        </div>
-        <div class="coming-soon-item">
-          <h4>Trackus</h4>
-          <p>Track habits and expenses</p>
-        </div>
+      <div class="pt-wrap">
+        <table class="pt-table">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Tags</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody id="ptBody">
+            {rows.map((p) => (
+              <tr data-cat={p.category} data-haystack={p.haystack}>
+                <td class="pt-name">
+                  <span class="pt-emoji" aria-hidden="true">{p.emoji}</span>
+                  <span class="pt-id">
+                    {p.href
+                      ? <a href={p.href}>{p.name}</a>
+                      : <span class="pt-unlinked">{p.name}</span>}
+                    {p.domain && <span class="pt-domain">{p.domain}</span>}
+                  </span>
+                </td>
+                <td class="pt-tags">
+                  <button type="button" class="pt-tag pt-tag-cat" data-tag={p.category}>{p.category}</button>
+                  {(p.tags ?? []).map((t) => (
+                    <button type="button" class="pt-tag" data-tag={t}>{t}</button>
+                  ))}
+                  {p.soon && <span class="pt-tag pt-tag-soon">Coming soon</span>}
+                </td>
+                <td class="pt-desc">{p.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="pt-empty" id="ptEmpty" hidden>No products match &mdash; <button type="button" class="pt-reset" id="ptReset">clear the filters</button>.</p>
       </div>
+
     </div>
   </section>
 
@@ -123,12 +98,139 @@ const saveTimeMoney = [products.renewon, products.sourcer, products.requoter, pr
   <section class="section">
     <div class="container section-center">
       <h2>Not sure where to start?</h2>
-      <p>Try Sneat.app — pick the modules you need and grow from there.</p>
+      <p>Try Sneat.app &mdash; pick the modules you need and grow from there.</p>
       <div class="hero-ctas" style="margin-top: 24px;">
         <a href="https://sneat.app" class="btn btn-primary">Get Sneat.app</a>
-        <a href="/for-investors/" class="btn btn-secondary">See the full vision</a>
+        <a href="/verticals/" class="btn btn-secondary">See how they fit together</a>
       </div>
     </div>
   </section>
+
+  <style is:global>
+    .section { padding: var(--space-lg) 0; }
+    .p-lead { font-size: 1.15em; line-height: 1.55; color: var(--color-text-secondary); max-width: 720px; margin: 0 auto; }
+
+    /* Controls */
+    .pt-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .pt-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .pt-search { flex: 1 1 260px; }
+    .pt-search input { width: 100%; box-sizing: border-box; padding: 11px 16px; font: inherit; font-size: 0.95em; color: var(--color-text); background: #fff; border: 1px solid var(--color-border); border-radius: 999px; }
+    .pt-search input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.14); }
+    .pt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pt-chip { font: inherit; font-size: 0.82em; font-weight: 600; color: var(--color-text-secondary); background: #fff; border: 1px solid var(--color-border); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+    .pt-chip:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .pt-chip.is-on { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+    .pt-count { color: var(--color-text-secondary); font-size: 0.85em; margin: 0 0 10px; }
+
+    /* Table */
+    .pt-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; }
+    .pt-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+    .pt-table th, .pt-table td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    .pt-table thead th { font-size: 0.74em; text-transform: uppercase; letter-spacing: 0.6px; color: var(--color-text-secondary); background: var(--color-bg-alt); border-bottom-width: 1px; position: sticky; top: 0; z-index: 1; }
+    .pt-table tbody tr:last-child td { border-bottom: none; }
+    .pt-table tbody tr:hover { background: var(--color-bg-alt); }
+
+    .pt-name { white-space: nowrap; }
+    .pt-emoji { font-size: 1.25em; margin-right: 10px; vertical-align: middle; }
+    .pt-id { display: inline-flex; flex-direction: column; vertical-align: middle; }
+    .pt-id a { font-weight: 700; text-decoration: none; }
+    .pt-id a:hover { text-decoration: underline; }
+    .pt-unlinked { font-weight: 700; color: var(--color-text-secondary); }
+    .pt-domain { font-size: 0.72em; color: var(--color-text-secondary); font-family: monospace; margin-top: 2px; }
+
+    .pt-tags { white-space: normal; min-width: 150px; }
+    .pt-tag { display: inline-block; font: inherit; font-size: 0.68em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--color-text-secondary); background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 999px; padding: 3px 9px; margin: 0 4px 4px 0; cursor: pointer; }
+    .pt-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .pt-tag-cat { color: var(--color-accent); border-color: var(--color-accent); background: #f3f6ff; }
+    .pt-tag-soon { background: transparent; border-style: dashed; cursor: default; }
+    .pt-tag-soon:hover { border-color: var(--color-border); color: var(--color-text-secondary); }
+
+    .pt-desc { color: var(--color-text-secondary); line-height: 1.5; min-width: 260px; }
+
+    .pt-empty { padding: 28px 18px; margin: 0; text-align: center; color: var(--color-text-secondary); }
+    .pt-reset { font: inherit; color: var(--color-accent); background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
+
+    /* Narrow screens: drop the domain line and let the description wrap freely. */
+    @media (max-width: 640px) {
+      .pt-table th, .pt-table td { padding: 12px 12px; }
+      .pt-domain { display: none; }
+      .pt-name { white-space: normal; }
+      .pt-desc { min-width: 0; }
+    }
+  </style>
+
+  <script slot="scripts" is:inline>
+  (function () {
+    var search = document.getElementById('ptSearch');
+    var chipBox = document.getElementById('ptChips');
+    var body = document.getElementById('ptBody');
+    var countEl = document.getElementById('ptCount');
+    var emptyEl = document.getElementById('ptEmpty');
+    var resetEl = document.getElementById('ptReset');
+    if (!search || !chipBox || !body || !countEl) return;
+
+    var rows = Array.prototype.slice.call(body.querySelectorAll('tr'));
+    var total = rows.length;
+    var cat = '';
+    var term = '';
+
+    function apply() {
+      var q = term.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var okCat = !cat || tr.getAttribute('data-cat') === cat;
+        var okTerm = !q || tr.getAttribute('data-haystack').indexOf(q) !== -1;
+        var show = okCat && okTerm;
+        tr.hidden = !show;
+        if (show) shown++;
+      });
+      countEl.textContent =
+        shown === total ? 'Showing all ' + total + ' products' : 'Showing ' + shown + ' of ' + total + ' products';
+      if (emptyEl) emptyEl.hidden = shown !== 0;
+    }
+
+    function setCat(next) {
+      cat = next;
+      Array.prototype.forEach.call(chipBox.querySelectorAll('.pt-chip'), function (b) {
+        b.classList.toggle('is-on', (b.getAttribute('data-cat') || '') === cat);
+      });
+      apply();
+    }
+
+    search.addEventListener('input', function () { term = search.value; apply(); });
+
+    chipBox.addEventListener('click', function (e) {
+      var b = e.target.closest('.pt-chip');
+      if (b) setCat(b.getAttribute('data-cat') || '');
+    });
+
+    // Clicking a tag inside a row searches for it — categories switch the chip
+    // instead, so the two filters never fight over the same word.
+    body.addEventListener('click', function (e) {
+      var t = e.target.closest('.pt-tag');
+      if (!t || t.classList.contains('pt-tag-soon')) return;
+      var value = t.getAttribute('data-tag') || '';
+      if (t.classList.contains('pt-tag-cat')) {
+        search.value = ''; term = '';
+        setCat(value);
+      } else {
+        setCat('');
+        search.value = value; term = value;
+        apply();
+      }
+      document.getElementById('ptSearch').focus({ preventScroll: true });
+    });
+
+    if (resetEl) {
+      resetEl.addEventListener('click', function () {
+        search.value = ''; term = '';
+        setCat('');
+      });
+    }
+
+    apply();
+  })();
+  </script>
 
 </BaseLayout>

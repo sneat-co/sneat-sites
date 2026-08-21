@@ -88,7 +88,7 @@ export const planets: Planet[] = [
     satellites: [
       { id: "sneat-team", name: "Sneat.Team", emoji: "👥", href: "https://sneat.team", color: "#c084fc", orbitR: 40, period: 26, phase: 0 },
       { id: "datatug", name: "DataTug", emoji: "📊", href: "https://datatug.app", color: "#a78bfa", orbitR: 40, period: 31, phase: 120 },
-      { id: "issuernumber", name: "IssuerNumber.one", emoji: "🔢", href: "https://issuernumber.one", color: "#e879f9", orbitR: 40, period: 36, phase: 240 },
+      { id: "issuenumber", name: "IssueNumber.one", emoji: "🔢", href: "https://issuenumber.one", color: "#e879f9", orbitR: 40, period: 36, phase: 240 },
     ],
   },
   {
