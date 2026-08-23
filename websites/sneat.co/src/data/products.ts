@@ -92,7 +92,7 @@ export const products: Record<string, Product> = {
   gameboard:         { id: "gameboard",         name: "GameBoard",         emoji: "🎮", href: "https://gameboard.live",        category: "Business", tags: ["Sport", "Gaming"],                 description: "Live scoreboards for every game" },
   sneatClub:         { id: "sneatClub",         name: "Sneat Club",        emoji: "⚽", href: "https://sneat.club",            category: "Business", tags: ["Sport"],                           description: "Management software and a members' app for sports clubs" },
   gametable:         { id: "gametable",         name: "GameTable",         emoji: "🎲", href: "https://gametable.space",       category: "Business", tags: ["Gaming", "Community", "Bookings"], description: "Run your gaming venue — tables, game nights, libraries & tournaments" },
-  noticeboard:       { id: "noticeboard",       name: "NoticeBoard",       emoji: "📌", href: "https://noticeboard.cc",        category: "Business", tags: ["Community", "Bookings"],           description: "Run your community centre in one place" },
+  noticeboard:       { id: "noticeboard",       name: "NoticeBoard.cc",       emoji: "📌", href: "https://noticeboard.cc",        category: "Business", tags: ["Community", "Bookings"],           description: "Run your community centre in one place" },
   competios:         { id: "competios",         name: "Competios",         emoji: "🏆", href: "https://competios.com",         category: "Business", tags: ["Sport", "Gaming", "Community"],    description: "Run the competition — we'll run the bracket" },
   logistus:          { id: "logistus",          name: "Logistus",          emoji: "🚢", href: "https://logistus.app",          category: "Business",                                            description: "Freight & container logistics, orchestrated" },
 
@@ -103,7 +103,7 @@ export const products: Record<string, Product> = {
   // ── Teams — team & engineering tools ──────────────────────────────────────
   sneatWork:   { id: "sneatWork",   name: "Sneat.Work",  emoji: "💼", href: "https://sneat.work",      category: "Teams",                        description: "Software delivery from idea to release — AI-native" },
   sneatTeam:   { id: "sneatTeam",   name: "Sneat.Team",  emoji: "👥", href: "https://sneat.team",      category: "Teams",                        description: "Team rituals — sprints & retros, standups, mood pulse" },
-  issuenumber: { id: "issuenumber", name: "IssueNumber", emoji: "🎯", href: "https://issuenumber.one", category: "Teams", tags: ["Open source"], description: "Identify & address the single top-priority issue" },
+  issuenumber: { id: "issuenumber", name: "IssueNumber.one", emoji: "🎯", href: "https://issuenumber.one", category: "Teams", tags: ["Open source"], description: "Identify & address the single top-priority issue" },
   // datatug.io is the product site; datatug.app is the app shell it links into.
   datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.io",      category: "Teams",                        description: "Explore, share and automate your data" },
   agendum:     { id: "agendum",     name: "Agendum",     emoji: "🗒️", href: "https://agendum.app",     category: "Teams", tags: ["Events"], soon: true, description: "Meeting & meetup agendas, managed" },
@@ -115,7 +115,7 @@ export const products: Record<string, Product> = {
   specscore:   { id: "specscore",   name: "SpecScore",   emoji: "📐", href: "https://specscore.md",    category: "Developer", tags: ["Open source", "AI"],     description: "A lintable spec format for AI-assisted development" },
   specstudio:  { id: "specstudio",  name: "SpecScore Studio", emoji: "🎛️", href: "https://specscore.studio", category: "Developer", tags: ["AI"],           description: "The authoring surface for the SpecScore format" },
   rehearse:    { id: "rehearse",    name: "Rehearse",    emoji: "🎬", href: "https://rehearse.ink",    category: "Developer", tags: ["AI"],                    description: "Markdown scenarios that run real commands as proof" },
-  polymodel:   { id: "polymodel",   name: "PolyModel",   emoji: "🧬", href: "https://polymodel.org",   category: "Developer", tags: ["Open source"],           description: "Define data models once. Generate everywhere." },
+  modelspec:   { id: "modelspec",   name: "ModelSpec",   emoji: "🧬", href: "https://modelspec.org",   category: "Developer", tags: ["Open source"],           description: "Define your application data model once" },
   dtql:        { id: "dtql",        name: "DTQL",        emoji: "⌨️", href: "https://dtql.org",        category: "Developer",                                  description: "One portable query language across Git, SQLite, Postgres & Firestore" },
   codegrapher: { id: "codegrapher", name: "CodeGrapher", emoji: "🕸️", href: "https://codegrapher.dev", category: "Developer", tags: ["AI"],                    description: "Sub-millisecond code intelligence in one pure-Go binary" },
   ingr:        { id: "ingr",        name: "INGR",        emoji: "🗜️", href: "https://ingr.io",         category: "Developer",                                  description: "A compact, Git-friendly record format" },
