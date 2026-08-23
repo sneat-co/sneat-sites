@@ -6,12 +6,24 @@ import { productsAlphabetical, CATEGORIES } from '../../data/products';
 // The narrative view (how these compose into industries) lives on /verticals/.
 // Rows render server-side; the inline script only filters what is already there,
 // so the full catalogue is present with JavaScript disabled and for crawlers.
-const rows = productsAlphabetical.map((p) => ({
-  ...p,
-  domain: p.href ? p.href.replace(/^https?:\/\//, '').replace(/\/+$/, '') : '',
-  // Everything the search box matches, lower-cased once at build time.
-  haystack: [p.name, p.description, p.category, ...(p.tags ?? [])].join(' ').toLowerCase(),
-}));
+const rows = productsAlphabetical.map((p) => {
+  const domain = p.href ? p.href.replace(/^https?:\/\//, '').replace(/\/+$/, '') : '';
+  return {
+    ...p,
+    domain,
+    // Some products carry their TLD in the name because it completes the meaning
+    // — IssueNumber.one, NoticeBoard.cc. For those the mono domain line under the
+    // name would just repeat it, so drop it. Derived from name vs domain rather
+    // than a hard-coded list, so any future such product behaves the same.
+    showDomain: domain !== '' && domain.toLowerCase() !== p.name.toLowerCase(),
+    // Everything the search box matches, lower-cased once at build time. The
+    // domain stays in here even when it isn't displayed, so searching the full
+    // domain still finds the row.
+    haystack: [p.name, domain, p.description, p.category, ...(p.tags ?? [])]
+      .join(' ')
+      .toLowerCase(),
+  };
+});
 
 const soonCount = rows.filter((r) => r.soon).length;
 ---
@@ -73,7 +85,7 @@ const soonCount = rows.filter((r) => r.soon).length;
                     {p.href
                       ? <a href={p.href}>{p.name}</a>
                       : <span class="pt-unlinked">{p.name}</span>}
-                    {p.domain && <span class="pt-domain">{p.domain}</span>}
+                    {p.showDomain && <span class="pt-domain">{p.domain}</span>}
                   </span>
                 </td>
                 <td class="pt-tags">
