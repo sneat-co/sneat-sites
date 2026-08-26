@@ -104,6 +104,7 @@ export const products: Record<string, Product> = {
   sneatWork:   { id: "sneatWork",   name: "Sneat.Work",  emoji: "💼", href: "https://sneat.work",      category: "Teams",                        description: "Software delivery from idea to release — AI-native" },
   sneatTeam:   { id: "sneatTeam",   name: "Sneat.Team",  emoji: "👥", href: "https://sneat.team",      category: "Teams",                        description: "Team rituals — sprints & retros, standups, mood pulse" },
   issuenumber: { id: "issuenumber", name: "IssueNumber.one", emoji: "🎯", href: "https://issuenumber.one", category: "Teams", tags: ["Open source"], description: "Identify & address the single top-priority issue" },
+  prioritarius: { id: "prioritarius", name: "Prioritarius", emoji: "🧭", href: "https://prioritarius.com", category: "Teams", soon: true, description: "Know what to work on next — tasks, projects & goals as one flowing graph" },
   // datatug.io is the product site; datatug.app is the app shell it links into.
   datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.io",      category: "Teams",                        description: "Explore, share and automate your data" },
   agendum:     { id: "agendum",     name: "Agendum",     emoji: "🗒️", href: "https://agendum.app",     category: "Teams", tags: ["Events"], soon: true, description: "Meeting & meetup agendas, managed" },
