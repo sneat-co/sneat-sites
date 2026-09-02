@@ -10,11 +10,16 @@ Astro (static) → Cloudflare Workers static assets, matching `websites/sneat.co
 
 ```bash
 pnpm install
-pnpm dev          # local dev
+pnpm dev          # https://sneat-family.dev.localhost:4321
 pnpm build        # -> dist/  (also emits sitemap)
 pnpm deploy       # astro build && wrangler deploy
 node scripts/generate-assets.mjs   # regenerate OG images + apple-touch-icon
 ```
+
+Local development uses the trusted Workbench `*.dev.localhost` certificate at
+`~/Library/Application Support/workbench/localhost-tls`. Generate and trust it
+once with `trakhimenok/workbench/scripts/setup-localhost-tls`. Override the
+certificate directory with `WORKBENCH_LOCALHOST_TLS_DIR` when needed.
 
 Deploy is normally automatic: pushing to `main` under `websites/sneat.family/**`
 runs `.github/workflows/deploy-sneat-family.yml` (shared `sneat-co/cicd`
