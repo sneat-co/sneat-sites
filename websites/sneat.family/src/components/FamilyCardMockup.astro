@@ -1,0 +1,72 @@
+---
+import FamilyCardMark from './FamilyCardMark.astro';
+
+interface Props {
+  number?: string;
+  showBack?: boolean;
+  compact?: boolean;
+}
+
+const { number = '001234', showBack = true, compact = false } = Astro.props;
+const qrCells = [
+  [1, 1], [2, 1], [3, 1], [5, 1], [7, 1], [9, 1], [10, 1], [12, 1], [14, 1], [16, 1], [18, 1], [20, 1],
+  [1, 2], [5, 2], [7, 2], [8, 2], [10, 2], [13, 2], [15, 2], [18, 2], [20, 2],
+  [1, 3], [3, 3], [5, 3], [8, 3], [9, 3], [11, 3], [12, 3], [14, 3], [16, 3], [18, 3], [20, 3],
+  [1, 4], [5, 4], [7, 4], [10, 4], [13, 4], [15, 4], [18, 4], [20, 4],
+  [1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [8, 5], [9, 5], [11, 5], [12, 5], [14, 5], [15, 5], [16, 5], [17, 5], [18, 5], [19, 5], [20, 5],
+  [7, 6], [9, 6], [10, 6], [12, 6], [13, 6], [15, 6],
+  [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [7, 7], [8, 7], [11, 7], [13, 7], [14, 7], [16, 7], [17, 7], [18, 7], [19, 7], [20, 7],
+  [1, 8], [5, 8], [8, 8], [9, 8], [10, 8], [12, 8], [15, 8], [18, 8], [20, 8],
+  [1, 9], [3, 9], [5, 9], [7, 9], [11, 9], [12, 9], [14, 9], [16, 9], [18, 9], [20, 9],
+  [1, 10], [5, 10], [8, 10], [9, 10], [13, 10], [15, 10], [18, 10], [20, 10],
+  [1, 11], [2, 11], [3, 11], [4, 11], [5, 11], [7, 11], [10, 11], [12, 11], [14, 11], [16, 11], [18, 11], [19, 11], [20, 11],
+  [7, 12], [8, 12], [10, 12], [11, 12], [13, 12], [14, 12],
+  [1, 13], [2, 13], [3, 13], [4, 13], [5, 13], [7, 13], [9, 13], [11, 13], [13, 13], [14, 13], [16, 13], [17, 13], [18, 13], [19, 13], [20, 13],
+  [1, 14], [5, 14], [7, 14], [8, 14], [10, 14], [12, 14], [14, 14], [16, 14], [18, 14], [20, 14],
+  [1, 15], [3, 15], [5, 15], [9, 15], [11, 15], [12, 15], [15, 15], [16, 15], [18, 15], [20, 15],
+  [1, 16], [5, 16], [7, 16], [8, 16], [10, 16], [13, 16], [14, 16], [18, 16], [20, 16],
+  [1, 17], [2, 17], [3, 17], [4, 17], [5, 17], [7, 17], [9, 17], [11, 17], [13, 17], [15, 17], [16, 17], [17, 17], [18, 17], [19, 17], [20, 17],
+  [7, 18], [8, 18], [10, 18], [11, 18], [14, 18], [15, 18],
+  [1, 19], [2, 19], [3, 19], [4, 19], [5, 19], [7, 19], [9, 19], [10, 19], [12, 19], [13, 19], [16, 19], [17, 19], [18, 19], [19, 19], [20, 19],
+  [1, 20], [5, 20], [8, 20], [10, 20], [12, 20], [14, 20], [15, 20], [18, 20], [20, 20],
+];
+---
+<div class:list={['family-card-pair', { 'family-card-pair-compact': compact, 'family-card-pair-front-only': !showBack }]} aria-label="Sneat.Family Card, front and size guide back">
+  <article class="physical-card physical-card-front">
+    <div class="card-botanical" aria-hidden="true">❋</div>
+    <div class="physical-card-main">
+      <div class="physical-card-brand"><FamilyCardMark compact /></div>
+      <p class="physical-card-tagline">Connected people.<br />Organised life.</p>
+      <p class="edition-line"><span>FOUNDING EDITION</span><span aria-hidden="true">|</span><span>Card # {number}</span></p>
+      <div class="app-lockup">
+        <img src="/assets/img/sneat-mark.svg" width="27" height="27" alt="" aria-hidden="true" />
+        <p><span>Try <strong>Sneat.app</strong></span><small>bring your life together</small></p>
+      </div>
+      <div class="card-modules" aria-label="Sneat.app includes Calendar, Contacts, Tasks, Together, Assets, Budget, Lists and Trackers">
+        <span>Calendar</span><span>Contacts</span><span>Tasks</span><span>Together</span>
+        <span>Assets</span><span>Budget</span><span>Lists</span><span>Trackers</span>
+      </div>
+    </div>
+    <div class="card-connect-area">
+      <div class="tap-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="connect-label">NFC<br /><strong>TAP</strong></span>
+      <span class="connect-or">OR</span>
+      <div class="mini-qr" aria-hidden="true">
+        {qrCells.map(([x, y]) => <i style={`--x:${x};--y:${y}`}></i>)}
+      </div>
+      <span class="connect-label"><strong>QR</strong><br />SCAN</span>
+      <span class="connect-to">TO CONNECT</span>
+    </div>
+  </article>
+  {showBack && <article class="physical-card physical-card-back" aria-hidden="true">
+    <div class="size-heading"><span>sneat.family</span>/sizes</div>
+    <p class="size-kicker">A small guide for the useful moments</p>
+    <div class="size-columns">
+      <div><strong>Tops &amp; jackets</strong><span>Women&nbsp;&nbsp;UK 8 · EU 36 · US 4</span><span>Men&nbsp;&nbsp;S · M · L · XL</span></div>
+      <div><strong>Jeans &amp; trousers</strong><span><b>W</b> = waist</span><span><b>L</b> = inside leg</span><span>W30 × L32</span></div>
+      <div><strong>Shoes</strong><span>Women&nbsp;&nbsp;UK 5 · EU 38 · US 7.5</span><span>Men&nbsp;&nbsp;UK 9 · EU 43 · US 10</span><span>Kids&nbsp;&nbsp;UK 12 · EU 31 · US 13</span></div>
+    </div>
+    <div class="size-ruler"><span>W</span><i></i><span>L</span><i></i><span>US · EU · UK</span></div>
+    <p class="circle-size">○ Circle your size</p>
+  </article>}
+</div>

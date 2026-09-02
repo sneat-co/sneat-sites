@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FamilyCardMark from '../../components/FamilyCardMark.astro';
+import FamilyCardMockup from '../../components/FamilyCardMockup.astro';
+import CardConnection from '../../components/CardConnection.astro';
+import { CARD_STATES, cardDemoPaths, cardForPublicId, isConnectable } from '../../data/card-model.mjs';
+
+export function getStaticPaths() {
+  return cardDemoPaths.map((cardId) => ({ params: { cardId } }));
+}
+
+const card = cardForPublicId(Astro.params.cardId);
+if (!card) return Astro.redirect('/card/');
+
+const active = isConnectable(card);
+const statusCopy = card.state === CARD_STATES.UNACTIVATED
+  ? { eyebrow: 'This card is not set up yet', title: 'A Sneat.Family Card is waiting to be claimed.', body: 'It is not connected to a family, and it cannot share anything. If this is your card, sign in to Sneat.app to activate it.', action: 'Activate in Sneat.app' }
+  : { eyebrow: 'This card is unavailable', title: 'This Sneat.Family Card has been turned off.', body: 'It may have been reported lost or replaced. It cannot show or share personal information.', action: 'Learn about Family Cards' };
+---
+<BaseLayout
+  title={active ? 'Sneat.Family Card — ready to connect' : 'Sneat.Family Card'}
+  description="A private connection starting point for a Sneat.Family physical card."
+  bodyClass="family-card-page family-card-destination"
+  noindex={true}
+>
+  <section class="card-destination-shell">
+    <div class="card-destination-brand"><a href="/card/"><FamilyCardMark /></a></div>
+    <main class="card-destination-main" id="main">
+      <div class="destination-card-preview"><FamilyCardMockup number={card.displayNumber} showBack={false} compact /></div>
+      {active ? <>
+        <p class="card-eyebrow">Sneat.Family card</p>
+        <h1>You’ve tapped a<br />Sneat.Family Card.</h1>
+        <p class="destination-lede">This card is ready to start a private connection. It does not reveal a public profile or anyone’s personal information.</p>
+        <div class="destination-trust"><span aria-hidden="true">✦</span><p><strong>Owner-approved connection</strong><small>The card can receive a request — nothing is shared automatically.</small></p></div>
+        <button class="btn card-btn-primary card-connect-trigger" type="button" aria-expanded="false" aria-controls="connection-panel">Connect</button>
+        <p class="destination-note">No app needed to begin.</p>
+        <div id="connection-panel" hidden><CardConnection cardNumber={card.displayNumber} /></div>
+      </> : <>
+        <p class="card-eyebrow">{statusCopy.eyebrow}</p>
+        <h1>{statusCopy.title}</h1>
+        <p class="destination-lede">{statusCopy.body}</p>
+        <a class="btn card-btn-primary" href={card.state === CARD_STATES.UNACTIVATED ? 'https://sneat.app/pwa/' : '/card/'}>{statusCopy.action}</a>
+        <p class="destination-note">Card # {card.displayNumber} · {card.edition}</p>
+      </>}
+      <p class="card-destination-footer"><a href="/card/">What is a Sneat.Family Card?</a><span aria-hidden="true">·</span><a href="/privacy/">Privacy</a></p>
+    </main>
+  </section>
+</BaseLayout>
+{active && <script is:inline>
+  (function () {
+    var button = document.querySelector('.card-connect-trigger');
+    var panel = document.getElementById('connection-panel');
+    if (!button || !panel) return;
+    button.addEventListener('click', function () {
+      var open = !panel.hidden;
+      panel.hidden = open;
+      button.setAttribute('aria-expanded', String(!open));
+      button.textContent = open ? 'Connect' : 'Choose connection';
+      if (!open) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>}

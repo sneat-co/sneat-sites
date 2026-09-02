@@ -1,0 +1,8 @@
+---
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+<span class:list={['family-card-mark', { 'family-card-mark-compact': compact }]}>
+  <img src="/assets/img/sneat-mark.svg" width="30" height="30" alt="" aria-hidden="true" />
+  <span>sneat<span class="family-card-mark-dot">.family</span></span>
+</span>

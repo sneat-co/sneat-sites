@@ -55,3 +55,22 @@ hreflang (`en`/`x-default`) for future localisation.
 Dedicated GA4 property; confirm `hello@sneat.family` mailbox; legal review of
 `/privacy/` + `/terms/` drafts (currently `noindex`); cross-domain canonical for
 the origin story. See decision 0004 "Open Questions".
+
+## Family Card MVP
+
+`/card/` explains the physical Sneat.Family Card; `/card/1234/` is a deliberately
+fictional active-card destination. The visible edition number and the demo route
+identifier are presentation-only and never a credential. A production NFC/QR URL
+must use a high-entropy, revocable public token resolved server-side; it must not
+expose a person, family, or sequentially enumerable card record.
+
+The current destination models a request-only connection: a scan reveals no
+personal data, the recipient explicitly consents to a request, and the card owner
+approves before either party shares anything. `/card/unactivated/` and
+`/card/lost/` are static demo states that do not offer a connection.
+
+Everything after the request UI is mocked. Production needs the Family Card
+authority, token rotation/revocation, authenticated owner approval, a consent
+audit log, rate limiting, and a real QR encoder. The recommended next step is to
+implement that server-side card lifecycle and replace the static demo directory
+with its opaque-token resolver.

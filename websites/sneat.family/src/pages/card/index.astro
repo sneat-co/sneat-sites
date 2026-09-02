@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FamilyCardMockup from '../../components/FamilyCardMockup.astro';
+
+const steps = [
+  { number: '01', title: 'Tap or scan', body: 'Hold your phone near the card, or use its QR code. Your phone opens the card — no app hunt required.' },
+  { number: '02', title: 'Choose the connection', body: 'The card does not open a public family profile. It starts a small, clear request between two people.' },
+  { number: '03', title: 'Share only by choice', body: 'The card owner approves. Both people decide what, if anything, they want to share next.' },
+];
+---
+<BaseLayout
+  title="Sneat.Family Cards — a useful way to connect"
+  description="A premium NFC and QR card for starting a private family connection — with a practical size guide on the reverse."
+  bodyClass="family-card-page"
+>
+  <section class="card-hero">
+    <div class="card-hero-organic card-hero-organic-one" aria-hidden="true"></div>
+    <div class="card-hero-organic card-hero-organic-two" aria-hidden="true"></div>
+    <div class="card-container card-hero-grid">
+      <div class="card-hero-copy">
+        <p class="card-eyebrow">A small card for a more connected life</p>
+        <h1>Useful in your hand.<br /><em>Thoughtful</em> when you share.</h1>
+        <p class="card-lede">Sneat.Family Cards are premium NFC cards that make it simple to start a private connection — and quietly useful even when your phone stays in your pocket.</p>
+        <div class="card-hero-actions">
+          <a class="btn card-btn-primary" href="#get-card">Request a Founding Edition card</a>
+          <a class="card-text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="card-quiet-note">No name. No phone number. No personal information printed on the card.</p>
+      </div>
+      <div class="card-mockup-stage"><FamilyCardMockup /></div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="card-section card-section-paper">
+    <div class="card-container">
+      <div class="card-section-head">
+        <p class="card-eyebrow">Tap. Connect.</p>
+        <h2>Connection, without handing over your details.</h2>
+        <p>The card brings two people to the same simple starting point. NFC is the short-range tap your phone recognises; the QR code does the same thing for every camera.</p>
+      </div>
+      <div class="card-steps">
+        {steps.map((step) => <article><span>{step.number}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="card-section card-section-navy">
+    <div class="card-container card-story-grid">
+      <div><p class="card-eyebrow">A card is not a profile</p><h2>Your details stay with you.</h2></div>
+      <div class="card-story-copy"><p>Scanning a Sneat.Family Card confirms the card, not a person’s identity. Before a connection, it shows no family members, phone number, address, schedule or personal profile.</p><p>When you choose to connect, the owner has already limited the card to a request. They can approve, decline or later revoke a connection.</p><a href="/card/1234" class="card-inline-link">Try the card destination <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="card-section card-section-sizes">
+    <div class="card-container card-size-story">
+      <div class="card-size-copy"><p class="card-eyebrow">Useful on both sides</p><h2>A size guide you’ll actually keep.</h2><p>The reverse is a calm, practical reference for clothes and shoes — women, men and kids, across UK, EU and US sizing. There is space to circle the sizes your household reaches for most.</p><p>It is designed to be useful before you ever tap it.</p></div>
+      <div class="card-back-detail"><FamilyCardMockup showBack={true} compact /></div>
+    </div>
+  </section>
+
+  <section class="card-section card-section-ecosystem">
+    <div class="card-container card-ecosystem-grid">
+      <div class="app-pill"><img src="/assets/img/sneat-mark.svg" width="36" height="36" alt="" /><span>Try <strong>Sneat.app</strong><small>bring your life together</small></span></div>
+      <div><p class="card-eyebrow">Made to grow with your life</p><h2>More useful because it all connects.</h2><p>Calendar, contacts, tasks, lists, assets, budget, sizes and trackers work better when they share the context of the people and things in your life.</p></div>
+    </div>
+  </section>
+
+  <section id="get-card" class="card-section card-section-cta">
+    <div class="card-container card-cta-wrap">
+      <p class="card-eyebrow">FOUNDING EDITION</p>
+      <h2>A useful little beginning.</h2>
+      <p>Early Sneat.Family Cards carry a considered edition number, not a public identity. Requesting one is an invitation to shape what comes next.</p>
+      <a class="btn card-btn-primary" href="mailto:hello@sneat.family?subject=Sneat.Family%20Card%20request" data-track="family_card_request">Request a card</a>
+      <p class="card-quiet-note">A Founding Edition number is a keepsake, never a password.</p>
+    </div>
+  </section>
+</BaseLayout>
