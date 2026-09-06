@@ -3,7 +3,9 @@
 Reverse-proxies Firebase Auth's reserved `/__/*` paths to the project's Firebase
 Hosting origin (`sneat-eur3-1.firebaseapp.com`), so a Cloudflare-Worker-served
 app can keep a **branded `authDomain`** (e.g. `sneat.app`) while Firebase still
-serves the real sign-in handler.
+serves the real sign-in handler. Firebase Hosting no longer serves the
+project's `/__/firebase/init.json`, so the Worker synthesizes that public
+Firebase web-app configuration with the requesting domain as `authDomain`.
 
 ## Why this exists
 
@@ -18,7 +20,9 @@ This worker is mounted on a **more specific** route than each app worker
 (e.g. on `sneat.app`, `sneat.app/__/*` beats `sneat.app/*` → `sneat-app`).
 Cloudflare matches the most specific route, so Firebase Auth's `/__/*` reach
 Firebase natively and everything else stays with the app. This keeps every app
-worker free of auth-proxy logic.
+worker free of auth-proxy logic. The synthesized configuration response is
+`application/json`, uses `Cache-Control: no-store`, and has `nosniff`; its
+Firebase API key is a public project identifier, not a credential.
 
 ## One proxy for the whole ecosystem
 
