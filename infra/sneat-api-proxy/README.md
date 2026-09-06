@@ -1,6 +1,7 @@
 # sneat-api-proxy (Cloudflare Worker)
 
-Fronts **`https://api.sneat.cloud`** and reverse-proxies every request to the
+Fronts **`https://api.sneat.cloud`** and
+**`https://wb-github-app.sneat.dev`**, then reverse-proxies requests to the
 **Cloud Run** service `sneat-app` (`sneat-app-354fvnqbaa-ey.a.run.app`,
 europe-west3), which runs the current `sneat-go` backend.
 
@@ -25,7 +26,10 @@ run.app URL, which makes the runtime send `Host: sneat-app-354fvnqbaa-ey.a.run.a
 Method, path, query, headers (Authorization / Bearer, Content-Type, Origin) and
 body pass through untouched; the backend's CORS headers flow straight back.
 Cloudflare Universal SSL serves and auto-renews the edge cert on each zone. The
-worker code is host-agnostic — the same script serves every route.
+Workbench route removes any caller-supplied `X-Workbench-Origin-Secret` and
+replaces it with the Worker secret binding of the same name. Sneat Go compares
+that value in constant time, so a direct request to the public Cloud Run URL
+cannot authorize itself by forging `X-Forwarded-Host`.
 
 `api.sneat.*` replaced `api.sneat.ws`, which fronted a **stale App Engine**
 deploy (its Cloud Build couldn't fetch a private module, so it silently served an
@@ -45,8 +49,16 @@ cd infra/sneat-api-proxy
 npx wrangler deploy
 ```
 
-Attaches via a **route** (`api.sneat.cloud/*` on `sneat.cloud`) rather than a
-`custom_domain`, so it needs no `Zone:DNS:Edit` — the DNS record already exists.
+Before the first Workbench deployment, set the shared origin credential without
+putting it in source or Wrangler configuration:
+
+```sh
+npx wrangler secret put WORKBENCH_ORIGIN_SECRET
+```
+
+Attaches via **routes** (`api.sneat.cloud/*` on `sneat.cloud` and
+`wb-github-app.sneat.dev/*` on `sneat.dev`) rather than custom domains. Each
+hostname still needs its proxied CNAME prerequisite.
 
 ## Caveat
 

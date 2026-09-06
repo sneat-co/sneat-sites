@@ -8,9 +8,11 @@
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
+const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
 
 export default {
-	async fetch(request) {
+	async fetch(request, env) {
 		const url = new URL(request.url);
 		const target = ORIGIN + url.pathname + url.search;
 		// new Request(target, request) copies method/headers/body and sets the
@@ -21,6 +23,16 @@ export default {
 		// so the backend can build public-facing URLs (e.g. the Telegram webhook URL
 		// in /bot/tg/set-webhook) that point at api.sneat.cloud, not the run.app host.
 		proxied.headers.set('X-Forwarded-Host', url.host);
+		// Never forward a caller-supplied origin credential. The dedicated Workbench
+		// route authenticates this Worker to the public Cloud Run service with a
+		// secret that exists only in the Worker and Cloud Run environments.
+		proxied.headers.delete(WORKBENCH_ORIGIN_HEADER);
+		if (url.hostname === WORKBENCH_HOST) {
+			if (!env?.WORKBENCH_ORIGIN_SECRET) {
+				return new Response('Workbench origin is not configured', { status: 503 });
+			}
+			proxied.headers.set(WORKBENCH_ORIGIN_HEADER, env.WORKBENCH_ORIGIN_SECRET);
+		}
 		return fetch(proxied, { redirect: 'manual' });
 	},
 };

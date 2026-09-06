@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import worker from './worker.js';
+
+const origin = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+
+async function captureForwardedRequest(t, request, env = {}) {
+	const originalFetch = globalThis.fetch;
+	let forwarded;
+	globalThis.fetch = async (received) => {
+		forwarded = received;
+		return new Response('ok');
+	};
+	t.after(() => {
+		globalThis.fetch = originalFetch;
+	});
+	const response = await worker.fetch(request, env);
+	return { response, forwarded };
+}
+
+test('preserves the public API route without forwarding a caller origin secret', async (t) => {
+	const request = new Request('https://api.sneat.cloud/v0/health?full=1', {
+		headers: { 'X-Workbench-Origin-Secret': 'caller-value' },
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request);
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${origin}/v0/health?full=1`);
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud');
+	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
+});
+
+test('authenticates the Workbench route with only the Worker secret', async (t) => {
+	const request = new Request('https://wb-github-app.sneat.dev/v0/workbench/dashboard', {
+		headers: { 'X-Workbench-Origin-Secret': 'caller-value' },
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request, {
+		WORKBENCH_ORIGIN_SECRET: 'worker-value',
+	});
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${origin}/v0/workbench/dashboard`);
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'wb-github-app.sneat.dev');
+	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), 'worker-value');
+});
+
+test('fails closed when the Workbench Worker secret is absent', async () => {
+	let fetched = false;
+	const originalFetch = globalThis.fetch;
+	globalThis.fetch = async () => {
+		fetched = true;
+		return new Response('unexpected');
+	};
+	try {
+		const response = await worker.fetch(new Request('https://wb-github-app.sneat.dev/v0/workbench/dashboard'), {});
+		assert.equal(response.status, 503);
+		assert.equal(fetched, false);
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
+});
