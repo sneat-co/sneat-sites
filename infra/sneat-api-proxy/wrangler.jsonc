@@ -9,5 +9,8 @@
 	// api.sneat.cloud is the dedicated API zone (decoupled Cloudflare analytics /
 	// WAF from the landings). The transitional api.sneat.co route was retired once
 	// all apps shipped on .cloud.
-	"routes": [{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" }]
+	"routes": [
+		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
+		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" }
+	]
 }

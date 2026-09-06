@@ -1,0 +1,27 @@
+name: Sneat API proxy
+
+on:
+  pull_request:
+    paths:
+      - infra/sneat-api-proxy/**
+      - .github/workflows/sneat-api-proxy.yml
+  push:
+    branches: [main]
+    paths:
+      - infra/sneat-api-proxy/**
+      - .github/workflows/sneat-api-proxy.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Worker behavior
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test infra/sneat-api-proxy/worker.test.js
