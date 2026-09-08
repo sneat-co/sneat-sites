@@ -86,9 +86,13 @@ export const planets: Planet[] = [
     radius: R,
     size: P,
     satellites: [
-      { id: "sneat-team", name: "Sneat.Team", emoji: "👥", href: "https://sneat.team", color: "#c084fc", orbitR: 40, period: 26, phase: 0 },
-      { id: "datatug", name: "DataTug", emoji: "📊", href: "https://datatug.app", color: "#a78bfa", orbitR: 40, period: 31, phase: 120 },
-      { id: "issuenumber", name: "IssueNumber.one", emoji: "🔢", href: "https://issuenumber.one", color: "#e879f9", orbitR: 40, period: 36, phase: 240 },
+      // Four satellites, so the phases are quartered (45/135/225/315) the way
+      // the Open Source planet's four are — three at 0/120/240 would leave the
+      // fourth doubled up on one of them.
+      { id: "sneat-team", name: "Sneat.Team", emoji: "👥", href: "https://sneat.team", color: "#c084fc", orbitR: 40, period: 26, phase: 45 },
+      { id: "datatug", name: "DataTug", emoji: "📊", href: "https://datatug.app", color: "#a78bfa", orbitR: 40, period: 31, phase: 135 },
+      { id: "dashboardius", name: "Dashboardius", emoji: "📈", href: "https://dashboardius.com", color: "#b39ddb", orbitR: 40, period: 33, phase: 225 },
+      { id: "issuenumber", name: "IssueNumber.one", emoji: "🔢", href: "https://issuenumber.one", color: "#e879f9", orbitR: 40, period: 36, phase: 315 },
     ],
   },
   {

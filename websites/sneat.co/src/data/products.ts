@@ -107,6 +107,8 @@ export const products: Record<string, Product> = {
   prioritarius: { id: "prioritarius", name: "Prioritarius", emoji: "🧭", href: "https://prioritarius.com", category: "Teams", soon: true, description: "Know what to work on next — tasks, projects & goals as one flowing graph" },
   // datatug.io is the product site; datatug.app is the app shell it links into.
   datatug:     { id: "datatug",     name: "DataTug",     emoji: "📊", href: "https://datatug.io",      category: "Teams",                        description: "Explore, share and automate your data" },
+  // The presentation half of the DataTug pair: DataTug gets the data, Dashboardius shows it.
+  dashboardius: { id: "dashboardius", name: "Dashboardius", emoji: "📈", href: "https://dashboardius.com", category: "Teams",                     description: "Any data. Your metrics. One view." },
   agendum:     { id: "agendum",     name: "Agendum",     emoji: "🗒️", href: "https://agendum.app",     category: "Teams", tags: ["Events"], soon: true, description: "Meeting & meetup agendas, managed" },
 
   // ── Developer — the open foundations (see /open-source/) ──────────────────
