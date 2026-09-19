@@ -8,6 +8,7 @@
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
 const OAUTH_HOST = 'auth.sneat.co';
@@ -16,7 +17,9 @@ const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
-		const target = ORIGIN + url.pathname + url.search;
+		const isFirebaseAuthHelper = url.hostname === OAUTH_HOST && url.pathname.startsWith('/__/auth/');
+		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : ORIGIN;
+		const target = targetOrigin + url.pathname + url.search;
 		// new Request(target, request) copies method/headers/body and sets the
 		// Host from `target` (the run.app host). redirect:manual passes 3xx through.
 		const proxied = new Request(target, request);
@@ -24,12 +27,17 @@ export default {
 		// caller actually reached (api.sneat.cloud). Preserve it in X-Forwarded-Host
 		// so the backend can build public-facing URLs (e.g. the Telegram webhook URL
 		// in /bot/tg/set-webhook) that point at api.sneat.cloud, not the run.app host.
-		proxied.headers.set('X-Forwarded-Host', url.host);
+		if (!isFirebaseAuthHelper) {
+			proxied.headers.set('X-Forwarded-Host', url.host);
+		}
 		// Never forward a caller-supplied origin credential. The dedicated Workbench
 		// route authenticates this Worker to the public Cloud Run service with a
 		// secret that exists only in the Worker and Cloud Run environments.
 		proxied.headers.delete(WORKBENCH_ORIGIN_HEADER);
 		proxied.headers.delete(OAUTH_ORIGIN_HEADER);
+		if (isFirebaseAuthHelper) {
+			return fetch(proxied, { redirect: 'manual' });
+		}
 		if (url.hostname === WORKBENCH_HOST) {
 			if (!env?.WORKBENCH_ORIGIN_SECRET) {
 				return new Response('Workbench origin is not configured', { status: 503 });
