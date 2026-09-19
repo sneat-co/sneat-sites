@@ -4,6 +4,7 @@ import test from 'node:test';
 import worker from './worker.js';
 
 const origin = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+const firebaseAuthOrigin = 'https://sneat-eur3-1.firebaseapp.com';
 
 async function captureForwardedRequest(t, request, env = {}) {
 	const originalFetch = globalThis.fetch;
@@ -47,6 +48,22 @@ test('authenticates the shared OAuth route with only the Worker secret', async (
 	assert.equal(forwarded.url, `${origin}/oauth/firebase-config`);
 	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'auth.sneat.co');
 	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-value');
+});
+
+test('proxies Firebase auth helper paths without origin credentials', async (t) => {
+	const request = new Request('https://auth.sneat.co/__/auth/handler?apiKey=public', {
+		headers: {
+			'X-Workbench-Origin-Secret': 'caller-value',
+			'X-Sneat-OAuth-Origin-Secret': 'caller-value',
+		},
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request);
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${firebaseAuthOrigin}/__/auth/handler?apiKey=public`);
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), null);
+	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
+	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null);
 });
 
 test('fails closed when the OAuth Worker secret is absent', async () => {
