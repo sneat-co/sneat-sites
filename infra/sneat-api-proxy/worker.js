@@ -10,6 +10,8 @@
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
+const OAUTH_HOST = 'auth.sneat.co';
+const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
 
 export default {
 	async fetch(request, env) {
@@ -27,11 +29,18 @@ export default {
 		// route authenticates this Worker to the public Cloud Run service with a
 		// secret that exists only in the Worker and Cloud Run environments.
 		proxied.headers.delete(WORKBENCH_ORIGIN_HEADER);
+		proxied.headers.delete(OAUTH_ORIGIN_HEADER);
 		if (url.hostname === WORKBENCH_HOST) {
 			if (!env?.WORKBENCH_ORIGIN_SECRET) {
 				return new Response('Workbench origin is not configured', { status: 503 });
 			}
 			proxied.headers.set(WORKBENCH_ORIGIN_HEADER, env.WORKBENCH_ORIGIN_SECRET);
+		}
+		if (url.hostname === OAUTH_HOST) {
+			if (!env?.SNEAT_OAUTH_ORIGIN_SECRET) {
+				return new Response('OAuth origin is not configured', { status: 503 });
+			}
+			proxied.headers.set(OAUTH_ORIGIN_HEADER, env.SNEAT_OAUTH_ORIGIN_SECRET);
 		}
 		return fetch(proxied, { redirect: 'manual' });
 	},

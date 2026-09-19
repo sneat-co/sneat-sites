@@ -21,7 +21,10 @@ async function captureForwardedRequest(t, request, env = {}) {
 
 test('preserves the public API route without forwarding a caller origin secret', async (t) => {
 	const request = new Request('https://api.sneat.cloud/v0/health?full=1', {
-		headers: { 'X-Workbench-Origin-Secret': 'caller-value' },
+		headers: {
+			'X-Workbench-Origin-Secret': 'caller-value',
+			'X-Sneat-OAuth-Origin-Secret': 'caller-value',
+		},
 	});
 	const { response, forwarded } = await captureForwardedRequest(t, request);
 
@@ -29,6 +32,37 @@ test('preserves the public API route without forwarding a caller origin secret',
 	assert.equal(forwarded.url, `${origin}/v0/health?full=1`);
 	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud');
 	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
+	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null);
+});
+
+test('authenticates the shared OAuth route with only the Worker secret', async (t) => {
+	const request = new Request('https://auth.sneat.co/oauth/firebase-config', {
+		headers: { 'X-Sneat-OAuth-Origin-Secret': 'caller-value' },
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request, {
+		SNEAT_OAUTH_ORIGIN_SECRET: 'worker-value',
+	});
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${origin}/oauth/firebase-config`);
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'auth.sneat.co');
+	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-value');
+});
+
+test('fails closed when the OAuth Worker secret is absent', async () => {
+	let fetched = false;
+	const originalFetch = globalThis.fetch;
+	globalThis.fetch = async () => {
+		fetched = true;
+		return new Response('unexpected');
+	};
+	try {
+		const response = await worker.fetch(new Request('https://auth.sneat.co/oauth/firebase-config'), {});
+		assert.equal(response.status, 503);
+		assert.equal(fetched, false);
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
 });
 
 test('authenticates the Workbench route with only the Worker secret', async (t) => {

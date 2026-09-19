@@ -11,6 +11,7 @@
 	// all apps shipped on .cloud.
 	"routes": [
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
+		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },
 		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" }
 	]
 }
