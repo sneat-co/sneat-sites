@@ -66,6 +66,27 @@ test('proxies Firebase auth helper paths without origin credentials', async (t) 
 	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null);
 });
 
+test('serves Firebase init.json on the OAuth host from the backend firebase config', async (t) => {
+	const request = new Request('https://auth.sneat.co/__/firebase/init.json?x=1', {
+		headers: { 'X-Sneat-OAuth-Origin-Secret': 'caller-value' },
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request, {
+		SNEAT_OAUTH_ORIGIN_SECRET: 'worker-value',
+	});
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${origin}/oauth/firebase-config`);
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'auth.sneat.co');
+	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-value');
+});
+
+test('leaves /__/firebase/init.json untouched on other hosts', async (t) => {
+	const request = new Request('https://api.sneat.cloud/__/firebase/init.json');
+	const { forwarded } = await captureForwardedRequest(t, request);
+
+	assert.equal(forwarded.url, `${origin}/__/firebase/init.json`);
+});
+
 test('fails closed when the OAuth Worker secret is absent', async () => {
 	let fetched = false;
 	const originalFetch = globalThis.fetch;
