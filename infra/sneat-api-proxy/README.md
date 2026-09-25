@@ -47,7 +47,7 @@ the CNAME target only needs to keep the hostname proxied through Cloudflare.
 
 ```sh
 cd infra/sneat-api-proxy
-npx wrangler deploy
+npx wrangler deploy   # manual fallback; merges to main deploy automatically
 ```
 
 Before the first Workbench deployment, set the shared origin credential without
