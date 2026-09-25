@@ -13,13 +13,21 @@ const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
 const OAUTH_HOST = 'auth.sneat.co';
 const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
+const FIREBASE_INIT_PATH = '/__/firebase/init.json';
+const OAUTH_FIREBASE_CONFIG_PATH = '/oauth/firebase-config';
 
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
 		const isFirebaseAuthHelper = url.hostname === OAUTH_HOST && url.pathname.startsWith('/__/auth/');
 		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : ORIGIN;
-		const target = targetOrigin + url.pathname + url.search;
+		// The Firebase auth handler loads /__/firebase/init.json from its own
+		// origin; without it signInWithPopup fails with auth/internal-error.
+		// firebaseapp.com has no Hosting site to serve it, so answer from the
+		// backend's /oauth/firebase-config (same config, authDomain auth.sneat.co).
+		const isFirebaseInit = url.hostname === OAUTH_HOST && url.pathname === FIREBASE_INIT_PATH;
+		const targetPath = isFirebaseInit ? OAUTH_FIREBASE_CONFIG_PATH : url.pathname;
+		const target = targetOrigin + targetPath + (isFirebaseInit ? '' : url.search);
 		// new Request(target, request) copies method/headers/body and sets the
 		// Host from `target` (the run.app host). redirect:manual passes 3xx through.
 		const proxied = new Request(target, request);
