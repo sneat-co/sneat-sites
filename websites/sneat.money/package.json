@@ -3,12 +3,17 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "sneat.money — umbrella landing for Sneat's money & finance apps",
+  "description": "sneat.money \u2014 umbrella landing for Sneat's money & finance apps",
   "scripts": {
     "build": "rm -rf dist && cp -R public dist",
     "deploy": "pnpm build && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": "4.3.2"
+    }
   }
 }

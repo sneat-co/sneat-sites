@@ -3,12 +3,17 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "agendum.app — placeholder landing for Agendum (meeting & meetup agendas)",
+  "description": "agendum.app \u2014 placeholder landing for Agendum (meeting & meetup agendas)",
   "scripts": {
     "build": "rm -rf dist && cp -R public dist",
     "deploy": "pnpm build && wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml": "4.3.2"
+    }
   }
 }
