@@ -47,8 +47,8 @@ is the `routes` array in `wrangler.jsonc` (the source of truth). Enrollment is:
   future switch to a branded `authDomain` works with zero extra wiring).
 
 `www.*` hosts that only redirect are omitted (no auth happens there); a `www`
-host that serves the site itself (`www.contactius.app`, `www.debtus.app`,
-`www.togethered.app`) is enrolled.
+host that serves the site itself (`www.assetus.app`, `www.contactius.app`,
+`www.debtus.app`, `www.togethered.app`) is enrolled.
 
 ## Deploy
 

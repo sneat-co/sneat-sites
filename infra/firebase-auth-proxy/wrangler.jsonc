@@ -16,12 +16,13 @@
   // for domains whose app uses authDomain=<own-domain>; dormant-but-ready for the
   // rest (their app hits sneat-eur3-1.firebaseapp.com/__/ directly today). www.*
   // hosts that only redirect are omitted (no auth happens there); a www host
-  // that serves the site itself (www.contactius.app, www.debtus.app,
-  // www.togethered.app) is enrolled.
+  // that serves the site itself (www.assetus.app, www.contactius.app,
+  // www.debtus.app, www.togethered.app) is enrolled.
   "routes": [
     { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
     { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
     { "pattern": "assetus.app/__/*", "zone_name": "assetus.app" },
+    { "pattern": "www.assetus.app/__/*", "zone_name": "assetus.app" },
     { "pattern": "book-online.app/__/*", "zone_name": "book-online.app" },
     { "pattern": "bookius.app/__/*", "zone_name": "bookius.app" },
     { "pattern": "calendarius.app/__/*", "zone_name": "calendarius.app" },
