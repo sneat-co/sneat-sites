@@ -15,21 +15,27 @@
   // are enrolled, regardless of whether they currently do branded sign-in. Active
   // for domains whose app uses authDomain=<own-domain>; dormant-but-ready for the
   // rest (their app hits sneat-eur3-1.firebaseapp.com/__/ directly today). www.*
-  // redirect hosts are omitted (no auth happens there).
+  // hosts that only redirect are omitted (no auth happens there); a www host
+  // that serves the site itself (www.assetus.app, www.contactius.app,
+  // www.debtus.app, www.togethered.app) is enrolled.
   "routes": [
     { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
     { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
     { "pattern": "assetus.app/__/*", "zone_name": "assetus.app" },
+    { "pattern": "www.assetus.app/__/*", "zone_name": "assetus.app" },
     { "pattern": "book-online.app/__/*", "zone_name": "book-online.app" },
     { "pattern": "bookius.app/__/*", "zone_name": "bookius.app" },
     { "pattern": "calendarius.app/__/*", "zone_name": "calendarius.app" },
     { "pattern": "codegrapher.dev/__/*", "zone_name": "codegrapher.dev" },
     { "pattern": "contactius.app/__/*", "zone_name": "contactius.app" },
+    { "pattern": "www.contactius.app/__/*", "zone_name": "contactius.app" },
     { "pattern": "cover100.dev/__/*", "zone_name": "cover100.dev" },
     { "pattern": "dalgo.io/__/*", "zone_name": "dalgo.io" },
+    { "pattern": "dashboardius.com/__/*", "zone_name": "dashboardius.com" },
     { "pattern": "datatug.app/__/*", "zone_name": "datatug.app" },
     { "pattern": "datatug.io/__/*", "zone_name": "datatug.io" },
     { "pattern": "debtus.app/__/*", "zone_name": "debtus.app" },
+    { "pattern": "www.debtus.app/__/*", "zone_name": "debtus.app" },
     { "pattern": "documentus.app/__/*", "zone_name": "documentus.app" },
     { "pattern": "dtql.org/__/*", "zone_name": "dtql.org" },
     { "pattern": "eventius.app/__/*", "zone_name": "eventius.app" },
@@ -40,9 +46,11 @@
     { "pattern": "localius.app/__/*", "zone_name": "localius.app" },
     { "pattern": "logistus.app/__/*", "zone_name": "logistus.app" },
     { "pattern": "motorius.app/__/*", "zone_name": "motorius.app" },
+    { "pattern": "noticeboard.cc/__/*", "zone_name": "noticeboard.cc" },
     { "pattern": "onlinecheckin.app/__/*", "zone_name": "onlinecheckin.app" },
     { "pattern": "polymodel.org/__/*", "zone_name": "polymodel.org" },
     { "pattern": "precheckin.app/__/*", "zone_name": "precheckin.app" },
+    { "pattern": "prioritarius.com/__/*", "zone_name": "prioritarius.com" },
     { "pattern": "remindius.app/__/*", "zone_name": "remindius.app" },
     { "pattern": "renewon.app/__/*", "zone_name": "renewon.app" },
     { "pattern": "requoter.app/__/*", "zone_name": "requoter.app" },
@@ -59,6 +67,8 @@
     { "pattern": "splitus.app/__/*", "zone_name": "splitus.app" },
     { "pattern": "surpriseless.com/__/*", "zone_name": "surpriseless.com" },
     { "pattern": "taxcalc.pro/__/*", "zone_name": "taxcalc.pro" },
+    { "pattern": "togethered.app/__/*", "zone_name": "togethered.app" },
+    { "pattern": "www.togethered.app/__/*", "zone_name": "togethered.app" },
     { "pattern": "yachtius.app/__/*", "zone_name": "yachtius.app" },
     { "pattern": "yachtius.com/__/*", "zone_name": "yachtius.com" },
     { "pattern": "yardius.app/__/*", "zone_name": "yardius.app" },

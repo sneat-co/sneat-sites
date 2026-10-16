@@ -46,7 +46,9 @@ is the `routes` array in `wrangler.jsonc` (the source of truth). Enrollment is:
   `sneat-eur3-1.firebaseapp.com/__/*` directly today; the route just means a
   future switch to a branded `authDomain` works with zero extra wiring).
 
-`www.*` redirect hosts are omitted (no auth happens there).
+`www.*` hosts that only redirect are omitted (no auth happens there); a `www`
+host that serves the site itself (`www.assetus.app`, `www.contactius.app`,
+`www.debtus.app`, `www.togethered.app`) is enrolled.
 
 ## Deploy
 

@@ -10,10 +10,9 @@
 // (`<domain>/__/*`) than the app worker's `/*` sends just those reserved paths
 // to Firebase, natively, without the app worker having to proxy them itself.
 //
-// Mirrors the `rsvp-express-firebase-auth-proxy` worker. Reusable across sneat
-// domains — they all share the `sneat-eur3-1` Firebase project. Add a new
-// `{ pattern: "<domain>/__/*", zone_name: "<zone>" }` entry to wrangler.jsonc to
-// cover another domain.
+// Reusable across sneat domains — they all share the `sneat-eur3-1` Firebase
+// project. Add a `{ pattern: "<domain>/__/*", zone_name: "<zone>" }` entry to
+// wrangler.jsonc to cover another domain.
 const FIREBASE_AUTH_HOST = 'sneat-eur3-1.firebaseapp.com';
 const FIREBASE_INIT_PATH = '/__/firebase/init.json';
 
