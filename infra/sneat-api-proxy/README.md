@@ -1,7 +1,7 @@
 # sneat-api-proxy (Cloudflare Worker)
 
-Fronts **`https://api.sneat.cloud`** and
-**`https://auth.sneat.co`** and **`https://wb-github-app.sneat.dev`**, then
+Fronts **`https://api.sneat.cloud`**, **`https://auth.sneat.co`**,
+**`https://oauth.sneat.co`** and **`https://wb-github-app.sneat.dev`**, then
 reverse-proxies requests to the
 **Cloud Run** service `sneat-app` (`sneat-app-354fvnqbaa-ey.a.run.app`,
 europe-west3), which runs the current `sneat-go` backend.
@@ -37,6 +37,18 @@ deploy (its Cloud Build couldn't fetch a private module, so it silently served a
 old binary missing the `schoolus` extension and everything since the `requoter`
 module).
 
+## OAuth hosts (auth.sneat.co / oauth.sneat.co split)
+
+The Sneat OAuth server is moving from `auth.sneat.co` to `oauth.sneat.co`
+(sneat-specs ADR 0007). `auth.sneat.co` stays the Firebase `authDomain` and
+moves to Firebase Hosting ([`../auth-sneat-co-hosting`](../auth-sneat-co-hosting/README.md)).
+Until that DNS flip, both hosts are OAuth hosts here: requests get
+`SNEAT_OAUTH_ORIGIN_SECRET` and `X-Forwarded-Host`, and the Worker answers 503
+without the secret. Only `auth.sneat.co` keeps the Firebase branches
+(`/__/auth/*` to `sneat-eur3-1.firebaseapp.com`, and `/__/firebase/init.json`
+answered from `/oauth/firebase-config`). The order of steps, checks, rollback
+and the 2026-11-10 deadline are in [`CUTOVER-OAUTH-HOST.md`](CUTOVER-OAUTH-HOST.md).
+
 ## DNS (prerequisite, managed manually)
 
 For each API domain, a **proxied (orange-cloud) CNAME** → `sneat-app-354fvnqbaa-ey.a.run.app`
@@ -65,9 +77,11 @@ deployment binds the matching secret:
 npx wrangler secret put SNEAT_OAUTH_ORIGIN_SECRET
 ```
 
-Attaches via **routes** (`api.sneat.cloud/*` on `sneat.cloud` and
+Attaches via **routes** (`api.sneat.cloud/*` on `sneat.cloud`,
+`auth.sneat.co/*` and `oauth.sneat.co/*` on `sneat.co`, and
 `wb-github-app.sneat.dev/*` on `sneat.dev`) rather than custom domains. Each
-hostname still needs its proxied CNAME prerequisite.
+hostname still needs its proxied DNS record; for `oauth.sneat.co` that is an
+originless `AAAA 100::` record (runbook step 3).
 
 ## Caveat
 

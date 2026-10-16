@@ -12,6 +12,9 @@
 	"routes": [
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
 		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },
+		// Sneat OAuth server (sneat-specs ADR 0007). Fires only once the proxied
+		// oauth.sneat.co DNS record exists; see CUTOVER-OAUTH-HOST.md.
+		{ "pattern": "oauth.sneat.co/*", "zone_name": "sneat.co" },
 		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" }
 	]
 }

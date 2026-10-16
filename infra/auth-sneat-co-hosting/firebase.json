@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "sneat-eur3-1",
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*"]
+  }
+}

@@ -11,7 +11,12 @@ const ORIGIN = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
 const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
-const OAUTH_HOST = 'auth.sneat.co';
+// auth.sneat.co is the Firebase authDomain. Until it moves to Firebase Hosting
+// (sneat-specs ADR 0007) it also carries the OAuth server, beside its new host
+// oauth.sneat.co. Both OAuth hosts get the origin secret; only the Firebase
+// auth host gets the /__/auth and init.json branches.
+const FIREBASE_AUTH_HOST = 'auth.sneat.co';
+const OAUTH_HOSTS = new Set([FIREBASE_AUTH_HOST, 'oauth.sneat.co']);
 const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
 const FIREBASE_INIT_PATH = '/__/firebase/init.json';
 const OAUTH_FIREBASE_CONFIG_PATH = '/oauth/firebase-config';
@@ -19,13 +24,13 @@ const OAUTH_FIREBASE_CONFIG_PATH = '/oauth/firebase-config';
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
-		const isFirebaseAuthHelper = url.hostname === OAUTH_HOST && url.pathname.startsWith('/__/auth/');
+		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
 		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : ORIGIN;
 		// The Firebase auth handler loads /__/firebase/init.json from its own
 		// origin; without it signInWithPopup fails with auth/internal-error.
 		// firebaseapp.com has no Hosting site to serve it, so answer from the
 		// backend's /oauth/firebase-config (same config, authDomain auth.sneat.co).
-		const isFirebaseInit = url.hostname === OAUTH_HOST && url.pathname === FIREBASE_INIT_PATH;
+		const isFirebaseInit = url.hostname === FIREBASE_AUTH_HOST && url.pathname === FIREBASE_INIT_PATH;
 		const targetPath = isFirebaseInit ? OAUTH_FIREBASE_CONFIG_PATH : url.pathname;
 		const target = targetOrigin + targetPath + (isFirebaseInit ? '' : url.search);
 		// new Request(target, request) copies method/headers/body and sets the
@@ -52,7 +57,7 @@ export default {
 			}
 			proxied.headers.set(WORKBENCH_ORIGIN_HEADER, env.WORKBENCH_ORIGIN_SECRET);
 		}
-		if (url.hostname === OAUTH_HOST) {
+		if (OAUTH_HOSTS.has(url.hostname)) {
 			if (!env?.SNEAT_OAUTH_ORIGIN_SECRET) {
 				return new Response('OAuth origin is not configured', { status: 503 });
 			}
