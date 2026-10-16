@@ -15,7 +15,8 @@
   // are enrolled, regardless of whether they currently do branded sign-in. Active
   // for domains whose app uses authDomain=<own-domain>; dormant-but-ready for the
   // rest (their app hits sneat-eur3-1.firebaseapp.com/__/ directly today). www.*
-  // redirect hosts are omitted (no auth happens there).
+  // hosts that only redirect are omitted (no auth happens there); a www host
+  // that serves the site itself (www.togethered.app) is enrolled.
   "routes": [
     { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
     { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
@@ -27,6 +28,7 @@
     { "pattern": "contactius.app/__/*", "zone_name": "contactius.app" },
     { "pattern": "cover100.dev/__/*", "zone_name": "cover100.dev" },
     { "pattern": "dalgo.io/__/*", "zone_name": "dalgo.io" },
+    { "pattern": "dashboardius.com/__/*", "zone_name": "dashboardius.com" },
     { "pattern": "datatug.app/__/*", "zone_name": "datatug.app" },
     { "pattern": "datatug.io/__/*", "zone_name": "datatug.io" },
     { "pattern": "debtus.app/__/*", "zone_name": "debtus.app" },
@@ -61,6 +63,8 @@
     { "pattern": "splitus.app/__/*", "zone_name": "splitus.app" },
     { "pattern": "surpriseless.com/__/*", "zone_name": "surpriseless.com" },
     { "pattern": "taxcalc.pro/__/*", "zone_name": "taxcalc.pro" },
+    { "pattern": "togethered.app/__/*", "zone_name": "togethered.app" },
+    { "pattern": "www.togethered.app/__/*", "zone_name": "togethered.app" },
     { "pattern": "yachtius.app/__/*", "zone_name": "yachtius.app" },
     { "pattern": "yachtius.com/__/*", "zone_name": "yachtius.com" },
     { "pattern": "yardius.app/__/*", "zone_name": "yardius.app" },
