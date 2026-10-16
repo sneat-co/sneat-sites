@@ -36,15 +36,24 @@ Hosting routes by `Host`, and only the default `…firebaseapp.com` site serves
 site (those domains are on Cloudflare, not Firebase Hosting). Host-agnostic
 forwarding is exactly what lets **one** worker serve **all** domains.
 
-**Every** Cloudflare-worker-served sneat domain is enrolled — `<domain>/__/*` →
-this worker — regardless of whether it does branded sign-in today. The full list
-is the `routes` array in `wrangler.jsonc` (the source of truth). Enrollment is:
+Only domains whose app does Firebase **redirect** sign-in with
+`authDomain: <own-domain>` are enrolled — `<domain>/__/*` → this worker. The full
+list is the `routes` array in `wrangler.jsonc` (the source of truth):
 
-- **active** for domains whose app uses `authDomain: <own-domain>` (the browser
-  hits `<domain>/__/auth/*`, which this worker serves from Firebase), and
-- **dormant-but-ready** for the rest (their app talks to
-  `sneat-eur3-1.firebaseapp.com/__/*` directly today; the route just means a
-  future switch to a branded `authDomain` works with zero extra wiring).
+| Host | Why it is enrolled |
+| --- | --- |
+| `debtus.app` | redirect sign-in on its own domain |
+| `noticeboard.cc` | redirect sign-in on its own domain |
+| `prioritarius.com` | redirect sign-in on its own domain |
+| `school-portal.app` | redirect sign-in on its own domain |
+| `sneat.club` | redirect sign-in on its own domain |
+| `splitus.app` | redirect sign-in on its own domain |
+| `sneat.app` | popup-sign-in apps still load `sneat.app/__/auth/*`; remove once they move to `auth.sneat.co` |
+
+Apps that sign in through `auth.sneat.co` (e.g. rsvp.express) or the default
+`sneat-eur3-1.firebaseapp.com` need **no** route here. The former
+"dormant-but-ready" enrollment of every sneat domain was dropped: an unused
+route costs nothing, but the list must say which hosts really depend on it.
 
 `www.*` redirect hosts are omitted (no auth happens there).
 
