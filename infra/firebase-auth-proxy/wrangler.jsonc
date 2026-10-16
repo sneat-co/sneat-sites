@@ -16,7 +16,8 @@
   // for domains whose app uses authDomain=<own-domain>; dormant-but-ready for the
   // rest (their app hits sneat-eur3-1.firebaseapp.com/__/ directly today). www.*
   // hosts that only redirect are omitted (no auth happens there); a www host
-  // that serves the site itself (www.togethered.app) is enrolled.
+  // that serves the site itself (www.contactius.app, www.debtus.app,
+  // www.togethered.app) is enrolled.
   "routes": [
     { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
     { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
@@ -26,12 +27,14 @@
     { "pattern": "calendarius.app/__/*", "zone_name": "calendarius.app" },
     { "pattern": "codegrapher.dev/__/*", "zone_name": "codegrapher.dev" },
     { "pattern": "contactius.app/__/*", "zone_name": "contactius.app" },
+    { "pattern": "www.contactius.app/__/*", "zone_name": "contactius.app" },
     { "pattern": "cover100.dev/__/*", "zone_name": "cover100.dev" },
     { "pattern": "dalgo.io/__/*", "zone_name": "dalgo.io" },
     { "pattern": "dashboardius.com/__/*", "zone_name": "dashboardius.com" },
     { "pattern": "datatug.app/__/*", "zone_name": "datatug.app" },
     { "pattern": "datatug.io/__/*", "zone_name": "datatug.io" },
     { "pattern": "debtus.app/__/*", "zone_name": "debtus.app" },
+    { "pattern": "www.debtus.app/__/*", "zone_name": "debtus.app" },
     { "pattern": "documentus.app/__/*", "zone_name": "documentus.app" },
     { "pattern": "dtql.org/__/*", "zone_name": "dtql.org" },
     { "pattern": "eventius.app/__/*", "zone_name": "eventius.app" },
