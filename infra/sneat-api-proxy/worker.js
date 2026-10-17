@@ -20,12 +20,38 @@ const OAUTH_HOSTS = new Set([FIREBASE_AUTH_HOST, 'oauth.sneat.co']);
 const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
 const FIREBASE_INIT_PATH = '/__/firebase/init.json';
 const OAUTH_FIREBASE_CONFIG_PATH = '/oauth/firebase-config';
+// Path routes to the product Cloud Run services that are leaving sneat-go
+// (plan product-cloud-runtimes). Each route is active only when its origin
+// variable is set in wrangler.jsonc `vars`; with the variable unset the paths
+// fall through to ORIGIN, exactly as before. Prefixes match whole path
+// segments ('/v0/datatug/...', never '/v0/datatugfoo').
+const PRODUCT_ROUTES = [
+	{ originVar: 'DATATUG_CLOUD_ORIGIN', prefixes: ['/v0/datatug/', '/bot/datatug/', '/admin/bot/datatug/'] },
+	{ originVar: 'GAMES_CLOUD_ORIGIN', prefixes: ['/v0/api4chess/', '/bot/games/', '/admin/bot/games/'] },
+];
+
+// productOrigin returns the configured origin for a product path, or '' when no
+// route matches or the matching route's variable is unset (or blank).
+function productOrigin(pathname, env) {
+	for (const route of PRODUCT_ROUTES) {
+		if (!route.prefixes.some((prefix) => pathname.startsWith(prefix))) {
+			continue;
+		}
+		const value = typeof env?.[route.originVar] === 'string' ? env[route.originVar].trim() : '';
+		return value.replace(/\/+$/, '');
+	}
+	return '';
+}
 
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
 		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
-		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : ORIGIN;
+		// Product routes apply to the API host only. The Workbench and OAuth hosts
+		// (and the Firebase auth helper) always stay on their existing targets.
+		const isSpecialHost = url.hostname === WORKBENCH_HOST || OAUTH_HOSTS.has(url.hostname);
+		const productTarget = isSpecialHost ? '' : productOrigin(url.pathname, env);
+		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : productTarget || ORIGIN;
 		// The Firebase auth handler loads /__/firebase/init.json from its own
 		// origin; without it signInWithPopup fails with auth/internal-error.
 		// firebaseapp.com has no Hosting site to serve it, so answer from the

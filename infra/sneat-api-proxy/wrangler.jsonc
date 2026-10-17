@@ -9,6 +9,13 @@
 	// api.sneat.cloud is the dedicated API zone (decoupled Cloudflare analytics /
 	// WAF from the landings). The transitional api.sneat.co route was retired once
 	// all apps shipped on .cloud.
+	//
+	// Product path routes (plan product-cloud-runtimes, Task 24). worker.js sends
+	// /v0/datatug/*, /bot/datatug/* and /admin/bot/datatug/* to DATATUG_CLOUD_ORIGIN,
+	// and /v0/api4chess/*, /bot/games/* and /admin/bot/games/* to GAMES_CLOUD_ORIGIN,
+	// only when the variable is set. Both are deliberately UNSET here, so every
+	// path still goes to sneat-app. The cutover tasks (26, 28) add them, as a
+	// top-level "vars": { "GAMES_CLOUD_ORIGIN": "https://<service>.run.app" }.
 	"routes": [
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
 		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },

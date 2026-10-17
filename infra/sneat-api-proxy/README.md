@@ -49,6 +49,24 @@ without the secret. Only `auth.sneat.co` keeps the Firebase branches
 answered from `/oauth/firebase-config`). The order of steps, checks, rollback
 and the 2026-11-10 deadline are in [`CUTOVER-OAUTH-HOST.md`](CUTOVER-OAUTH-HOST.md).
 
+## Product path routes
+
+`worker.js` has a route table for the products that are leaving `sneat-go` for
+their own Cloud Run services (plan `product-cloud-runtimes`). A route is active
+**only when its origin variable is set** in `wrangler.jsonc` `vars`; everything
+else, and every route whose variable is unset, goes to `sneat-app` as before.
+
+| Paths (whole segments) | Origin variable |
+|---|---|
+| `/v0/datatug/*`, `/bot/datatug/*`, `/admin/bot/datatug/*` | `DATATUG_CLOUD_ORIGIN` |
+| `/v0/api4chess/*`, `/bot/games/*`, `/admin/bot/games/*` | `GAMES_CLOUD_ORIGIN` |
+
+Routed requests keep the same Host rewrite and `X-Forwarded-Host`. They get no
+origin secret (those belong to `sneat-app`). Routes apply on the API host only:
+`auth.sneat.co`, `oauth.sneat.co` and `wb-github-app.sneat.dev` always keep their
+existing targets. Both variables are unset in the committed `wrangler.jsonc`;
+the cutover tasks set them. A blank value counts as unset.
+
 ## DNS (prerequisite, managed manually)
 
 For each API domain, a **proxied (orange-cloud) CNAME** → `sneat-app-354fvnqbaa-ey.a.run.app`
