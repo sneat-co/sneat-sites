@@ -186,3 +186,185 @@ test('fails closed when the Workbench Worker secret is absent', async () => {
 		globalThis.fetch = originalFetch;
 	}
 });
+
+// --- Product path routes (plan product-cloud-runtimes, Task 24) ---------------
+
+const datatugOrigin = 'https://datatug-cloud-test.a.run.app';
+const gamesOrigin = 'https://games-cloud-test.a.run.app';
+const workerEnv = { WORKBENCH_ORIGIN_SECRET: 'wb-value', SNEAT_OAUTH_ORIGIN_SECRET: 'oauth-value' };
+
+const datatugPaths = ['/v0/datatug/projects', '/bot/datatug/tg-webhook', '/admin/bot/datatug/set-webhook'];
+const gamesPaths = ['/v0/api4chess/health', '/bot/games/tg-webhook', '/admin/bot/games/set-webhook'];
+const productPaths = [...datatugPaths, ...gamesPaths];
+
+test('with both origin variables unset, every host and path behaves as before', async (t) => {
+	const unsetEnvs = {
+		'no variables': { ...workerEnv },
+		'no env at all': undefined,
+		'blank variables': { ...workerEnv, DATATUG_CLOUD_ORIGIN: '', GAMES_CLOUD_ORIGIN: '   ' },
+		'non-string variables': { ...workerEnv, DATATUG_CLOUD_ORIGIN: 42, GAMES_CLOUD_ORIGIN: null },
+	};
+	const paths = [...productPaths, '/v0/datatug', '/v0/health', '/oauth/token', '/v0/workbench/dashboard'];
+	const hosts = {
+		'api.sneat.cloud': { secretHeader: null },
+		'auth.sneat.co': { secretHeader: ['X-Sneat-OAuth-Origin-Secret', 'oauth-value'] },
+		'oauth.sneat.co': { secretHeader: ['X-Sneat-OAuth-Origin-Secret', 'oauth-value'] },
+		'wb-github-app.sneat.dev': { secretHeader: ['X-Workbench-Origin-Secret', 'wb-value'] },
+	};
+	for (const [envName, env] of Object.entries(unsetEnvs)) {
+		for (const [host, { secretHeader }] of Object.entries(hosts)) {
+			for (const path of paths) {
+				const label = `${envName} ${host}${path}`;
+				const request = new Request(`https://${host}${path}?q=1`, { method: 'POST', body: 'payload' });
+				// The workbench and OAuth hosts fail closed without their secret,
+				// so they need workerEnv even in the "no env at all" case.
+				const effective = env === undefined && secretHeader ? workerEnv : env;
+				const { response, forwarded } = await captureForwardedRequest(t, request, effective);
+				assert.equal(response.status, 200, label);
+				assert.equal(forwarded.url, `${origin}${path}?q=1`, label);
+				assert.equal(forwarded.method, 'POST', label);
+				assert.equal(await forwarded.text(), 'payload', label);
+				assert.equal(forwarded.headers.get('X-Forwarded-Host'), host, label);
+				for (const header of ['X-Workbench-Origin-Secret', 'X-Sneat-OAuth-Origin-Secret']) {
+					const expected = secretHeader && secretHeader[0] === header ? secretHeader[1] : null;
+					assert.equal(forwarded.headers.get(header), expected, `${label} ${header}`);
+				}
+			}
+		}
+	}
+});
+
+test('with both origin variables unset, the Firebase auth helper and init.json still behave as before', async (t) => {
+	const helper = await captureForwardedRequest(t, new Request('https://auth.sneat.co/__/auth/handler?x=1'), {});
+	assert.equal(helper.forwarded.url, `${firebaseAuthOrigin}/__/auth/handler?x=1`);
+	assert.equal(helper.forwarded.headers.get('X-Forwarded-Host'), null);
+	const init = await captureForwardedRequest(t, new Request('https://auth.sneat.co/__/firebase/init.json'), workerEnv);
+	assert.equal(init.forwarded.url, `${origin}/oauth/firebase-config`);
+});
+
+test('routes each datatug path to DATATUG_CLOUD_ORIGIN when it is set', async (t) => {
+	for (const path of datatugPaths) {
+		const request = new Request(`https://api.sneat.cloud${path}?x=1&y=2`, {
+			method: 'POST',
+			headers: {
+				Authorization: 'Bearer abc',
+				'Content-Type': 'application/json',
+				'X-Workbench-Origin-Secret': 'caller-value',
+				'X-Sneat-OAuth-Origin-Secret': 'caller-value',
+			},
+			body: '{"a":1}',
+		});
+		const { response, forwarded } = await captureForwardedRequest(t, request, {
+			...workerEnv,
+			DATATUG_CLOUD_ORIGIN: datatugOrigin,
+		});
+
+		assert.equal(response.status, 200, path);
+		assert.equal(forwarded.url, `${datatugOrigin}${path}?x=1&y=2`, path);
+		assert.equal(forwarded.method, 'POST', path);
+		assert.equal(await forwarded.text(), '{"a":1}', path);
+		assert.equal(forwarded.headers.get('Authorization'), 'Bearer abc', path);
+		assert.equal(forwarded.headers.get('Content-Type'), 'application/json', path);
+		assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud', path);
+		// The origin secrets belong to sneat-app only.
+		assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null, path);
+		assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null, path);
+	}
+});
+
+test('routes each games path to GAMES_CLOUD_ORIGIN when it is set', async (t) => {
+	for (const path of gamesPaths) {
+		const request = new Request(`https://api.sneat.cloud${path}?x=1`, {
+			headers: { 'X-Workbench-Origin-Secret': 'caller-value', 'X-Sneat-OAuth-Origin-Secret': 'caller-value' },
+		});
+		const { response, forwarded } = await captureForwardedRequest(t, request, {
+			...workerEnv,
+			GAMES_CLOUD_ORIGIN: gamesOrigin,
+		});
+
+		assert.equal(response.status, 200, path);
+		assert.equal(forwarded.url, `${gamesOrigin}${path}?x=1`, path);
+		assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud', path);
+		assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null, path);
+		assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null, path);
+	}
+});
+
+test('each route needs its own variable: the other origin being set changes nothing', async (t) => {
+	for (const path of datatugPaths) {
+		const { forwarded } = await captureForwardedRequest(t, new Request(`https://api.sneat.cloud${path}`), {
+			GAMES_CLOUD_ORIGIN: gamesOrigin,
+		});
+		assert.equal(forwarded.url, `${origin}${path}`, path);
+	}
+	for (const path of gamesPaths) {
+		const { forwarded } = await captureForwardedRequest(t, new Request(`https://api.sneat.cloud${path}`), {
+			DATATUG_CLOUD_ORIGIN: datatugOrigin,
+		});
+		assert.equal(forwarded.url, `${origin}${path}`, path);
+	}
+});
+
+test('sends everything else to the default origin even when both variables are set', async (t) => {
+	const env = { ...workerEnv, DATATUG_CLOUD_ORIGIN: datatugOrigin, GAMES_CLOUD_ORIGIN: gamesOrigin };
+	const paths = [
+		'/v0/health',
+		'/v0/datatug', // the route is the '/v0/datatug/*' subtree
+		'/v0/datatugfoo/x', // whole path segments only
+		'/bot/tg/webhook',
+		'/bot/gamesfoo/x',
+		'/v0/api4chessfoo',
+		'/admin/bot/tg/x',
+		'/datatug/v0/datatug/x', // prefixes anchor at the start of the path
+		'/',
+	];
+	for (const path of paths) {
+		const { response, forwarded } = await captureForwardedRequest(t, new Request(`https://api.sneat.cloud${path}`), env);
+		assert.equal(response.status, 200, path);
+		assert.equal(forwarded.url, `${origin}${path}`, path);
+	}
+});
+
+test('trims a configured origin and treats a blank one as unset', async (t) => {
+	const trimmed = await captureForwardedRequest(t, new Request('https://api.sneat.cloud/v0/datatug/x'), {
+		DATATUG_CLOUD_ORIGIN: `  ${datatugOrigin}//  `,
+	});
+	assert.equal(trimmed.forwarded.url, `${datatugOrigin}/v0/datatug/x`);
+
+	for (const blank of ['', '   ', '/', undefined, null, 7]) {
+		const { forwarded } = await captureForwardedRequest(t, new Request('https://api.sneat.cloud/bot/games/x'), {
+			GAMES_CLOUD_ORIGIN: blank,
+		});
+		assert.equal(forwarded.url, `${origin}/bot/games/x`, String(blank));
+	}
+});
+
+test('keeps the Workbench, OAuth and Firebase auth hosts on their own targets when product routes are set', async (t) => {
+	const env = { ...workerEnv, DATATUG_CLOUD_ORIGIN: datatugOrigin, GAMES_CLOUD_ORIGIN: gamesOrigin };
+	const secrets = {
+		'wb-github-app.sneat.dev': ['X-Workbench-Origin-Secret', 'wb-value'],
+		'auth.sneat.co': ['X-Sneat-OAuth-Origin-Secret', 'oauth-value'],
+		'oauth.sneat.co': ['X-Sneat-OAuth-Origin-Secret', 'oauth-value'],
+	};
+	for (const [host, [header, value]] of Object.entries(secrets)) {
+		for (const path of productPaths) {
+			const { forwarded } = await captureForwardedRequest(t, new Request(`https://${host}${path}`), env);
+			assert.equal(forwarded.url, `${origin}${path}`, `${host}${path}`);
+			assert.equal(forwarded.headers.get('X-Forwarded-Host'), host, `${host}${path}`);
+			assert.equal(forwarded.headers.get(header), value, `${host}${path}`);
+		}
+	}
+	const helper = await captureForwardedRequest(t, new Request('https://auth.sneat.co/__/auth/handler'), env);
+	assert.equal(helper.forwarded.url, `${firebaseAuthOrigin}/__/auth/handler`);
+});
+
+test('ships wrangler.jsonc with both origin variables unset, so merging changes no routing', async () => {
+	const { readFile } = await import('node:fs/promises');
+	const config = await readFile(new URL('./wrangler.jsonc', import.meta.url), 'utf8');
+	const uncommented = config
+		.split('\n')
+		.filter((line) => !line.trim().startsWith('//'))
+		.join('\n');
+	assert.doesNotMatch(uncommented, /"vars"/);
+	assert.doesNotMatch(uncommented, /_CLOUD_ORIGIN/);
+});
