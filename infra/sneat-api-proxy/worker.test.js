@@ -358,13 +358,54 @@ test('keeps the Workbench, OAuth and Firebase auth hosts on their own targets wh
 	assert.equal(helper.forwarded.url, `${firebaseAuthOrigin}/__/auth/handler`);
 });
 
-test('ships wrangler.jsonc with both origin variables unset, so merging changes no routing', async () => {
+async function shippedWranglerConfig() {
 	const { readFile } = await import('node:fs/promises');
 	const config = await readFile(new URL('./wrangler.jsonc', import.meta.url), 'utf8');
 	const uncommented = config
 		.split('\n')
 		.filter((line) => !line.trim().startsWith('//'))
 		.join('\n');
-	assert.doesNotMatch(uncommented, /"vars"/);
-	assert.doesNotMatch(uncommented, /_CLOUD_ORIGIN/);
+	return JSON.parse(uncommented);
+}
+
+test('shipped wrangler.jsonc sets exactly one var, DATATUG_CLOUD_ORIGIN', async () => {
+	const config = await shippedWranglerConfig();
+	assert.deepEqual(config.vars, { DATATUG_CLOUD_ORIGIN: 'https://datatug-cloud-354fvnqbaa-ey.a.run.app' });
+	assert.equal(config.vars.GAMES_CLOUD_ORIGIN, undefined);
+});
+
+test('with the shipped vars, only whole-segment DataTug paths go to datatug-cloud', async (t) => {
+	const { vars } = await shippedWranglerConfig();
+	const env = { ...workerEnv, ...vars };
+	const datatugCloud = vars.DATATUG_CLOUD_ORIGIN;
+
+	const routed = [
+		'/v0/datatug/x',
+		'/v0/datatug/x?a=1',
+		'/bot/datatug/tg-webhook',
+		'/admin/bot/datatug/set-webhook',
+	];
+	for (const path of routed) {
+		const { forwarded } = await captureForwardedRequest(t, new Request(`https://api.sneat.cloud${path}`), env);
+		assert.equal(forwarded.url, `${datatugCloud}${path}`, path);
+		assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud', path);
+	}
+
+	const toOrigin = [
+		'/v0/datatugx',
+		'/v0/datatug',
+		'/v0//datatug/x',
+		'//v0/datatug/x',
+		'/v0/checkout/health',
+		'/health-check',
+		'/v0/health',
+		'/bot/tg/hook',
+		'/v0/api4chess/health',
+		'/bot/games/tg-webhook',
+		'/admin/bot/games/set-webhook',
+	];
+	for (const path of toOrigin) {
+		const { forwarded } = await captureForwardedRequest(t, new Request(`https://api.sneat.cloud${path}`), env);
+		assert.equal(forwarded.url, `${origin}${path}`, path);
+	}
 });
