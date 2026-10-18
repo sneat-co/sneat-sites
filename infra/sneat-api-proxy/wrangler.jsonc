@@ -13,9 +13,14 @@
 	// Product path routes (plan product-cloud-runtimes, Task 24). worker.js sends
 	// /v0/datatug/*, /bot/datatug/* and /admin/bot/datatug/* to DATATUG_CLOUD_ORIGIN,
 	// and /v0/api4chess/*, /bot/games/* and /admin/bot/games/* to GAMES_CLOUD_ORIGIN,
-	// only when the variable is set. Both are deliberately UNSET here, so every
-	// path still goes to sneat-app. The cutover tasks (26, 28) add them, as a
-	// top-level "vars": { "GAMES_CLOUD_ORIGIN": "https://<service>.run.app" }.
+	// only when the variable is set. DATATUG_CLOUD_ORIGIN is set below (Task 28,
+	// the DataTug cutover). GAMES_CLOUD_ORIGIN stays UNSET until the games cutover
+	// (Task 26), so the games paths still go to sneat-app.
+	//
+	// Rollback: revert the PR that added this var; the merge redeploys without it
+	// and /v0/datatug/* goes back to sneat-app. Never set vars in the Cloudflare
+	// dashboard: the next deploy from this file would overwrite them.
+	"vars": { "DATATUG_CLOUD_ORIGIN": "https://datatug-cloud-354fvnqbaa-ey.a.run.app" },
 	"routes": [
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
 		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },

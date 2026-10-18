@@ -64,8 +64,11 @@ else, and every route whose variable is unset, goes to `sneat-app` as before.
 Routed requests keep the same Host rewrite and `X-Forwarded-Host`. They get no
 origin secret (those belong to `sneat-app`). Routes apply on the API host only:
 `auth.sneat.co`, `oauth.sneat.co` and `wb-github-app.sneat.dev` always keep their
-existing targets. Both variables are unset in the committed `wrangler.jsonc`;
-the cutover tasks set them. A blank value counts as unset.
+existing targets. `wrangler.jsonc` sets `DATATUG_CLOUD_ORIGIN` (the DataTug
+cutover, plan Task 28) and leaves `GAMES_CLOUD_ORIGIN` unset until the games
+cutover. A blank value counts as unset. Set vars only in `wrangler.jsonc`, never
+in the Cloudflare dashboard (the next deploy would overwrite them); to roll a
+route back, revert the PR that set its variable.
 
 ## DNS (prerequisite, managed manually)
 
