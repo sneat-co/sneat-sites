@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import worker from './worker.js';
 
-const origin = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+const origin = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
 const firebaseAuthOrigin = 'https://sneat-eur3-1.firebaseapp.com';
 
 async function captureForwardedRequest(t, request, env = {}) {
@@ -370,7 +370,7 @@ async function shippedWranglerConfig() {
 
 test('shipped wrangler.jsonc sets exactly one var, DATATUG_CLOUD_ORIGIN', async () => {
 	const config = await shippedWranglerConfig();
-	assert.deepEqual(config.vars, { DATATUG_CLOUD_ORIGIN: 'https://datatug-cloud-354fvnqbaa-ey.a.run.app' });
+	assert.deepEqual(config.vars, { DATATUG_CLOUD_ORIGIN: 'https://datatug-cloud-354fvnqbaa-ew.a.run.app' });
 	assert.equal(config.vars.GAMES_CLOUD_ORIGIN, undefined);
 });
 
