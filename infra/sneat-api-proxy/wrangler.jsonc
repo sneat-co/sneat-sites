@@ -20,7 +20,7 @@
 	// Rollback: revert the PR that added this var; the merge redeploys without it
 	// and /v0/datatug/* goes back to sneat-app. Never set vars in the Cloudflare
 	// dashboard: the next deploy from this file would overwrite them.
-	"vars": { "DATATUG_CLOUD_ORIGIN": "https://datatug-cloud-354fvnqbaa-ey.a.run.app" },
+	"vars": { "DATATUG_CLOUD_ORIGIN": "https://datatug-cloud-354fvnqbaa-ew.a.run.app" },
 	"routes": [
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
 		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },

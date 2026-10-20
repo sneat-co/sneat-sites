@@ -1,13 +1,13 @@
 // sneat-api-proxy — fronts api.sneat.co and reverse-proxies every request to the
-// Cloud Run service `sneat-app` (europe-west3). Cloud Run routes by Host header,
+// Cloud Run service `sneat-app` (europe-west1, Belgium). Cloud Run routes by Host header,
 // and Cloudflare's Origin-Rule Host override is Enterprise-only, so we rewrite
 // Host here in JS instead: reconstructing the Request against the run.app URL
-// makes the runtime send `Host: sneat-app-354fvnqbaa-ey.a.run.app`, which is the
+// makes the runtime send `Host: sneat-app-354fvnqbaa-ew.a.run.app`, which is the
 // hostname Cloud Run recognizes. Method, path, query, headers (Authorization /
 // Bearer, Content-Type, Origin) and body are preserved untouched; CORS headers
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
-const ORIGIN = 'https://sneat-app-354fvnqbaa-ey.a.run.app';
+const ORIGIN = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
 const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
