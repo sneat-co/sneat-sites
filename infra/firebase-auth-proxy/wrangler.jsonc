@@ -42,6 +42,7 @@
     { "pattern": "formius.app/__/*", "zone_name": "formius.app" },
     { "pattern": "gameboard.live/__/*", "zone_name": "gameboard.live" },
     { "pattern": "guestregistration.app/__/*", "zone_name": "guestregistration.app" },
+    { "pattern": "intouchkeeper.app/__/*", "zone_name": "intouchkeeper.app" },
     { "pattern": "kids-club.app/__/*", "zone_name": "kids-club.app" },
     { "pattern": "localius.app/__/*", "zone_name": "localius.app" },
     { "pattern": "logistus.app/__/*", "zone_name": "logistus.app" },
