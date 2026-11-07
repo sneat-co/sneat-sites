@@ -1,0 +1,46 @@
+name: Check sneat.co
+
+# Builds websites/sneat.co on pull requests and on main, then checks the static
+# output: sitemap XML, robots.txt, llms.txt, self-canonicals, meta descriptions,
+# home JSON-LD, and a real 404.html. Deploy stays in deploy-sneat-co.yml.
+on:
+  pull_request:
+    paths:
+      - websites/sneat.co/**
+      - .github/workflows/check-sneat-co.yml
+      - .github/workflows/deploy-sneat-co.yml
+  push:
+    branches: [main]
+    paths:
+      - websites/sneat.co/**
+      - .github/workflows/check-sneat-co.yml
+      - .github/workflows/deploy-sneat-co.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-sneat-co-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install pnpm 11.20.0
+        run: npm install --global pnpm@11.20.0
+      - name: Install dependencies
+        working-directory: websites/sneat.co
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        working-directory: websites/sneat.co
+        run: pnpm build
+      - name: Check sitemap, robots, llms.txt, canonicals, descriptions and 404
+        working-directory: websites/sneat.co
+        run: pnpm check

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/products/', label: 'Products' },
+  { href: '/verticals/', label: 'Verticals' },
+  { href: '/sport/', label: 'Sport' },
+  { href: '/about/', label: 'About' },
+  { href: '/open-source/', label: 'Open source' },
+  { href: '/for-investors/', label: 'For investors' },
+];
+---
+
+<BaseLayout
+  title="Page not found — Sneat"
+  description="This address is not a page on sneat.co. Go back home, browse the product index, or read about the company, verticals and open source."
+  noindex={true}
+  canonical="https://sneat.co/404"
+>
+  <section class="section">
+    <div class="container section-center" style="max-width: 720px;">
+      <p style="font-weight: 700; letter-spacing: 0.08em; color: var(--color-accent);">404</p>
+      <h1>Page not found</h1>
+      <p>That address is not a page on sneat.co. Try one of these.</p>
+      <div class="not-found-links">
+        {links.map((link) => (
+          <a class="btn btn-secondary" href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+</style>

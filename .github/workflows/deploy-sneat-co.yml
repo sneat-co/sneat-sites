@@ -23,7 +23,7 @@ jobs:
     uses: sneat-co/cicd/.github/workflows/cf-deploy.yml@main
     with:
       working-directory: websites/sneat.co
-      build-command: pnpm build
+      build-command: pnpm build && pnpm check
       cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

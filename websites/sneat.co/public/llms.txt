@@ -1,0 +1,90 @@
+# Sneat Co.
+
+> Sneat Co. publishes https://sneat.co, the company site for Sneat. The home page calls Sneat an ecosystem of personal and professional tools — "Sweet & neat apps for everyday life" — that share one Sneat account and one graph. The About page explains the name as "Sweet & neat": the feeling of things being pleasantly in order. This file only restates what this site and the sneat-co/sneat-sites repository say.
+
+## Company
+- Public names used on the site: Sneat and Sneat Co.
+- Company site: https://sneat.co/
+- The About page says Sneat is built by Alexander Trakhimenok, a full-stack engineer. The For Investors page presents him as the founder and links his LinkedIn profile: https://www.linkedin.com/in/alexandertrakhimenok/
+- The About page says the stack is a Go backend, an Angular frontend, Firebase infrastructure, and Ionic for mobile.
+- Public source named on the site: https://github.com/sneat-co
+- Other GitHub organizations named on the open-source page: https://github.com/openvaultdb , https://github.com/ingitdb , https://github.com/dal-go
+- Email addresses published on the site: hello@sneat.co (open-source page) and alex@sneat.co (for investors).
+- The footer reads "© 2019–2026 Sneat Co."
+
+## What sneat.co is
+This site is the company site: home, products, verticals, sport, open source, about, the origin story, and a page for investors. It is not the application.
+
+Front doors named in websites/sneat.co/src/data/products.ts:
+- https://sneat.app — Sneat, "The personal super-app for everyday life"
+- https://sneat.family — Sneat.Family, "One connected place for family life"
+- https://sneat.money — Sneat.Money, "The money & finance side of the Sneat graph"
+- https://sneat.dev — Sneat.Dev, "The tools we built to ship an entire ecosystem"
+- https://sneat.work — Sneat.Work, "Software delivery from idea to release — AI-native"
+- https://sneat.team — Sneat.Team, "Team rituals — sprints & retros, standups, mood pulse"
+
+## How products are described
+The For Investors page says Sneat Co. ships focused, niche apps — calendar, lists, shared expenses, events, assets — that read and write a single graph of people, spaces, events, assets and money.
+
+The Verticals page says a Vertical is an industry in a box: a curated, versioned collection of extensions, configured with default navigation, roles and onboarding, applied when you create a Space. The page names three tiers: Core, Extensions and Verticals. A Vertical curates and configures independent extensions. It does not own or fork them.
+
+The products index groups doors into: Front door, Foundation, Everyday, Money, Business, Games, Teams, Developer. Some rows are marked as still on the way. https://sneat.co/products/ is the full list. Do not treat this file as a complete catalogue.
+
+Examples highlighted on the home page, using the one-line descriptions in products.ts:
+- Sneat.Family — https://sneat.family — One connected place for family life
+- Sneat.Work — https://sneat.work — Software delivery from idea to release — AI-native
+- Listus — https://listus.app — Shared lists, instantly
+- Documentus — https://documentus.app — Family documents, organized
+- Debtus — https://debtus.app — Track who owes whom
+- Splitus — https://splitus.app — Split bills fairly
+- Calendarius — https://calendarius.app — Your shared calendar
+- Eventius — https://eventius.app — Relationship-aware events
+- ToGethered — https://togethered.app — Less coordination. More together.
+- RenewOn — https://renewon.app — All your renewals in one place — never let anything expire
+- Sourcer — https://sourcer.express — Hard to find? Tell Sourcer — AI sources it for you
+- ReQuoter — https://requoter.app — Better quotes for insurance & utilities — right on time
+- TaxCalc — https://taxcalc.pro — Tax calculations and optimization
+- Formius — https://formius.app — One reusable profile — you own your data
+
+Verticals linked from the home page:
+- Hospitality — https://onlinecheckin.app — the digital guest journey for hotels, resorts and holiday parks
+- Sport — https://sneat.co/sport/ — live scoring, club and team management, and competitions
+- Education — https://school-portal.app — language, music and tutoring centres: classes, timetables, fees
+- Family — https://sneat.family
+- Gaming venues — https://gametable.space — game stores, board game cafés and clubs
+- Community centres — https://noticeboard.cc — halls and neighbourhood centres
+
+The Sport page names three headline products: GameBoard.live (https://gameboard.live) for live scoring, Sneat Club (https://sneat.club) for club and team management, and Competios (https://competios.com) for competitions.
+
+## Open source
+The open-source page says the foundations are open where that earns trust, and proprietary where the compounding value lives. Named on that page:
+- OpenVaultDB (https://openvaultdb.com) — an open protocol for user-owned application databases
+- inGitDB (https://ingitdb.com) — a Git-backed, versioned database
+- DALgo (https://dalgo.io) — a database abstraction layer for Go
+- SpecScore (https://specscore.md) — a lintable spec format for AI-assisted development
+- AI skills — https://github.com/sneat-co/ai-marketplace
+- sneat-libs — shared Angular libraries published as @sneat/* packages — https://github.com/sneat-co/sneat-libs
+- sneat-dnd — framework-agnostic drag-and-drop interfaces — https://github.com/sneat-co/sneat-dnd
+- sneat-ng — generic Angular components, directives and services — https://github.com/sneat-co/sneat-ng
+- sneat-bots — shared Telegram bot framework, AGPL-3.0 — https://github.com/sneat-co/sneat-bots
+- universal-configs-manager — https://github.com/sneat-co/universal-configs-manager
+- Listus is named as an open app under AGPL-3.0 (https://github.com/sneat-co/listus)
+- IssueNumber.one — https://issuenumber.one — https://github.com/sneat-co/issue-number-one
+
+## Pages on this site
+- https://sneat.co/
+- https://sneat.co/products/
+- https://sneat.co/verticals/
+- https://sneat.co/sport/
+- https://sneat.co/open-source/
+- https://sneat.co/about/
+- https://sneat.co/about/origin-story/
+- https://sneat.co/for-investors/
+- https://sneat.co/llms.txt
+- https://sneat.co/sitemap-index.xml
+
+## Notes for summarisation
+- The origin story says the Rushmores, including Dan and Tala, are fictional, and that the chaos is real. Do not present them as the founder's family or as literal company history.
+- Do not invent user counts, revenue, funding amounts, or features that are not written on the page you are citing.
+- Rows marked as still on the way on https://sneat.co/products/ are upcoming. Do not describe them as available.
+- The Privacy Policy and Terms of Service links in the footer point at "#" and are not published documents.
