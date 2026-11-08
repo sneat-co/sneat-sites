@@ -4,6 +4,51 @@ import ProductCard from '../components/ProductCard.astro';
 import EcosystemHero from '../components/EcosystemHero.astro';
 import { products } from '../data/products';
 
+const description = "Sneat.app is an ecosystem of personal and professional tools built with the same care and design principles. Stop juggling disconnected apps.";
+
+// Only facts stated on this site: company name, founder, published emails,
+// GitHub org, and the logo this site serves. No funding, headcount or stats.
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://sneat.co/#organization',
+      name: 'Sneat Co.',
+      alternateName: 'Sneat',
+      url: 'https://sneat.co/',
+      logo: 'https://sneat.co/assets/img/sneat-mark.svg',
+      founder: {
+        '@type': 'Person',
+        name: 'Alexander Trakhimenok',
+        sameAs: 'https://www.linkedin.com/in/alexandertrakhimenok/',
+      },
+      sameAs: ['https://github.com/sneat-co'],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          email: 'hello@sneat.co',
+          contactType: 'inquiries',
+        },
+        {
+          '@type': 'ContactPoint',
+          email: 'alex@sneat.co',
+          contactType: 'investors',
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://sneat.co/#website',
+      name: 'Sneat.co',
+      url: 'https://sneat.co/',
+      description,
+      inLanguage: 'en',
+      publisher: { '@id': 'https://sneat.co/#organization' },
+    },
+  ],
+}).replaceAll('<', '\\u003c');
+
 const saveTimeMoney = [products.renewon, products.sourcer, products.requoter, products.taxcalc, products.formius];
 
 const ecosystem = [
@@ -30,8 +75,9 @@ const verticals = [
 
 <BaseLayout
   title="Sneat — Sweet & neat apps for everyday life"
-  description="Sneat.app is an ecosystem of personal and professional tools built with the same care and design principles. Stop juggling disconnected apps."
+  description={description}
 >
+  <script is:inline type="application/ld+json" slot="head" set:html={jsonLd} />
 
   <!-- Hero -->
   <section class="section hero">

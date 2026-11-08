@@ -15,6 +15,14 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  /** Real 404 (and only that) should not be indexed. */
+  noindex?: boolean;
+  /**
+   * Absolute self-canonical. Defaults to this path on https://sneat.co with a
+   * trailing slash. The 404 document is served at /404 (404.html), so it
+   * passes its own URL.
+   */
+  canonical?: string;
 }
 
 const {
@@ -26,9 +34,16 @@ const {
   ogTitle,
   ogDescription,
   ogImage,
+  noindex = false,
+  canonical,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+// Self-canonical on the configured site, always with the trailing slash the
+// rest of the site uses. Request host and query string are not part of it.
+const canonicalPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = canonical ?? new URL(canonicalPath, Astro.site).href;
 const resolvedOgTitle = ogTitle ?? title;
 const resolvedOgDescription = ogDescription ?? description;
 const resolvedOgImage = ogImage
@@ -44,6 +59,8 @@ const resolvedOgImage = ogImage
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Sneat.co" />
   <meta property="og:url" content={canonicalUrl} />
