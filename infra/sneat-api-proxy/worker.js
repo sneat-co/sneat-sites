@@ -8,6 +8,13 @@
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
+const API_HOST = 'api.sneat.cloud';
+// CommittedMe's anonymous rate limiter in sneat-go keys a request by
+// CF-Connecting-IP only when this header matches COMMITTEDME_CM_ORIGIN_SECRET.
+// Cloud Run sees this Worker's address, not the visitor's, and the public
+// run.app URL accepts a forged CF-Connecting-IP, so the secret proves the
+// header was set by Cloudflare. See README "Origin secrets".
+const CM_ORIGIN_HEADER = 'X-Sneat-CM-Origin-Secret';
 const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
@@ -74,6 +81,7 @@ export default {
 		// secret that exists only in the Worker and Cloud Run environments.
 		proxied.headers.delete(WORKBENCH_ORIGIN_HEADER);
 		proxied.headers.delete(OAUTH_ORIGIN_HEADER);
+		proxied.headers.delete(CM_ORIGIN_HEADER);
 		if (isFirebaseAuthHelper) {
 			return fetch(proxied, { redirect: 'manual' });
 		}
@@ -88,6 +96,13 @@ export default {
 				return new Response('OAuth origin is not configured', { status: 503 });
 			}
 			proxied.headers.set(OAUTH_ORIGIN_HEADER, env.SNEAT_OAUTH_ORIGIN_SECRET);
+		}
+		// The CommittedMe origin secret goes only to sneat-app on the API host:
+		// never to a product origin, the Workbench or OAuth hosts, or Firebase.
+		// It is optional: without the binding the header is simply not sent, and
+		// sneat-go falls back to the forwarded peer address for rate limiting.
+		if (url.hostname === API_HOST && targetOrigin === ORIGIN && env?.COMMITTEDME_CM_ORIGIN_SECRET) {
+			proxied.headers.set(CM_ORIGIN_HEADER, env.COMMITTEDME_CM_ORIGIN_SECRET);
 		}
 		return fetch(proxied, { redirect: 'manual' });
 	},

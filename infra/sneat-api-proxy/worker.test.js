@@ -409,3 +409,81 @@ test('with the shipped vars, only whole-segment DataTug paths go to datatug-clou
 		assert.equal(forwarded.url, `${origin}${path}`, path);
 	}
 });
+
+// --- CommittedMe origin secret (X-Sneat-CM-Origin-Secret) ---------------------
+
+const cmHeader = 'X-Sneat-CM-Origin-Secret';
+const cmEnv = {
+	...workerEnv,
+	COMMITTEDME_CM_ORIGIN_SECRET: 'cm-worker-value',
+	DATATUG_CLOUD_ORIGIN: datatugOrigin,
+	GAMES_CLOUD_ORIGIN: gamesOrigin,
+};
+
+test('adds the CommittedMe origin secret only for sneat-app on the API host', async (t) => {
+	for (const path of ['/v0/health', '/v0/committedme/cm/goals', '/health-check', '/']) {
+		const request = new Request(`https://api.sneat.cloud${path}`, { headers: { [cmHeader]: 'caller-value' } });
+		const { response, forwarded } = await captureForwardedRequest(t, request, cmEnv);
+		assert.equal(response.status, 200, path);
+		assert.equal(forwarded.url, `${origin}${path}`, path);
+		assert.equal(forwarded.headers.get(cmHeader), 'cm-worker-value', path);
+		// The other origin secrets stay off the API host.
+		assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null, path);
+		assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), null, path);
+	}
+});
+
+test('never sends the CommittedMe origin secret to product origins', async (t) => {
+	for (const path of productPaths) {
+		const request = new Request(`https://api.sneat.cloud${path}`, { headers: { [cmHeader]: 'caller-value' } });
+		const { forwarded } = await captureForwardedRequest(t, request, cmEnv);
+		assert.notEqual(new URL(forwarded.url).origin, origin, path);
+		assert.equal(forwarded.headers.get(cmHeader), null, path);
+	}
+});
+
+test('never sends the CommittedMe origin secret to the Workbench, OAuth or Firebase auth hosts', async (t) => {
+	const requests = [
+		'https://wb-github-app.sneat.dev/v0/workbench/dashboard',
+		'https://auth.sneat.co/oauth/firebase-config',
+		'https://auth.sneat.co/__/firebase/init.json',
+		'https://auth.sneat.co/__/auth/handler?apiKey=public',
+		'https://oauth.sneat.co/oauth/token',
+		'https://oauth.sneat.co/v0/health',
+	];
+	for (const url of requests) {
+		const request = new Request(url, { headers: { [cmHeader]: 'caller-value' } });
+		const { response, forwarded } = await captureForwardedRequest(t, request, cmEnv);
+		assert.equal(response.status, 200, url);
+		assert.equal(forwarded.headers.get(cmHeader), null, url);
+	}
+});
+
+test('strips a caller-supplied CommittedMe origin secret everywhere when the binding is unset', async (t) => {
+	const requests = [
+		'https://api.sneat.cloud/v0/health',
+		'https://api.sneat.cloud/v0/datatug/projects',
+		'https://api.sneat.cloud/bot/games/tg-webhook',
+		'https://wb-github-app.sneat.dev/v0/workbench/dashboard',
+		'https://auth.sneat.co/oauth/firebase-config',
+		'https://auth.sneat.co/__/auth/handler',
+		'https://oauth.sneat.co/oauth/token',
+	];
+	const productEnv = { ...workerEnv, DATATUG_CLOUD_ORIGIN: datatugOrigin, GAMES_CLOUD_ORIGIN: gamesOrigin };
+	for (const env of [workerEnv, productEnv]) {
+		for (const url of requests) {
+			const request = new Request(url, { headers: { [cmHeader]: 'caller-value' } });
+			const { forwarded } = await captureForwardedRequest(t, request, env);
+			assert.equal(forwarded.headers.get(cmHeader), null, url);
+		}
+	}
+});
+
+test('without the CommittedMe binding the API host proxies normally with no header and no 503', async (t) => {
+	for (const env of [{}, undefined, { COMMITTEDME_CM_ORIGIN_SECRET: '' }]) {
+		const { response, forwarded } = await captureForwardedRequest(t, new Request('https://api.sneat.cloud/v0/health'), env);
+		assert.equal(response.status, 200);
+		assert.equal(forwarded.url, `${origin}/v0/health`);
+		assert.equal(forwarded.headers.get(cmHeader), null);
+	}
+});
