@@ -17,3 +17,6 @@
 
 /story/images/*
   Cache-Control: public, max-age=86400, must-revalidate
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
