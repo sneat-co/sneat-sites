@@ -206,6 +206,15 @@ for (const file of htmlFiles) {
         fail(`home JSON-LD is not valid JSON: ${error.message}`);
       }
     }
+  } else if (rel === 'about/tech-stack/index.html') {
+    const block = html.match(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    try {
+      const types = JSON.parse(block).map((node) => node['@type']);
+      if (!types.includes('AboutPage') || !types.includes('BreadcrumbList')) fail(`${label} is missing AboutPage or BreadcrumbList`);
+    } catch {
+      fail(`${label} has invalid JSON-LD`);
+    }
+    if (!html.includes('<h1>What powers the Sneat Co. ecosystem</h1>')) fail(`${label} has no page H1`);
   } else if (/application\/ld\+json/.test(html)) {
     fail(`${label} has JSON-LD; Organization and WebSite belong on the home page only`);
   }
@@ -227,6 +236,7 @@ const required = [
   `${site}/sport/`,
   `${site}/open-source/`,
   `${site}/about/`,
+  `${site}/about/tech-stack/`,
   `${site}/about/origin-story/`,
   `${site}/for-investors/`,
 ];

@@ -1,0 +1,6 @@
+# sneat.money
+
+sneat.money is the directory for Sneat Co. money apps.
+
+- https://sneat.money/ — focused money apps
+- https://sneat.money/about/tech-stack/ — how the directory and shared product foundation are built

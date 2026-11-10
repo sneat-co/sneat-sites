@@ -78,6 +78,7 @@ The open-source page says the foundations are open where that earns trust, and p
 - https://sneat.co/sport/
 - https://sneat.co/open-source/
 - https://sneat.co/about/
+- https://sneat.co/about/tech-stack/ — how the company site and connected apps are built
 - https://sneat.co/about/origin-story/
 - https://sneat.co/for-investors/
 - https://sneat.co/llms.txt

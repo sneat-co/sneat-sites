@@ -44,6 +44,7 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     title: 'Company',
     links: [
       { id: 'about', label: 'About', href: '/about/' },
+      { id: 'tech-stack', label: 'Tech stack', href: '/about/tech-stack/' },
       { id: 'contact', label: 'Contact', href: '/contact/' },
       { id: 'faq', label: 'FAQ', href: '/faq/' },
     ],
