@@ -1,0 +1,6 @@
+# Agendum
+
+Agendum is a planned shared-agenda app in the Sneat Co. product family. The site currently describes the idea.
+
+- https://agendum.app/ — product idea
+- https://agendum.app/about/tech-stack/ — current website technology

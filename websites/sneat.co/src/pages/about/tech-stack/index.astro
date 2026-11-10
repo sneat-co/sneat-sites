@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const url = 'https://sneat.co/about/tech-stack/';
+const title = 'Tech stack — Sneat Co.';
+const description = 'How Sneat Co. builds its company website and connected apps with Astro, Go, Angular, Ionic, Firebase, DALgo and SpecScore.';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: title, description, url },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://sneat.co/' },
+    { '@type': 'ListItem', position: 2, name: 'About', item: 'https://sneat.co/about/' },
+    { '@type': 'ListItem', position: 3, name: 'Tech stack', item: url },
+  ] },
+];
+---
+
+<BaseLayout title={title} description={description} navActive="about">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <section class="section">
+    <div class="container" style="max-width: 720px;">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/about/">About</a> / Tech stack</nav>
+      <h1>What powers the Sneat Co. ecosystem</h1>
+      <p>A tech stack is the languages, frameworks and services used to build a product. Sneat Co. makes connected apps for everyday life; the same foundations let each app focus on the people and tasks it serves.</p>
+
+      <h2>This website</h2>
+      <p>The company site you are reading is built with Astro and published as static assets on a Cloudflare Worker. Its pages introduce the products and the shared ideas behind them; the interactive apps live at their own addresses.</p>
+
+      <h2>The product</h2>
+      <p>The Sneat platform uses Go services behind Angular frontends, with Ionic for mobile interfaces and Firebase infrastructure. Shared <a href="https://github.com/sneat-co/sneat-libs">@sneat libraries</a> keep common interface pieces consistent across the apps, while each product has its own purpose.</p>
+
+      <h2>Our tools used here</h2>
+      <p><a href="https://dalgo.io/">DALgo</a> is the data access library used by Sneat Go services, including their Firestore adapter. <a href="https://specscore.md/">SpecScore</a> stores reviewable product specifications in repositories such as ToGethered, GameBoard.live and CommittedMe. These tools help the shared platform serve different products without writing every foundation twice.</p>
+
+      <h2>Related projects</h2>
+      <p>See <a href="/products/">the product directory</a>, or explore <a href="https://togethered.app/">ToGethered</a> and <a href="https://gameboard.live/">GameBoard.live</a> in more detail.</p>
+    </div>
+  </section>
+</BaseLayout>

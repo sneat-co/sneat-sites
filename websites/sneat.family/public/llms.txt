@@ -27,6 +27,7 @@
   assistant. These are clearly marked and not yet available.
 
 ## Key pages
+- Tech stack: https://sneat.family/about/tech-stack/
 - Why sneat.family: https://sneat.family/why-sneat/
 - Features: https://sneat.family/features/
 - AI assistant (coming soon): https://sneat.family/ai/
