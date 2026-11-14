@@ -1,0 +1,28 @@
+name: Check askstage.tv
+
+# Runs the dependency-free build (partials, price bands) on pull requests, so a
+# broken marker fails the PR instead of the deploy. Deploy: deploy-askstage-tv.yml.
+on:
+  pull_request:
+    paths:
+      - websites/askstage.tv/**
+      - .github/workflows/check-askstage-tv.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-askstage-tv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node websites/askstage.tv/build.mjs
