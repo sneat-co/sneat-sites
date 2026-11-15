@@ -22,6 +22,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with:
+          # build.mjs dates sitemap <lastmod> from git log; a shallow clone fails it
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
