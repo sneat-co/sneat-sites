@@ -1,7 +1,7 @@
 name: Check askstage.tv
 
-# Runs the dependency-free build (partials, price bands) on pull requests, so a
-# broken marker fails the PR instead of the deploy. Deploy: deploy-askstage-tv.yml.
+# Runs the dependency-free build and routing tests on pull requests.
+# Deploy: deploy-askstage-tv.yml.
 on:
   pull_request:
     paths:
@@ -29,3 +29,4 @@ jobs:
         with:
           node-version: 22
       - run: node websites/askstage.tv/build.mjs
+      - run: npm --prefix websites/askstage.tv test
