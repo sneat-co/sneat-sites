@@ -3,6 +3,7 @@ const documentPaths = new Set([
   '/shows',
   '/shows/new',
   '/checkout',
+  '/purchases',
   '/my',
   '/signed-out',
   '/login',

@@ -114,6 +114,29 @@ test('forwards checkout documents with their tier and plan on GET and HEAD', asy
   }
 });
 
+test('passes purchase-management return URLs to the full app document', async () => {
+  const query = '?space=teamA&session_id=cs_test_fixture&tab=orders';
+  for (const path of ['/purchases', '/app/purchases', '/app/purchases/']) {
+    for (const method of ['GET', 'HEAD']) {
+      const request = new Request(origin + path + query, { method });
+      const env = bindings((forwarded) => {
+        assert.equal(forwarded.url, origin + '/app/purchases' + query);
+        assert.equal(forwarded.method, method);
+        assert.equal(forwarded.headers.get('Accept'), 'text/html');
+        return new Response(method === 'HEAD' ? null : html, {
+          headers: { 'Content-Type': 'text/html', ETag: '"shell"' },
+        });
+      }, () => assert.fail('purchase documents must use the app binding'));
+      const response = await dispatcher.fetch(request, env);
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get('ETag'), '"shell"');
+      assert.equal(response.headers.get('Permissions-Policy'), mediaPolicy);
+      assert.equal(response.headers.get('Location'), null);
+      assert.equal(await response.text(), method === 'GET' ? html : '');
+    }
+  }
+});
+
 test('keeps an upstream checkout miss terminal', async () => {
   const missing = new Response('not found', {
     status: 404,
@@ -201,6 +224,9 @@ test('passes marketing, exclusions and unsupported methods to the original asset
     ['GET', '/app/nested/deep.html', 404],
     ['POST', '/k7f2xm/edit', 405],
     ['POST', '/checkout', 405],
+    ['POST', '/purchases', 405],
+    ['OPTIONS', '/app/purchases', 405],
+    ['GET', '/purchases/extra', 404],
     ['OPTIONS', '/app/login', 405],
   ]) {
     const request = new Request(origin + path, { method });
