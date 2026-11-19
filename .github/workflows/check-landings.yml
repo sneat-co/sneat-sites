@@ -1,0 +1,108 @@
+name: Check landings
+
+# One check for every landing in websites/, safe to make a REQUIRED status
+# check: it runs on every pull request, builds and tests only the landings the
+# pull request changed, and always reports a final "Landings" result. A
+# path-filtered workflow cannot be required: on a pull request it skips, it
+# never reports, and the pull request is blocked forever.
+#
+# Require the check named "Landings" (job `landings` below), not the per-site
+# jobs, whose names change with the matrix.
+#
+# To add a landing: add a filter below with the same name as its directory in
+# websites/. The site job runs `pnpm build`, then `test` and `check` if the
+# package defines them, then `wrangler deploy --dry-run`, which validates the
+# Worker config and bundle without credentials.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # dorny/paths-filter reads the pull request's changed files from the API.
+  pull-requests: read
+
+concurrency:
+  group: check-landings-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Select changed landings
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sites: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          # Each filter name is the directory under websites/.
+          filters: |
+            sneat.co:
+              - 'websites/sneat.co/**'
+              - '.github/workflows/deploy-sneat-co.yml'
+              - '.github/workflows/check-landings.yml'
+            agendum.app:
+              - 'websites/agendum.app/**'
+              - '.github/workflows/deploy-agendum-app.yml'
+              - '.github/workflows/check-landings.yml'
+            sneat.family:
+              - 'websites/sneat.family/**'
+              - '.github/workflows/deploy-sneat-family.yml'
+              - '.github/workflows/check-landings.yml'
+            sneat.money:
+              - 'websites/sneat.money/**'
+              - '.github/workflows/deploy-sneat-money.yml'
+              - '.github/workflows/check-landings.yml'
+
+  site:
+    name: ${{ matrix.site }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.changes.outputs.sites) }}
+    defaults:
+      run:
+        working-directory: websites/${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # a build may date pages from git log (sitemap <lastmod>)
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install pnpm 11.20.0
+        run: npm install --global pnpm@11.20.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm run --if-present test
+      - run: pnpm run --if-present check
+      - name: Validate the Worker config and bundle
+        run: pnpm exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run"
+
+  # The required status check. It runs on every pull request; it fails if
+  # selecting the landings failed or any changed landing failed, and passes when
+  # none changed.
+  landings:
+    name: Landings
+    needs: [changes, site]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every changed landing passed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          SITE: ${{ needs.site.result }}
+          SITES: ${{ needs.changes.outputs.sites }}
+        run: |
+          echo "changed landings: ${SITES:-none}; select=$CHANGES; sites=$SITE"
+          [ "$CHANGES" = success ] || exit 1
+          case "$SITE" in success|skipped) ;; *) exit 1 ;; esac
