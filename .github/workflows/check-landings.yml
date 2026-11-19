@@ -13,9 +13,10 @@ name: Check landings
 # websites/. The site job runs `pnpm build`, then `test` and `check` if the
 # package defines them, then `wrangler deploy --dry-run`, which validates the
 # Worker config and bundle without credentials.
+# Pull requests only: a required check matters there, and with no pull request
+# diff the paths filter cannot tell which landings changed.
 on:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -32,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      sites: ${{ steps.filter.outputs.changes }}
+      sites: ${{ steps.filter.outputs.changes || '[]' }}
     steps:
       - uses: actions/checkout@v5
       - id: filter
@@ -72,9 +73,6 @@ jobs:
         working-directory: websites/${{ matrix.site }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          # a build may date pages from git log (sitemap <lastmod>)
-          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
