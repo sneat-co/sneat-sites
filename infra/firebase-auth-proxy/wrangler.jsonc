@@ -21,6 +21,7 @@
   "routes": [
     { "pattern": "accommops.com/__/*", "zone_name": "accommops.com" },
     { "pattern": "anymeter.app/__/*", "zone_name": "anymeter.app" },
+    { "pattern": "askstage.tv/__/*", "zone_name": "askstage.tv" },
     { "pattern": "assetus.app/__/*", "zone_name": "assetus.app" },
     { "pattern": "www.assetus.app/__/*", "zone_name": "assetus.app" },
     { "pattern": "book-online.app/__/*", "zone_name": "book-online.app" },

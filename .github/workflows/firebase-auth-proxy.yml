@@ -1,0 +1,60 @@
+name: Firebase auth proxy
+
+on:
+  pull_request:
+    paths:
+      - infra/firebase-auth-proxy/**
+      - .github/workflows/firebase-auth-proxy.yml
+  push:
+    branches: [main]
+    paths:
+      - infra/firebase-auth-proxy/**
+      - .github/workflows/firebase-auth-proxy.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Worker behavior
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test infra/firebase-auth-proxy/worker.test.js
+
+  # Deploy on merge to main (was a manual `npx wrangler deploy`). Auth is
+  # org-level: CLOUDFLARE_API_TOKEN org secret + CLOUDFLARE_ACCOUNT_ID org variable.
+  deploy:
+    name: Deploy worker
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: deploy-firebase-auth-proxy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # wrangler 4 reads wrangler.jsonc; cloudflare/wrangler-action@v3 installs an
+      # older wrangler that fails with "Missing entry-point".
+      - name: Deploy
+        working-directory: infra/firebase-auth-proxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx -y wrangler@4 deploy
+      # Every enrolled domain must keep serving Firebase's sign-in handler.
+      - name: Smoke-check the sign-in handler
+        run: |
+          set -euo pipefail
+          for host in askstage.tv datatug.app; do
+            curl -fsS -o /dev/null "https://${host}/__/auth/handler"
+            curl -fsS "https://${host}/__/firebase/init.json" | grep -q "\"authDomain\": *\"${host}\""
+          done
