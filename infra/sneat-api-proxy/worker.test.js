@@ -187,6 +187,52 @@ test('fails closed when the Workbench Worker secret is absent', async () => {
 	}
 });
 
+test('authenticates the Desk route with only the Worker secret', async (t) => {
+	const request = new Request('https://desk.sneat.dev/v0/desk/machines/self/snapshot', {
+		method: 'PUT',
+		headers: { 'X-Desk-Origin-Secret': 'caller-value', 'Content-Encoding': 'gzip', Authorization: 'Bearer sdd_x' },
+		body: 'gz',
+	});
+	const { response, forwarded } = await captureForwardedRequest(t, request, {
+		DESK_ORIGIN_SECRET: 'worker-value',
+		WORKBENCH_ORIGIN_SECRET: 'wb-value',
+	});
+
+	assert.equal(response.status, 200);
+	assert.equal(forwarded.url, `${origin}/v0/desk/machines/self/snapshot`);
+	assert.equal(forwarded.method, 'PUT');
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'desk.sneat.dev');
+	assert.equal(forwarded.headers.get('X-Desk-Origin-Secret'), 'worker-value');
+	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
+	assert.equal(forwarded.headers.get('Authorization'), 'Bearer sdd_x');
+});
+
+test('never forwards a caller Desk origin secret on other hosts', async (t) => {
+	const request = new Request('https://api.sneat.cloud/v0/desk/connect/start', {
+		method: 'POST',
+		headers: { 'X-Desk-Origin-Secret': 'caller-value' },
+	});
+	const { forwarded } = await captureForwardedRequest(t, request);
+
+	assert.equal(forwarded.headers.get('X-Desk-Origin-Secret'), null);
+});
+
+test('fails closed when the Desk Worker secret is absent', async () => {
+	let fetched = false;
+	const originalFetch = globalThis.fetch;
+	globalThis.fetch = async () => {
+		fetched = true;
+		return new Response('unexpected');
+	};
+	try {
+		const response = await worker.fetch(new Request('https://desk.sneat.dev/v0/desk/connect/start', { method: 'POST' }), {});
+		assert.equal(response.status, 503);
+		assert.equal(fetched, false);
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
+});
+
 // --- Product path routes (plan product-cloud-runtimes, Task 24) ---------------
 
 const datatugOrigin = 'https://datatug-cloud-test.a.run.app';
