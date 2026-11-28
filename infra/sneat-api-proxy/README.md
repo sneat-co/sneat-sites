@@ -23,6 +23,7 @@ value in constant time.
 | Header | Worker secret | Sent for | Without the binding |
 |---|---|---|---|
 | `X-Workbench-Origin-Secret` | `WORKBENCH_ORIGIN_SECRET` | `wb-github-app.sneat.dev` | `503` |
+| `X-Desk-Origin-Secret` | `DESK_ORIGIN_SECRET` | `desk.sneat.dev/v0/desk/*` | `503` |
 | `X-Sneat-OAuth-Origin-Secret` | `SNEAT_OAUTH_ORIGIN_SECRET` | `auth.sneat.co`, `oauth.sneat.co` (not `/__/auth/*`) | `503` |
 | `X-Sneat-CM-Origin-Secret` | `COMMITTEDME_CM_ORIGIN_SECRET` | `api.sneat.cloud` requests that go to `sneat-app` | header not sent; request proxied as usual |
 
@@ -60,6 +61,15 @@ cd infra/sneat-api-proxy
 npx wrangler secret put COMMITTEDME_CM_ORIGIN_SECRET   # paste the value; never commit it
 gh secret set COMMITTEDME_CM_ORIGIN_SECRET --repo sneat-co/sneat-go
 ```
+
+### Desk: set by the deploy, not by hand
+
+`DESK_ORIGIN_SECRET` is the one Worker secret the deploy workflow writes. It
+copies the `DESK_ORIGIN_SECRET` repository secret of `sneat-co/sneat-sites` to
+the Worker after each deploy (`wrangler secret put`). The value must equal the
+`DESK_ORIGIN_SECRET` GitHub Actions secret in `sneat-co/sneat-go`. Rotate both
+together, then redeploy both. The route fires only once a proxied
+`desk.sneat.dev` DNS record exists.
 
 ## Why this exists
 

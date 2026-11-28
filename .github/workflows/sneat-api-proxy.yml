@@ -50,5 +50,18 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: npx -y wrangler@4 deploy
+      # The Desk origin secret is synced from the DESK_ORIGIN_SECRET repository
+      # secret, which holds the same value as the sneat-go secret of that name
+      # (bound to sneat-app). Unset, the step does nothing and desk.sneat.dev
+      # answers 503 from this Worker.
+      - name: Sync Desk origin secret
+        working-directory: infra/sneat-api-proxy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          DESK_ORIGIN_SECRET: ${{ secrets.DESK_ORIGIN_SECRET }}
+        run: |
+          if [ -z "$DESK_ORIGIN_SECRET" ]; then echo "DESK_ORIGIN_SECRET is not set; skipped"; exit 0; fi
+          printf '%s' "$DESK_ORIGIN_SECRET" | npx -y wrangler@4 secret put DESK_ORIGIN_SECRET
       - name: Smoke-check auth.sneat.co Firebase init
         run: curl -fsS https://auth.sneat.co/__/firebase/init.json | grep -q '"authDomain"'
