@@ -28,8 +28,8 @@
 		// oauth.sneat.co DNS record exists; see CUTOVER-OAUTH-HOST.md.
 		{ "pattern": "oauth.sneat.co/*", "zone_name": "sneat.co" },
 		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" },
-		// Sneat Dev Desk API. Fires only once the proxied desk.sneat.dev DNS
+		// Sneat Dev Console API. Fires only once the proxied console.sneat.dev DNS
 		// record exists (as for oauth.sneat.co).
-		{ "pattern": "desk.sneat.dev/v0/desk/*", "zone_name": "sneat.dev" }
+		{ "pattern": "console.sneat.dev/v0/console/*", "zone_name": "sneat.dev" }
 	]
 }
