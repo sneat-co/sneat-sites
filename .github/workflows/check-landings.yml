@@ -35,7 +35,7 @@ jobs:
     outputs:
       sites: ${{ steps.filter.outputs.changes || '[]' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - id: filter
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
@@ -72,10 +72,10 @@ jobs:
       run:
         working-directory: websites/${{ matrix.site }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
       - name: Install pnpm 11.20.0
         run: npm install --global pnpm@11.20.0
       - run: pnpm install --frozen-lockfile
