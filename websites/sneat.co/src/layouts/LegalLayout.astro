@@ -1,0 +1,25 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+<BaseLayout title={`${title} — Sneat.co`} description={description}>
+  <section class="section">
+    <article class="container legal-copy">
+      <h1>{title}</h1>
+      <p>Last updated: 2 December 2026</p>
+      <p>These shared policies cover the Sneat.co platform and its products, including School Portal, QnAStage and CommittedMe. Product notices explain additional features, purchases and data uses.</p>
+      <h2>Who operates the platform</h2>
+      <p>Petamatic Limited operates Sneat.co and its products. We are an Irish company registered with the Companies Registration Office under number 492141. Our VAT number is IE9774367T. Our registered address is 38 Abbeylock, Corbally, Limerick, Ireland, V94 C9XA.</p>
+      <p>For service, legal or privacy questions, email <a href="mailto:hello@sneat.co">hello@sneat.co</a>. You can also use the support or privacy contact published by the product you use. Include the product and relevant account or order reference, but do not send card numbers or identity documents in your first message.</p>
+      <slot />
+      <nav aria-label="Legal pages"><a href="/terms/">Terms of Service</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/">Sneat.co home</a></nav>
+    </article>
+  </section>
+</BaseLayout>
+<style>
+  .legal-copy { max-width: 760px; }
+  .legal-copy :global(h2) { margin-top: 2rem; }
+  .legal-copy :global(p), .legal-copy :global(ul) { margin-block: 1rem; }
+  nav { margin-top: 2rem; }
+</style>
