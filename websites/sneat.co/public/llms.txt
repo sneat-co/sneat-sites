@@ -88,4 +88,6 @@ The open-source page says the foundations are open where that earns trust, and p
 - The origin story says the Rushmores, including Dan and Tala, are fictional, and that the chaos is real. Do not present them as the founder's family or as literal company history.
 - Do not invent user counts, revenue, funding amounts, or features that are not written on the page you are citing.
 - Rows marked as still on the way on https://sneat.co/products/ are upcoming. Do not describe them as available.
-- The Privacy Policy and Terms of Service links in the footer point at "#" and are not published documents.
+- Shared Terms of Service: https://sneat.co/terms/
+- Shared Privacy Policy: https://sneat.co/privacy/
+- The platform and its products are operated by Petamatic Limited; product notices add feature-specific terms and data disclosures.
