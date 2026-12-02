@@ -188,7 +188,7 @@ test('fails closed when the Workbench Worker secret is absent', async () => {
 });
 
 test('authenticates the Desk route with only the Worker secret', async (t) => {
-	const request = new Request('https://desk.sneat.dev/v0/desk/machines/self/snapshot', {
+	const request = new Request('https://cockpit.sneat.dev/v0/desk/machines/self/snapshot', {
 		method: 'PUT',
 		headers: { 'X-Desk-Origin-Secret': 'caller-value', 'Content-Encoding': 'gzip', Authorization: 'Bearer sdd_x' },
 		body: 'gz',
@@ -201,7 +201,7 @@ test('authenticates the Desk route with only the Worker secret', async (t) => {
 	assert.equal(response.status, 200);
 	assert.equal(forwarded.url, `${origin}/v0/desk/machines/self/snapshot`);
 	assert.equal(forwarded.method, 'PUT');
-	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'desk.sneat.dev');
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'cockpit.sneat.dev');
 	assert.equal(forwarded.headers.get('X-Desk-Origin-Secret'), 'worker-value');
 	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
 	assert.equal(forwarded.headers.get('Authorization'), 'Bearer sdd_x');

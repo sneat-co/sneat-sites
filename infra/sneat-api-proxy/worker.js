@@ -18,9 +18,9 @@ const CM_ORIGIN_HEADER = 'X-Sneat-CM-Origin-Secret';
 const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
-// Sneat Dev Desk (sneat-co/desk backend, the `desk` extension of sneat-app).
+// Sneat Cockpit (sneat-co/desk backend, the `desk` extension of sneat-app).
 // wb daemons publish to it; it trusts CF-Connecting-IP only behind this secret.
-const DESK_HOST = 'desk.sneat.dev';
+const COCKPIT_HOSTS = new Set(['cockpit.sneat.dev', 'desk.sneat.dev']);
 const DESK_ORIGIN_HEADER = 'X-Desk-Origin-Secret';
 // auth.sneat.co is the Firebase authDomain. Until it moves to Firebase Hosting
 // (sneat-specs ADR 0007) it also carries the OAuth server, beside its new host
@@ -60,7 +60,7 @@ export default {
 		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
 		// Product routes apply to the API host only. The Workbench and OAuth hosts
 		// (and the Firebase auth helper) always stay on their existing targets.
-		const isSpecialHost = url.hostname === WORKBENCH_HOST || url.hostname === DESK_HOST || OAUTH_HOSTS.has(url.hostname);
+		const isSpecialHost = url.hostname === WORKBENCH_HOST || COCKPIT_HOSTS.has(url.hostname) || OAUTH_HOSTS.has(url.hostname);
 		const productTarget = isSpecialHost ? '' : productOrigin(url.pathname, env);
 		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : productTarget || ORIGIN;
 		// The Firebase auth handler loads /__/firebase/init.json from its own
@@ -96,9 +96,9 @@ export default {
 			}
 			proxied.headers.set(WORKBENCH_ORIGIN_HEADER, env.WORKBENCH_ORIGIN_SECRET);
 		}
-		if (url.hostname === DESK_HOST) {
+		if (COCKPIT_HOSTS.has(url.hostname)) {
 			if (!env?.DESK_ORIGIN_SECRET) {
-				return new Response('Desk origin is not configured', { status: 503 });
+				return new Response('Cockpit origin is not configured', { status: 503 });
 			}
 			proxied.headers.set(DESK_ORIGIN_HEADER, env.DESK_ORIGIN_SECRET);
 		}
