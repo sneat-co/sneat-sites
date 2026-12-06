@@ -61,7 +61,7 @@ The open-source page says the foundations are open where that earns trust, and p
 - OpenVaultDB (https://openvaultdb.com) — an open protocol for user-owned application databases
 - inGitDB (https://ingitdb.com) — a Git-backed, versioned database
 - DALgo (https://dalgo.io) — a database abstraction layer for Go
-- SpecScore (https://specscore.md) — a lintable spec format for AI-assisted development
+- SpecsCore (https://specscore.md) — a lintable spec format for AI-assisted development
 - AI skills — https://github.com/sneat-co/ai-marketplace
 - sneat-libs — shared Angular libraries published as @sneat/* packages — https://github.com/sneat-co/sneat-libs
 - sneat-dnd — framework-agnostic drag-and-drop interfaces — https://github.com/sneat-co/sneat-dnd

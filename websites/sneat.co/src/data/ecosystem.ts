@@ -109,7 +109,7 @@ export const planets: Planet[] = [
       { id: "openvaultdb", name: "OpenVaultDB.com", emoji: "🔐", href: "https://openvaultdb.com", color: "#4361ee", orbitR: 42, period: 27, phase: 45 },
       { id: "ingitdb", name: "inGitDB.com", emoji: "🌿", href: "https://ingitdb.com", color: "#38bdf8", orbitR: 42, period: 31, phase: 135 },
       { id: "dalgo", name: "DALgo.io", emoji: "⚙️", href: "https://dalgo.io", color: "#22d3ee", orbitR: 42, period: 35, phase: 225 },
-      { id: "specscore", name: "SpecScore.md", emoji: "📐", href: "https://specscore.md", color: "#748ffc", orbitR: 42, period: 39, phase: 315 },
+      { id: "specscore", name: "SpecsCore.md", emoji: "📐", href: "https://specscore.md", color: "#748ffc", orbitR: 42, period: 39, phase: 315 },
     ],
   },
   {
