@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riposter.app/sitemap.xml

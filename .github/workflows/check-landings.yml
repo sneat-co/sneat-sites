@@ -57,6 +57,18 @@ jobs:
               - 'websites/sneat.money/**'
               - '.github/workflows/deploy-sneat-money.yml'
               - '.github/workflows/check-landings.yml'
+            scoutios.com:
+              - 'websites/scoutios.com/**'
+              - '.github/workflows/deploy-scoutios-com.yml'
+              - '.github/workflows/check-landings.yml'
+            riposter.app:
+              - 'websites/riposter.app/**'
+              - '.github/workflows/deploy-riposter-app.yml'
+              - '.github/workflows/check-landings.yml'
+            painspotter.app:
+              - 'websites/painspotter.app/**'
+              - '.github/workflows/deploy-painspotter-app.yml'
+              - '.github/workflows/check-landings.yml'
 
   site:
     name: ${{ matrix.site }}

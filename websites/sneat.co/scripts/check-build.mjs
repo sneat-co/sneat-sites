@@ -239,6 +239,7 @@ const required = [
   `${site}/about/tech-stack/`,
   `${site}/about/origin-story/`,
   `${site}/for-investors/`,
+  `${site}/for-investors/intelligence/`,
 ];
 for (const url of required) {
   if (!pageLocs.includes(url)) fail(`sitemap is missing ${url}`);
