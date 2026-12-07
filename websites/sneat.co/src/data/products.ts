@@ -54,6 +54,7 @@ export const products: Record<string, Product> = {
 
   // ── Everyday — everyday jobs on the graph ─────────────────────────────────
   listus:      { id: "listus",      name: "Listus",       emoji: "📋", href: "https://listus.app",      category: "Everyday", tags: ["Open source"],           description: "Shared lists, instantly" },
+  askstage:    { id: "askstage",    name: "AskStage.TV",  emoji: "🎙️", href: "https://askstage.tv",     category: "Everyday", tags: ["Events", "Community"],   description: "Live video Q&A and audience call-in shows" },
   documentus:  { id: "documentus",  name: "Documentus",   emoji: "📄", href: "https://documentus.app",  category: "Everyday", tags: ["Family"],                description: "Family documents, organized" },
   eventius:    { id: "eventius",    name: "Eventius",     emoji: "🎉", href: "https://eventius.app",    category: "Everyday", tags: ["Events"],                description: "Relationship-aware events" },
   togethered:  { id: "togethered",  name: "ToGethered",   emoji: "🤝", href: "https://togethered.app",  category: "Everyday", tags: ["Events", "Community"],   description: "Less coordination. More together." },
