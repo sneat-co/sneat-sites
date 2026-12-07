@@ -18,10 +18,10 @@ const CM_ORIGIN_HEADER = 'X-Sneat-CM-Origin-Secret';
 const FIREBASE_AUTH_ORIGIN = 'https://sneat-eur3-1.firebaseapp.com';
 const WORKBENCH_HOST = 'wb-github-app.sneat.dev';
 const WORKBENCH_ORIGIN_HEADER = 'X-Workbench-Origin-Secret';
-// Sneat Cockpit (sneat-co/desk backend, the `desk` extension of sneat-app).
+// Sneat Cockpit (sneat-dev/cockpit backend, the `cockpit` extension of sneat-app).
 // wb daemons publish to it; it trusts CF-Connecting-IP only behind this secret.
-const COCKPIT_HOSTS = new Set(['cockpit.sneat.dev', 'desk.sneat.dev']);
-const DESK_ORIGIN_HEADER = 'X-Desk-Origin-Secret';
+const COCKPIT_HOST = 'cockpit.sneat.dev';
+const COCKPIT_ORIGIN_HEADER = 'X-Cockpit-Origin-Secret';
 // auth.sneat.co is the Firebase authDomain. Until it moves to Firebase Hosting
 // (sneat-specs ADR 0007) it also carries the OAuth server, beside its new host
 // oauth.sneat.co. Both OAuth hosts get the origin secret; only the Firebase
@@ -60,7 +60,7 @@ export default {
 		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
 		// Product routes apply to the API host only. The Workbench and OAuth hosts
 		// (and the Firebase auth helper) always stay on their existing targets.
-		const isSpecialHost = url.hostname === WORKBENCH_HOST || COCKPIT_HOSTS.has(url.hostname) || OAUTH_HOSTS.has(url.hostname);
+		const isSpecialHost = url.hostname === WORKBENCH_HOST || url.hostname === COCKPIT_HOST || OAUTH_HOSTS.has(url.hostname);
 		const productTarget = isSpecialHost ? '' : productOrigin(url.pathname, env);
 		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : productTarget || ORIGIN;
 		// The Firebase auth handler loads /__/firebase/init.json from its own
@@ -84,7 +84,7 @@ export default {
 		// route authenticates this Worker to the public Cloud Run service with a
 		// secret that exists only in the Worker and Cloud Run environments.
 		proxied.headers.delete(WORKBENCH_ORIGIN_HEADER);
-		proxied.headers.delete(DESK_ORIGIN_HEADER);
+		proxied.headers.delete(COCKPIT_ORIGIN_HEADER);
 		proxied.headers.delete(OAUTH_ORIGIN_HEADER);
 		proxied.headers.delete(CM_ORIGIN_HEADER);
 		if (isFirebaseAuthHelper) {
@@ -96,11 +96,11 @@ export default {
 			}
 			proxied.headers.set(WORKBENCH_ORIGIN_HEADER, env.WORKBENCH_ORIGIN_SECRET);
 		}
-		if (COCKPIT_HOSTS.has(url.hostname)) {
-			if (!env?.DESK_ORIGIN_SECRET) {
+		if (url.hostname === COCKPIT_HOST) {
+			if (!env?.COCKPIT_ORIGIN_SECRET) {
 				return new Response('Cockpit origin is not configured', { status: 503 });
 			}
-			proxied.headers.set(DESK_ORIGIN_HEADER, env.DESK_ORIGIN_SECRET);
+			proxied.headers.set(COCKPIT_ORIGIN_HEADER, env.COCKPIT_ORIGIN_SECRET);
 		}
 		if (OAUTH_HOSTS.has(url.hostname)) {
 			if (!env?.SNEAT_OAUTH_ORIGIN_SECRET) {
@@ -109,7 +109,7 @@ export default {
 			proxied.headers.set(OAUTH_ORIGIN_HEADER, env.SNEAT_OAUTH_ORIGIN_SECRET);
 		}
 		// The CommittedMe origin secret goes only to sneat-app on the API host:
-		// never to a product origin, the Workbench, Desk or OAuth hosts, or Firebase.
+		// never to a product origin, the Workbench, Cockpit or OAuth hosts, or Firebase.
 		// It is optional: without the binding the header is simply not sent, and
 		// sneat-go falls back to the forwarded peer address for rate limiting.
 		if (url.hostname === API_HOST && targetOrigin === ORIGIN && env?.COMMITTEDME_CM_ORIGIN_SECRET) {
