@@ -23,9 +23,9 @@ value in constant time.
 | Header | Worker secret | Sent for | Without the binding |
 |---|---|---|---|
 | `X-Workbench-Origin-Secret` | `WORKBENCH_ORIGIN_SECRET` | `wb-github-app.sneat.dev` | `503` |
-| `X-Cockpit-Origin-Secret` | `COCKPIT_ORIGIN_SECRET` | `cockpit.sneat.dev/v0/cockpit/*` | `503` |
+| `X-Cockpit-Origin-Secret` | `COCKPIT_ORIGIN_SECRET` | `api.sneat.cloud/v0/cockpit/*` | `503` |
 | `X-Sneat-OAuth-Origin-Secret` | `SNEAT_OAUTH_ORIGIN_SECRET` | `auth.sneat.co`, `oauth.sneat.co` (not `/__/auth/*`) | `503` |
-| `X-Sneat-CM-Origin-Secret` | `COMMITTEDME_CM_ORIGIN_SECRET` | `api.sneat.cloud` requests that go to `sneat-app` | header not sent; request proxied as usual |
+| `X-Sneat-CM-Origin-Secret` | `COMMITTEDME_CM_ORIGIN_SECRET` | `api.sneat.cloud` requests that go to `sneat-app` (except `/v0/cockpit/*`) | header not sent; request proxied as usual |
 
 ### CommittedMe: rate limiting anonymous visitors by their real IP
 
@@ -41,9 +41,10 @@ value in constant time.
   env var `COMMITTEDME_CM_ORIGIN_SECRET` (constant-time; at least 32
   characters). Without it, every anonymous visitor shares one budget per
   instance, so ordinary landing traffic would get `429`s.
-- The secret goes **only** to `sneat-app` on `api.sneat.cloud`: never to the
-  product origins (`DATATUG_CLOUD_ORIGIN`, `GAMES_CLOUD_ORIGIN` routes), the
-  Firebase auth helper, the Workbench host or the OAuth hosts.
+- The secret goes **only** to `sneat-app` on `api.sneat.cloud` (excluding
+  `/v0/cockpit/*`): never to the product origins (`DATATUG_CLOUD_ORIGIN`,
+  `GAMES_CLOUD_ORIGIN` routes), the Firebase auth helper, the Workbench host or
+  the OAuth hosts.
 - It is optional, unlike the other two: with the binding unset the Worker just
   doesn't add the header. `sneat-go` also ignores it while CommittedMe is off.
 - Alternatives considered: a Cloud Run domain mapping (a Google Preview feature,
@@ -68,8 +69,7 @@ gh secret set COMMITTEDME_CM_ORIGIN_SECRET --repo sneat-co/sneat-go
 copies the `COCKPIT_ORIGIN_SECRET` repository secret of `sneat-co/sneat-sites` to
 the Worker after each deploy (`wrangler secret put`). The value must equal the
 `COCKPIT_ORIGIN_SECRET` GitHub Actions secret in `sneat-co/sneat-go`. Rotate both
-together, then redeploy both. The route fires only once a proxied
-`cockpit.sneat.dev` DNS record exists.
+together, then redeploy both. It applies to `api.sneat.cloud/v0/cockpit/*`.
 
 ## Why this exists
 
