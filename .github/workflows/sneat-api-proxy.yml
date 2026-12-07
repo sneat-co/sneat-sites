@@ -52,8 +52,8 @@ jobs:
         run: npx -y wrangler@4 deploy
       # The Cockpit origin secret is synced from the COCKPIT_ORIGIN_SECRET repository
       # secret, which holds the same value as the sneat-go secret of that name
-      # (bound to sneat-app). Unset, the step does nothing and cockpit.sneat.dev
-      # answers 503 from this Worker.
+      # (bound to sneat-app). Unset, the step does nothing and
+      # api.sneat.cloud/v0/cockpit/* answers 503 from this Worker.
       - name: Sync Cockpit origin secret
         working-directory: infra/sneat-api-proxy
         env:

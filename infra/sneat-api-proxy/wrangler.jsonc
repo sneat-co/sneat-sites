@@ -27,9 +27,6 @@
 		// Sneat OAuth server (sneat-specs ADR 0007). Fires only once the proxied
 		// oauth.sneat.co DNS record exists; see CUTOVER-OAUTH-HOST.md.
 		{ "pattern": "oauth.sneat.co/*", "zone_name": "sneat.co" },
-		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" },
-		// Sneat Cockpit API. Fires only once the proxied cockpit.sneat.dev DNS
-		// record exists (as for oauth.sneat.co).
-		{ "pattern": "cockpit.sneat.dev/v0/cockpit/*", "zone_name": "sneat.dev" }
+		{ "pattern": "wb-github-app.sneat.dev/*", "zone_name": "sneat.dev" }
 	]
 }

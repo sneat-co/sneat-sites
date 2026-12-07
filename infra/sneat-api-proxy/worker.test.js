@@ -187,39 +187,61 @@ test('fails closed when the Workbench Worker secret is absent', async () => {
 	}
 });
 
-test('authenticates the Cockpit route with only the Worker secret', async (t) => {
-	const request = new Request('https://cockpit.sneat.dev/v0/cockpit/machines/self/snapshot', {
+test('authenticates the Cockpit route on api.sneat.cloud with only the Worker secret', async (t) => {
+	const request = new Request('https://api.sneat.cloud/v0/cockpit/machines/self/snapshot', {
 		method: 'PUT',
-		headers: { 'X-Cockpit-Origin-Secret': 'caller-value', 'Content-Encoding': 'gzip', Authorization: 'Bearer scc_x' },
+		headers: {
+			'X-Cockpit-Origin-Secret': 'caller-value',
+			'X-Sneat-CM-Origin-Secret': 'caller-cm',
+			'Content-Encoding': 'gzip',
+			Authorization: 'Bearer scc_x',
+		},
 		body: 'gz',
 	});
 	const { response, forwarded } = await captureForwardedRequest(t, request, {
 		COCKPIT_ORIGIN_SECRET: 'worker-value',
 		WORKBENCH_ORIGIN_SECRET: 'wb-value',
+		COMMITTEDME_CM_ORIGIN_SECRET: 'cm-value',
 	});
 
 	assert.equal(response.status, 200);
 	assert.equal(forwarded.url, `${origin}/v0/cockpit/machines/self/snapshot`);
 	assert.equal(forwarded.method, 'PUT');
-	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'cockpit.sneat.dev');
+	assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'api.sneat.cloud');
 	assert.equal(forwarded.headers.get('X-Cockpit-Origin-Secret'), 'worker-value');
 	assert.equal(forwarded.headers.get('X-Workbench-Origin-Secret'), null);
+	assert.equal(forwarded.headers.get('X-Sneat-CM-Origin-Secret'), null);
 	assert.equal(forwarded.headers.get('Authorization'), 'Bearer scc_x');
 });
 
-test('never forwards a caller Cockpit origin secret on product or other hosts', async (t) => {
-	for (const url of ['https://api.sneat.cloud/v0/cockpit/connect/start', 'https://api.sneat.cloud/v0/datatug/projects']) {
+test('never forwards a caller or Worker Cockpit origin secret on non-cockpit paths or other hosts', async (t) => {
+	const urls = [
+		'https://api.sneat.cloud/v0/health',
+		'https://api.sneat.cloud/v0/cockpitfoo/x',
+		'https://api.sneat.cloud/v0/datatug/projects',
+		'https://cockpit.sneat.dev/v0/cockpit/connect/start',
+		'https://oauth.sneat.co/v0/cockpit/connect/start',
+		'https://wb-github-app.sneat.dev/v0/cockpit/connect/start',
+	];
+	const env = {
+		COCKPIT_ORIGIN_SECRET: 'worker-value',
+		DATATUG_CLOUD_ORIGIN: datatugOrigin,
+		SNEAT_OAUTH_ORIGIN_SECRET: 'oauth-value',
+		WORKBENCH_ORIGIN_SECRET: 'wb-value',
+	};
+	for (const url of urls) {
 		const request = new Request(url, {
 			method: 'POST',
 			headers: { 'X-Cockpit-Origin-Secret': 'caller-value' },
 		});
-		const { forwarded } = await captureForwardedRequest(t, request, { DATATUG_CLOUD_ORIGIN: datatugOrigin });
+		const { response, forwarded } = await captureForwardedRequest(t, request, env);
 
+		assert.equal(response.status, 200, url);
 		assert.equal(forwarded.headers.get('X-Cockpit-Origin-Secret'), null, url);
 	}
 });
 
-test('fails closed when the Cockpit Worker secret is absent', async () => {
+test('fails closed on api.sneat.cloud/v0/cockpit/* when the Cockpit Worker secret is absent', async () => {
 	let fetched = false;
 	const originalFetch = globalThis.fetch;
 	globalThis.fetch = async () => {
@@ -227,7 +249,7 @@ test('fails closed when the Cockpit Worker secret is absent', async () => {
 		return new Response('unexpected');
 	};
 	try {
-		const response = await worker.fetch(new Request('https://cockpit.sneat.dev/v0/cockpit/connect/start', { method: 'POST' }), {});
+		const response = await worker.fetch(new Request('https://api.sneat.cloud/v0/cockpit/connect/start', { method: 'POST' }), {});
 		assert.equal(response.status, 503);
 		assert.equal(fetched, false);
 	} finally {
