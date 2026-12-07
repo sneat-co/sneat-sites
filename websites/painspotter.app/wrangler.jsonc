@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "painspotter-app",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Apex-only custom domain: the FIRST attach of painspotter.app needs a
+  // Zone:DNS:Edit-scoped token or a one-time dashboard step; the org CI token
+  // deploys the Worker but cannot create the domain record. Once attached, this
+  // deploy is idempotent and CI stays green.
+  "routes": [
+    { "pattern": "painspotter.app", "custom_domain": true }
+  ]
+}

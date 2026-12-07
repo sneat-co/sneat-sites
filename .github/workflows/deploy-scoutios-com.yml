@@ -1,0 +1,24 @@
+name: Deploy landing (Cloudflare) - scoutios.com
+
+# Deploys the scoutios.com website (websites/scoutios.com; worker `scoutios-com`)
+# to Cloudflare (Workers static assets) via the shared reusable cf-deploy workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - websites/scoutios.com/**
+
+concurrency:
+  group: deploy-scoutios-com-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: sneat-co/cicd/.github/workflows/cf-deploy.yml@main
+    with:
+      working-directory: websites/scoutios.com
+      build-command: pnpm build && pnpm check
+      cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

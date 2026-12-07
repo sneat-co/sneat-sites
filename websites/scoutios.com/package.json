@@ -1,0 +1,15 @@
+{
+  "name": "scoutios-com-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "scoutios.com — Infrastructure for intelligent discovery (coming soon)",
+  "scripts": {
+    "build": "rm -rf dist && cp -R public dist",
+    "check": "node scripts/check-build.mjs",
+    "deploy": "pnpm build && pnpm check && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

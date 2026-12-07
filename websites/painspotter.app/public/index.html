@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PainSpotter — Evidence-based problem and opportunity intelligence</title>
+  <meta name="description" content="PainSpotter turns scattered user feedback and online discussions into structured, falsifiable evidence dossiers for product discovery and prioritisation." />
+  <link rel="canonical" href="https://painspotter.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PainSpotter" />
+  <meta property="og:url" content="https://painspotter.app/" />
+  <meta property="og:title" content="PainSpotter — Discover what is worth building. Decide what to improve next." />
+  <meta property="og:description" content="Stop guessing what customers struggle with. Trace recurring friction, workarounds, and contradicting evidence from real conversations — coming soon." />
+  <meta property="og:image" content="https://painspotter.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PainSpotter — Evidence-Based Product &amp; Opportunity Intelligence" />
+  <meta name="twitter:description" content="Turn unstructured market noise into falsifiable evidence dossiers. Supporting signals, contradicting evidence, and knowledge gaps — coming soon." />
+  <meta name="twitter:image" content="https://painspotter.app/og-image.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="PainSpotter home">
+        <span class="brand-mark" aria-hidden="true">PS</span>
+        <span class="brand-name">PainSpotter</span>
+        <span class="status-pill">Coming Soon</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#dual-focus">Two Modes</a></li>
+          <li><a href="#explorer">Evidence Explorer</a></li>
+          <li><a href="#rigour">Falsifiability</a></li>
+          <li><a href="#ecosystem">Ecosystem</a></li>
+          <li><a href="#early-access" class="nav-cta">Early Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-narrow">
+        <p class="eyebrow">Evidence-Based Product &amp; Opportunity Intelligence</p>
+        <h1>Discover what is worth building.<br /><span>Decide what to improve next.</span></h1>
+        <p class="lead">
+          PainSpotter transforms scattered user frustration, improvised workarounds, and churn clues into structured, falsifiable evidence dossiers &mdash; separating real market pain from loud anecdotes.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:hello@sneat.co?subject=PainSpotter%20Early%20Access" class="btn btn-primary">Request early access updates</a>
+          <a href="#explorer" class="btn btn-outline">Inspect an evidence dossier &darr;</a>
+        </div>
+        <div class="principle-strip" role="list" aria-label="PainSpotter analytical principles">
+          <span role="listitem">Problem &rarr; Hypothesis &rarr; Opportunity</span>
+          <span role="listitem">Supporting + Contradicting Evidence</span>
+          <span role="listitem">Knowledge Gaps Exposed</span>
+          <span role="listitem">Standalone First &middot; Sneat Dev Integration Planned</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dual-focus">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Dual First-Class Focus</p>
+          <h2>Built equally for greenfield discovery and existing product roadmaps.</h2>
+          <p>Most teams struggle at two distinct moments: proving an external market problem deserves a new product, or cutting through competing support tickets and forum threads to decide what to fix next in a live codebase.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card mode-card mode-discovery">
+            <span class="mode-badge badge-indigo">Mode A &middot; New Opportunity Discovery</span>
+            <h3>For indie founders, builders &amp; product researchers</h3>
+            <p>Spot underserved workflows across niches before writing a line of code. Measure frequency, severity, improvised spreadsheet/script workarounds, and willingness-to-pay clues.</p>
+            <ul class="signal-list">
+              <li>Clusters recurring operational bottlenecks across fragmented threads</li>
+              <li>Tracks workarounds people already pay time or money to maintain</li>
+              <li>Surfaces why incumbents frustrate users or leave gaps unserved</li>
+            </ul>
+          </article>
+
+          <article class="card mode-card mode-product">
+            <span class="mode-badge badge-orange">Mode B &middot; Existing-Product Prioritisation</span>
+            <h3>For product managers, founders &amp; UX/support teams</h3>
+            <p>Connect public reviews, community discussions, and internal support streams to rank which friction drives churn, blocks onboarding, or triggers feature requests.</p>
+            <ul class="signal-list">
+              <li>Distinguishes unique affected cohorts from single-thread noise</li>
+              <li>Separates true workflow blockers from low-impact cosmetic wishes</li>
+              <li>Generates decision dossiers ready for roadmap scoring and future specs</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Illustrative Evidence Explorer &middot; Fictional Scenario Data</p>
+          <h2>From raw complaints to a balanced decision dossier</h2>
+          <p>Toggle between the two flagship PainSpotter lenses to inspect how sightings, counter-evidence, and explicit knowledge gaps prevent premature roadmap bets.</p>
+        </div>
+
+        <div class="explorer-tabs" role="tablist" aria-label="PainSpotter analysis mode">
+          <button
+            type="button"
+            id="tab-discovery"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="dossier-panel"
+            tabindex="0"
+            data-mode="discovery">
+            New Opportunity Discovery
+          </button>
+          <button
+            type="button"
+            id="tab-prioritisation"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dossier-panel"
+            tabindex="-1"
+            data-mode="prioritisation">
+            Existing-Product Prioritisation
+          </button>
+        </div>
+
+        <div id="dossier-panel" class="dossier-shell" role="tabpanel" aria-labelledby="tab-discovery" tabindex="0">
+          <div class="dossier-header">
+            <div>
+              <span class="dossier-id" id="dossierId">Mode A &middot; Greenfield Opportunity Dossier (Illustrative Fictional Data)</span>
+              <h3 id="dossierTitle">Manual Invoice &amp; PO Reconciliation in Multi-Site Trade Contractors</h3>
+              <p class="dossier-question" id="dossierQuestion">Research Question: Do regional electrical and plumbing contractors face an unaddressed gap between supplier PDF invoices and field job-costing tools?</p>
+            </div>
+            <div class="dossier-metrics" role="group" aria-label="Illustrative dossier summary tags">
+              <span class="metric-pill" id="metricCohort">Signal Type: Workflow Workaround</span>
+              <span class="metric-pill metric-warn" id="metricSignal">Counter-Signals Check: Active</span>
+              <span class="metric-pill metric-ok" id="metricStage">Status: Pre-Validation Hypothesis</span>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <article class="evidence-col col-support">
+              <h4>Supporting Evidence &amp; Workarounds</h4>
+              <p class="col-note">Independent signals indicating real workflow cost</p>
+              <ul id="supportList" class="evidence-list">
+                <li>Forum &amp; trade group threads describe exporting supplier CSVs every Friday into hand-built macro spreadsheets to flag price-book mismatches.</li>
+                <li>Bookkeepers report double-entering line-item credits because generic OCR tools misread multi-page branch part numbers.</li>
+                <li>Repeated questions ask whether lightweight job-costing add-ons exist without replacing existing payroll systems.</li>
+              </ul>
+            </article>
+
+            <article class="evidence-col col-contra">
+              <h4>Contradicting &amp; Disconfirming Signals</h4>
+              <p class="col-note">Counter-examples that challenge confirmation bias</p>
+              <ul id="contraList" class="evidence-list">
+                <li>Larger regional firms state their ERP add-on already solves 3-way matching once supplier EDI feeds are enabled.</li>
+                <li>Several commenters abandoned standalone tools because wholesalers refused to maintain standardised CSV templates.</li>
+              </ul>
+            </article>
+
+            <article class="evidence-col col-gaps">
+              <h4>Knowledge Gaps &amp; Next Validation</h4>
+              <p class="col-note">What remains unproven before committing build budget</p>
+              <ul id="gapsList" class="evidence-list">
+                <li>Switching barrier unknown: will small office managers adopt a standalone reconciler before tax year-end?</li>
+                <li>Willingness-to-pay hypothesis unvalidated for 5&ndash;20 person crews without an existing cloud accounting bridge.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="dossier-footer-bar">
+            <p id="hypothesisLine">Falsifiable Next Hypothesis: Narrow target segment to 10&ndash;35 staff contractors on non-EDI wholesalers; test whether email-forwarded PDF discrepancy digests beat full ERP migration.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rigour">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Analytical Rigour</p>
+          <h2>Designed to resist false positives and confirmation bias.</h2>
+          <p>Keyword counters celebrate loud repetition. PainSpotter treats every hypothesis as falsifiable and keeps raw sightings strictly trace-linked to human decisions.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Separate observations from claims</h3>
+            <p>Each underlying quote or behaviour trace keeps its timestamp, source context, and anonymised cohort signal instead of collapsing into an opaque LLM summary score.</p>
+          </article>
+          <article class="card">
+            <h3>Actively hunt disconfirming evidence</h3>
+            <p>For every emerging hypothesis, PainSpotter weighs workarounds users refused to pay to replace, niche edge-case complaints, and solved alternatives.</p>
+          </article>
+          <article class="card">
+            <h3>Publish honest confidence boundaries</h3>
+            <p>An opportunity dossier highlights exactly which buyer segment, switching barrier, or technical blocker still lacks evidence before design or engineering begins.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Standalone Power &middot; Ecosystem Leverage</p>
+          <h2>Works standalone. Compounds inside the Sneat ecosystem.</h2>
+          <p>PainSpotter is useful on its own for founders, agencies, and product teams &mdash; and is designed to connect upstream and downstream inside the broader Sneat lifecycle.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="eco-tag">Upstream Ingestion (Planned)</span>
+            <h3>Designed to Sit on Scoutios</h3>
+            <p>Designed to sit on Scoutios, which will collect, deduplicate, and recognise raw multi-source signals once so PainSpotter focuses on cluster synthesis, severity scoring, and hypothesis validation.</p>
+          </article>
+          <article class="card">
+            <span class="eco-tag">Standalone Workspace</span>
+            <h3>Exportable Decision Dossiers</h3>
+            <p>Use PainSpotter independently for client discovery, SaaS ideation, or quarterly roadmap reviews without adopting any downstream developer tooling.</p>
+          </article>
+          <article class="card">
+            <span class="eco-tag">Downstream Execution (Planned)</span>
+            <h3>Planned Hand-off to Sneat Dev</h3>
+            <p>Designed to attach evidence links to SpecsCore proposals and GitHub issues so Sneat Workbench agents receive evidence-backed context, with read-only future visibility in Sneat Cockpit. Planned, not yet built.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="early-access">
+      <div class="container cta-box">
+        <p class="eyebrow-light">Coming Soon &middot; Under Active Architecture</p>
+        <h2>Build the right product. Fix what truly matters.</h2>
+        <p>PainSpotter is part of the Sneat Co. intelligence ecosystem currently in active architecture and design. Reach out directly if you want early access updates or want to share a discovery workflow.</p>
+        <div class="cta-actions">
+          <a href="mailto:hello@sneat.co?subject=PainSpotter%20Early%20Access" class="btn btn-primary">Email hello@sneat.co for Early Access</a>
+          <a href="https://scoutios.com/" class="btn btn-light-outline">Explore Scoutios Platform</a>
+        </div>
+        <p class="disclaimer-light">Static coming-soon preview. No live SaaS signups are open yet, and dossier items above are illustrative examples rather than customer benchmarks.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name-footer">PainSpotter</span>
+        <p class="footer-note">&copy; 2026 Sneat Co. &middot; PainSpotter is a Sneat Co. product &middot; All illustrative examples use fictional product scenarios.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://scoutios.com/">Scoutios</a>
+        <a href="https://riposter.app/">Riposter</a>
+        <a href="https://worthythoughts.com/">WorthyThoughts</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://sneat.co/for-investors/intelligence/">For Investors</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const site = 'https://painspotter.app';
+const failures = [];
+const fail = (m) => failures.push(m);
+
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+  if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
+}
+
+const wrangler = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
+if (!/"not_found_handling"\s*:\s*"404-page"/.test(wrangler)) fail('wrangler.jsonc must set 404-page');
+if (!/"pattern"\s*:\s*"painspotter\.app"/.test(wrangler)) fail('wrangler.jsonc must target painspotter.app');
+
+const descs = new Set();
+for (const [rel, expectedCanon, expectNoindex] of [
+  ['index.html', `${site}/`, false],
+  ['privacy/index.html', `${site}/privacy/`, false],
+  ['404.html', null, true],
+]) {
+  const html = readFileSync(join(dist, rel), 'utf8');
+  const d = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] || '';
+  if (d.length < 120 || d.length > 160) fail(`${rel} meta description length ${d.length} (want 120-160)`);
+  if (descs.has(d)) fail(`${rel} duplicate description`);
+  descs.add(d);
+  const c = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/)?.[1];
+  if (expectedCanon && c !== expectedCanon) fail(`${rel} canonical ${c} != ${expectedCanon}`);
+  if (!expectedCanon && c) fail(`${rel} should not emit canonical on noindex page`);
+  const hasNoindex = /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/.test(html);
+  if (hasNoindex !== expectNoindex) fail(`${rel} noindex mismatch`);
+  if (rel !== '404.html' && !html.includes('href="https://sneat.co/for-investors/intelligence/"')) {
+    fail(`${rel} missing For Investors footer link`);
+  }
+}
+
+if (failures.length) {
+  console.error(`painspotter.app check failed (${failures.length}):\n- ` + failures.join('\n- '));
+  process.exit(1);
+}
+console.log('painspotter.app build check ok');
