@@ -1,8 +1,8 @@
 name: Check landings
 
 # One check for every landing in websites/, safe to make a REQUIRED status
-# check: it runs on every pull request, builds and tests only the landings the
-# pull request changed, and always reports a final "Landings" result. A
+# check: it runs on every pull request and push to `main`, builds and tests only
+# the landings changed, and always reports a final "Landings" result. A
 # path-filtered workflow cannot be required: on a pull request it skips, it
 # never reports, and the pull request is blocked forever.
 #
@@ -13,10 +13,13 @@ name: Check landings
 # websites/. The site job runs `pnpm build`, then `test` and `check` if the
 # package defines them, then `wrangler deploy --dry-run`, which validates the
 # Worker config and bundle without credentials.
-# Pull requests only: a required check matters there, and with no pull request
-# diff the paths filter cannot tell which landings changed.
+# Runs on both pull requests and pushes to `main` for PR + `main` required-status
+# parity: `changes` checks out with `fetch-depth: 0` so `dorny/paths-filter`
+# can diff `before..HEAD` on `push` to `main` as well as pull requests.
 on:
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -25,7 +28,7 @@ permissions:
 
 concurrency:
   group: check-landings-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -36,6 +39,8 @@ jobs:
       sites: ${{ steps.filter.outputs.changes || '[]' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - id: filter
         uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
@@ -97,9 +102,9 @@ jobs:
       - name: Validate the Worker config and bundle
         run: pnpm exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run"
 
-  # The required status check. It runs on every pull request; it fails if
-  # selecting the landings failed or any changed landing failed, and passes when
-  # none changed.
+  # The required status check. It runs on every pull request and push to
+  # `main`; it fails if selecting the landings failed or any changed landing
+  # failed, and passes when none changed.
   landings:
     name: Landings
     needs: [changes, site]
