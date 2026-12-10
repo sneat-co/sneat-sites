@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import KemDiagram from '../../components/KemDiagram.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+import { METHODOLOGY_COMPARISON } from '../../data/manifesto';
+import { SITE } from '../../data/site';
+
+const description =
+  'Explore Desire-Driven Development v0.1: connecting small human signals through demand validation, intent, verification, and real-world learning.';
+---
+
+<BaseLayout
+  title="Desire-Driven Development Manifesto (v0.1 Draft)"
+  description={description}
+  navActive="desire-driven-development"
+>
+  <PageHead
+    plate="Manifesto · Document DDD-001"
+    title="Desire-Driven Development"
+    lead="Version 0.1 Draft. Engineering begins with human dissatisfaction, ambition, and empirical demand — not with an arbitrary Jira ticket or AI prompt."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Desire-Driven Development' }]}
+    badges={[
+      { label: 'DRAFT v0.1 · LIFECYCLE MANIFESTO', tone: 'copper' },
+      { label: 'UPSTREAM DISCOVERY -> VERIFIED OUTCOMES', tone: 'verified' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="ddd-thesis">
+    <div class="container">
+      <blockquote class="hero-axiom" style="max-width:52ch;font-size:1.45rem;margin-top:0;">
+        “{SITE.desireThesis}”
+      </blockquote>
+      <p class="prose" style="margin-bottom:28px;">
+        Traditional specifications arrive too late: once someone has already committed to building a feature, engineering teams optimize <em>how</em> to build it even if nobody needed it. Conversely, pure discovery workshops frequently evaporate before touching code contracts or release verification. <strong>Desire-Driven Development</strong> connects tiny everyday insights and customer pain points directly into verified engineering delivery and post-release learning.
+      </p>
+
+      <KemDiagram
+        scene="desire-lifecycle"
+        plateId="PLATE 05"
+        title="Expanding Desire-to-Learning Trajectory"
+        subtitle="Click any stage 01–08 or switch Micro-Idea mode"
+      />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ddd-pillars">
+    <div class="container grid-3">
+      <article class="card">
+        <span class="card-index">01 · Micro-Idea Capture</span>
+        <h3 id="ddd-pillars">Lower friction for truth, not rigor</h3>
+        <p>
+          A bug observation, support quote, or 2-sentence friction note does not require a multi-page specification on day one. Capture it lightly, link it to an overarching domain hypothesis, and escalate formality only as demand evidence accumulates.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card-index">02 · Demand Before Code</span>
+        <h3>Validate before committing semantics</h3>
+        <p>
+          Every new service or schema permanently increases system surface area. Proving real human or operational demand before locking contracts keeps systems lean and avoids carrying dead features forever.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card-index">03 · Two Verification Loops</span>
+        <h3>Technical pass != Outcome success</h3>
+        <p>
+          Passing CI and automated boundary checks proves the system obeyed its contracts. Post-development observation proves the change actually solved the motivating desire — closing the loop back to Stage 01.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band-card" aria-labelledby="comparison-heading">
+    <div class="container">
+      <div style="max-width:70ch;margin-bottom:24px;">
+        <div class="plate-kicker">Methodology Comparison</div>
+        <h2 id="comparison-heading">How Desire-Driven Development relates to established practices</h2>
+        <p style="margin-top:0.75rem;">
+          Each methodology below solved a genuine engineering bottleneck in its era. Desire-Driven Development bridges the causal gap between upstream product discovery and downstream deterministic verification.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kem-table">
+          <thead>
+            <tr>
+              <th scope="col">Methodology</th>
+              <th scope="col">Primary Anchor</th>
+              <th scope="col">Core Strength</th>
+              <th scope="col">Structural Blind Spot</th>
+              <th scope="col">Desire-Driven Bridge</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              METHODOLOGY_COMPARISON.map((row) => (
+                <tr>
+                  <td><strong>{row.method}</strong></td>
+                  <td>{row.primaryAnchor}</td>
+                  <td>{row.strength}</td>
+                  <td>{row.blindSpot}</td>
+                  <td>{row.dddBridge}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

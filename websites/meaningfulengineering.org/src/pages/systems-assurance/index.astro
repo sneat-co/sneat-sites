@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import KemDiagram from '../../components/KemDiagram.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+import { COMPATIBILITY_DIMENSIONS } from '../../data/systems';
+
+const description =
+  'Why structural schema passes miss semantic failures, covering thirteen compatibility dimensions, differential rehearsal, and deterministic evidence.';
+---
+
+<BaseLayout
+  title="Systems Assurance — Semantic vs Structural Compatibility"
+  description={description}
+  navActive="assurance"
+>
+  <PageHead
+    plate="Assurance · Document SA-001"
+    title="Systems Assurance"
+    lead="Structural compatibility checks whether shapes match. Semantic assurance verifies whether changing one component preserves what every dependent component relies on."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Systems Assurance' }]}
+    badges={[
+      { label: 'STRUCTURAL != SEMANTIC', tone: 'break' },
+      { label: '13 COMPATIBILITY DIMENSIONS', tone: 'structural' },
+      { label: 'DIFFERENTIAL REHEARSAL', tone: 'verified' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="dims-heading">
+    <div class="container">
+      <div style="max-width:74ch;margin-bottom:24px;">
+        <div class="plate-kicker">13 Dimensions of Compatibility</div>
+        <h2 id="dims-heading">What structural type-checkers fail to inspect</h2>
+        <p style="margin-top:0.8rem;">
+          A change can satisfy compiler types, OpenAPI schemas, and mocked unit tests across Dimensions 1–2 while breaking Dimensions 3–13 silently in production.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kem-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Layer</th>
+              <th scope="col">Dimension</th>
+              <th scope="col">Verification Mechanism</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              COMPATIBILITY_DIMENSIONS.map((d, i) => (
+                <tr>
+                  <td><code>{String(i + 1).padStart(2, '0')}</code></td>
+                  <td><span class="kem-badge kem-badge--structural">{d.group}</span></td>
+                  <td><strong>{d.name}</strong></td>
+                  <td>{d.check}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="rehearsal-heading">
+    <div class="container grid-2">
+      <article class="card">
+        <span class="card-index">01 · Differential Rehearsal</span>
+        <h2 id="rehearsal-heading" style="font-size:1.65rem;">Comparing before and after reality on deterministic fixtures</h2>
+        <p>
+          Instead of asking an engineer to mentally simulate downstream SQL aggregations or billing rules, <strong>differential rehearsal</strong> executes both baseline and proposed implementations against identical realistic boundary fixtures and diffs the behavioral outputs.
+        </p>
+        <p>
+          When <code>1,000 events / EUR 500.00</code> silently becomes <code>800 events / EUR 400.00</code>, differential rehearsal surfaces the exact <code>-EUR 100.00</code> fracture before merge.
+        </p>
+        <a class="card-cta" href="/case-studies/transaction-feed/">See Banking Feed differential output →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-index">02 · Deterministic vs AI-Assisted Evidence</span>
+        <h2 style="font-size:1.65rem;">Clear separation of diagnostic roles</h2>
+        <p>
+          AI models are valuable for generating edge-case fixtures, translating dense schema diffs into plain English, and suggesting missing boundary invariants.
+        </p>
+        <p>
+          However, pass/fail verification status must come exclusively from deterministic execution (<code>Rehearse</code>, compilers, checksum comparisons, static graph reachability) so assurance verdicts remain reproducible and falsifiable.
+        </p>
+        <a class="card-cta" href="/research/">Inspect research benchmark rules →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band-card" aria-labelledby="blast-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:24px;">
+        <div class="plate-kicker">Plate 07 · Escalating Blast Radius</div>
+        <h2 id="blast-heading">Tracing a single local filter across 5 semantic layers</h2>
+      </div>
+      <KemDiagram
+        scene="change-propagation"
+        plateId="PLATE 07"
+        title="5-Level Semantic Change Propagation"
+        subtitle="Select Levels L1–L5 to trace how green syntax escalates into financial loss"
+      />
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

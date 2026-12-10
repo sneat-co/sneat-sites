@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KemDiagram from '../components/KemDiagram.astro';
+import AttributionBand from '../components/AttributionBand.astro';
+import { SITE } from '../data/site';
+
+const description =
+  'Open engineering philosophy and federated semantic tooling so changing complex systems never outgrows our ability to understand and verify them.';
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://sneat.co/#organization',
+      name: 'Sneat Co.',
+      url: 'https://sneat.co/',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://meaningfulengineering.org/#website',
+      name: 'Meaningful Engineering',
+      url: 'https://meaningfulengineering.org/',
+      description,
+      inLanguage: 'en',
+      publisher: { '@id': 'https://sneat.co/#organization' },
+    },
+  ],
+}).replaceAll('<', '\\u003c');
+---
+
+<BaseLayout
+  title="Meaningful Engineering — Understand and Verify Complex Systems"
+  description={description}
+>
+  <script is:inline type="application/ld+json" slot="head" set:html={jsonLd} />
+
+  <!-- Composition A: Blueprint Monograph Hero -->
+  <section class="hero-monograph" aria-labelledby="hero-title">
+    <div class="container hero-split">
+      <div class="hero-thesis">
+        <div class="plate-kicker">Monograph · Open Draft v0.1</div>
+        <div class="badge-row">
+          <span class="kem-badge kem-badge--verified">✓ DETERMINISTIC VERIFICATION</span>
+          <span class="kem-badge kem-badge--structural">□ FEDERATED SEMANTICS</span>
+        </div>
+        <h1 id="hero-title">Meaning before syntax.<br />Proof before trust.</h1>
+        <p class="hero-lead">
+          AI made generating code and configurations practically free. It exposed a deeper engineering failure: teams can mutate systems far faster than they can understand or verify what changed.
+        </p>
+        <blockquote class="hero-axiom">
+          “{SITE.thesis}”
+        </blockquote>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/manifesto/">Read Manifesto v0.1</a>
+          <a class="btn btn-copper" href="/case-studies/transaction-feed/">Inspect Banking Feed Case Study</a>
+          <a class="btn btn-secondary" href="/system-of-semantics/">System of Semantics</a>
+        </div>
+        <div class="hero-meta-strip">
+          <span>{SITE.attributionLine}</span>
+          <span>16 technical plates · Vendor-neutral</span>
+        </div>
+      </div>
+
+      <div>
+        <KemDiagram
+          scene="hero-assembly"
+          plateId="PLATE 01"
+          title="Kinetic System Assembly"
+          subtitle="7-stage architectural assembly & coupling"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- The Problem & Why Now -->
+  <section class="band band-card" aria-labelledby="problem-heading">
+    <div class="container grid-2">
+      <article class="card">
+        <span class="card-index">01 · The Failure Mode</span>
+        <h2 id="problem-heading" style="font-size:1.75rem;">Syntax checks pass while meaning breaks.</h2>
+        <p>
+          Modern pipelines validate JSON schemas, TypeScript types, and unit mocks in seconds. Yet downstream clearing ledgers miscalculate invoices, retries double-bill users, and filtered events quietly drop critical signals — all while CI reports green.
+        </p>
+        <p>
+          The defect lives in the seam between components: implicit domain assumptions that were never declared in contracts, traced in dependency graphs, or rehearsed deterministically before release.
+        </p>
+        <a class="card-cta" href="/semantics-of-systems/">Read the 9 semantic questions →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-index">02 · Why Now</span>
+        <h2 style="font-size:1.75rem;">Agentic write velocity outpaced verification.</h2>
+        <p>
+          Autonomous coding agents can refactor across ten repositories in minutes. When change velocity rises by an order of magnitude, informal tribal knowledge and manual code review collapse immediately.
+        </p>
+        <p>
+          To keep complex systems safe and evolvable, engineering must treat <strong>intent</strong>, <strong>system structure</strong>, and <strong>behavioral evidence</strong> as first-class, machine-readable artifacts.
+        </p>
+        <a class="card-cta" href="/systems-assurance/">Explore 13 assurance dimensions →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Central Principle & Intent / Reality / Evidence -->
+  <section class="band" aria-labelledby="ire-heading">
+    <div class="container grid-asymmetric">
+      <div>
+        <div class="plate-kicker">Plate 02 · Epistemic Separation</div>
+        <h2 id="ire-heading">Never confuse what an AI guessed with what your system proved.</h2>
+        <p style="margin-top:1rem;">
+          Meaningful Engineering separates system knowledge into three aligned authoritative planes — <strong>Authoritative Intent</strong>, <strong>Deterministic Reality</strong>, and <strong>Verification Evidence</strong> — while isolating <strong>AI-Inferred Hypotheses</strong> behind an explicit promotion gate.
+        </p>
+        <p>
+          An AI assistant may explain a module, propose a schema, or spot candidate anomalies. It may never silently certify that a production invariant holds.
+        </p>
+        <div class="callout callout--verified" style="margin-top:1.25rem;">
+          <h4>Core Epistemic Rule</h4>
+          <p style="margin-top:6px;font-size:0.92rem;">
+            Probabilistic inference proposes; deterministic tooling and explicit human accountability ratify.
+          </p>
+        </div>
+        <div class="btn-row" style="margin-top:1.25rem;">
+          <a class="btn btn-secondary" href="/semantics-of-systems/">Authority &amp; evidence taxonomy</a>
+          <a class="btn btn-secondary" href="/research/">Research &amp; benchmarks</a>
+        </div>
+      </div>
+
+      <div>
+        <KemDiagram
+          scene="intent-reality-evidence"
+          plateId="PLATE 02"
+          title="Intent · Reality · Evidence Alignment"
+          subtitle="Aligned state vs silent reality drift"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Banking Transaction Feed Preview -->
+  <section class="band band-card" aria-labelledby="banking-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:24px;">
+        <div class="plate-kicker">Plate 03 · Concrete Flagship Proof</div>
+        <h2 id="banking-heading">1,000 events → EUR 500.00 vs 800 events → EUR 400.00</h2>
+        <p style="margin-top:0.85rem;">
+          An engineer optimizes a banking feed producer by filtering zero-value events (<code>amount_cents == 0</code>). Structural schemas stay green and producer unit tests pass — yet a downstream clearing service loses 200 billable lifecycle markers (<code>-EUR 100.00</code> per batch). Toggle between modes below.
+        </p>
+      </div>
+
+      <KemDiagram
+        scene="banking-feed"
+        plateId="PLATE 03"
+        title="Banking Transaction Feed Differential Proof"
+        subtitle="Toggle Current Baseline vs Proposed Zero-Value Filter"
+      />
+
+      <div class="btn-row" style="margin-top:18px;">
+        <a class="btn btn-primary" href="/case-studies/transaction-feed/">Open full inspectable case study</a>
+        <a class="btn btn-secondary" href="/case-studies/">All 9 semantic incompatibility classes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conceptual Map -->
+  <section class="band" aria-labelledby="map-heading">
+    <div class="container">
+      <div style="max-width:68ch;margin-bottom:28px;">
+        <div class="plate-kicker">Conceptual Map</div>
+        <h2 id="map-heading">Six entry points into Meaningful Engineering</h2>
+        <p style="margin-top:0.75rem;">
+          Read sequentially as a monograph, or jump straight to the specification, assurance model, or federated architecture layer relevant to your team.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card card-link" href="/manifesto/">
+          <span class="card-index">01 · Philosophy</span>
+          <h3>Meaningful Engineering Manifesto</h3>
+          <p>Seven v0.1 principles, explicit trade-offs, intellectual lineage, and the open question on Principle 7.</p>
+          <span class="card-cta">Read Manifesto →</span>
+        </a>
+        <a class="card card-link" href="/desire-driven-development/">
+          <span class="card-index">02 · Upstream &amp; Outcomes</span>
+          <h3>Desire-Driven Development</h3>
+          <p>Tracing small human signals through validation, intent, verification, and real-world learning.</p>
+          <span class="card-cta">Explore Lifecycle →</span>
+        </a>
+        <a class="card card-link" href="/system-of-semantics/">
+          <span class="card-index">03 · Federation</span>
+          <h3>System of Semantics</h3>
+          <p>How SpecsCore, OpenFlange, MeaningGraph, CodeGrapher, and Rehearse link via URI without central lock-in.</p>
+          <span class="card-cta">Inspect Architecture →</span>
+        </a>
+        <a class="card card-link" href="/semantic-systems-engineering/">
+          <span class="card-index">04 · Practice &amp; Lineage</span>
+          <h3>Semantic Systems Engineering</h3>
+          <p>Grounded synthesis alongside ESA OSMoSE, SysML v2, ODCS, OpenLineage, W3C PROV, SHACL, and Contract Design.</p>
+          <span class="card-cta">Review Prior Art →</span>
+        </a>
+        <a class="card card-link" href="/standards/">
+          <span class="card-index">05 · Specifications</span>
+          <h3>Open Standards &amp; Initiatives</h3>
+          <p>Draft and active specifications with transparent maturity labels and vendor-neutral repositories.</p>
+          <span class="card-cta">Browse Standards →</span>
+        </a>
+        <a class="card card-link" href="/architecture/">
+          <span class="card-index">06 · Blast Radius</span>
+          <h3>5-Level Change Propagation</h3>
+          <p>How local code edits escalate across Structural, Contractual, Behavioural, Semantic, and Business levels.</p>
+          <span class="card-cta">Trace Blast Radius →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collective Computation Preview -->
+  <section class="band band-inset" aria-labelledby="collective-heading">
+    <div class="container grid-asymmetric">
+      <div>
+        <div class="plate-kicker">Plate 04 · Shared Artifact Economics</div>
+        <h2 id="collective-heading">{SITE.collectiveThesis}</h2>
+        <p style="margin-top:0.9rem;">
+          Private code, credentials, and customer records stay strictly sealed inside local workspaces. Public package symbol graphs, port contracts, and conformance receipts are content-addressed (<code>sha256</code>) so verified computation is never repeated needlessly.
+        </p>
+        <div class="btn-row" style="margin-top:1.25rem;">
+          <a class="btn btn-primary" href="/collective-computation/">Explore Collective Computation</a>
+          <a class="btn btn-secondary" href="/ecosystem/">Open Ecosystem &amp; Sneat Semantics</a>
+        </div>
+      </div>
+      <div>
+        <KemDiagram
+          scene="collective-computation"
+          plateId="PLATE 04"
+          title="Private Workspaces vs Shared Artifact Bus"
+          subtitle="Zero secret leakage · Content-addressed reuse"
+        />
+      </div>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

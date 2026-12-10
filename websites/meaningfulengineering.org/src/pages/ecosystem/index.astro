@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+
+const description =
+  'How open standards, reference CLI engines, independent third-party tools, and Sneat Semantics interoperate cleanly without mandatory vendor lock-in.';
+---
+
+<BaseLayout
+  title="Open Ecosystem & Founding Commercial Implementations"
+  description={description}
+  navActive="about"
+>
+  <PageHead
+    plate="Ecosystem · Boundary EC-001"
+    title="Open Ecosystem &amp; Implementations"
+    lead="Meaningful Engineering separates open standards, open local engines, independent third-party implementations, and commercial ecosystems cleanly so nobody faces vendor lock-in."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Ecosystem' }]}
+    badges={[
+      { label: 'OPEN STANDARDS (TIER 1)', tone: 'verified' },
+      { label: 'OPEN ENGINES (TIER 2)', tone: 'structural' },
+      { label: 'SNEAT SEMANTICS & INDEPENDENT TOOLS (TIER 3)', tone: 'copper' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="tiers-heading">
+    <div class="container grid-3">
+      <article class="card">
+        <span class="card-index">Tier 01 · Open Standards</span>
+        <h2 id="tiers-heading" style="font-size:1.5rem;">Vendor-Neutral Formats</h2>
+        <p>
+          Manifestos, <strong>SpecsCore</strong> markdown specs, <strong>OpenFlange</strong> port contracts, and <strong>MeaningGraph / DataModel</strong> URIs belong in the open commons. Any team can adopt them using plain text editors, Git hooks, or custom scripts.
+        </p>
+        <a class="card-cta" href="/standards/">Browse all standards →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-index">Tier 02 · Open Engines</span>
+        <h2 style="font-size:1.5rem;">Single-Purpose Local CLIs</h2>
+        <p>
+          Open-source CLI tools like <code>CodeGrapher</code> (SQLite AST symbol graphs), <code>specscore</code> (spec linting &amp; <code>Rehearse</code> verification), and <code>inGitDB</code> run locally without cloud accounts or proprietary servers.
+        </p>
+        <a class="card-cta" href="/system-of-semantics/">See URI federation →</a>
+      </article>
+
+      <article class="card">
+        <span class="card-index">Tier 03 · Commercial &amp; Independent</span>
+        <h2 style="font-size:1.5rem;">Competing Implementations Welcome</h2>
+        <p>
+          Any independent vendor, IDE author, or internal platform team may build commercial orchestration, CI runners, or visual canvases atop these formats without permission or license fees.
+        </p>
+        <a class="card-cta" href="/community/">Build an implementation →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="sneat-semantics-heading">
+    <div class="container grid-2">
+      <article class="card card-inset">
+        <span class="card-index">Founding Commercial Ecosystem</span>
+        <h2 id="sneat-semantics-heading" style="font-size:1.65rem;">Role of Sneat Semantics &amp; Sneat Dev</h2>
+        <p>
+          <strong>Sneat Semantics</strong> is the founding commercial intelligence and systems-assurance initiative initiated by <strong>Sneat Co.</strong> alongside <strong>Sneat Dev</strong> tools (<strong>Sneat Workbench</strong> and <strong>Sneat Cockpit</strong>).
+        </p>
+        <p>
+          Funding development of open specs through real commercial dogfooding ensures these ideas are stress-tested in production rather than staying purely academic — while keeping the open standards strictly independent of Sneat Co. products.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="card-index">Non-Exclusivity Pledge</span>
+        <h2 style="font-size:1.65rem;">Not a Sneat Co. Marketing Funnel</h2>
+        <p>
+          MeaningfulEngineering.org exists to advance open engineering rigor, collect sharp criticism on our v0.1 drafts, and encourage independent implementations. You never need a Sneat Co. account or commercial subscription to read, adopt, fork, or teach any principle or format published here.
+        </p>
+        <div class="btn-row" style="margin-top:10px;">
+          <a class="btn btn-secondary" href="https://sneat.co/semantics/" target="_blank" rel="noopener">Sneat Semantics overview ↗</a>
+          <a class="btn btn-secondary" href="/about/">Founding attribution</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

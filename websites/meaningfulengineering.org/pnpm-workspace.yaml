@@ -1,0 +1,10 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# js-yaml 4.3.0 (via astro / @astrojs/markdown-remark) is affected by
+# GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj; 4.3.2 fixes both.
+# Stay on 4.x: 5.x is a breaking major with its own open advisories.
+overrides:
+  js-yaml: ^4.3.2

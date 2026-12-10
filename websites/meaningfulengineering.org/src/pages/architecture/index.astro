@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import KemDiagram from '../../components/KemDiagram.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+
+const description =
+  'Federated multi-owner architecture and five-level semantic change propagation from syntax through contracts, behavior, meaning, and ledger outcomes.';
+---
+
+<BaseLayout
+  title="Federated Architecture & Change Propagation — Meaningful Engineering"
+  description={description}
+  navActive="semantics"
+>
+  <PageHead
+    plate="Architecture · Blueprint AR-001"
+    title="Federated Architecture &amp; Blast Radius"
+    lead="Two architectural views of the same discipline: how knowledge stays sovereign across independent owners, and how a single local edit propagates across five semantic levels."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Architecture' }]}
+    badges={[
+      { label: 'FEDERATED URI TOPOLOGY', tone: 'verified' },
+      { label: '5-LEVEL PROPAGATION', tone: 'break' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="layers-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:24px;">
+        <div class="plate-kicker">View 01 · Federated Knowledge Layers</div>
+        <h2 id="layers-heading">Six independent knowledge domains linked without centralization</h2>
+        <p style="margin-top:0.8rem;">
+          Each node keeps write authority in its native home (Git, SQLite index, domain repository) while publishing versioned URIs so tools and AI agents traverse across boundaries deterministically.
+        </p>
+      </div>
+
+      <KemDiagram
+        scene="system-of-semantics"
+        plateId="PLATE 06"
+        title="Federated Multi-Owner Semantic Constellation"
+        subtitle="Inspect URI connections between sovereign tools"
+      />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="prop-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:24px;">
+        <div class="plate-kicker">View 02 · 5-Level Change Propagation</div>
+        <h2 id="prop-heading">Why local edits escalate into cross-system consequences</h2>
+        <p style="margin-top:0.8rem;">
+          Compressing a JSON payload or adding an optimization filter affects far more than Level 1 syntax. Select Levels L1 through L5 below to see where standard test suites go blind and where differential assurance intervenes.
+        </p>
+      </div>
+
+      <KemDiagram
+        scene="change-propagation"
+        plateId="PLATE 07"
+        title="5-Level Semantic Change Blast Radius"
+        subtitle="Interactive Structural -> Business Consequence probe"
+      />
+    </div>
+  </section>
+
+  <section class="band band-card" aria-labelledby="arch-invariants">
+    <div class="container grid-3">
+      <article class="card">
+        <span class="card-index">Invariant A</span>
+        <h3 id="arch-invariants">No single database of truth</h3>
+        <p>
+          Federated links resolve by immutable SHA or semantic tag rather than forcing all engineering teams into a single proprietary cloud store.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card-index">Invariant B</span>
+        <h3>Fail closed on boundary ambiguity</h3>
+        <p>
+          When CodeGrapher detects downstream consumers outside a touched module’s verified boundary, assurance demands differential replay before silent merge.
+        </p>
+      </article>
+      <article class="card">
+        <span class="card-index">Invariant C</span>
+        <h3>Local-first execution parity</h3>
+        <p>
+          Engineers and local coding agents can inspect symbols, lint contracts, and run Rehearse offline in isolated worktrees with zero SaaS dependency.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

@@ -70,6 +70,9 @@ jobs:
               - 'websites/painspotter.app/**'
               - '.github/workflows/deploy-painspotter-app.yml'
               - '.github/workflows/check-landings.yml'
+            meaningfulengineering.org:
+              - 'websites/meaningfulengineering.org/**'
+              - '.github/workflows/check-landings.yml'
 
   site:
     name: ${{ matrix.site }}

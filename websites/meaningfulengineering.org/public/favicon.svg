@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Meaningful Engineering emblem">
+  <rect width="64" height="64" rx="12" fill="#F6F4EE" stroke="#1C1E21" stroke-width="2" />
+  <path d="M12 22 L32 11 L52 22 L32 33 Z" fill="#FCFBF8" stroke="#1C1E21" stroke-width="2" stroke-linejoin="round" />
+  <path d="M12 32 L32 43 L52 32" fill="none" stroke="#245A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12 42 L32 53 L52 42" fill="none" stroke="#1F6B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="32" cy="22" r="4" fill="#B84A1E" />
+  <line x1="32" y1="26" x2="32" y2="53" stroke="#B84A1E" stroke-width="1.75" stroke-dasharray="3 2" />
+</svg>

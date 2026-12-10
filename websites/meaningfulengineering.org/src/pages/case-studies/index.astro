@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+import { INCOMPATIBILITY_CLASSES } from '../../data/systems';
+
+const description =
+  'Case studies and nine recurring semantic incompatibility classes where passing schema checks hide costly downstream behavioral or financial breaks.';
+---
+
+<BaseLayout
+  title="Case Studies & 9 Semantic Incompatibility Classes"
+  description={description}
+  navActive="case-studies"
+>
+  <PageHead
+    plate="Evidence · Case Index CS-000"
+    title="Case Studies &amp; Failure Classes"
+    lead="Real systems fail in the seam between passing schemas and unstated domain expectations. Explore our flagship interactive demonstration and the nine semantic incompatibility classes."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Case Studies' }]}
+    badges={[
+      { label: 'FLAGSHIP INTERACTIVE DEMO', tone: 'copper' },
+      { label: '9 SEMANTIC FAILURE CLASSES', tone: 'structural' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="flagship-heading">
+    <div class="container">
+      <article class="card" style="border-color:var(--kem-copper);border-width:1.5px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
+          <span class="card-index">Flagship Case Study · CS-001</span>
+          <span class="kem-badge kem-badge--break">⚠ -EUR 100.00 SILENT SEMANTIC BREAK</span>
+        </div>
+        <h2 id="flagship-heading" style="font-size:1.9rem;">Banking Transaction Feed Optimization</h2>
+        <p style="max-width:74ch;">
+          A well-intentioned optimization drops <code>amount_cents == 0</code> fee/reconciliation events to shrink payload size from <strong>1,000 events</strong> to <strong>800 events</strong>. Structural schemas report 100% pass, yet a downstream clearing aggregator calculating <code>EUR 0.50 / event</code> drops from <strong>EUR 500.00</strong> to <strong>EUR 400.00</strong>.
+        </p>
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="btn btn-copper" href="/case-studies/transaction-feed/">Open Interactive Banking Feed Demo →</a>
+          <a class="btn btn-secondary" href="/systems-assurance/">Why structural checks miss this</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="classes-heading">
+    <div class="container">
+      <div style="max-width:74ch;margin-bottom:28px;">
+        <div class="plate-kicker">Taxonomy · 9 Semantic Incompatibility Classes</div>
+        <h2 id="classes-heading">Recurring failure modes invisible to syntax validators</h2>
+        <p style="margin-top:0.8rem;">
+          Every class below passes JSON Schema, Protobuf, or TypeScript structural checks cleanly while corrupting meaning across boundaries.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {
+          INCOMPATIBILITY_CLASSES.map((c) => (
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="card-index">{c.id}</span>
+                <span class="kem-badge kem-badge--break">⚠ SCHEMA BLIND</span>
+              </div>
+              <h3>{c.name}</h3>
+              <p style="font-size:0.92rem;"><strong>Failure:</strong> {c.example}</p>
+              <p style="font-size:0.88rem;color:var(--kem-muted);"><strong>Why syntax misses:</strong> {c.whySchemaMisses}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

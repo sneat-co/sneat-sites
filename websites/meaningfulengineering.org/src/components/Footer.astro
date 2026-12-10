@@ -1,0 +1,43 @@
+---
+import { FOOTER_COLUMNS, SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Meaningful Engineering</h4>
+        <p style="font-size:0.9rem;max-width:34ch;">
+          {SITE.thesis}
+        </p>
+        <p style="margin-top:10px;font-size:0.84rem;color:var(--kem-muted);">
+          <strong>{SITE.attributionLine}</strong> Published openly as vendor-neutral v0.1 drafts with no separate legal foundation at this stage.
+        </p>
+      </div>
+
+      {
+        FOOTER_COLUMNS.map((col) => (
+          <div>
+            <h4>{col.title}</h4>
+            <ul>
+              {col.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="footer-bottom">
+      <span>MeaningfulEngineering.org · {SITE.attributionLine}</span>
+      <span>
+        Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> · Steward:{' '}
+        <a href="https://sneat.co/">Sneat Co.</a> ·{' '}
+        <a href="/llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </div>
+</footer>

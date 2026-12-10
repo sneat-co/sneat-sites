@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const description =
+  'This address does not match a page on MeaningfulEngineering.org. Return to the manifesto, case studies, open standards, or architecture overview.';
+
+const links = [
+  { href: '/', label: 'Home Monograph' },
+  { href: '/manifesto/', label: 'Manifesto v0.1' },
+  { href: '/desire-driven-development/', label: 'Desire-Driven Development' },
+  { href: '/semantics-of-systems/', label: 'Semantics of Systems' },
+  { href: '/system-of-semantics/', label: 'System of Semantics' },
+  { href: '/case-studies/transaction-feed/', label: 'Banking Feed Case Study' },
+  { href: '/standards/', label: 'Standards' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<BaseLayout
+  title="Page not found — Meaningful Engineering"
+  description={description}
+  noindex={true}
+  canonical="https://meaningfulengineering.org/404"
+>
+  <section class="band" style="padding:clamp(56px,8vw,108px) 0;">
+    <div class="container" style="max-width:740px;">
+      <div class="plate-kicker">HTTP 404 · Unresolved Route</div>
+      <h1>Page not found</h1>
+      <p class="page-head-lead">
+        This URI does not resolve to an active document on MeaningfulEngineering.org. Select one of the canonical engineering plates below.
+      </p>
+      <div class="btn-row" style="margin-top:24px;">
+        {links.map((link) => <a class="btn btn-secondary" href={link.href}>{link.label}</a>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

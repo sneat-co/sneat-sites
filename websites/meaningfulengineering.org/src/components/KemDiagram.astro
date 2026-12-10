@@ -1,0 +1,152 @@
+---
+import type { SceneName } from '../lib/kem/mount';
+
+interface Props {
+  scene: SceneName;
+  plateId: string;
+  title: string;
+  subtitle?: string;
+}
+
+const { scene, plateId, title, subtitle = 'Interactive Engineering Plate' } = Astro.props;
+
+const ASPECT: Record<SceneName, string> = {
+  'hero-assembly': '740 / 490',
+  'banking-feed': '740 / 380',
+  'intent-reality-evidence': '700 / 370',
+  'system-of-semantics': '700 / 410',
+  'desire-lifecycle': '760 / 360',
+  'collective-computation': '740 / 360',
+  'change-propagation': '740 / 380',
+};
+---
+
+<figure class="kem-plate" data-kem-scene={scene} aria-label={title}>
+  <figcaption class="kem-plate-head">
+    <span class="kem-plate-id">{plateId} · {title}</span>
+    <span class="kem-plate-sub" data-kem-plate-sub>{subtitle}</span>
+  </figcaption>
+
+  <div class="kem-stage-canvas" data-kem-stage style={`aspect-ratio: ${ASPECT[scene]};`}>
+    <noscript>
+      <div style="padding:24px;font-family:var(--font-mono);font-size:0.85rem;">
+        Interactive engineering diagram ({title}). Enable JavaScript to scrub stages, toggle scenarios, and inspect semantic nodes.
+      </div>
+    </noscript>
+  </div>
+
+  {
+    scene === 'hero-assembly' && (
+      <div class="kem-controls" role="group" aria-label="Hero assembly stage and explosion controls">
+        <div class="kem-control-group">
+          <button type="button" class="kem-btn-sm" data-hero-play aria-pressed="true">❚❚ Pause</button>
+          <button type="button" class="kem-btn-sm" data-hero-replay>↺ Replay</button>
+        </div>
+        <div class="kem-control-group" role="group" aria-label="Assembly stages 1 through 7">
+          {[1, 2, 3, 4, 5, 6, 7].map((s) => (
+            <button type="button" class="kem-btn-sm" data-hero-step={s} aria-pressed={s === 1 ? 'true' : 'false'}>
+              0{s}
+            </button>
+          ))}
+        </div>
+        <label class="kem-slider-wrap">
+          <span>Explode</span>
+          <input type="range" min="0" max="100" value="100" data-hero-explode aria-label="Explode or assemble system modules" />
+          <span data-hero-explode-val>100%</span>
+        </label>
+      </div>
+    )
+  }
+
+  {
+    scene === 'banking-feed' && (
+      <div class="kem-controls" role="group" aria-label="Banking feed scenario toggle">
+        <div class="kem-control-group">
+          <button type="button" class="kem-btn-sm" data-banking-mode="baseline" aria-pressed="false">
+            Current Behavior: 1,000 events → EUR 500.00
+          </button>
+          <button type="button" class="kem-btn-sm is-active is-copper" data-banking-mode="proposed" aria-pressed="true">
+            Proposed Optimization: Filter Zero-Value → 800 events → EUR 400.00 (-EUR 100.00 break)
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    scene === 'intent-reality-evidence' && (
+      <div class="kem-controls" role="group" aria-label="Intent Reality Evidence alignment state">
+        <div class="kem-control-group">
+          <button type="button" class="kem-btn-sm is-active" data-ire-state="aligned" aria-pressed="true">
+            ✓ Aligned State
+          </button>
+          <button type="button" class="kem-btn-sm" data-ire-state="drift" aria-pressed="false">
+            ⚠ Simulate Reality Drift
+          </button>
+        </div>
+        <span class="kem-plate-sub">Click any plane or AI annex to inspect authority</span>
+      </div>
+    )
+  }
+
+  {
+    scene === 'system-of-semantics' && (
+      <div class="kem-controls">
+        <span class="kem-plate-sub">Click or Tab + Enter any sovereign node to inspect URI links</span>
+        <span class="kem-badge kem-badge--verified">∅ No Central Warehouse</span>
+      </div>
+    )
+  }
+
+  {
+    scene === 'desire-lifecycle' && (
+      <div class="kem-controls" role="group" aria-label="Desire lifecycle path selector">
+        <div class="kem-control-group">
+          <button type="button" class="kem-btn-sm is-active is-copper" data-ddd-mode="micro" aria-pressed="true">
+            Micro-Idea Entry
+          </button>
+          <button type="button" class="kem-btn-sm" data-ddd-mode="standard" aria-pressed="false">
+            Full Trajectory View
+          </button>
+        </div>
+        <span class="kem-plate-sub">Select any stage 01–08 to inspect</span>
+      </div>
+    )
+  }
+
+  {
+    scene === 'collective-computation' && (
+      <div class="kem-controls" role="group" aria-label="Collective computation boundary mode">
+        <div class="kem-control-group">
+          <button type="button" class="kem-btn-sm is-active" data-cc-scenario="shared-hit" aria-pressed="true">
+            Shared SHA-256 Hit
+          </button>
+          <button type="button" class="kem-btn-sm" data-cc-scenario="local-only" aria-pressed="false">
+            Local Private Run
+          </button>
+          <button type="button" class="kem-btn-sm" data-cc-scenario="privacy-wall" aria-pressed="false">
+            Privacy Wall Enforcement
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    scene === 'change-propagation' && (
+      <div class="kem-controls" role="group" aria-label="Blast radius level selector">
+        <div class="kem-control-group">
+          {[1, 2, 3, 4, 5].map((lv) => (
+            <button type="button" class="kem-btn-sm" data-prop-level={lv} aria-pressed={lv === 4 ? 'true' : 'false'}>
+              L{lv}
+            </button>
+          ))}
+        </div>
+        <span class="kem-plate-sub">Inspect Structural (L1) through Business Consequence (L5)</span>
+      </div>
+    )
+  }
+
+  <div class="kem-inspector" data-kem-inspector></div>
+  <div class="sr-only" aria-live="polite" data-kem-live style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;"></div>
+</figure>

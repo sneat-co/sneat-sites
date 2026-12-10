@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import AttributionBand from '../../components/AttributionBand.astro';
+import { NINE_SEMANTIC_QUESTIONS } from '../../data/systems';
+
+const description =
+  'Nine semantic questions across software, hardware, data pipelines, organizations, and AI agents, distinguishing authoritative intent from inference.';
+
+const SYSTEM_DOMAINS = [
+  {
+    domain: 'Software Services & APIs',
+    example: 'Zero-value event filtering, enum overloading, retry idempotency, currency minor-unit shifts.',
+  },
+  {
+    domain: 'Hardware & Embedded Boundaries',
+    example: 'Sensor null vs zero volts, endianness, thermal throttling tolerances, calibration staleness.',
+  },
+  {
+    domain: 'Infrastructure & Cloud Topology',
+    example: 'Load balancer timeout vs client retry budget, DNS TTL propagation, asymmetric failover state.',
+  },
+  {
+    domain: 'Data Pipelines & Analytics',
+    example: 'Event-time vs ingestion-time window cutoffs, denominator definitions, late-arriving records.',
+  },
+  {
+    domain: 'Distributed & Event-Driven Systems',
+    example: 'Out-of-order delivery across partitions, exactly-once claims vs at-least-once consumer logic.',
+  },
+  {
+    domain: 'Business Processes & Financial Ledgers',
+    example: 'Gross vs net fee allocation, settlement cutoff rules, tax rounding, void vs refund semantics.',
+  },
+  {
+    domain: 'Human Workflows & Approvals',
+    example: 'Sign-off delegation rules, quiet abandonment vs explicit rejection, escalation SLAs.',
+  },
+  {
+    domain: 'Organizational Boundaries',
+    example: 'Upstream platform deprecation without notifying external consumers or partner billing pipelines.',
+  },
+  {
+    domain: 'Autonomous AI Agents',
+    example: 'Preventing heuristic guesses from mutating authoritative specs or bypassing deterministic verification.',
+  },
+];
+---
+
+<BaseLayout
+  title="Semantics of Systems — 9 Semantic Questions & Epistemic Boundaries"
+  description={description}
+  navActive="semantics"
+>
+  <PageHead
+    plate="Foundation · Document ME-002"
+    title="Semantics of Systems"
+    lead="Before asking whether a system is fast or well-typed, ask what its signals actually mean, who owns that meaning, and what evidence certifies it."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Semantics of Systems' }]}
+    badges={[
+      { label: '9 SEMANTIC QUESTIONS', tone: 'structural' },
+      { label: '9 SYSTEM DOMAINS', tone: 'verified' },
+      { label: 'AUTHORITY vs INFERENCE TAXONOMY', tone: 'inferred' },
+    ]}
+  />
+
+  <section class="band band-card" aria-labelledby="questions-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:28px;">
+        <div class="plate-kicker">Part 01 · Diagnostic Canon</div>
+        <h2 id="questions-heading">The 9 Semantic Questions every boundary should answer</h2>
+        <p style="margin-top:0.8rem;">
+          Whenever an engineer or AI coding agent modifies a boundary, pipeline, or module, these nine questions expose hidden assumptions before they turn into silent production corruption.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {
+          NINE_SEMANTIC_QUESTIONS.map((item) => (
+            <article class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="card-index">{item.num}</span>
+                <span class="kem-badge kem-badge--structural">{item.toolAnchor}</span>
+              </div>
+              <h3>{item.question}</h3>
+              <p style="font-size:0.93rem;">{item.meaning}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="scope-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:28px;">
+        <div class="plate-kicker">Part 02 · Cross-Discipline Scope</div>
+        <h2 id="scope-heading">Systems beyond CRUD software</h2>
+        <p style="margin-top:0.8rem;">
+          Semantic breakage is not confined to REST JSON payloads. Whenever components interact across time, hardware, organizational trust lines, or agent handoffs, structural syntax diverges from domain truth.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {
+          SYSTEM_DOMAINS.map((d) => (
+            <article class="card card-inset">
+              <h3>{d.domain}</h3>
+              <p style="font-size:0.92rem;">{d.example}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-card" aria-labelledby="taxonomy-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:24px;">
+        <div class="plate-kicker">Part 03 · Evidence &amp; Authority Taxonomy</div>
+        <h2 id="taxonomy-heading">Four distinct epistemic tiers</h2>
+        <p style="margin-top:0.8rem;">
+          Systems lose integrity when probabilistic inference or informal remarks masquerade as verified fact. Meaningful Engineering enforces strict tier separation:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kem-table">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Badge / Marker</th>
+              <th scope="col">Source of Truth</th>
+              <th scope="col">Permitted Action</th>
+              <th scope="col">Prohibited Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Authoritative Intent</strong></td>
+              <td><span class="kem-badge kem-badge--structural">□ AUTHORITATIVE</span></td>
+              <td>Signed human specs, ADRs, OpenFlange port contracts</td>
+              <td>Defines required invariants and acceptance gates</td>
+              <td>Silent override by AI agents or unreviewed refactors</td>
+            </tr>
+            <tr>
+              <td><strong>2. Deterministic Verification</strong></td>
+              <td><span class="kem-badge kem-badge--verified">✓ VERIFIED</span></td>
+              <td>CodeGrapher AST queries, Rehearse differential replay, compilers</td>
+              <td>Certifies pass/fail equivalence against fixtures</td>
+              <td>Faking confidence when inputs are incomplete or mocked</td>
+            </tr>
+            <tr>
+              <td><strong>3. Empirical Observation</strong></td>
+              <td><span class="kem-badge">◉ OBSERVED</span></td>
+              <td>Production metrics, clearing totals, user pain sightings</td>
+              <td>Triggers learning loop and invalidates false hypotheses</td>
+              <td>Back-rationalizing broken contracts as intentional</td>
+            </tr>
+            <tr>
+              <td><strong>4. AI-Inferred Hypothesis</strong></td>
+              <td><span class="kem-badge kem-badge--inferred">◌ AI-INFERRED</span></td>
+              <td>LLM code explanations, draft specs, candidate anomalies</td>
+              <td>Accelerates exploration and proposes candidate tests</td>
+              <td>Acting as self-certifying authority without a gate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <AttributionBand />
+</BaseLayout>

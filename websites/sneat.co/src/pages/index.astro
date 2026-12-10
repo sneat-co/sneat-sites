@@ -15,7 +15,6 @@ const jsonLd = JSON.stringify({
       '@type': 'Organization',
       '@id': 'https://sneat.co/#organization',
       name: 'Sneat Co.',
-      alternateName: 'Sneat',
       url: 'https://sneat.co/',
       logo: 'https://sneat.co/assets/img/sneat-mark.svg',
       founder: {
@@ -74,7 +73,7 @@ const verticals = [
 ---
 
 <BaseLayout
-  title="Sneat — Sweet & neat apps for everyday life"
+  title="Sneat Co. — Sweet & neat apps for everyday life"
   description={description}
 >
   <script is:inline type="application/ld+json" slot="head" set:html={jsonLd} />
@@ -113,16 +112,16 @@ const verticals = [
     </div>
   </section>
 
-  <!-- Why Sneat -->
+  <!-- Why Sneat Co. -->
   <section class="section section-alt">
     <div class="container section-center">
-      <h2>💡 Why Sneat?</h2>
+      <h2>💡 Why Sneat Co.?</h2>
       <p>You shouldn't need five apps to manage your life.</p>
       <div class="value-props">
         <div class="value-prop">
           <div class="value-prop-icon">📱</div>
           <h3>One app instead of five</h3>
-          <p>Calendar, lists, budgets, contacts, documents — stop switching between disconnected tools. The Sneat ecosystem brings them together.</p>
+          <p>Calendar, lists, budgets, contacts, documents — stop switching between disconnected tools. The Sneat Co. ecosystem brings them together.</p>
         </div>
         <div class="value-prop">
           <div class="value-prop-icon">🔗</div>
@@ -141,8 +140,8 @@ const verticals = [
   <!-- Audience Cards -->
   <section class="section">
     <div class="container section-center">
-      <h2>👥 Built for how you live</h2>
-      <p>Sneat adapts to your world.</p>
+      <h2>👥 Built for how you live and engineer</h2>
+      <p>Sneat Co. builds connected systems for everyday life, developer workflows, and system understanding.</p>
       <div class="cards">
         <div class="card">
           <h3>👨‍👩‍👧‍👦 For Families</h3>
@@ -150,14 +149,14 @@ const verticals = [
           <a href="https://sneat.family" class="btn btn-primary">Explore</a>
         </div>
         <div class="card">
-          <h3>👯 For Friends</h3>
-          <p>Make the pickup game, shared ride, board-game night or Sunday hike easier to join. Less coordination. More together.</p>
-          <a href="https://togethered.app" class="btn btn-primary">Meet ToGethered</a>
+          <h3>👩‍💻 For Engineering Teams</h3>
+          <p>Developer workflows in <a href="https://sneat.dev">Sneat Dev</a>, plus intelligence and assurance infrastructure in <a href="/semantics/">Sneat Semantics</a>.</p>
+          <a href="/semantics/" class="btn btn-primary">Explore Sneat Semantics</a>
         </div>
         <div class="card">
-          <h3>👩‍💻 For Engineering Teams</h3>
-          <p>Ship software from idea to release. Sneat Work's Flow runs your whole engineering workflow — AI-native, methodology-agnostic, not another Jira clone.</p>
-          <a href="https://sneat.work" class="btn btn-primary">Explore</a>
+          <h3>📐 Meaningful Engineering</h3>
+          <p>Our open engineering philosophy: the ability to change systems must never outgrow our ability to understand and verify them.</p>
+          <a href="https://meaningfulengineering.org/" class="btn btn-secondary">meaningfulengineering.org</a>
         </div>
       </div>
     </div>
@@ -167,7 +166,7 @@ const verticals = [
   <section class="section section-alt">
     <div class="container section-center">
       <h2>🎯 Focused apps, better together</h2>
-      <p>Each app does one thing well — all sharing one Sneat account and one graph.</p>
+      <p>Each app does one thing well — all sharing one Sneat.app account and one graph.</p>
       <div class="product-grid" style="margin-top: 32px;">
         {ecosystem.map((p) => <ProductCard {...p} />)}
       </div>
@@ -196,7 +195,7 @@ const verticals = [
   <!-- Save time & money -->
   <section class="section section-alt">
     <div class="container section-center">
-      <h2>💰 Save time &amp; money with Sneat apps</h2>
+      <h2>💰 Save time &amp; money with Sneat Co. apps</h2>
       <p>Reuse what you already have — get insured for less and never fill the same form twice.</p>
       <div class="product-grid" style="margin-top: 32px; max-width: 520px; margin-inline: auto;">
         {saveTimeMoney.map((p) => <ProductCard {...p} />)}
