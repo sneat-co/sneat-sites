@@ -33,7 +33,7 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: 'Across Sneat',
+    title: 'Across Sneat Co.',
     links: [
       { id: 'sneatwork', label: 'Sneat.work — work & business', href: 'https://sneat.work' },
       { id: 'sneatclub', label: 'Sneat.club — sports clubs', href: 'https://sneat.club' },
