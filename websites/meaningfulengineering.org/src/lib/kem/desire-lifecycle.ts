@@ -83,12 +83,11 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
   const stageEl = container.querySelector<HTMLElement>('[data-kem-stage]');
   const inspectorEl = container.querySelector<HTMLElement>('[data-kem-inspector]');
   const liveEl = container.querySelector<HTMLElement>('[data-kem-live]');
-  const standardBtn = container.querySelector<HTMLButtonElement>('[data-ddd-mode="standard"]');
-  const microBtn = container.querySelector<HTMLButtonElement>('[data-ddd-mode="micro"]');
+  const prevBtn = container.querySelector<HTMLButtonElement>('[data-ddd-prev]');
+  const nextBtn = container.querySelector<HTMLButtonElement>('[data-ddd-next]');
   if (!stageEl) return { destroy: () => {} };
 
   let activeStep = 1;
-  let mode: 'standard' | 'micro' = 'micro';
 
   const { svg, root } = createBaseSvg(
     860,
@@ -100,27 +99,16 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
 
-  function syncButtons() {
-    if (standardBtn) {
-      standardBtn.setAttribute('aria-pressed', String(mode === 'standard'));
-      standardBtn.classList.toggle('is-active', mode === 'standard');
-    }
-    if (microBtn) {
-      microBtn.setAttribute('aria-pressed', String(mode === 'micro'));
-      microBtn.classList.toggle('is-active', mode === 'micro');
-      microBtn.classList.toggle('is-copper', mode === 'micro');
-    }
-  }
-
   function renderInspector() {
     if (!inspectorEl) return;
     const item = DESIRE_STAGES.find((s) => s.step === activeStep) ?? DESIRE_STAGES[0];
     const st = SEMANTIC_STYLES[item.channel];
     inspectorEl.innerHTML = `
       <div>
-        <div class="kem-inspector-meta">STAGE 0${item.step}/08 · ${item.zone.toUpperCase()} · ${mode === 'micro' ? 'MICRO-IDEA CONTRIBUTION' : 'FULL LIFECYCLE'}</div>
+        <div class="kem-inspector-meta">STAGE 0${item.step}/08 · ${item.zone.toUpperCase()}</div>
         <div class="kem-inspector-title">${item.name}</div>
-        <p class="kem-inspector-body">${mode === 'micro' ? item.microNote : item.summary}</p>
+        <p class="kem-inspector-body">${item.summary}</p>
+        <p class="kem-inspector-body" style="margin-top:4px;font-family:var(--font-mono);font-size:0.78rem;color:var(--kem-copper-dark);">Micro-idea signal: ${item.microNote}</p>
       </div>
       <span class="kem-badge ${st.badgeClass}">${st.glyph} ${item.zone.toUpperCase()}</span>
     `;
@@ -149,45 +137,43 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
     );
     root.appendChild(svgBadge(325, 42, 'copper', 'CONTINUOUS LEARNING RETURN', 210));
 
-    // Micro-idea contribution feed-in node when mode === 'micro'
-    if (mode === 'micro') {
-      root.appendChild(
-        svgEl('rect', {
-          x: 24,
-          y: 296,
-          width: 170,
-          height: 44,
-          rx: 4,
-          fill: 'rgba(184, 74, 30, 0.08)',
-          stroke: KEM_PALETTE.copper,
-          'stroke-width': 1.4,
-          'stroke-dasharray': '4 3',
-        })
-      );
-      root.appendChild(
-        svgEl(
-          'text',
-          { x: 34, y: 314, fill: KEM_PALETTE.copperDark, 'font-family': 'var(--font-mono)', 'font-size': 9.5, 'font-weight': 700 },
-          'SMALL IDEA / SIGNAL'
-        )
-      );
-      root.appendChild(
-        svgEl(
-          'text',
-          { x: 34, y: 329, fill: KEM_PALETTE.slate, 'font-family': 'var(--font-sans)', 'font-size': 10.5 },
-          'Feeds bigger trajectory'
-        )
-      );
-      root.appendChild(
-        svgEl('path', {
-          d: smoothCurvePath({ x: 112, y: 296 }, { x: points[1].x, y: points[1].y + 24 }, -8),
-          fill: 'none',
-          stroke: KEM_PALETTE.copper,
-          'stroke-width': 1.6,
-          'marker-end': 'url(#kem-arrow-copper)',
-        })
-      );
-    }
+    // Micro-idea contribution feed-in node (always shown as upstream signal)
+    root.appendChild(
+      svgEl('rect', {
+        x: 24,
+        y: 296,
+        width: 170,
+        height: 44,
+        rx: 4,
+        fill: 'rgba(184, 74, 30, 0.08)',
+        stroke: KEM_PALETTE.copper,
+        'stroke-width': 1.4,
+        'stroke-dasharray': '4 3',
+      })
+    );
+    root.appendChild(
+      svgEl(
+        'text',
+        { x: 34, y: 314, fill: KEM_PALETTE.copperDark, 'font-family': 'var(--font-mono)', 'font-size': 9.5, 'font-weight': 700 },
+        'SMALL IDEA / SIGNAL'
+      )
+    );
+    root.appendChild(
+      svgEl(
+        'text',
+        { x: 34, y: 329, fill: KEM_PALETTE.slate, 'font-family': 'var(--font-sans)', 'font-size': 10.5 },
+        'Feeds bigger trajectory'
+      )
+    );
+    root.appendChild(
+      svgEl('path', {
+        d: smoothCurvePath({ x: 112, y: 296 }, { x: points[1].x, y: points[1].y + 24 }, -8),
+        fill: 'none',
+        stroke: KEM_PALETTE.copper,
+        'stroke-width': 1.6,
+        'marker-end': 'url(#kem-arrow-copper)',
+      })
+    );
 
     // Forward links
     for (let i = 0; i < points.length - 1; i++) {
@@ -291,20 +277,17 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
     });
   }
 
-  standardBtn?.addEventListener('click', () => {
-    mode = 'standard';
-    syncButtons();
+  prevBtn?.addEventListener('click', () => {
+    activeStep = activeStep === 1 ? DESIRE_STAGES.length : activeStep - 1;
     renderInspector();
-    drawScene();
+    preserveSvgFocus(svg, drawScene);
   });
-  microBtn?.addEventListener('click', () => {
-    mode = 'micro';
-    syncButtons();
+  nextBtn?.addEventListener('click', () => {
+    activeStep = activeStep === DESIRE_STAGES.length ? 1 : activeStep + 1;
     renderInspector();
-    drawScene();
+    preserveSvgFocus(svg, drawScene);
   });
 
-  syncButtons();
   renderInspector();
   drawScene();
   return { destroy: () => {} };

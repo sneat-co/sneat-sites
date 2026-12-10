@@ -100,16 +100,16 @@ const ASPECT: Record<SceneName, string> = {
 
   {
     scene === 'desire-lifecycle' && (
-      <div class="kem-controls" role="group" aria-label="Desire lifecycle path selector">
+      <div class="kem-controls" role="group" aria-label="Desire lifecycle stage controls">
         <div class="kem-control-group">
-          <button type="button" class="kem-btn-sm is-active is-copper" data-ddd-mode="micro" aria-pressed="true">
-            Micro-Idea Entry
+          <button type="button" class="kem-btn-sm" data-ddd-prev>
+            ← Prev Stage
           </button>
-          <button type="button" class="kem-btn-sm" data-ddd-mode="standard" aria-pressed="false">
-            Full Trajectory View
+          <button type="button" class="kem-btn-sm" data-ddd-next>
+            Next Stage →
           </button>
         </div>
-        <span class="kem-plate-sub">Select any stage 01–08 to inspect</span>
+        <span class="kem-plate-sub">Click any stage 01–08 to inspect — small ideas always feed the trajectory</span>
       </div>
     )
   }
