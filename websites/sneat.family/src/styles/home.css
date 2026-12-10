@@ -71,6 +71,7 @@ html[data-theme=dark]:has(body.home) { color-scheme: dark; }
 .h-band { padding: clamp(56px, 8vw, 104px) 0; }
 .h-tint { background: var(--h-lilac); }
 .h-band h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; max-width: 24ch; }
+.h-more { color: var(--h-soft); margin-top: 10px; }
 .h-sub { font-size: 1.1rem; color: var(--h-soft); max-width: 62ch; margin-top: 14px; }
 .h-link { color: var(--h-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 

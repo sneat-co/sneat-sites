@@ -184,6 +184,8 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spa
 .theme-toggle:hover { background: var(--bg-alt); }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle [data-icon] { display: none; }
+/* Cards and the story page are fixed to one scheme, so the button would do nothing there. */
+.family-card-page .theme-toggle, .gn-page .theme-toggle { display: none; }
 :root:not([data-theme]) .theme-toggle [data-icon=auto], :root[data-theme=light] .theme-toggle [data-icon=light], :root[data-theme=dark] .theme-toggle [data-icon=dark] { display: block; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
 #nav-menu { display: contents; }
