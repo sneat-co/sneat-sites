@@ -64,6 +64,7 @@ const current = langByCode(locale);
     transition: opacity .16s ease, transform .16s ease, visibility 0s linear 0s; }
   @media (scripting: none) {
     .lang:hover .lang-list, .lang:focus-within .lang-list { opacity: 1; visibility: visible; transform: none; transition: none; }
+    .lang:hover .lang-caret, .lang:focus-within .lang-caret { transform: rotate(180deg); }
   }
   .lang-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 10px;
     color: var(--ink); font-weight: 600; font-size: .95rem; }
@@ -74,7 +75,8 @@ const current = langByCode(locale);
 
   @media (max-width: 620px) {
     .lang-trigger { padding: 0 10px; gap: 4px; }
-    .lang-label { display: none; }
+    /* Visually hidden, not display:none, so screen readers still hear the language name. */
+    .lang-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .lang-badge { display: inline; }
   }
   @media (prefers-reduced-motion: reduce) { .lang-caret, .lang-list { transition: none; } }
@@ -89,12 +91,13 @@ const current = langByCode(locale);
       trigger.setAttribute('aria-expanded', String(open));
     };
     trigger.addEventListener('click', () => set(!root.classList.contains('is-open')));
-    root.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || !root.classList.contains('is-open')) return;
       set(false);
       trigger.focus();
     });
-    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) set(false); });
+    // pointerdown, not click: iOS Safari fires no click on taps on plain page background.
+    document.addEventListener('pointerdown', (e) => { if (!root.contains(e.target as Node)) set(false); });
     root.addEventListener('focusout', (e) => {
       const next = e.relatedTarget as Node | null;
       if (next && !root.contains(next)) set(false);
