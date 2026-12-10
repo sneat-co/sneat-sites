@@ -26,10 +26,9 @@
 
 ## Key pages
 - Tech stack: https://sneat.family/about/tech-stack/
-- Why sneat.family: https://sneat.family/why-sneat/
+- Why one connected place: https://sneat.family/why-sneat/
 - Features: https://sneat.family/features/
 - AI assistant (coming soon): https://sneat.family/ai/
-- For families: https://sneat.family/families/
 - For busy parents: https://sneat.family/families/parents/
 - Children & activities: https://sneat.family/families/children-and-activities/
 - Helping elderly parents: https://sneat.family/families/elderly-parents/

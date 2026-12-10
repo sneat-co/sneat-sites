@@ -3,9 +3,7 @@
 export interface NavItem { id: string; label: string; href: string; }
 
 export const primaryNav: NavItem[] = [
-  { id: 'why', label: 'Why sneat.family', href: '/why-sneat/' },
   { id: 'features', label: 'Features', href: '/features/' },
-  { id: 'families', label: 'For families', href: '/families/' },
   { id: 'ai', label: 'AI', href: '/ai/' },
   { id: 'products', label: 'Products', href: '/products/' },
   { id: 'pricing', label: 'Pricing', href: '/pricing/' },
@@ -25,7 +23,7 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
   {
     title: 'Families',
     links: [
-      { id: 'why', label: 'Why sneat.family', href: '/why-sneat/' },
+      { id: 'why', label: 'Why one connected place?', href: '/why-sneat/' },
       { id: 'parents', label: 'For parents', href: '/families/parents/' },
       { id: 'children', label: 'Children & activities', href: '/families/children-and-activities/' },
       { id: 'elderly', label: 'Elderly parents', href: '/families/elderly-parents/' },
