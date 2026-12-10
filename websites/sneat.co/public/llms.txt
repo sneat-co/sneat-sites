@@ -1,11 +1,11 @@
 # Sneat Co.
 
-> Sneat Co. publishes https://sneat.co, the company site for Sneat. The home page calls Sneat an ecosystem of personal and professional tools — "Sweet & neat apps for everyday life" — that share one Sneat account and one graph. The About page explains the name as "Sweet & neat": the feeling of things being pleasantly in order. This file only restates what this site and the sneat-co/sneat-sites repository say.
+> Sneat Co. publishes https://sneat.co, the Sneat Co. company site. The home page calls Sneat Co. an ecosystem of personal and professional tools — "Sweet & neat apps for everyday life" — that share one Sneat Co. account and one graph. The About page explains the name as "Sweet & neat": the feeling of things being pleasantly in order. This file only restates what this site and the sneat-co/sneat-sites repository say.
 
 ## Company
 - Public names used on the site: Sneat Co. and Sneat Semantics (products include Sneat.app, Sneat Dev, Sneat Workbench, Sneat Cockpit).
 - Company site: https://sneat.co/
-- The About page says Sneat is built by Alexander Trakhimenok, a full-stack engineer. The For Investors page presents him as the founder and links his LinkedIn profile: https://www.linkedin.com/in/alexandertrakhimenok/
+- The About page says Sneat Co. is built by Alexander Trakhimenok, a full-stack engineer. The For Investors page presents him as the founder and links his LinkedIn profile: https://www.linkedin.com/in/alexandertrakhimenok/
 - The About page says the stack is a Go backend, an Angular frontend, Firebase infrastructure, and Ionic for mobile.
 - Public source named on the site: https://github.com/sneat-co
 - Other GitHub organizations named on the open-source page: https://github.com/openvaultdb , https://github.com/ingitdb , https://github.com/dal-go
@@ -16,9 +16,9 @@
 This site is the company site: home, products, verticals, sport, open source, about, the origin story, and a page for investors. It is not the application.
 
 Front doors named in websites/sneat.co/src/data/products.ts:
-- https://sneat.app — Sneat, "The personal super-app for everyday life"
+- https://sneat.app — Sneat.app, "The personal super-app for everyday life"
 - https://sneat.family — Sneat.Family, "One connected place for family life"
-- https://sneat.money — Sneat.Money, "The money & finance side of the Sneat graph"
+- https://sneat.money — Sneat.Money, "The money & finance side of the Sneat Co. graph"
 - https://sneat.dev — Sneat.Dev, "The tools we built to ship an entire ecosystem"
 - https://sneat.work — Sneat.Work, "Software delivery from idea to release — AI-native"
 - https://sneat.team — Sneat.Team, "Team rituals — sprints & retros, standups, mood pulse"
