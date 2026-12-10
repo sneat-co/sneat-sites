@@ -1,0 +1,91 @@
+---
+/**
+ * Header language menu, the same pattern as the sneat.app landing's
+ * LangSwitcher (sneat-apps/landings/src/components/), restyled onto this
+ * site's tokens. Only English for now (founder, 2026-12-10); languages come
+ * from ../i18n/languages.ts.
+ *
+ *  - Native-language labels, never flag emoji.
+ *  - Every language is a real <a hreflang> in the DOM; CSS hides the menu, JS
+ *    never builds it, so search engines see every alternate.
+ *  - Opens on hover and focus-within in CSS; the script only mirrors that into
+ *    aria-expanded and adds Escape, so it works with JS off.
+ *  - Sits outside the collapsible menu: someone landing on the wrong language
+ *    on a phone is exactly who needs it.
+ */
+import { langs, localeHref, langByCode, localeFromPath, routeFromPath } from '../i18n/languages';
+
+const path = Astro.url.pathname;
+const locale = localeFromPath(path);
+const route = routeFromPath(path);
+const current = langByCode(locale);
+---
+<div class="lang">
+  <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" lang={current.tag}
+          aria-label={`Language: ${current.label}`}>
+    <svg class="lang-globe" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="8" cy="8" r="6.4" /><ellipse cx="8" cy="8" rx="2.7" ry="6.4" /><path d="M1.9 5.8h12.2M1.9 10.2h12.2" stroke-linecap="round" />
+    </svg>
+    <span class="lang-label">{current.label}</span>
+    <span class="lang-badge">{current.short}</span>
+    <svg class="lang-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+  <ul class="lang-menu" role="menu" aria-label="Language">
+    {langs.map((l) => (
+      <li role="none">
+        <a href={localeHref(l.code, route)} hreflang={l.tag} lang={l.tag} role="menuitem"
+           class:list={['lang-item', l.code === locale && 'is-active']} aria-current={l.code === locale ? 'true' : undefined}>
+          {l.label}
+        </a>
+      </li>
+    ))}
+    <li role="none" class="lang-soon">More languages soon</li>
+  </ul>
+</div>
+
+<style>
+  .lang { position: relative; flex: none; }
+  .lang-trigger { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--border-strong); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .lang-trigger:hover { background: var(--bg-alt); }
+  .lang-globe, .lang-caret { color: var(--ink-soft); flex: none; }
+  .lang-caret { transition: transform .18s ease; }
+  .lang:hover .lang-caret, .lang:focus-within .lang-caret { transform: rotate(180deg); }
+  .lang-badge { display: none; letter-spacing: .04em; }
+
+  .lang-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 12rem; list-style: none; margin: 0; padding: 6px;
+    background: var(--bg); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-md);
+    opacity: 0; visibility: hidden; transform: translateY(-4px); z-index: 60;
+    transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; }
+  .lang:hover .lang-menu, .lang:focus-within .lang-menu { opacity: 1; visibility: visible; transform: none;
+    transition: opacity .16s ease, transform .16s ease, visibility 0s linear 0s; }
+  .lang-item { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  .lang-item:hover { background: var(--bg-alt); text-decoration: none; }
+  .lang-item.is-active { background: var(--bg-alt); }
+  .lang-item.is-active::after { content: '✓'; content: '✓' / ''; float: right; color: var(--brand-blue); }
+  .lang-soon { padding: 8px 12px 6px; font-size: .82rem; color: var(--ink-faint); }
+
+  @media (max-width: 620px) {
+    .lang-trigger { padding: 0 10px; gap: 4px; }
+    .lang-label { display: none; }
+    .lang-badge { display: inline; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lang-caret, .lang-menu { transition: none; } }
+</style>
+
+<script>
+  // Mirrors the CSS open state into aria-expanded and adds Escape.
+  document.querySelectorAll<HTMLElement>('.lang').forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('.lang-trigger');
+    if (!trigger) return;
+    const sync = (open: boolean) => trigger.setAttribute('aria-expanded', String(open));
+    root.addEventListener('mouseenter', () => sync(true));
+    root.addEventListener('mouseleave', () => { if (!root.contains(document.activeElement)) sync(false); });
+    root.addEventListener('focusin', () => sync(true));
+    root.addEventListener('focusout', (e) => { const n = e.relatedTarget as Node | null; if (!n || !root.contains(n)) sync(false); });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      sync(false); trigger.focus(); setTimeout(() => trigger.blur(), 0);
+    });
+  });
+</script>
