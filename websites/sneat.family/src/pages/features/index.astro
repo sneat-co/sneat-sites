@@ -13,13 +13,15 @@ import { capabilityGroups, STATUS_LABEL } from '../../data/capabilities';
     eyebrow="Features"
     title="Organised around family outcomes, not a feature checklist"
     lede="sneat.family is grouped by what it helps your family do — coordinate, remember, administer and, soon, get intelligent help. Each part is useful on its own, and more useful because the parts share the same family context."
+    image="pg-features"
+    imageAlt="A family reaches across a busy breakfast table for their own things: a football boot, a school letter, a pill organiser, car keys and a birthday card."
   />
 
   <section class="section">
     <div class="container narrow">
       <div class="note reveal">
         Everything is labelled with where it is today: <strong>{STATUS_LABEL.now}</strong> means
-        it’s usable in the private beta on sneat.app, <strong>{STATUS_LABEL.early}</strong> means
+        it’s usable today in Sneat App on sneat.app, <strong>{STATUS_LABEL.early}</strong> means
         it’s live but still evolving, and <strong>{STATUS_LABEL.soon}</strong> means it’s planned
         and clearly not yet available. Anything marked coming soon is not live yet — we mark it so
         you always know what you can rely on today.
@@ -67,9 +69,27 @@ import { capabilityGroups, STATUS_LABEL } from '../../data/capabilities';
         document is about to expire. Contacts that understand how people are related. You can start
         with one thing today and let the shared context grow from there.
       </p>
-      <p class="mt-4"><a class="btn btn-secondary" href="/why-sneat/">Why one connected place →</a></p>
+      <p class="mt-4"><a class="btn btn-secondary" href="/#why">Why one connected place</a></p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="ai" aria-labelledby="ai-h">
+    <div class="container narrow">
+      <div class="tag-row" style="margin-bottom:12px;"><StatusBadge status="soon" /></div>
+      <h2 id="ai-h">Sneat AI: an assistant across your family’s own context</h2>
+      <p class="lede mt-2">In development and not available yet. It is being built as a layer across the family information you’ve already connected, not a separate chatbot that starts every conversation from nothing: a short request in plain language becomes the right reminder, contact or calendar entry, for the right person.</p>
+      <p class="mt-4" style="color:var(--h-faint);font-size:.92rem;">Illustrative examples of what it is being built to understand:</p>
+      <ul class="ai-examples">
+        {['Dentist next Thursday at 10 for Alisa.', 'Remind the family about the passport renewal.', 'What activities do the children have this weekend?', 'Who is Leo’s football coach?', 'Remind Dad about his appointment.'].map((q) => <li>{q}</li>)}
+      </ul>
+      <p class="mt-4">Suggestions stay suggestions: nothing is added or shared until someone in your family confirms it.</p>
     </div>
   </section>
 
   <CtaBand />
 </BaseLayout>
+
+<style>
+  .ai-examples { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .ai-examples li { padding: 8px 14px; border-radius: 18px; border: 1px solid var(--h-line); background: var(--h-page); color: var(--h-ink); font-size: .95rem; }
+</style>

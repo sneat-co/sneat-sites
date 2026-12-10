@@ -4,8 +4,8 @@ export interface NavItem { id: string; label: string; href: string; }
 
 export const primaryNav: NavItem[] = [
   { id: 'features', label: 'Features', href: '/features/' },
-  { id: 'ai', label: 'AI', href: '/ai/' },
-  { id: 'products', label: 'Products', href: '/products/' },
+  { id: 'story', label: 'Our story', href: '/story/' },
+  { id: 'cards', label: 'Cards', href: '/card/' },
   { id: 'pricing', label: 'Pricing', href: '/pricing/' },
 ];
 
@@ -14,16 +14,15 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     title: 'Product',
     links: [
       { id: 'features', label: 'Features', href: '/features/' },
-      { id: 'ai', label: 'AI assistant', href: '/ai/' },
-      { id: 'products', label: 'Connected products', href: '/products/' },
+      { id: 'ai', label: 'AI assistant (coming soon)', href: '/features/#ai' },
+      { id: 'cards', label: 'Sneat.Family Cards', href: '/card/' },
       { id: 'pricing', label: 'Pricing', href: '/pricing/' },
-      { id: 'beta', label: 'Private beta', href: '/private-beta/' },
     ],
   },
   {
     title: 'Families',
     links: [
-      { id: 'why', label: 'Why one connected place?', href: '/why-sneat/' },
+      { id: 'why', label: 'Why one connected place?', href: '/#why' },
       { id: 'parents', label: 'For parents', href: '/families/parents/' },
       { id: 'children', label: 'Children & activities', href: '/families/children-and-activities/' },
       { id: 'elderly', label: 'Elderly parents', href: '/families/elderly-parents/' },
@@ -42,7 +41,6 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     title: 'Company',
     links: [
       { id: 'about', label: 'About', href: '/about/' },
-      { id: 'tech-stack', label: 'Tech stack', href: '/about/tech-stack/' },
       { id: 'contact', label: 'Contact', href: '/contact/' },
       { id: 'faq', label: 'FAQ', href: '/faq/' },
     ],

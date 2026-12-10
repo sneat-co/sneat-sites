@@ -1,3 +1,14 @@
-# /families/ hub retired 2026-12-10: the homepage is the families landing.
+# Retired pages (2026-12-10). The homepage is the families landing; folded
+# pages point at the section that now holds their content.
 /families/ / 301
 /families / 301
+/why-sneat/ /#why 301
+/why-sneat /#why 301
+/ai/ /features/#ai 301
+/ai /features/#ai 301
+/products/ /features/ 301
+/products /features/ 301
+/private-beta/ /pricing/ 301
+/private-beta /pricing/ 301
+/about/tech-stack/ https://sneat.app/en/about/tech-stack/ 301
+/about/tech-stack https://sneat.app/en/about/tech-stack/ 301
