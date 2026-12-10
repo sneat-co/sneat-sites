@@ -93,3 +93,9 @@ export const capabilityGroups: CapabilityGroup[] = [
 ];
 
 export const allCapabilities = capabilityGroups.flatMap((g) => g.items);
+
+const listFormat = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+
+/** Names of the capabilities with this status, as one English list. */
+export const capabilityNames = (status: Status) =>
+  listFormat.format(allCapabilities.filter((c) => c.status === status).map((c) => c.name));

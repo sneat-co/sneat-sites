@@ -36,7 +36,7 @@ const scenes = [
     alt: 'A grandfather in his garden chair proudly holds up his phone, his dog lying on the grass beside him.',
     t: 'Grandad knows when to turn up',
     d: 'The family week is on his phone too: Leo’s match on Saturday, lunch at his on Sunday. No group-chat archaeology.' },
-  { img: 'school-pickup', kind: 'today' as const, fx: 0.7, fxm: 0.844,
+  { img: 'school-pickup', kind: 'today' as const, fx: 0.7, fxm: 0.843,
     screen: { left: 78.888, top: 13.709, width: 13.696, height: 49.309 },
     alt: 'A dad at the school gate holds up his phone as his daughter runs towards him, waving.',
     t: 'Everyone knows whose pick-up it is',
@@ -275,8 +275,8 @@ const homeLd = {
   }
   .home h1, .home h2, .home h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
   .home .site-header { background: color-mix(in srgb, var(--h-bg) 92%, transparent); }
-  .home .nav-cta .btn-primary, .home .nav-cta .btn-primary:hover { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
-  .home .nav-cta .btn-primary:hover { background: var(--h-rose-h); }
+  .home .nav-cta .btn-primary { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
+  .home .nav-cta .btn-primary:hover { background: var(--h-rose-h); color: var(--h-on-rose); box-shadow: none; }
   html:has(body.home) { color-scheme: light dark; background: #ffffff; }
   @media (prefers-color-scheme: dark) { html:has(body.home) { background: #17131f; } }
   @media (max-width: 960px) { .home #nav-menu.open { background: var(--h-bg); } }

@@ -4,12 +4,9 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
 import { PRICE_LINE } from '../../data/pricing';
-import { allCapabilities, type Status } from '../../data/capabilities';
-
 // Feature lists come from data/capabilities.ts so the FAQ can't claim a
 // coming-soon feature is live.
-const list = new Intl.ListFormat('en-GB', { type: 'conjunction' });
-const names = (s: Status) => list.format(allCapabilities.filter((c) => c.status === s).map((c) => c.name));
+import { capabilityNames as names } from '../../data/capabilities';
 
 // Single source for the visible FAQ and the FAQPage JSON-LD, so they always match.
 const faqs = [
