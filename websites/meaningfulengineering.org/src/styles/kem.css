@@ -560,7 +560,7 @@ pre code {
   gap: 8px 16px;
   padding: 10px 16px;
   background: var(--kem-inset);
-  border-bottom: 1px solid var(--kem-rule);
+  border-bottom: 1px solid var(--kem-rule-strong);
 }
 
 .kem-plate-id {
@@ -814,7 +814,7 @@ pre code {
 .manifesto-figure-bar {
   padding: 7px 12px;
   background: var(--kem-inset);
-  border-bottom: 1px solid var(--kem-rule);
+  border-bottom: 1px solid var(--kem-rule-strong);
 }
 
 .manifesto-figure-kicker {

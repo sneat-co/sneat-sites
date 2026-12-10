@@ -1,6 +1,6 @@
 import { smoothCurvePath, svgEl } from './geometry';
 import { KEM_PALETTE, SEMANTIC_STYLES, svgBadge } from './notation';
-import { announceStatus, clearGroup, createBaseSvg, makeSvgButton } from './scene';
+import { announceStatus, clearGroup, createBaseSvg, makeSvgButton, preserveSvgFocus } from './scene';
 import type { SceneHandle, SemanticChannel } from './types';
 
 interface FederatedNode {
@@ -96,7 +96,8 @@ export function mountSystemOfSemantics(container: HTMLElement): SceneHandle {
     700,
     410,
     'Federated system of semantics constellation linking MeaningGraph, SpecsCore, OpenFlange, CodeGrapher, Rehearse, and Git without a central database',
-    'sos'
+    'sos',
+    true
   );
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
@@ -256,9 +257,9 @@ export function mountSystemOfSemantics(container: HTMLElement): SceneHandle {
       makeSvgButton(g, `Inspect ${node.name} federated node`, isSelected, () => {
         activeId = node.id;
         renderInspector();
-        drawScene();
+        preserveSvgFocus(svg, drawScene);
         announceStatus(liveEl, `Inspecting ${node.name}: ${node.role}`);
-      });
+      }, node.id);
 
       root.appendChild(g);
     }

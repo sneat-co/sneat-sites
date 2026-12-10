@@ -229,7 +229,10 @@ for (const file of htmlFiles) {
   );
   const titleText = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '');
   const metaDescText = description ? decode(description) : '';
-  for (const sample of [visibleAndMeta, titleText, metaDescText]) {
+  const attrValues = [...html.matchAll(/\b(?:alt|aria-label|title)="([^"]*)"/gi)]
+    .map((m) => decode(m[1]))
+    .join(' ');
+  for (const sample of [visibleAndMeta, titleText, metaDescText, attrValues]) {
     const hits = findStandaloneSneat(sample);
     if (hits.length) {
       fail(`${rel} contains standalone "Sneat": ${hits.join(' | ')}`);

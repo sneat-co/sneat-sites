@@ -46,11 +46,12 @@ export function createBaseSvg(
   viewBoxWidth: number,
   viewBoxHeight: number,
   ariaLabel: string,
-  defsIdPrefix = 'kem'
+  defsIdPrefix = 'kem',
+  interactive = false
 ): { svg: SVGSVGElement; root: SVGGElement } {
   const svg = svgEl('svg', {
     viewBox: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
-    role: 'img',
+    role: interactive ? 'group' : 'img',
     'aria-label': ariaLabel,
     xmlns: 'http://www.w3.org/2000/svg',
   });
@@ -77,23 +78,21 @@ export function createBaseSvg(
     })
   );
 
-  // Inner technical framing hairlines + corner ticks
-  const m = 12;
-  svg.appendChild(
-    svgEl('rect', {
-      x: m,
-      y: m,
-      width: viewBoxWidth - m * 2,
-      height: viewBoxHeight - m * 2,
-      fill: 'none',
-      stroke: KEM_PALETTE.rule,
-      'stroke-width': 1,
-    })
-  );
-
   const root = svgEl('g');
   svg.appendChild(root);
   return { svg, root };
+}
+
+/** Re-render an SVG scene while preserving keyboard focus on the activated node. */
+export function preserveSvgFocus(svg: SVGSVGElement, redraw: () => void): void {
+  const active = document.activeElement;
+  const focusedNodeId =
+    active instanceof Element && svg.contains(active) ? active.getAttribute('data-kem-node-id') : null;
+  redraw();
+  if (focusedNodeId) {
+    const next = svg.querySelector<SVGElement>(`[data-kem-node-id="${focusedNodeId}"]`);
+    next?.focus();
+  }
 }
 
 /** Make an SVG group behave as an accessible keyboard button. */
@@ -101,9 +100,13 @@ export function makeSvgButton(
   g: SVGGElement,
   label: string,
   selected: boolean,
-  onActivate: () => void
+  onActivate: () => void,
+  nodeId?: string
 ): void {
   g.classList.add('kem-node-btn');
+  if (nodeId) {
+    g.setAttribute('data-kem-node-id', nodeId);
+  }
   g.setAttribute('tabindex', '0');
   g.setAttribute('role', 'button');
   g.setAttribute('aria-label', label);

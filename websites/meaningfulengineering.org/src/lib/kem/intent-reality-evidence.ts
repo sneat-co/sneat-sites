@@ -1,6 +1,6 @@
 import { fractureWavePath, isoPlanePoints, projectIso, smoothCurvePath, svgEl } from './geometry';
 import { KEM_PALETTE, SEMANTIC_STYLES, svgBadge } from './notation';
-import { announceStatus, clearGroup, createBaseSvg, makeSvgButton } from './scene';
+import { announceStatus, clearGroup, createBaseSvg, makeSvgButton, preserveSvgFocus } from './scene';
 import type { SceneHandle, SemanticChannel } from './types';
 
 export type PlaneId = 'intent' | 'reality' | 'evidence' | 'ai-inferred';
@@ -71,7 +71,8 @@ export function mountIntentRealityEvidence(container: HTMLElement): SceneHandle 
     700,
     370,
     '3-plane axonometric alignment of Authoritative Intent, Deterministic Reality, Verification Evidence, and separated AI-Inferred Annex',
-    'ire'
+    'ire',
+    true
   );
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
@@ -194,9 +195,9 @@ export function mountIntentRealityEvidence(container: HTMLElement): SceneHandle 
       makeSvgButton(g, `Select ${p.title}`, isSelected, () => {
         selected = p.id;
         renderInspector();
-        drawScene();
+        preserveSvgFocus(svg, drawScene);
         announceStatus(liveEl, `Selected ${p.title}: ${p.description}`);
-      });
+      }, p.id);
 
       root.appendChild(g);
     }
@@ -283,9 +284,9 @@ export function mountIntentRealityEvidence(container: HTMLElement): SceneHandle 
     makeSvgButton(aiG, 'Select AI-Inferred Hypotheses annex', aiSelected, () => {
       selected = 'ai-inferred';
       renderInspector();
-      drawScene();
+      preserveSvgFocus(svg, drawScene);
       announceStatus(liveEl, `Selected AI-Inferred Annex: ${AI_META.description}`);
-    });
+    }, 'ai-inferred');
     root.appendChild(aiG);
 
     // Dotted Promotion Gate Arrow from AI Annex to Authoritative Intent

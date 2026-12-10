@@ -91,24 +91,42 @@ export function mountCollectiveComputation(container: HTMLElement): SceneHandle 
         width: 210,
         height: 274,
         rx: 6,
-        fill: 'url(#kem-hatch-private)',
-        stroke: KEM_PALETTE.private,
-        'stroke-width': 2.2,
+        fill: KEM_PALETTE.card,
       })
     );
     root.appendChild(
       svgEl('rect', {
-        x: x + 8,
-        y: 60,
-        width: 194,
-        height: 258,
-        rx: 4,
-        fill: KEM_PALETTE.card,
-        stroke: KEM_PALETTE.ruleStrong,
-        'stroke-width': 1.2,
+        x: x + 1,
+        y: 53,
+        width: 208,
+        height: 38,
+        rx: 5,
+        fill: 'url(#kem-hatch-private)',
       })
     );
-    root.appendChild(svgBadge(x + 18, 72, 'private', 'PRIVATE WORKSPACE', 166));
+    root.appendChild(
+      svgEl('line', {
+        x1: x,
+        y1: 91,
+        x2: x + 210,
+        y2: 91,
+        stroke: KEM_PALETTE.private,
+        'stroke-width': 1.8,
+      })
+    );
+    root.appendChild(
+      svgEl('rect', {
+        x,
+        y: 52,
+        width: 210,
+        height: 274,
+        rx: 6,
+        fill: 'none',
+        stroke: KEM_PALETTE.private,
+        'stroke-width': 1.8,
+      })
+    );
+    root.appendChild(svgBadge(x + 18, 60, 'private', 'PRIVATE WORKSPACE', 174));
     root.appendChild(
       svgEl(
         'text',
@@ -149,6 +167,7 @@ export function mountCollectiveComputation(container: HTMLElement): SceneHandle 
     );
 
     // Central Shared Content-Addressed Artifact Bus
+    const busStroke = scenario === 'shared-hit' ? KEM_PALETTE.verified : KEM_PALETTE.structural;
     root.appendChild(
       svgEl('rect', {
         x: 268,
@@ -156,12 +175,42 @@ export function mountCollectiveComputation(container: HTMLElement): SceneHandle 
         width: 204,
         height: 274,
         rx: 6,
-        fill: KEM_PALETTE.inset,
-        stroke: scenario === 'shared-hit' ? KEM_PALETTE.verified : KEM_PALETTE.structural,
-        'stroke-width': 2,
+        fill: KEM_PALETTE.card,
       })
     );
-    root.appendChild(svgBadge(284, 68, 'verified', 'SHARED ARTIFACT BUS', 172));
+    root.appendChild(
+      svgEl('rect', {
+        x: 269,
+        y: 53,
+        width: 202,
+        height: 38,
+        rx: 5,
+        fill: KEM_PALETTE.inset,
+      })
+    );
+    root.appendChild(
+      svgEl('line', {
+        x1: 268,
+        y1: 91,
+        x2: 472,
+        y2: 91,
+        stroke: busStroke,
+        'stroke-width': 1.8,
+      })
+    );
+    root.appendChild(
+      svgEl('rect', {
+        x: 268,
+        y: 52,
+        width: 204,
+        height: 274,
+        rx: 6,
+        fill: 'none',
+        stroke: busStroke,
+        'stroke-width': 1.8,
+      })
+    );
+    root.appendChild(svgBadge(284, 60, 'verified', 'SHARED ARTIFACT BUS', 172));
     root.appendChild(
       svgEl(
         'text',

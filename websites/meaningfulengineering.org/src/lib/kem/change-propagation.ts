@@ -1,6 +1,6 @@
 import { fractureWavePath, svgEl } from './geometry';
 import { KEM_PALETTE, SEMANTIC_STYLES, svgBadge } from './notation';
-import { announceStatus, clearGroup, createBaseSvg, makeSvgButton } from './scene';
+import { announceStatus, clearGroup, createBaseSvg, makeSvgButton, preserveSvgFocus } from './scene';
 import type { SceneHandle, SemanticChannel } from './types';
 
 interface PropagationLevel {
@@ -74,7 +74,8 @@ export function mountChangePropagation(container: HTMLElement): SceneHandle {
     740,
     380,
     '5-level semantic change blast radius from Structural through Contractual, Behavioural, Semantic, to Business Consequence',
-    'prop'
+    'prop',
+    true
   );
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
@@ -192,9 +193,9 @@ export function mountChangePropagation(container: HTMLElement): SceneHandle {
         activeLevel = lv.level;
         syncUi();
         renderInspector();
-        drawScene();
+        preserveSvgFocus(svg, drawScene);
         announceStatus(liveEl, `Level ${lv.level} (${lv.name}): ${lv.exampleStatus}. ${lv.detail}`);
-      });
+      }, `level-${lv.level}`);
 
       root.appendChild(g);
     });

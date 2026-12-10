@@ -1,6 +1,6 @@
 import { smoothCurvePath, svgEl } from './geometry';
 import { KEM_PALETTE, SEMANTIC_STYLES, svgBadge } from './notation';
-import { announceStatus, clearGroup, createBaseSvg, makeSvgButton } from './scene';
+import { announceStatus, clearGroup, createBaseSvg, makeSvgButton, preserveSvgFocus } from './scene';
 import type { SceneHandle, SemanticChannel } from './types';
 
 interface DesireStage {
@@ -94,7 +94,8 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
     860,
     360,
     'Expanding trajectory from Desire through Exploration, Demand Validation, Intent, Implementation, Verification, Outcome, and Learning',
-    'ddd'
+    'ddd',
+    true
   );
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
@@ -282,9 +283,9 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
       makeSvgButton(g, `Inspect stage ${stage.step}: ${stage.name}`, isSelected, () => {
         activeStep = stage.step;
         renderInspector();
-        drawScene();
+        preserveSvgFocus(svg, drawScene);
         announceStatus(liveEl, `Stage ${stage.step} of 8: ${stage.name}. ${stage.summary}`);
-      });
+      }, `stage-${stage.step}`);
 
       root.appendChild(g);
     });

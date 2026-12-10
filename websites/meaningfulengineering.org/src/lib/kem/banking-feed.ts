@@ -140,9 +140,26 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
         height: h,
         rx: 5,
         fill,
+      })
+    );
+    g.appendChild(
+      svgEl('rect', {
+        x: x + 1,
+        y: y + 1,
+        width: w - 2,
+        height: 24,
+        rx: 4,
+        fill: KEM_PALETTE.inset,
+      })
+    );
+    g.appendChild(
+      svgEl('line', {
+        x1: x,
+        y1: y + 25,
+        x2: x + w,
+        y2: y + 25,
         stroke: accentStroke,
-        'stroke-width': 1.6,
-        'stroke-dasharray': dashed ? '5 4' : undefined,
+        'stroke-width': 1.5,
       })
     );
     g.appendChild(
@@ -150,9 +167,12 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
         x,
         y,
         width: w,
-        height: 24,
-        rx: 4,
-        fill: KEM_PALETTE.inset,
+        height: h,
+        rx: 5,
+        fill: 'none',
+        stroke: accentStroke,
+        'stroke-width': 1.6,
+        'stroke-dasharray': dashed ? '5 4' : undefined,
       })
     );
     g.appendChild(
@@ -262,7 +282,7 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
       118,
       '04 · FEE & REPORTING',
       [
-        'Sum: €40,000 (same)',
+        'Sum: €51,000 (same)',
         `${m.eventsTotal} × €0.50/event`,
         `Fee: EUR ${m.totalEur.toFixed(2)}`,
         isBroken ? 'Delta: -EUR 100.00' : 'Delta: EUR 0.00',
@@ -342,7 +362,7 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
       svgEl(
         'text',
         { x: 36, y: 304, fill: KEM_PALETTE.slate, 'font-family': 'var(--font-mono)', 'font-size': 9.8 },
-        'schema: valid · nullability: valid · unit tests: 14/14'
+        `schema: ${m.eventsTotal}/${m.eventsTotal} valid · isolated Go tests: 2/2`
       )
     );
     root.appendChild(

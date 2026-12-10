@@ -18,6 +18,7 @@ import {
   observeElementVisibility,
   onReducedMotionChange,
   prefersReducedMotion,
+  preserveSvgFocus,
 } from './scene';
 import type { Point3D, SceneHandle, SemanticChannel } from './types';
 
@@ -247,7 +248,7 @@ export function mountHeroAssembly(container: HTMLElement): SceneHandle {
   let lastTs = 0;
   let rafId = 0;
 
-  const { svg, root } = createBaseSvg(740, 490, '7-stage kinetic engineering assembly diagram', 'hero');
+  const { svg, root } = createBaseSvg(740, 490, '7-stage kinetic engineering assembly diagram', 'hero', true);
   stageEl.innerHTML = '';
   stageEl.appendChild(svg);
 
@@ -589,9 +590,9 @@ export function mountHeroAssembly(container: HTMLElement): SceneHandle {
       makeSvgButton(g, `Inspect ${comp.name} (${comp.code})`, isSelected, () => {
         selectedId = comp.id;
         renderInspector();
-        drawScene();
+        preserveSvgFocus(svg, drawScene);
         announceStatus(liveEl, `Inspecting ${comp.name}: ${comp.responsibility}`);
-      });
+      }, comp.id);
 
       root.appendChild(g);
     }
