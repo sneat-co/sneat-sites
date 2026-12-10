@@ -719,7 +719,9 @@ export function mountHeroAssembly(container: HTMLElement): SceneHandle {
       }
       const targetExplode = manualExplode ?? HERO_STAGES[currentStageIdx].defaultExplode;
       currentExplode = lerp(currentExplode, targetExplode, Math.min(1, dt * 4.5));
-      drawScene();
+      if (!(document.activeElement && svg.contains(document.activeElement))) {
+        drawScene();
+      }
     }
     rafId = requestAnimationFrame(tick);
   }

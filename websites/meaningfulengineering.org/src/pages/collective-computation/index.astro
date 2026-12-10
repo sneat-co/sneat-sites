@@ -80,7 +80,7 @@ const description =
           <span>Verify locally, never trust blindly</span>
         </h3>
         <p>
-          Shared artifacts carry explicit <code>sha256</code> input digests, tool versions, and optional cryptographic provenance signatures. Consumers can re-verify any artifact deterministically in seconds.
+          Target protocol property: shared artifacts carry explicit <code>sha256</code> input digests, tool versions, and optional cryptographic provenance signatures so consumers can re-verify deterministic results locally rather than trusting remote caches blindly.
         </p>
       </article>
       <article class="card card-inset">
@@ -98,7 +98,7 @@ const description =
           <span>Zero telemetry exfiltration</span>
         </h3>
         <p>
-          Proprietary source bodies, runtime secrets, customer PII, internal roadmaps, and unapproved AI drafts never touch the shared bus — enforced locally by egress rules rather than policy promises alone.
+          Design boundary: proprietary source bodies, runtime secrets, customer PII, internal roadmaps, and unapproved AI drafts stay strictly inside local workspaces — enforced locally by explicit permission boundaries and egress filtering before any permitted artifact is shared.
         </p>
       </article>
     </div>

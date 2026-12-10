@@ -1,134 +1,488 @@
 ---
-// Popular-science Opening Statement illustration for MeaningfulEngineering.org/manifesto/
-// Contrasts runaway AI change velocity detaching from stagnant comprehension vs coupled change + verification.
+// Interactive popular-science Opening Statement chart for MeaningfulEngineering.org/manifesto/
+// Compares Uncoupled AI Velocity (AI discovery cost outpaces combined complexity while
+// human understanding plateaus, widening a blind-spot gap) vs. Meaningful Engineering
+// (understanding climbs with combined system scale via shared maps/proof, bounding discovery cost).
 ---
 
-<figure class="kem-plate" style="margin:0;">
+<figure class="kem-plate" data-m0-root style="margin:0;">
   <div class="kem-plate-head">
     <span class="kem-plate-id">PLATE M0 · THE ACCELERATION GAP</span>
-    <span class="kem-plate-sub">Why change velocity needs equal understanding &amp; proof</span>
+    <span class="kem-plate-sub" data-m0-sub>Uncoupled speed vs. understanding &amp; AI discovery cost</span>
   </div>
-  <div class="kem-stage-canvas" style="padding:14px;">
+
+  <div class="kem-controls">
+    <div class="kem-tablist" role="tablist" aria-label="Manifesto system evolution mode" style="margin-bottom:0;">
+      <button
+        type="button"
+        role="tab"
+        id="m0-tab-uncoupled"
+        class="kem-btn-sm is-active is-copper"
+        aria-selected="true"
+        data-m0-tab="uncoupled"
+      >
+        Uncoupled AI Velocity
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="m0-tab-meaningful"
+        class="kem-btn-sm"
+        aria-selected="false"
+        data-m0-tab="meaningful"
+      >
+        Meaningful Engineering
+      </button>
+    </div>
+    <span class="kem-plate-sub" style="font-size:0.71rem;">Switch mode to animate curves</span>
+  </div>
+
+  <div class="kem-stage-canvas" style="padding:12px;">
     <svg
-      viewBox="0 0 560 390"
+      viewBox="0 0 560 318"
       width="560"
-      height="390"
+      height="318"
       role="img"
       aria-labelledby="manifesto-hero-title manifesto-hero-desc"
       style="display:block;width:100%;height:auto;"
+      data-m0-svg
     >
-      <title id="manifesto-hero-title">The Acceleration Gap vs. Meaningful Engineering</title>
+      <title id="manifesto-hero-title">Combined Velocity &amp; Complexity vs. Understanding &amp; AI Discovery Cost</title>
       <desc id="manifesto-hero-desc">
-        Left panel shows AI accelerating system changes steeply above flat human understanding and verification, opening a widening fragility gap. Right panel shows Meaningful Engineering coupling change velocity with shared semantic understanding and deterministic proof so the gap stays closed.
+        Interactive chart showing three trajectories: combined change velocity, systems complexity, and codebase size; AI discovery cost growing faster than complexity when uncoupled but bounded under Meaningful Engineering; and human understanding plateauing when uncoupled or climbing alongside complexity when coupled with shared semantics and deterministic proof.
       </desc>
       <defs>
-        <marker id="m0-arrow-copper" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b84a1e" />
+        <marker id="m0-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#245a7a" />
         </marker>
-        <marker id="m0-arrow-verified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f6b4e" />
+        <marker id="m0-arrow-cost" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b84a1e" data-m0-cost-arrow />
+        </marker>
+        <marker id="m0-arrow-under" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#4a525d" data-m0-under-arrow />
         </marker>
         <pattern id="m0-hazard" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
           <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(184,74,30,0.22)" stroke-width="2" />
         </pattern>
       </defs>
 
-      <!-- Left Panel: Uncoupled Acceleration -->
-      <rect x="14" y="14" width="256" height="314" rx="6" fill="#fcfbf8" stroke="#d8d2c5" stroke-width="1.2" />
-      <text x="28" y="36" fill="#943915" font-family="var(--font-mono)" font-size="10.5" font-weight="700" letter-spacing="0.06em">
-        UNCOUPLED SPEED
+      <!-- Clean plot area -->
+      <rect x="56" y="18" width="356" height="254" rx="4" fill="#fcfbf8" stroke="#d8d2c5" stroke-width="1" />
+
+      <!-- Grid lines -->
+      <g stroke="#ece7db" stroke-width="0.9">
+        <line x1="56" y1="70" x2="412" y2="70" />
+        <line x1="56" y1="120" x2="412" y2="120" />
+        <line x1="56" y1="170" x2="412" y2="170" />
+        <line x1="56" y1="220" x2="412" y2="220" />
+        <line x1="145" y1="18" x2="145" y2="272" />
+        <line x1="234" y1="18" x2="234" y2="272" />
+        <line x1="323" y1="18" x2="323" y2="272" />
+      </g>
+
+      <!-- Axes -->
+      <line x1="56" y1="272" x2="414" y2="272" stroke="#4a525d" stroke-width="1.3" />
+      <line x1="56" y1="18" x2="56" y2="272" stroke="#4a525d" stroke-width="1.3" />
+      <text x="234" y="294" text-anchor="middle" fill="#5a6370" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.05em">
+        TIME &amp; SYSTEM EVOLUTION →
       </text>
-      <text x="28" y="53" fill="#4a525d" font-family="var(--font-sans)" font-size="11.5" font-weight="600">
-        Generation outruns comprehension
-      </text>
-
-      <!-- Axes Left -->
-      <line x1="36" y1="274" x2="252" y2="274" stroke="#bdb5a3" stroke-width="1.2" />
-      <line x1="36" y1="74" x2="36" y2="274" stroke="#bdb5a3" stroke-width="1.2" />
-      <text x="144" y="290" text-anchor="middle" fill="#5a6370" font-family="var(--font-mono)" font-size="9.5">
-        TIME (AI-ASSISTED EDITS) →
-      </text>
-
-      <!-- Fragility gap shaded area between curves -->
-      <path d="M 42 254 C 110 244, 175 180, 238 92 L 238 228 C 175 234, 110 245, 42 254 Z" fill="url(#m0-hazard)" />
-      <path d="M 42 254 C 110 244, 175 180, 238 92" fill="none" stroke="#b84a1e" stroke-width="2.6" marker-end="url(#m0-arrow-copper)" />
-      <path d="M 42 254 C 110 245, 175 234, 238 228" fill="none" stroke="#4a525d" stroke-width="2.2" stroke-dasharray="5 4" />
-
-      <!-- Labels on Left curves -->
-      <rect x="44" y="82" width="128" height="36" rx="4" fill="#fcfbf8" stroke="#b84a1e" stroke-dasharray="3 2" stroke-width="1" />
-      <text x="52" y="97" fill="#943915" font-family="var(--font-mono)" font-size="9.5" font-weight="700">CHANGE VELOCITY</text>
-      <text x="52" y="111" fill="#4a525d" font-family="var(--font-sans)" font-size="10">Code &amp; flows mutate fast</text>
-
-      <rect x="132" y="156" width="102" height="44" rx="4" fill="rgba(184,74,30,0.1)" stroke="#b84a1e" stroke-width="1.2" />
-      <text x="183" y="174" text-anchor="middle" fill="#943915" font-family="var(--font-mono)" font-size="9.5" font-weight="700">⚠ BLIND-SPOT GAP</text>
-      <text x="183" y="190" text-anchor="middle" fill="#1c1e21" font-family="var(--font-sans)" font-size="10">Silent outcome breaks</text>
-
-      <text x="240" y="246" text-anchor="end" fill="#4a525d" font-family="var(--font-sans)" font-size="10" font-weight="600">
-        Human understanding (flat)
-      </text>
-
-      <!-- Divider -->
-      <line x1="280" y1="22" x2="280" y2="320" stroke="#d8d2c5" stroke-width="1" stroke-dasharray="4 4" />
-
-      <!-- Right Panel: Coupled Meaningful Engineering -->
-      <rect x="290" y="14" width="256" height="314" rx="6" fill="#fcfbf8" stroke="#1f6b4e" stroke-width="1.5" />
-      <text x="304" y="36" fill="#1f6b4e" font-family="var(--font-mono)" font-size="10.5" font-weight="700" letter-spacing="0.06em">
-        MEANINGFUL ENGINEERING
-      </text>
-      <text x="304" y="53" fill="#4a525d" font-family="var(--font-sans)" font-size="11.5" font-weight="600">
-        Understanding &amp; proof climb together
+      <text
+        x="24"
+        y="145"
+        text-anchor="middle"
+        fill="#5a6370"
+        font-family="var(--font-mono)"
+        font-size="9.2"
+        letter-spacing="0.04em"
+        transform="rotate(-90 24 145)"
+      >
+        COMPLEXITY / COST / UNDERSTANDING →
       </text>
 
-      <!-- Axes Right -->
-      <line x1="312" y1="274" x2="528" y2="274" stroke="#bdb5a3" stroke-width="1.2" />
-      <line x1="312" y1="74" x2="312" y2="274" stroke="#bdb5a3" stroke-width="1.2" />
-      <text x="420" y="290" text-anchor="middle" fill="#5a6370" font-family="var(--font-mono)" font-size="9.5">
-        COUPLED SYSTEM EVOLUTION →
-      </text>
+      <!-- Shaded wedge between Complexity+Velocity+Size and Understanding -->
+      <path
+        data-m0-gap-hatch
+        d="M 62 252 C 160 238, 282 184, 410 104 L 410 232 C 282 238, 160 246, 62 254 Z"
+        fill="url(#m0-hazard)"
+        opacity="1"
+      />
+      <path
+        data-m0-gap-safe
+        d="M 62 252 C 160 238, 282 184, 410 104 L 410 232 C 282 238, 160 246, 62 254 Z"
+        fill="rgba(31,107,78,0.12)"
+        opacity="0"
+      />
 
-      <!-- Rigid struts tying Change curve & Understanding curve together -->
-      <line x1="358" y1="228" x2="358" y2="246" stroke="#1f6b4e" stroke-width="2" />
-      <line x1="406" y1="186" x2="406" y2="205" stroke="#1f6b4e" stroke-width="2" />
-      <line x1="454" y1="142" x2="454" y2="161" stroke="#1f6b4e" stroke-width="2" />
-      <line x1="500" y1="98" x2="500" y2="117" stroke="#1f6b4e" stroke-width="2" />
+      <!-- Coupling struts (fade in when Meaningful Engineering is selected) -->
+      <g data-m0-struts opacity="0"></g>
 
-      <!-- Strut node dots -->
-      <circle cx="358" cy="228" r="3" fill="#245a7a" />
-      <circle cx="358" cy="246" r="3" fill="#1f6b4e" />
-      <circle cx="406" cy="186" r="3" fill="#245a7a" />
-      <circle cx="406" cy="205" r="3" fill="#1f6b4e" />
-      <circle cx="454" cy="142" r="3" fill="#245a7a" />
-      <circle cx="454" cy="161" r="3" fill="#1f6b4e" />
-      <circle cx="500" cy="98" r="3" fill="#245a7a" />
-      <circle cx="500" cy="117" r="3" fill="#1f6b4e" />
+      <!-- Curves -->
+      <!-- 1. Combined Metric: Change Velocity + Systems Complexity + Codebase Size -->
+      <path
+        data-m0-curve-complexity
+        d="M 62 252 C 160 238, 282 184, 410 104"
+        fill="none"
+        stroke="#245a7a"
+        stroke-width="2.6"
+        marker-end="url(#m0-arrow-blue)"
+      />
 
-      <!-- Paired curves -->
-      <path d="M 318 256 C 378 232, 444 164, 514 88" fill="none" stroke="#245a7a" stroke-width="2.5" />
-      <path d="M 318 264 C 378 242, 444 182, 514 106" fill="none" stroke="#1f6b4e" stroke-width="2.5" marker-end="url(#m0-arrow-verified)" />
+      <!-- 2. AI Discovery Cost (outpaces complexity at t=0; bounded at t=1) -->
+      <path
+        data-m0-curve-cost
+        d="M 62 256 C 170 246, 276 168, 410 40"
+        fill="none"
+        stroke="#b84a1e"
+        stroke-width="2.6"
+        marker-end="url(#m0-arrow-cost)"
+      />
 
-      <!-- Labels on Right curves -->
-      <rect x="318" y="84" width="128" height="44" rx="4" fill="#efece3" stroke="#245a7a" stroke-width="1" />
-      <text x="326" y="99" fill="#19425a" font-family="var(--font-mono)" font-size="9" font-weight="700">✓ STRUCTURAL + SEMANTIC</text>
-      <text x="326" y="113" fill="#1c1e21" font-family="var(--font-sans)" font-size="10">Intent locks step with code</text>
-      <text x="326" y="124" fill="#1f6b4e" font-family="var(--font-sans)" font-size="9.5" font-weight="600">Gap stays bounded</text>
+      <!-- 3. Human Understanding (plateaus at t=0; climbs alongside complexity at t=1) -->
+      <path
+        data-m0-curve-under
+        d="M 62 254 C 160 246, 282 238, 410 232"
+        fill="none"
+        stroke="#4a525d"
+        stroke-width="2.5"
+        stroke-dasharray="5 4"
+        marker-end="url(#m0-arrow-under)"
+      />
 
-      <!-- Legend / Key Pills for struts -->
-      <rect x="326" y="232" width="194" height="30" rx="4" fill="rgba(31,107,78,0.09)" stroke="#1f6b4e" stroke-width="1" />
-      <text x="423" y="246" text-anchor="middle" fill="#144d37" font-family="var(--font-mono)" font-size="9" font-weight="700">
-        CROSS-STRUTS = CONTRACTS + PROOF
-      </text>
-      <text x="423" y="257" text-anchor="middle" fill="#4a525d" font-family="var(--font-sans)" font-size="9.5">
-        Every edit reuses &amp; updates shared maps
-      </text>
+      <!-- Borderless Blind-Spot Legend placed directly INSIDE the shaded blind-spot area -->
+      <g data-m0-blindspot-legend opacity="1">
+        <text
+          x="306"
+          y="194"
+          text-anchor="middle"
+          fill="#943915"
+          font-family="var(--font-mono)"
+          font-size="9.5"
+          font-weight="700"
+          style="paint-order:stroke;stroke:rgba(252,251,248,0.92);stroke-width:4.5px;stroke-linejoin:round;"
+        >
+          ⚠ BLIND-SPOT GAP
+        </text>
+        <text
+          x="306"
+          y="207"
+          text-anchor="middle"
+          fill="#1c1e21"
+          font-family="var(--font-sans)"
+          font-size="9.8"
+          font-weight="600"
+          style="paint-order:stroke;stroke:rgba(252,251,248,0.92);stroke-width:4px;stroke-linejoin:round;"
+        >
+          Silent semantic breaks
+        </text>
+      </g>
 
-      <!-- Bottom takeaway strip -->
-      <rect x="14" y="340" width="532" height="38" rx="5" fill="#efece3" stroke="#bdb5a3" stroke-width="1" />
-      <text x="280" y="357" text-anchor="middle" fill="#1c1e21" font-family="var(--font-sans)" font-size="11.5" font-weight="600">
-        Speed without understanding compounds invisible risk.
-      </text>
-      <text x="280" y="371" text-anchor="middle" fill="#4a525d" font-family="var(--font-mono)" font-size="9.5">
-        Explicit meaning + reusable maps + deterministic verification keep system velocity sustainable.
-      </text>
+      <!-- Borderless coupled-state inline note (visible when Meaningful Engineering is active) -->
+      <g data-m0-coupled-note opacity="0">
+        <text
+          x="308"
+          y="196"
+          text-anchor="middle"
+          fill="#144d37"
+          font-family="var(--font-mono)"
+          font-size="8.6"
+          font-weight="700"
+          style="paint-order:stroke;stroke:rgba(252,251,248,0.92);stroke-width:4px;stroke-linejoin:round;"
+        >
+          ✓ CONTRACTS + PROOF LOCK STEP
+        </text>
+      </g>
+
+      <!-- Direct Right-Margin Curve Labels (x=420..554, zero overlap in both states) -->
+      <g>
+        <line x1="412" y1="104" x2="418" y2="100" stroke="#245a7a" stroke-width="1.2" />
+        <text x="421" y="95" fill="#19425a" font-family="var(--font-mono)" font-size="8.3" font-weight="700">
+          VELOCITY + COMPLEXITY
+        </text>
+        <text x="421" y="106" fill="#245a7a" font-family="var(--font-mono)" font-size="8" font-weight="600">
+          + CODEBASE SIZE
+        </text>
+      </g>
+
+      <g data-m0-label-cost transform="translate(0, 0)">
+        <line data-m0-leader-cost x1="412" y1="40" x2="418" y2="40" stroke="#b84a1e" stroke-width="1.2" />
+        <text x="421" y="38" fill="#943915" font-family="var(--font-mono)" font-size="8.5" font-weight="700" data-m0-cost-title>
+          AI DISCOVERY COST
+        </text>
+        <text x="421" y="50" fill="#4a525d" font-family="var(--font-sans)" font-size="9.5" data-m0-cost-note>
+          Outpaces complexity
+        </text>
+      </g>
+
+      <g data-m0-label-under transform="translate(0, 0)">
+        <line data-m0-leader-under x1="412" y1="232" x2="418" y2="232" stroke="#4a525d" stroke-width="1.2" />
+        <text x="421" y="230" fill="#1c1e21" font-family="var(--font-mono)" font-size="8.4" font-weight="700" data-m0-under-title>
+          HUMAN UNDERSTANDING
+        </text>
+        <text x="421" y="242" fill="#4a525d" font-family="var(--font-sans)" font-size="9.5" data-m0-under-note>
+          Plateaus without maps
+        </text>
+      </g>
     </svg>
   </div>
+
+  <div class="kem-inspector" data-m0-inspector aria-live="polite">
+    <div>
+      <div class="kem-inspector-meta" data-m0-meta>MODE 01 · UNCOUPLED AI VELOCITY</div>
+      <div class="kem-inspector-title" data-m0-title>Discovery costs outpace system growth while blind spots widen</div>
+      <p class="kem-inspector-body" data-m0-body>
+        As change velocity, system complexity, and codebase size climb together, each AI session re-explores undecorated code — causing AI discovery cost to compound faster than the system itself while human understanding plateaus and silent semantic breaks hide in the blind-spot gap.
+      </p>
+    </div>
+  </div>
 </figure>
+
+<script>
+  (function () {
+    const roots = document.querySelectorAll('[data-m0-root]');
+    if (!roots.length) return;
+
+    type Pt = [number, number];
+    type Bezier = [Pt, Pt, Pt, Pt];
+
+    const COMPLEXITY: Bezier = [
+      [62, 252],
+      [160, 238],
+      [282, 184],
+      [410, 104],
+    ];
+    const COST_0: Bezier = [
+      [62, 256],
+      [170, 246],
+      [276, 168],
+      [410, 40],
+    ];
+    const COST_1: Bezier = [
+      [62, 256],
+      [160, 234],
+      [282, 224],
+      [410, 214],
+    ];
+    const UNDER_0: Bezier = [
+      [62, 254],
+      [160, 246],
+      [282, 238],
+      [410, 232],
+    ];
+    const UNDER_1: Bezier = [
+      [62, 260],
+      [160, 250],
+      [282, 202],
+      [410, 128],
+    ];
+
+    function lerp(a: number, b: number, t: number) {
+      return a + (b - a) * t;
+    }
+
+    function lerpBezier(a: Bezier, b: Bezier, t: number): Bezier {
+      return [
+        [lerp(a[0][0], b[0][0], t), lerp(a[0][1], b[0][1], t)],
+        [lerp(a[1][0], b[1][0], t), lerp(a[1][1], b[1][1], t)],
+        [lerp(a[2][0], b[2][0], t), lerp(a[2][1], b[2][1], t)],
+        [lerp(a[3][0], b[3][0], t), lerp(a[3][1], b[3][1], t)],
+      ];
+    }
+
+    function bezierD(b: Bezier) {
+      return `M ${b[0][0].toFixed(1)} ${b[0][1].toFixed(1)} C ${b[1][0].toFixed(1)} ${b[1][1].toFixed(1)}, ${b[2][0].toFixed(1)} ${b[2][1].toFixed(1)}, ${b[3][0].toFixed(1)} ${b[3][1].toFixed(1)}`;
+    }
+
+    function gapPolygonD(upper: Bezier, lower: Bezier) {
+      return `${bezierD(upper)} L ${lower[3][0].toFixed(1)} ${lower[3][1].toFixed(1)} C ${lower[2][0].toFixed(1)} ${lower[2][1].toFixed(1)}, ${lower[1][0].toFixed(1)} ${lower[1][1].toFixed(1)}, ${lower[0][0].toFixed(1)} ${lower[0][1].toFixed(1)} Z`;
+    }
+
+    function evalBezier(b: Bezier, u: number): Pt {
+      const m = 1 - u;
+      const m2 = m * m;
+      const u2 = u * u;
+      const x = m2 * m * b[0][0] + 3 * m2 * u * b[1][0] + 3 * m * u2 * b[2][0] + u2 * u * b[3][0];
+      const y = m2 * m * b[0][1] + 3 * m2 * u * b[1][1] + 3 * m * u2 * b[2][1] + u2 * u * b[3][1];
+      return [x, y];
+    }
+
+    function mixColor(c0: [number, number, number], c1: [number, number, number], t: number) {
+      const r = Math.round(lerp(c0[0], c1[0], t));
+      const g = Math.round(lerp(c0[1], c1[1], t));
+      const b = Math.round(lerp(c0[2], c1[2], t));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function easeInOutCubic(x: number) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+
+    roots.forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-m0-tab]'));
+      const costPath = root.querySelector<SVGPathElement>('[data-m0-curve-cost]');
+      const underPath = root.querySelector<SVGPathElement>('[data-m0-curve-under]');
+      const costArrow = root.querySelector<SVGPathElement>('[data-m0-cost-arrow]');
+      const underArrow = root.querySelector<SVGPathElement>('[data-m0-under-arrow]');
+      const gapHatch = root.querySelector<SVGPathElement>('[data-m0-gap-hatch]');
+      const gapSafe = root.querySelector<SVGPathElement>('[data-m0-gap-safe]');
+      const strutsG = root.querySelector<SVGGElement>('[data-m0-struts]');
+      const blindspotLegend = root.querySelector<SVGGElement>('[data-m0-blindspot-legend]');
+      const coupledNote = root.querySelector<SVGGElement>('[data-m0-coupled-note]');
+      const labelCostG = root.querySelector<SVGGElement>('[data-m0-label-cost]');
+      const labelUnderG = root.querySelector<SVGGElement>('[data-m0-label-under]');
+      const leaderCost = root.querySelector<SVGLineElement>('[data-m0-leader-cost]');
+      const leaderUnder = root.querySelector<SVGLineElement>('[data-m0-leader-under]');
+      const costTitle = root.querySelector<SVGTextElement>('[data-m0-cost-title]');
+      const costNote = root.querySelector<SVGTextElement>('[data-m0-cost-note]');
+      const underTitle = root.querySelector<SVGTextElement>('[data-m0-under-title]');
+      const underNote = root.querySelector<SVGTextElement>('[data-m0-under-note]');
+      const metaEl = root.querySelector<HTMLElement>('[data-m0-meta]');
+      const titleEl = root.querySelector<HTMLElement>('[data-m0-title]');
+      const bodyEl = root.querySelector<HTMLElement>('[data-m0-body]');
+
+      let currentT = 0;
+      let targetT = 0;
+      let rafId = 0;
+
+      function applyState(t: number) {
+        const costB = lerpBezier(COST_0, COST_1, t);
+        const underB = lerpBezier(UNDER_0, UNDER_1, t);
+
+        const costColor = mixColor([184, 74, 30], [122, 97, 32], t);
+        const underColor = mixColor([74, 82, 93], [31, 107, 78], t);
+
+        costPath?.setAttribute('d', bezierD(costB));
+        costPath?.setAttribute('stroke', costColor);
+        costArrow?.setAttribute('fill', costColor);
+
+        underPath?.setAttribute('d', bezierD(underB));
+        underPath?.setAttribute('stroke', underColor);
+        underPath?.setAttribute('stroke-dasharray', t > 0.55 ? 'none' : '5 4');
+        underArrow?.setAttribute('fill', underColor);
+
+        const wedgeD = gapPolygonD(COMPLEXITY, underB);
+        gapHatch?.setAttribute('d', wedgeD);
+        gapHatch?.setAttribute('opacity', Math.max(0, 1 - t * 1.4).toFixed(2));
+        gapSafe?.setAttribute('d', wedgeD);
+        gapSafe?.setAttribute('opacity', Math.max(0, (t - 0.2) / 0.8).toFixed(2));
+
+        if (blindspotLegend) {
+          blindspotLegend.setAttribute('opacity', Math.max(0, 1 - t * 2.2).toFixed(2));
+        }
+        if (coupledNote) {
+          coupledNote.setAttribute('opacity', Math.max(0, (t - 0.45) / 0.55).toFixed(2));
+        }
+
+        // Coupling struts rendered dynamically along interpolated curves
+        if (strutsG) {
+          const strutOpacity = Math.max(0, (t - 0.3) / 0.7);
+          strutsG.setAttribute('opacity', strutOpacity.toFixed(2));
+          if (strutOpacity > 0.01) {
+            const us = [0.24, 0.41, 0.58, 0.75, 0.91];
+            strutsG.innerHTML = us
+              .map((u) => {
+                const pTop = evalBezier(COMPLEXITY, u);
+                const pBot = evalBezier(underB, u);
+                return `<line x1="${pTop[0].toFixed(1)}" y1="${pTop[1].toFixed(1)}" x2="${pBot[0].toFixed(1)}" y2="${pBot[1].toFixed(1)}" stroke="#1f6b4e" stroke-width="1.6" />
+                  <circle cx="${pTop[0].toFixed(1)}" cy="${pTop[1].toFixed(1)}" r="2.6" fill="#245a7a" />
+                  <circle cx="${pBot[0].toFixed(1)}" cy="${pBot[1].toFixed(1)}" r="2.6" fill="#1f6b4e" />`;
+              })
+              .join('');
+          } else {
+            strutsG.innerHTML = '';
+          }
+        }
+
+        // Right-margin label positions
+        const costDy = lerp(0, 174, t); // 38 -> 212
+        const underDy = lerp(0, -96, t); // 230 -> 134
+        labelCostG?.setAttribute('transform', `translate(0, ${costDy.toFixed(1)})`);
+        labelUnderG?.setAttribute('transform', `translate(0, ${underDy.toFixed(1)})`);
+        leaderCost?.setAttribute('stroke', costColor);
+        leaderUnder?.setAttribute('stroke', underColor);
+
+        if (costTitle) costTitle.setAttribute('fill', t > 0.5 ? '#7a6120' : '#943915');
+        if (costNote) {
+          costNote.textContent = t > 0.5 ? 'Bounded via shared maps' : 'Outpaces complexity';
+        }
+          const underText = t > 0.5 ? 'SHARED UNDERSTANDING ✓' : 'HUMAN UNDERSTANDING';
+        if (underTitle) {
+          underTitle.setAttribute('fill', t > 0.5 ? '#144d37' : '#1c1e21');
+          underTitle.textContent = underText;
+        }
+        if (underNote) {
+          underNote.textContent = t > 0.5 ? 'Human + AI clarity scales' : 'Plateaus without maps';
+        }
+      }
+
+      function updateInspector(mode: 'uncoupled' | 'meaningful') {
+        tabs.forEach((btn) => {
+          const active = btn.dataset.m0Tab === mode;
+          btn.setAttribute('aria-selected', String(active));
+          btn.classList.toggle('is-active', active);
+          btn.classList.toggle('is-copper', active && mode === 'uncoupled');
+        });
+        if (mode === 'uncoupled') {
+          if (metaEl) metaEl.textContent = 'MODE 01 · UNCOUPLED AI VELOCITY';
+          if (titleEl) titleEl.textContent = 'Discovery costs outpace system growth while blind spots widen';
+          if (bodyEl) {
+            bodyEl.textContent =
+              'As change velocity, system complexity, and codebase size climb together, each AI session re-explores undecorated code — causing AI discovery cost to compound faster than the system itself while human understanding plateaus and silent semantic breaks hide in the blind-spot gap.';
+          }
+        } else {
+          if (metaEl) metaEl.textContent = 'MODE 02 · MEANINGFUL ENGINEERING';
+          if (titleEl) titleEl.textContent = 'Shared understanding scales alongside complexity while bounding AI discovery cost';
+          if (bodyEl) {
+            bodyEl.textContent =
+              'Explicit semantic contracts, reusable CodeGrapher briefs, and deterministic verification raise human + shared understanding in lockstep with combined velocity, complexity, and codebase size — closing the blind-spot gap and bounding repeated AI discovery cost.';
+          }
+        }
+      }
+
+      function animateTo(nextTarget: number) {
+        targetT = nextTarget;
+        if (rafId) cancelAnimationFrame(rafId);
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          currentT = targetT;
+          applyState(currentT);
+          return;
+        }
+        const startT = currentT;
+        const startTime = performance.now();
+        const duration = 640;
+
+        function step(now: number) {
+          const raw = Math.min(1, (now - startTime) / duration);
+          const eased = easeInOutCubic(raw);
+          currentT = lerp(startT, targetT, eased);
+          applyState(currentT);
+          if (raw < 1) {
+            rafId = requestAnimationFrame(step);
+          } else {
+            currentT = targetT;
+            applyState(currentT);
+          }
+        }
+        rafId = requestAnimationFrame(step);
+      }
+
+      tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.m0Tab === 'meaningful' ? 'meaningful' : 'uncoupled';
+          updateInspector(mode);
+          animateTo(mode === 'meaningful' ? 1 : 0);
+        });
+        btn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            const nextBtn = tabs[(idx + 1) % tabs.length];
+            nextBtn.focus();
+            nextBtn.click();
+          }
+        });
+      });
+
+      applyState(0);
+    });
+  })();
+</script>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KemDiagram from '../components/KemDiagram.astro';
 import AttributionBand from '../components/AttributionBand.astro';
+import ConceptualMapIllustration from '../components/ConceptualMapIllustration.astro';
 import { SITE } from '../data/site';
 
 const description =
@@ -177,54 +178,72 @@ const jsonLd = JSON.stringify({
         </p>
       </div>
 
-      <div class="grid-3">
-        <a class="card card-link" href="/manifesto/">
-          <h3 class="card-heading">
-            <span class="card-index">01 · Philosophy</span>
-            <span>Meaningful Engineering Manifesto</span>
-          </h3>
-          <p>Seven v0.1 principles, explicit trade-offs, intellectual lineage, and the open question on Principle 7.</p>
-          <span class="card-cta">Read Manifesto →</span>
+      <div class="conceptual-map-grid">
+        <a class="card card-link card-illustrated" href="/manifesto/">
+          <ConceptualMapIllustration kind="manifesto" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">01 · Philosophy</span>
+              <span>Meaningful Engineering Manifesto</span>
+            </h3>
+            <p>Seven v0.1 principles, explicit trade-offs, intellectual lineage, and the open question on Principle 7.</p>
+            <span class="card-cta">Read Manifesto →</span>
+          </div>
         </a>
-        <a class="card card-link" href="/desire-driven-development/">
-          <h3 class="card-heading">
-            <span class="card-index">02 · Upstream &amp; Outcomes</span>
-            <span>Desire-Driven Development</span>
-          </h3>
-          <p>Tracing small human signals through validation, intent, verification, and real-world learning.</p>
-          <span class="card-cta">Explore Lifecycle →</span>
+        <a class="card card-link card-illustrated" href="/desire-driven-development/">
+          <ConceptualMapIllustration kind="desire" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">02 · Upstream &amp; Outcomes</span>
+              <span>Desire-Driven Development</span>
+            </h3>
+            <p>Tracing small human signals through validation, intent, verification, and real-world learning.</p>
+            <span class="card-cta">Explore Lifecycle →</span>
+          </div>
         </a>
-        <a class="card card-link" href="/system-of-semantics/">
-          <h3 class="card-heading">
-            <span class="card-index">03 · Federation</span>
-            <span>System of Semantics</span>
-          </h3>
-          <p>How SpecsCore, OpenFlange, MeaningGraph, CodeGrapher, and Rehearse link via URI without central lock-in.</p>
-          <span class="card-cta">Inspect Architecture →</span>
+        <a class="card card-link card-illustrated" href="/system-of-semantics/">
+          <ConceptualMapIllustration kind="federation" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">03 · Federation</span>
+              <span>System of Semantics</span>
+            </h3>
+            <p>How SpecsCore, OpenFlange, MeaningGraph, CodeGrapher, and Rehearse link via URI without central lock-in.</p>
+            <span class="card-cta">Inspect Architecture →</span>
+          </div>
         </a>
-        <a class="card card-link" href="/semantic-systems-engineering/">
-          <h3 class="card-heading">
-            <span class="card-index">04 · Practice &amp; Lineage</span>
-            <span>Semantic Systems Engineering</span>
-          </h3>
-          <p>Grounded synthesis alongside ESA OSMoSE, SysML v2, ODCS, OpenLineage, W3C PROV, SHACL, and Contract Design.</p>
-          <span class="card-cta">Review Prior Art →</span>
+        <a class="card card-link card-illustrated" href="/semantic-systems-engineering/">
+          <ConceptualMapIllustration kind="lineage" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">04 · Practice &amp; Lineage</span>
+              <span>Semantic Systems Engineering</span>
+            </h3>
+            <p>Grounded synthesis alongside ESA OSMoSE, SysML v2, ODCS, OpenLineage, W3C PROV, SHACL, and Contract Design.</p>
+            <span class="card-cta">Review Prior Art →</span>
+          </div>
         </a>
-        <a class="card card-link" href="/standards/">
-          <h3 class="card-heading">
-            <span class="card-index">05 · Specifications</span>
-            <span>Open Standards &amp; Initiatives</span>
-          </h3>
-          <p>Draft and active specifications with transparent maturity labels and vendor-neutral repositories.</p>
-          <span class="card-cta">Browse Standards →</span>
+        <a class="card card-link card-illustrated" href="/standards/">
+          <ConceptualMapIllustration kind="standards" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">05 · Specifications</span>
+              <span>Open Standards &amp; Initiatives</span>
+            </h3>
+            <p>Draft and active specifications with transparent maturity labels and vendor-neutral repositories.</p>
+            <span class="card-cta">Browse Standards →</span>
+          </div>
         </a>
-        <a class="card card-link" href="/architecture/">
-          <h3 class="card-heading">
-            <span class="card-index">06 · Blast Radius</span>
-            <span>5-Level Change Propagation</span>
-          </h3>
-          <p>How local code edits escalate across Structural, Contractual, Behavioural, Semantic, and Business levels.</p>
-          <span class="card-cta">Trace Blast Radius →</span>
+        <a class="card card-link card-illustrated" href="/architecture/">
+          <ConceptualMapIllustration kind="blast-radius" />
+          <div class="card-illustrated-body">
+            <h3 class="card-heading">
+              <span class="card-index">06 · Blast Radius</span>
+              <span>5-Level Change Propagation</span>
+            </h3>
+            <p>How local code edits escalate across Structural, Contractual, Behavioural, Semantic, and Business levels.</p>
+            <span class="card-cta">Trace Blast Radius →</span>
+          </div>
         </a>
       </div>
     </div>

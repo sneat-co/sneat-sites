@@ -109,7 +109,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           </div>
           <div class="sem-metric-box">
             <span class="sem-metric-label">Reporting Sum</span>
-            <strong id="semReportTotal">EUR 40,000.00 (Unchanged)</strong>
+            <strong id="semReportTotal">EUR 51,000.00 (Unchanged)</strong>
           </div>
           <div class="sem-metric-box">
             <span class="sem-metric-label">Service Fee Outcome (EUR 0.50/event)</span>
@@ -332,7 +332,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         events: '800 events (200 zero-value dropped)',
         fee: 'EUR 400.00 (-EUR 100.00 semantic regression)',
         feeClass: 'sem-bad',
-        note: '<strong>Proposed optimization break:</strong> Schema validation still passes and reporting totals remain EUR 40,000.00, yet the fee calculator silently under-bills by EUR 100.00 because it depends on billable event presence, not monetary amount.'
+        note: '<strong>Proposed optimization break:</strong> Schema validation still passes and reporting totals remain EUR 51,000.00, yet the fee calculator silently under-bills by EUR 100.00 because it depends on billable event presence, not monetary amount.'
       }
     };
     btns.forEach(function (btn) {

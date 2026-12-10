@@ -770,9 +770,9 @@ pre code {
 
 .card-heading {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .card-heading .card-index {
@@ -793,6 +793,71 @@ pre code {
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--kem-muted);
+}
+
+/* Conceptual Map Illustrated Cards
+ * Large & X-Large (>=1024px): 3-col grid, illustration on top
+ * Middle (560px-1023px): 1-col grid, illustration on left
+ * Small (<=559px): 1-col grid, illustration on top
+ */
+.conceptual-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.card-illustrated {
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0;
+}
+
+.card-illustration {
+  background: var(--kem-paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(28, 30, 33, 0.07) 1px, transparent 0);
+  background-size: 16px 16px;
+  border-bottom: 1px solid var(--kem-rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.card-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-illustrated-body {
+  padding: clamp(18px, 2.2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .conceptual-map-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .card-illustrated {
+    grid-template-columns: clamp(200px, 34%, 272px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .card-illustrated .card-illustration {
+    border-bottom: none;
+    border-right: 1px solid var(--kem-rule);
+    padding: 12px;
+  }
 }
 
 /* Manifesto Editorial Illustrations */

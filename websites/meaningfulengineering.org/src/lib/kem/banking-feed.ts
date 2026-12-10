@@ -429,7 +429,7 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
         'text',
         { x: 392, y: 328, fill: KEM_PALETTE.slate, 'font-family': 'var(--font-sans)', 'font-size': 11 },
         isBroken
-          ? 'Caught pre-merge via CodeGrapher + Rehearse differential run.'
+          ? 'Caught pre-merge via Go demo + Rehearse differential run (CodeGrapher flow check separate).'
           : 'Differential baseline confirmed deterministic across fixtures.'
       )
     );
@@ -453,7 +453,9 @@ export function mountBankingFeed(container: HTMLElement): SceneHandle {
     lastTs = ts;
     if (visible && !prefersReducedMotion()) {
       phase = (phase + dt * 0.42) % 1;
-      drawScene();
+      if (!(document.activeElement && svg.contains(document.activeElement))) {
+        drawScene();
+      }
     }
     rafId = requestAnimationFrame(tick);
   }
