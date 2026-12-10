@@ -1,0 +1,131 @@
+---
+// PREVIEW ONLY — side-by-side review of the three homepage directions.
+// Relative links on purpose: the same HTML works under /home-options/ locally
+// and as the root of a published review page.
+const options = [
+  {
+    id: 'a', name: 'A. The fridge door', mood: 'Warm, practical, handmade',
+    hero: 'Your family’s fridge door, in everyone’s pocket.',
+    idea: 'The kitchen fridge is where every family’s week already lives. The hero is a fridge door with a paper week planner, magnets, a sticky note and a child’s drawing, all live text rather than a screenshot. Cut-paper collage illustrations carry the rest.',
+    order: ['The week on the fridge', 'Everything that used to live on the fridge (status-labelled)', 'Less “ask Mum”, more “it’s in the app”', 'Family is bigger than one kitchen', 'Privacy', 'Start with this week'],
+    good: ['Unmistakably family and unlike any app site', 'Explains the product idea without a fake screenshot', 'Playful copy that stays honest about what’s live'],
+    risk: ['Handwriting and collage can read less “serious product”', 'The hero shows a planner, not people', 'The fridge metaphor is UK/US-kitchen specific'],
+  },
+  {
+    id: 'b', name: 'B. A familiar story', mood: 'Cinematic, emotional, people first',
+    hero: 'Every family has one person who remembers everything.',
+    idea: 'Opens on the Rushmore story’s Sunday-night kitchen, then widens to every shape of family: grandparents on video calls, one parent with two children, two homes, siblings caring for a parent. The new illustrations are in the story’s own animated-film style.',
+    order: ['Sunday, 8:47pm, plus what she’s still holding in her head', 'Three days later, the counter was clear', 'Not every family looks like the Rushmores (four families)', 'What goes in your family space (now, early, next)', 'Privacy', 'Give Sunday night back'],
+    good: ['Faces and homes in the first second: it reads as a family site', 'Reuses the story already on the site, so the voice is consistent', 'The family gallery shows non-traditional families, as ADR 0004 asks'],
+    risk: ['A mum as “the one who remembers” can read as a stereotype (the hero image can swap to the dad or the siblings)', 'AI-illustration look; heavier page weight', 'Shows the product later than C'],
+  },
+  {
+    id: 'c', name: 'C. Everyone in colour', mood: 'Bright, product-first, conversion-led',
+    hero: 'Everyone in the loop. Nobody carrying it all.',
+    idea: 'The Sneat mark’s coloured nodes become the family: one colour per person. A flat illustrated family stands beside a phone showing their colour-coded day, followed by three set-up steps, an honest roadmap and short FAQs.',
+    order: ['Family and their colour-coded day', 'Set up in three steps', 'What’s in it, honestly (three columns)', 'Made for your family’s shape', 'Questions parents ask first', 'Get everyone on the same page'],
+    good: ['Clearest path to “Create your family space”', 'Ties the family to the Sneat brand mark', 'Easy to reuse for app-store art and ads'],
+    risk: ['Closest to a generic consumer-app template', 'Flat-vector people are a common style', 'Sunflower yellow is the main accent: say if that is too close to orange'],
+  },
+];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>sneat.family homepage: three directions</title>
+  <meta name="claude:search" content="A review page comparing three homepage design directions for the sneat.family marketing site, with desktop and phone screenshots in light and dark themes, trade-offs for each, and a recommendation. Readers open each full page and pick one." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
+  <style>
+    :root { color-scheme: light dark; --bg: light-dark(#ffffff, #14151b); --ink: light-dark(#1d1f27, #eeeff4); --soft: light-dark(#555a68, #b3b6c4); --line: light-dark(#e6e7ee, #2c2e39); --card: light-dark(#f6f7fa, #1c1d25); --accent: light-dark(#17616a, #7fd6dc); }
+    :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; margin: 0; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 Figtree, system-ui, sans-serif; overflow-x: clip; }
+    .wrap { max-width: 1240px; margin-inline: auto; padding: clamp(28px, 4vw, 56px) max(4vw, 16px); }
+    h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; text-wrap: balance; }
+    h2 { font-size: 1.6rem; line-height: 1.15; }
+    h3 { font-size: 1rem; margin-top: 18px; }
+    .lede { color: var(--soft); font-size: 1.1rem; max-width: 70ch; margin-top: 14px; }
+    .rec { margin-top: 28px; padding: 22px 24px; border-radius: 18px; background: var(--card); border-left: 6px solid var(--accent); }
+    .rec p + p { margin-top: 8px; }
+    .rec b { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 36px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    .opt { border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; }
+    .mood { color: var(--soft); font-size: .92rem; }
+    .quote { font-size: 1.15rem; font-weight: 600; margin-top: 12px; line-height: 1.3; }
+    .shots { position: relative; margin-top: 14px; }
+    .shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+    .shots .phone { position: absolute; right: 8px; bottom: -18px; width: 26%; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    .dark { margin-top: 30px; }
+    .opt p.idea { color: var(--soft); margin-top: 14px; font-size: .96rem; }
+    ol, ul { padding-left: 1.2em; color: var(--soft); font-size: .94rem; }
+    li { margin-top: 4px; }
+    .open { margin-top: auto; padding-top: 18px; }
+    .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .notes { margin-top: 40px; color: var(--soft); font-size: .95rem; max-width: 80ch; }
+    .notes li { margin-top: 6px; }
+    .cap { font-size: .8rem; color: var(--soft); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>sneat.family homepage: three directions</h1>
+    <p class="lede">
+      Three different answers to “it does not look like a family website at all”. Each one is a full
+      working homepage in the site’s real nav and footer, light by default with a dark theme that follows your
+      device setting. Following your notes, none of them uses orange or a heavy dark hero in the light theme.
+      Nothing is live: these exist only on a branch.
+    </p>
+
+    <div class="rec">
+      <p><b>Recommendation: B, with C’s “Set up in three steps” section added.</b></p>
+      <p>B is the only direction that leads with people and homes, which most directly answers your note. It continues
+        the Rushmore story already on the site, and its family gallery shows two-home, one-parent, grandparent and
+        caring families, which ADR 0004 asks for. C’s three steps add the clear “here’s how to start” that B lacks.
+        A is the most original, but its hero is a planner, not people.</p>
+    </div>
+
+    <div class="grid">
+      {options.map((o) => (
+        <section class="opt" aria-labelledby={`h-${o.id}`}>
+          <h2 id={`h-${o.id}`}>{o.name}</h2>
+          <p class="mood">{o.mood}</p>
+          <p class="quote">“{o.hero}”</p>
+          <a class="shots" href={`${o.id}/`} aria-label={`Open option ${o.id.toUpperCase()} full page`}>
+            <img src={`shots/${o.id}-desk-light.webp`} width="1100" height="693" alt={`Option ${o.id.toUpperCase()}, first screen on desktop, light theme`} loading="lazy" />
+            <img class="phone" src={`shots/${o.id}-phone-light.webp`} width="390" height="664" alt={`Option ${o.id.toUpperCase()} on a phone`} loading="lazy" />
+          </a>
+          <div class="shots dark">
+            <img src={`shots/${o.id}-desk-dark.webp`} width="1100" height="693" alt={`Option ${o.id.toUpperCase()}, first screen on desktop, dark theme`} loading="lazy" />
+          </div>
+          <p class="cap">Top: light theme, desktop and phone. Bottom: dark theme.</p>
+          <p class="idea">{o.idea}</p>
+          <h3>What the page says, in order</h3>
+          <ol>{o.order.map((x) => <li>{x}</li>)}</ol>
+          <h3>Works because</h3>
+          <ul>{o.good.map((x) => <li>{x}</li>)}</ul>
+          <h3>Watch out for</h3>
+          <ul>{o.risk.map((x) => <li>{x}</li>)}</ul>
+          <p class="open"><a class="btn" href={`${o.id}/`}>Open option {o.id.toUpperCase()}</a></p>
+        </section>
+      ))}
+    </div>
+
+    <div class="notes">
+      <h2>Common to all three</h2>
+      <ul>
+        <li>Claims come from the site’s status data: calendar, activities, events and contacts are labelled live in the beta, reminders early access, and documents, renewals, budgeting and the AI assistant coming soon.</li>
+        <li>New illustrations were generated for this round in each direction’s own style. The schedules on the fridge and phone are illustrative, and that is labelled on the page.</li>
+        <li>Buttons say “Create your family space” and “Sign in” and use the site’s configured app links.</li>
+        <li>Once you pick one: I make it the real homepage, self-host its fonts (these previews load Google Fonts), check it in both themes and on phones, then carry the look into the inner pages as a follow-up.</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

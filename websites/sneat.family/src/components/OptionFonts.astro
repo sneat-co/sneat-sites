@@ -1,0 +1,17 @@
+---
+// PREVIEW ONLY — homepage design options (founder pick, 2026-12).
+// Google Fonts keeps the three throwaway previews cheap. The chosen direction
+// must self-host its fonts (@fontsource) before it replaces the live homepage:
+// the site promises no third-party requests before consent.
+interface Props { families: string; }
+const { families } = Astro.props;
+---
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={`https://fonts.googleapis.com/css2?${families}&display=swap`} />
+<style is:global>
+  /* Shared fixes for the preview options only. */
+  .opt .site-footer { margin-top: 0; }
+  .opt .brand { gap: 0; }
+  .opt .brand img { margin-right: 10px; }
+</style>
