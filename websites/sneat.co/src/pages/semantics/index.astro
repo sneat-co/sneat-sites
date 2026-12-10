@@ -52,7 +52,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <ul class="sem-list">
             <li>Reusable code &amp; dependency intelligence (CodeGrapher)</li>
             <li>Shared open-source dependency intelligence (planned network tier)</li>
-            <li>Reusable intelligence across clean local repos &amp; shared-cache worktrees</li>
+            <li>Reusable intelligence across clean local repos &amp; shared-cache worktrees (cross-worktree <code>FileCache</code> reuse demonstrated in library test &amp; benchmark harness; not yet in CLI or MCP server)</li>
             <li>Progressive AI context compilation instead of blind grep</li>
             <li>Reduced repeated exploration and token waste (hypothesis under test)</li>
           </ul>
@@ -194,8 +194,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             <tr>
               <td><strong>Collective Computation Infrastructure</strong></td>
               <td>Shared Infra</td>
-              <td>Reusable computational artifacts across clean local sessions &amp; worktrees (<code>FileCache</code> verified); team &amp; public tiers proposed</td>
-              <td><span class="sem-pill sem-pill-live">Local FileCache Measured</span> <span class="sem-pill">Shared Tiers Proposed</span></td>
+              <td>Reusable computational artifacts across clean local sessions &amp; worktrees (<code>FileCache</code> cross-worktree reuse demonstrated in library test &amp; benchmark harness; not yet in CLI or MCP server); team &amp; public tiers proposed</td>
+              <td><span class="sem-pill">Library / Harness PoC</span> <span class="sem-pill">Shared Tiers Proposed</span></td>
             </tr>
             <tr>
               <td><a href="https://cockpit.sneat.dev/"><strong>Sneat Cockpit</strong></a> &amp; <a href="https://sneat.dev/workbench/"><strong>Sneat Workbench</strong></a></td>
