@@ -20,11 +20,9 @@
 - sneat.co — company, wider product ecosystem, open source and investors.
 
 ## Status honesty
-- Available now (private beta): shared calendar, contacts & relationships graph,
-  children's activities, events, lists.
-- Early access: reminders & responsibilities (remindius.app).
-- Coming soon: documents, renewals, household budgeting, and the Sneat AI
-  assistant. These are clearly marked and not yet available.
+- Available now: {{CAPS_NOW}}.
+- Early access: {{CAPS_EARLY}}.
+- Coming soon: {{CAPS_SOON}}. These are clearly marked and not yet available.
 
 ## Key pages
 - Tech stack: https://sneat.family/about/tech-stack/
@@ -37,7 +35,7 @@
 - Helping elderly parents: https://sneat.family/families/elderly-parents/
 - Connected products: https://sneat.family/products/
 - The origin story (a fictional family, real mental load): https://sneat.family/story/
-- Pricing (free during private beta): https://sneat.family/pricing/
+- Pricing ({{PRICE_LINE}} Early adopter lifetime deal: {{PRICE_LIFETIME}} once, first {{LIFETIME_CAP}}): https://sneat.family/pricing/
 - Security & trust: https://sneat.family/security/
 - Privacy: https://sneat.family/privacy/
 

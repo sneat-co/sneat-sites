@@ -1,0 +1,32 @@
+// Sneat App price, set by the founder on 2026-12-10: one plan per family,
+// EUR 11 a month or EUR 99 a year, after a 30-day free trial. No free plan.
+// Every page that quotes a price reads it from here.
+export const PRICING = {
+  currency: 'EUR',
+  symbol: '€',
+  monthly: 11,
+  yearly: 99,
+  trialDays: 30,
+  // Early adopter lifetime deal (founder, 2026-12-10): one payment, first 500 only.
+  lifetime: 242,
+  lifetimeCap: 500,
+} as const;
+
+const { symbol, monthly, yearly, trialDays } = PRICING;
+
+/** Yearly saving against twelve monthly payments, in whole percent (25). */
+export const YEARLY_SAVING_PCT = Math.round((1 - yearly / (monthly * 12)) * 100);
+
+export const PRICE_MONTHLY = `${symbol}${monthly}`;
+export const PRICE_YEARLY = `${symbol}${yearly}`;
+export const PRICE_LIFETIME = `${symbol}${PRICING.lifetime}`;
+
+/** schema.org Offer list for JSON-LD, shared by the homepage and the pricing page. */
+export const offersLd = (url: string) => [
+  { '@type': 'Offer', name: 'Monthly', price: String(monthly), priceCurrency: PRICING.currency, url },
+  { '@type': 'Offer', name: 'Yearly', price: String(yearly), priceCurrency: PRICING.currency, url },
+  { '@type': 'Offer', name: 'Early adopter lifetime deal', price: String(PRICING.lifetime), priceCurrency: PRICING.currency, url },
+];
+
+/** "Free for 30 days, then €11 a month or €99 a year per family." */
+export const PRICE_LINE = `Free for ${trialDays} days, then ${PRICE_MONTHLY} a month or ${PRICE_YEARLY} a year per family.`;

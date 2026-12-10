@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config';
+import { PRICE_LINE } from '../data/pricing';
 interface Props { heading?: string; sub?: string; }
 const {
   heading = 'Bring your family life together',
@@ -15,7 +16,7 @@ const {
         <a class="btn btn-primary btn-lg" href={SITE.signUpUrl} data-track="cta_create_account">Create account</a>
         <a class="btn btn-secondary btn-lg" href={SITE.signInUrl} data-track="cta_sign_in">Sign in</a>
       </div>
-      <p class="mt-3" style="font-size:0.85rem;">Private beta · Free while in beta · The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
+      <p class="mt-3" style="font-size:0.85rem;">{PRICE_LINE} The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
     </div>
   </div>
 </section>

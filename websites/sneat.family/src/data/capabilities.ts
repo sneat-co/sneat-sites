@@ -43,6 +43,9 @@ export const capabilityGroups: CapabilityGroup[] = [
         blurb: 'Turn reminders into shared responsibilities that can be assigned, handed over and chased — so nothing quietly falls on one person.' },
       { id: 'events', name: 'Events & occasions', emoji: '🎉', status: 'now',
         blurb: 'Plan birthdays, gatherings and trips with the people they involve already connected.' },
+      // Status confirmed live by the founder, 2026-12-10 (homepage redesign).
+      { id: 'rsvp', name: 'Invitations & replies', emoji: '✅', status: 'now',
+        blurb: 'Reply to a match, party or event invitation for yourself or your child, so the organiser knows who’s coming and the family sees it too.' },
     ],
   },
   {
@@ -90,3 +93,9 @@ export const capabilityGroups: CapabilityGroup[] = [
 ];
 
 export const allCapabilities = capabilityGroups.flatMap((g) => g.items);
+
+const listFormat = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+
+/** Names of the capabilities with this status, as one English list. */
+export const capabilityNames = (status: Status) =>
+  listFormat.format(allCapabilities.filter((c) => c.status === status).map((c) => c.name));
