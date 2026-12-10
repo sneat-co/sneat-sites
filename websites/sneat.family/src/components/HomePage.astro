@@ -6,9 +6,6 @@
 // Claims are status-gated through data/capabilities.ts.
 // Rendered at / and, as an exact copy for social and campaign links, at /app/
 // (founder, 2026-12-10), whose canonical points back to /.
-import '@fontsource/young-serif/latin-400.css';
-import '@fontsource-variable/instrument-sans/wght.css';
-import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AppScreen from './AppScreen.astro';
 import { SITE } from '../config';
@@ -164,8 +161,22 @@ const homeLd = {
           “what time is swimming?”
         </p>
         <p><a class="h-link" href="/story/">Read the whole story in seven pictures</a></p>
-        <p><a class="h-link" href="/why-sneat/">Why one connected place, not ten more apps?</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="h-band" id="why" aria-labelledby="why-h">
+    <div class="h-wrap h-why">
+      <div>
+        <h2 id="why-h">Why one connected place, not ten more apps?</h2>
+        <p class="h-sub">Families don’t have a task problem. They have a connection problem.</p>
+      </div>
+      <dl>
+        <div><dt>Family life is scattered</dt><dd>Calendars, group chats, notes, school portals, club apps, paper on the fridge, and someone’s memory. No single place holds the whole picture.</dd></div>
+        <div><dt>So one or two people carry it</dt><dd>Because nothing connects, someone holds it together in their head: who needs collecting, what’s due, who to call. That load rarely gets shared evenly.</dd></div>
+        <div><dt>Single-purpose apps never know your family</dt><dd>A calendar manages events and a chat carries messages, but neither knows which child an activity belongs to, or who the coach is.</dd></div>
+        <div><dt>Sneat App connects the context</dt><dd>One shared space where people, plans and responsibilities know about each other. A reminder knows who it’s for; a match knows which child and which coach. The more you connect, the more it helps.</dd></div>
+      </dl>
     </div>
   </section>
 

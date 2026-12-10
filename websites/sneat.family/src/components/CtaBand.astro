@@ -1,4 +1,5 @@
 ---
+// End-of-page call to action in the sneat.family design (same as the homepage's).
 import { SITE } from '../config';
 import { PRICE_LINE } from '../data/pricing';
 interface Props { heading?: string; sub?: string; }
@@ -7,16 +8,14 @@ const {
   sub = 'Create your family space on sneat.app and start with one thing — a shared calendar, your contacts, a reminder. It grows from there.',
 } = Astro.props;
 ---
-<section class="section">
-  <div class="container">
-    <div class="cta-band reveal">
-      <h2>{heading}</h2>
-      <p class="narrow">{sub}</p>
-      <div class="hero-ctas mt-4">
-        <a class="btn btn-primary btn-lg" href={SITE.signUpUrl} data-track="cta_create_account">Create account</a>
-        <a class="btn btn-secondary btn-lg" href={SITE.signInUrl} data-track="cta_sign_in">Sign in</a>
-      </div>
-      <p class="mt-3" style="font-size:0.85rem;">{PRICE_LINE} The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
+<section class="h-band h-tint h-end">
+  <div class="h-wrap h-end-in">
+    <h2>{heading}</h2>
+    <p class="h-sub">{sub}</p>
+    <div class="h-ctas">
+      <a class="h-btn" href={SITE.signUpUrl} data-track="cta_create_account">Create account</a>
+      <a class="h-btn h-btn-quiet" href={SITE.signInUrl} data-track="cta_sign_in">Sign in</a>
     </div>
+    <p class="h-small">{PRICE_LINE} The app opens on <a class="h-link" href={SITE.appUrl}>sneat.app</a></p>
   </div>
 </section>

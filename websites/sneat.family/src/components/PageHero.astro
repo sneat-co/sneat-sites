@@ -1,21 +1,54 @@
 ---
+// Page header in the sneat.family design: text on the left, the page's
+// illustration on the right (stacked on phones). Every content page has one
+// (founder, 2026-12-10: "consistent design and same illustrations rich approach").
 interface Crumb { label: string; href: string; }
-interface Props { eyebrow?: string; title: string; lede?: string; crumbs?: Crumb[]; }
-const { eyebrow, title, lede, crumbs } = Astro.props;
+interface Props {
+  eyebrow?: string; title: string; lede?: string; crumbs?: Crumb[];
+  /** Name of a webp in /assets/img/home/ (e.g. "pg-parents"), or a path starting with "/". */
+  image?: string;
+  /** Describes the picture; required whenever image is set. */
+  imageAlt?: string;
+}
+const { eyebrow, title, lede, crumbs, image, imageAlt } = Astro.props;
 ---
-<section class="section-sm" style="background-image: var(--wash);">
-  <div class="container narrow">
-    {crumbs && (
-      <nav class="crumbs" aria-label="Breadcrumb">
-        {crumbs.map((c, i) => (
-          <>{i > 0 && <span> / </span>}<a href={c.href}>{c.label}</a></>
-        ))}
-        <span> / {title}</span>
-      </nav>
+<section class={`ph${image ? '' : ' ph-plain'}`}>
+  <div class="h-wrap ph-grid">
+    <div class="ph-text">
+      {crumbs && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (
+            <>{i > 0 && <span> / </span>}<a href={c.href}>{c.label}</a></>
+          ))}
+          <span> / {title}</span>
+        </nav>
+      )}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="ph-lede">{lede}</p>}
+      <slot />
+    </div>
+    {image && (
+      <figure class="ph-art">
+        <img src={image.startsWith('/') ? image : `/assets/img/home/${image}.webp`} width="1400" height="788" alt={imageAlt} fetchpriority="high" />
+      </figure>
     )}
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1 style="font-size: clamp(1.9rem, 4.6vw, 2.9rem);">{title}</h1>
-    {lede && <p class="lede mt-3">{lede}</p>}
-    <slot />
   </div>
 </section>
+
+<style is:global>
+  .ph { padding: clamp(40px, 6vw, 80px) 0 clamp(40px, 6vw, 72px); }
+  .ph-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .ph-plain .ph-grid { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+  .ph h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.06; }
+  .ph .eyebrow { margin-bottom: 12px; }
+  .ph-lede { font-size: 1.15rem; color: var(--h-soft); max-width: 56ch; margin-top: 18px; }
+  .ph .crumbs { font-size: .9rem; color: var(--h-faint); margin-bottom: 18px; }
+  .ph .crumbs a { color: var(--h-soft); }
+  .ph-art { margin: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--h-shadow); aspect-ratio: 16 / 10; }
+  .ph-art img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 860px) {
+    .ph-grid { grid-template-columns: minmax(0, 1fr); }
+    .ph-art { order: -1; }
+  }
+</style>

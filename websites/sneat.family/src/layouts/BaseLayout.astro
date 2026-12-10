@@ -1,4 +1,7 @@
 ---
+import '@fontsource/young-serif/latin-400.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/home.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
@@ -92,12 +95,12 @@ const allLd = [orgLd, siteLd, ...jsonld];
   <link rel="icon" href="/assets/img/sneat-mark.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap.xml" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261210b" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261210c" />
   <script is:inline set:html={JSON.stringify(allLd)} type="application/ld+json" />
   <GoogleAnalytics id={SITE.gaId} />
   <slot name="head" />
 </head>
-<body class={bodyClass}>
+<body class:list={['home', bodyClass !== 'home' && bodyClass]}>
   <a class="skip-link" href="#main">Skip to content</a>
   <script is:inline>document.documentElement.classList.add('js');</script>
   <Nav canonicalPath={canonicalPath} />

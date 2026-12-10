@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
 import { SITE } from '../../config';
 
 const domains = [
@@ -14,20 +15,15 @@ const domains = [
 ---
 <BaseLayout
   title="About sneat.family and the Sneat Co. platform"
-  description="Why sneat.family exists: to help families replace scattered tools and mental load with one connected system. An independent, founder-led project, currently in private beta."
+  description="Why sneat.family exists: to help families replace scattered tools and mental load with one connected system. An independent, founder-led project."
 >
-  <!-- Hero -->
-  <section class="section-sm" style="background-image: var(--wash);">
-    <div class="container narrow">
-      <span class="eyebrow">About</span>
-      <h1 style="font-size: clamp(1.9rem, 4.6vw, 2.9rem);">One connected system for family life</h1>
-      <p class="lede mt-3">
-        sneat.family exists to help families replace scattered tools and quiet mental load with one
-        connected place. It’s the family-facing home of the Sneat Co. platform — an independent,
-        founder-led project, currently in private beta.
-      </p>
-    </div>
-  </section>
+  <PageHero
+    eyebrow="About"
+    title="One connected system for family life"
+    lede="sneat.family exists to help families replace scattered tools and quiet mental load with one connected place. It’s the family-facing home of the Sneat Co. platform — an independent, founder-led project."
+    image="/story/images/origin_4.webp"
+    imageAlt="In the evening kitchen, a couple talk across the counter with their small black dog between them, starting to plan together."
+  />
 
   <!-- Mission -->
   <section class="section">
@@ -82,6 +78,11 @@ const domains = [
         ))}
       </div>
       <p class="center mt-6" style="color: var(--ink-soft);">
+        How it’s built: this site is made with Astro and served by Cloudflare; Sneat App uses
+        Angular and Ionic on the front end and Go services on Firebase. The
+        <a href="https://sneat.app/en/about/tech-stack/">full tech stack</a> is on sneat.app.
+      </p>
+      <p class="center mt-3" style="color: var(--ink-soft);">
         For company detail — the wider ecosystem, open source and information for anyone following or
         investing in the project — see <a href={SITE.companyUrl}>sneat.co</a>.
       </p>
@@ -92,11 +93,11 @@ const domains = [
   <section class="section">
     <div class="container narrow">
       <span class="eyebrow">Where it is today</span>
-      <h2>An independent, founder-led project in private beta</h2>
+      <h2>An independent, founder-led project</h2>
       <div class="prose mt-3">
         <p>
-          sneat.family is built by an independent, founder-led team and is currently in private beta.
-          That means it’s genuinely usable, actively developed, and honest about being early: some
+          sneat.family is built by an independent, founder-led team. Sneat App is genuinely usable,
+          actively developed, and honest about being young: some
           parts are available now, others are clearly marked as coming soon.
         </p>
         <p>
@@ -111,7 +112,7 @@ const domains = [
         </p>
       </div>
       <div class="note mt-4">
-        This page describes an independent, founder-led project in private beta. It deliberately
+        This page describes an independent, founder-led project. It deliberately
         makes no claims about team size, funding or usage numbers.
       </div>
     </div>

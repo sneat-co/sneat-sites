@@ -11,12 +11,14 @@ const feedbackSubject = encodeURIComponent('sneat.family feedback');
 ---
 <BaseLayout
   title="Contact — sneat.family"
-  description="Get in touch with the team behind sneat.family: email for general questions and private-beta feedback, sneat.co for company and press, and GitHub for open-source and technical matters."
+  description="Get in touch with the team behind sneat.family: email for general questions and feedback, sneat.co for company and press, and GitHub for open-source and technical matters."
 >
   <PageHero
     eyebrow="Contact"
     title="Get in touch"
-    lede="Whether you’ve got a question, some private-beta feedback, or a press enquiry, here are the best ways to reach us. We read everything, though we can’t promise a response time while we’re small and in beta."
+    lede="Whether you’ve got a question, some feedback, or a press enquiry, here are the best ways to reach us. We read everything, though we can’t promise a response time while we’re small."
+    image="pg-contact"
+    imageAlt="A woman writes a message on her laptop at the kitchen table on a sunny morning, a cat curled up beside it."
   />
 
   <section class="section">
@@ -25,7 +27,7 @@ const feedbackSubject = encodeURIComponent('sneat.family feedback');
         <div class="card reveal">
           <div class="card-icon">✉️</div>
           <h3>General &amp; feedback</h3>
-          <p>Questions about sneat.family, or thoughts from using the private beta? Email us — it’s
+          <p>Questions about sneat.family, or thoughts from using Sneat App? Email us — it’s
             the most direct route.</p>
           <p class="mt-3"><a class="btn btn-primary" href={`mailto:${contactEmail}?subject=${feedbackSubject}`} data-track="contact_email">Email {contactEmail}</a></p>
         </div>
@@ -47,7 +49,7 @@ const feedbackSubject = encodeURIComponent('sneat.family feedback');
       </div>
 
       <div class="note mt-6" style="max-width: var(--maxw-narrow); margin-inline:auto;">
-        We’re a small team building in the open during a private beta, so we can’t promise a set
+        We’re a small team building in the open, so we can’t promise a set
         response time — but genuine feedback from families is exactly what helps us decide what to
         build next.
       </div>
@@ -59,12 +61,11 @@ const feedbackSubject = encodeURIComponent('sneat.family feedback');
     <div class="container narrow">
       <div class="split">
         <div>
-          <span class="eyebrow">Private-beta feedback</span>
+          <span class="eyebrow">Feedback</span>
           <h2>Your input shapes what comes next</h2>
           <p class="lede">
             If something’s confusing, missing, or would genuinely help your family, tell us. There’s
-            no form to wade through — a short email is perfect. See <a href="/private-beta/">what
-            the private beta means</a> for context.
+            no form to wade through — a short email is perfect.
           </p>
           <p class="mt-3"><a href={`mailto:${contactEmail}?subject=${feedbackSubject}`} data-track="contact_feedback_link">Send feedback by email →</a></p>
         </div>

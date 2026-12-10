@@ -4,8 +4,7 @@
 > the Sneat Co. platform's family products — bringing calendars, children's
 > activities, contacts, reminders, documents, renewals and family coordination
 > into one shared, connected family space. The application itself runs on
-> sneat.app and is currently in private beta. An AI assistant is in development
-> (coming soon).
+> sneat.app (Sneat App). An AI assistant is in development (coming soon).
 
 ## What sneat.family is
 - A connected family system, not a single-purpose calendar or organiser.
@@ -16,7 +15,7 @@
 
 ## Domains
 - sneat.family — family-oriented marketing, discovery and education (this site).
-- sneat.app — the actual application, sign-in and account creation (private beta).
+- sneat.app — the actual application (Sneat App), sign-in and account creation.
 - sneat.co — company, wider product ecosystem, open source and investors.
 
 ## Status honesty
@@ -25,15 +24,15 @@
 - Coming soon: {{CAPS_SOON}}. These are clearly marked and not yet available.
 
 ## Key pages
-- Tech stack: https://sneat.family/about/tech-stack/
-- Why one connected place: https://sneat.family/why-sneat/
+- Why one connected place: https://sneat.family/#why
+- Tech stack (on sneat.app): https://sneat.app/en/about/tech-stack/
 - Features: https://sneat.family/features/
-- AI assistant (coming soon): https://sneat.family/ai/
+- AI assistant (coming soon): https://sneat.family/features/#ai
 - For busy parents: https://sneat.family/families/parents/
 - Children & activities: https://sneat.family/families/children-and-activities/
 - Helping elderly parents: https://sneat.family/families/elderly-parents/
-- Connected products: https://sneat.family/products/
 - The origin story (a fictional family, real mental load): https://sneat.family/story/
+- Sneat.Family Cards: https://sneat.family/card/
 - Pricing ({{PRICE_LINE}} Early adopter lifetime deal: {{PRICE_LIFETIME}} once, first {{LIFETIME_CAP}}): https://sneat.family/pricing/
 - Security & trust: https://sneat.family/security/
 - Privacy: https://sneat.family/privacy/

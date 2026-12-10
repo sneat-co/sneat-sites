@@ -1,6 +1,6 @@
 // Capabilities grouped by family outcome (not a flat feature grid).
 // `status` is accuracy-critical and reflects the real product state:
-//   'now'   — usable today in the private beta on sneat.app
+//   'now'   — usable today in Sneat App on sneat.app
 //   'early' — live but early / evolving
 //   'soon'  — planned, clearly not yet available
 export type Status = 'now' | 'early' | 'soon';
@@ -23,7 +23,7 @@ export interface CapabilityGroup {
 }
 
 export const STATUS_LABEL: Record<Status, string> = {
-  now: 'In the beta',
+  now: 'In Sneat App today',
   early: 'Early access',
   soon: 'Coming soon',
 };

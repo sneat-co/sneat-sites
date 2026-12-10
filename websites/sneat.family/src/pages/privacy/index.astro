@@ -4,7 +4,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 ---
 <BaseLayout
-  title="Privacy summary (draft) — sneat.family"
+  title="Privacy summary — sneat.family"
   description="A plain-language summary of how sneat.family handles family information: not sold, not used for advertising, consent-gated analytics in the EU and UK, your control over sharing, and where the full binding policy lives."
   noindex={true}
 >
@@ -12,15 +12,16 @@ import CtaBand from '../../components/CtaBand.astro';
     eyebrow="Privacy"
     title="A plain-language summary of how we treat your family’s information"
     lede="This page explains, in everyday terms, what a family space holds and how we approach privacy. It is a summary written to be readable — the full, binding privacy policy is maintained with the application on sneat.app."
-  />
+  >
+    <p class="h-ctas"><a class="h-btn" href="https://sneat.app/en/privacy/">Read the full privacy policy on sneat.app</a></p>
+  </PageHero>
 
   <section class="section">
     <div class="container narrow">
       <div class="note">
-        <strong>Draft summary pending legal review.</strong> This is a plain-language overview,
-        not a contract, and it is still being reviewed. It may change, and it does not replace the
-        binding privacy policy maintained with the app on <a href="https://sneat.app">sneat.app</a>.
-        If there is ever a difference, the policy on sneat.app is the one that applies.
+        <strong>A summary, not the policy.</strong> This is a plain-language overview, not a
+        contract. The binding <a href="https://sneat.app/en/privacy/">privacy policy on sneat.app</a> is the one that
+        applies; if this summary ever differs from it, the policy on sneat.app wins.
       </div>
 
       <div class="prose">
