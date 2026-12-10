@@ -60,6 +60,8 @@ const allLd = [orgLd, siteLd, ...jsonld];
   {noindex && <meta name="robots" content="noindex,nofollow" />}
   <meta name="theme-color" content="#4361ee" />
   <meta name="color-scheme" content="light dark" />
+  {/* Apply a saved theme choice before first paint (see Nav.astro). */}
+  <script is:inline>try{var t=localStorage.getItem('sf-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="sneat.family" />
@@ -79,7 +81,7 @@ const allLd = [orgLd, siteLd, ...jsonld];
   <link rel="icon" href="/assets/img/sneat-mark.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="sitemap" href="/sitemap.xml" />
-  <link rel="stylesheet" href="/assets/css/style.css?v=20260713b" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261210a" />
   <script is:inline set:html={JSON.stringify(allLd)} type="application/ld+json" />
   <GoogleAnalytics id={SITE.gaId} />
   <slot name="head" />

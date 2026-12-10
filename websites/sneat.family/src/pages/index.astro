@@ -1,7 +1,7 @@
 ---
 // sneat.family homepage — direction B "A familiar story" with the "Set up in
 // three steps" section from direction C (founder pick, 2026-12-10).
-// Light by default with a prefers-color-scheme dark theme; no heavy colour or
+// Light by default; dark from the device setting or the header theme button; no heavy colour or
 // dark grounds in the light theme (founder, 2026-12-10).
 // Claims are status-gated through data/capabilities.ts.
 import '@fontsource/young-serif/latin-400.css';
@@ -266,19 +266,30 @@ const homeLd = {
     background: var(--h-bg); color: var(--h-ink);
     font-family: 'Instrument Sans Variable', system-ui, sans-serif; font-size: 17px; line-height: 1.6;
   }
+  /* Dark: from the device setting unless the reader chose light, or when they chose dark. */
   @media (prefers-color-scheme: dark) {
-    .home {
+    :root:not([data-theme=light]) .home {
       --h-bg: #17131f; --h-page: #221c2d; --h-ink: #f3eef8; --h-soft: #c3bad0; --h-faint: #9d94ab;
       --h-rose: #f07b8f; --h-rose-h: #f597a7; --h-on-rose: #2a0f17; --h-link: #f7a3b2;
       --h-lilac: #201a2b; --h-line: #3a3149; --h-shadow: 0 24px 60px rgba(0,0,0,.55);
     }
+  }
+  :root[data-theme=dark] .home {
+    --h-bg: #17131f; --h-page: #221c2d; --h-ink: #f3eef8; --h-soft: #c3bad0; --h-faint: #9d94ab;
+    --h-rose: #f07b8f; --h-rose-h: #f597a7; --h-on-rose: #2a0f17; --h-link: #f7a3b2;
+    --h-lilac: #201a2b; --h-line: #3a3149; --h-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
   .home h1, .home h2, .home h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
   .home .site-header { background: color-mix(in srgb, var(--h-bg) 92%, transparent); }
   .home .nav-cta .btn-primary { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
   .home .nav-cta .btn-primary:hover { background: var(--h-rose-h); color: var(--h-on-rose); box-shadow: none; }
   html:has(body.home) { color-scheme: light dark; background: #ffffff; }
-  @media (prefers-color-scheme: dark) { html:has(body.home) { background: #17131f; } }
+  @media (prefers-color-scheme: dark) { html:not([data-theme=light]):has(body.home) { background: #17131f; } }
+  html[data-theme=dark]:has(body.home) { background: #17131f; }
+  html[data-theme=light]:has(body.home) { color-scheme: light; }
+  html[data-theme=dark]:has(body.home) { color-scheme: dark; }
+  .home .theme-toggle { border-color: var(--h-line); color: var(--h-ink); }
+  .home .theme-toggle:hover { background: var(--h-lilac); }
   @media (max-width: 960px) { .home #nav-menu.open { background: var(--h-bg); } }
   .home .site-footer { background: var(--h-lilac); margin-top: 0; }
   .home .brand { gap: 0; } .home .brand img { margin-right: 10px; }
