@@ -1,45 +1,47 @@
 ---
 /**
- * Header language menu, the same pattern as the sneat.app landing's
- * LangSwitcher (sneat-apps/landings/src/components/), restyled onto this
- * site's tokens. Only English for now (founder, 2026-12-10); languages come
- * from ../i18n/languages.ts.
+ * Header language menu. Only English for now (founder, 2026-12-10); languages
+ * come from ../i18n/languages.ts. Visual pattern from the sneat.app landing's
+ * LangSwitcher: native-language labels, never flag emoji.
  *
- *  - Native-language labels, never flag emoji.
- *  - Every language is a real <a hreflang> in the DOM; CSS hides the menu, JS
- *    never builds it, so search engines see every alternate.
- *  - Opens on hover and focus-within in CSS; the script only mirrors that into
- *    aria-expanded and adds Escape, so it works with JS off.
- *  - Sits outside the collapsible menu: someone landing on the wrong language
- *    on a phone is exactly who needs it.
+ * WAI-ARIA disclosure pattern (a button that shows a list of links), not a
+ * menu: no menu roles, so no arrow-key contract to honour.
+ *  - Click/tap toggles it; Escape or a click outside closes it and keeps focus
+ *    on the button. Tabbing past the button does not open it.
+ *  - Without JS it still opens on hover and focus (the scripting: none query).
+ *  - The current language is text, not a link (no pointless reload); every
+ *    other language is a real <a hreflang> in the DOM, never built by JS.
  */
 import { langs, localeHref, langByCode, localeFromPath, routeFromPath } from '../i18n/languages';
 
+interface Props {
+  /** Canonical path when the page is a copy (e.g. /app/ → /), so language links follow the canonical. */
+  canonicalPath?: string;
+}
 const path = Astro.url.pathname;
 const locale = localeFromPath(path);
-const route = routeFromPath(path);
+const route = routeFromPath(Astro.props.canonicalPath ?? path);
 const current = langByCode(locale);
 ---
 <div class="lang">
-  <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" lang={current.tag}
-          aria-label={`Language: ${current.label}`}>
+  <button type="button" class="lang-trigger" aria-expanded="false" aria-controls="lang-list">
     <svg class="lang-globe" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
       <circle cx="8" cy="8" r="6.4" /><ellipse cx="8" cy="8" rx="2.7" ry="6.4" /><path d="M1.9 5.8h12.2M1.9 10.2h12.2" stroke-linecap="round" />
     </svg>
-    <span class="lang-label">{current.label}</span>
-    <span class="lang-badge">{current.short}</span>
+    <span class="visually-hidden">Language: </span>
+    <span class="lang-label" lang={current.tag}>{current.label}</span>
+    <span class="lang-badge" aria-hidden="true">{current.short}</span>
     <svg class="lang-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
   </button>
-  <ul class="lang-menu" role="menu" aria-label="Language">
+  <ul class="lang-list" id="lang-list">
     {langs.map((l) => (
-      <li role="none">
-        <a href={localeHref(l.code, route)} hreflang={l.tag} lang={l.tag} role="menuitem"
-           class:list={['lang-item', l.code === locale && 'is-active']} aria-current={l.code === locale ? 'true' : undefined}>
-          {l.label}
-        </a>
+      <li>
+        {l.code === locale
+          ? <span class="lang-item is-active" lang={l.tag} aria-current="page">{l.label}</span>
+          : <a class="lang-item" href={localeHref(l.code, route)} hreflang={l.hreflang} lang={l.tag}>{l.label}</a>}
       </li>
     ))}
-    <li role="none" class="lang-soon">More languages soon</li>
+    <li class="lang-soon">More languages soon</li>
   </ul>
 </div>
 
@@ -50,19 +52,24 @@ const current = langByCode(locale);
   .lang-trigger:hover { background: var(--bg-alt); }
   .lang-globe, .lang-caret { color: var(--ink-soft); flex: none; }
   .lang-caret { transition: transform .18s ease; }
-  .lang:hover .lang-caret, .lang:focus-within .lang-caret { transform: rotate(180deg); }
+  .lang.is-open .lang-caret { transform: rotate(180deg); }
   .lang-badge { display: none; letter-spacing: .04em; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .lang-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 12rem; list-style: none; margin: 0; padding: 6px;
+  .lang-list { position: absolute; top: calc(100% + 6px); right: 0; min-width: 12rem; list-style: none; margin: 0; padding: 6px;
     background: var(--bg); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-md);
     opacity: 0; visibility: hidden; transform: translateY(-4px); z-index: 60;
     transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; }
-  .lang:hover .lang-menu, .lang:focus-within .lang-menu { opacity: 1; visibility: visible; transform: none;
+  .lang.is-open .lang-list { opacity: 1; visibility: visible; transform: none;
     transition: opacity .16s ease, transform .16s ease, visibility 0s linear 0s; }
-  .lang-item { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); font-weight: 600; font-size: .95rem; }
-  .lang-item:hover { background: var(--bg-alt); text-decoration: none; }
+  @media (scripting: none) {
+    .lang:hover .lang-list, .lang:focus-within .lang-list { opacity: 1; visibility: visible; transform: none; transition: none; }
+  }
+  .lang-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 10px;
+    color: var(--ink); font-weight: 600; font-size: .95rem; }
+  a.lang-item:hover { background: var(--bg-alt); text-decoration: none; }
   .lang-item.is-active { background: var(--bg-alt); }
-  .lang-item.is-active::after { content: '✓'; content: '✓' / ''; float: right; color: var(--brand-blue); }
+  .lang-item.is-active::after { content: '✓'; content: '✓' / ''; color: var(--brand-blue); }
   .lang-soon { padding: 8px 12px 6px; font-size: .82rem; color: var(--ink-faint); }
 
   @media (max-width: 620px) {
@@ -70,22 +77,27 @@ const current = langByCode(locale);
     .lang-label { display: none; }
     .lang-badge { display: inline; }
   }
-  @media (prefers-reduced-motion: reduce) { .lang-caret, .lang-menu { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .lang-caret, .lang-list { transition: none; } }
 </style>
 
 <script>
-  // Mirrors the CSS open state into aria-expanded and adds Escape.
   document.querySelectorAll<HTMLElement>('.lang').forEach((root) => {
     const trigger = root.querySelector<HTMLButtonElement>('.lang-trigger');
     if (!trigger) return;
-    const sync = (open: boolean) => trigger.setAttribute('aria-expanded', String(open));
-    root.addEventListener('mouseenter', () => sync(true));
-    root.addEventListener('mouseleave', () => { if (!root.contains(document.activeElement)) sync(false); });
-    root.addEventListener('focusin', () => sync(true));
-    root.addEventListener('focusout', (e) => { const n = e.relatedTarget as Node | null; if (!n || !root.contains(n)) sync(false); });
+    const set = (open: boolean) => {
+      root.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    trigger.addEventListener('click', () => set(!root.classList.contains('is-open')));
     root.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      sync(false); trigger.focus(); setTimeout(() => trigger.blur(), 0);
+      if (e.key !== 'Escape' || !root.classList.contains('is-open')) return;
+      set(false);
+      trigger.focus();
+    });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) set(false); });
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !root.contains(next)) set(false);
     });
   });
 </script>

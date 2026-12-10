@@ -2,6 +2,8 @@
 import { SITE } from '../config';
 import { primaryNav } from '../data/site';
 import LangSwitcher from './LangSwitcher.astro';
+interface Props { canonicalPath?: string; }
+const { canonicalPath } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
@@ -23,7 +25,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         <a class="btn btn-primary btn-sm" href={SITE.signUpUrl} data-track="nav_create_account">Create account</a>
       </div>
     </div>
-    <LangSwitcher />
+    <LangSwitcher canonicalPath={canonicalPath} />
     <button class="theme-toggle" type="button" aria-label="Theme: auto, follows your device. Switch to light." title="Theme: auto, follows your device. Switch to light.">
       <svg data-icon="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

@@ -31,10 +31,11 @@ const {
 const canonicalPathname = canonicalPath ?? Astro.url.pathname;
 const canonical = new URL(canonicalPathname, Astro.site);
 // Every page lists the whole language set, itself included, plus x-default.
-// A copy (canonicalPath) lists its canonical page's set, not its own URL.
+// A copy (canonicalPath, e.g. /app/) lists none: its canonical page owns the set.
 const lang = langByCode(localeFromPath(Astro.url.pathname));
 const route = routeFromPath(canonicalPathname);
-const alternates = langs.map((l) => ({ tag: l.tag, href: new URL(localeHref(l.code, route), Astro.site).toString() }));
+const isCopy = canonicalPath !== undefined && canonicalPath !== Astro.url.pathname;
+const alternates = isCopy ? [] : langs.map((l) => ({ tag: l.hreflang, href: new URL(localeHref(l.code, route), Astro.site).toString() }));
 const xDefault = new URL(localeHref(DEFAULT_LOCALE, route), Astro.site).toString();
 const resolvedOgImage = new URL(ogImage, Astro.site).toString();
 const resolvedOgTitle = ogTitle ?? title;
@@ -66,7 +67,7 @@ const allLd = [orgLd, siteLd, ...jsonld];
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.tag} href={a.href} />)}
-  <link rel="alternate" hreflang="x-default" href={xDefault} />
+  {!isCopy && <link rel="alternate" hreflang="x-default" href={xDefault} />}
   {noindex && <meta name="robots" content="noindex,nofollow" />}
   <meta name="theme-color" content="#4361ee" />
   <meta name="color-scheme" content="light dark" />
@@ -99,7 +100,7 @@ const allLd = [orgLd, siteLd, ...jsonld];
 <body class={bodyClass}>
   <a class="skip-link" href="#main">Skip to content</a>
   <script is:inline>document.documentElement.classList.add('js');</script>
-  <Nav />
+  <Nav canonicalPath={canonicalPath} />
   <main id="main">
     <slot />
   </main>

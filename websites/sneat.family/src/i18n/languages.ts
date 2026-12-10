@@ -27,29 +27,33 @@ export interface Lang {
   label: string;
   /** 2-letter badge for the trigger on narrow screens. Latin letters on purpose. */
   short: string;
-  /** BCP 47 tag, for lang= and hreflang=. */
+  /** BCP 47 tag for lang= (British spelling for English). */
   tag: string;
+  /** Tag for hreflang=: language-wide, so English targets every English reader, not only the UK. */
+  hreflang: string;
 }
 
 export const DEFAULT_LOCALE: LangCode = 'en';
 
 /** Default first, then alphabetical by code. */
 export const langs: Lang[] = [
-  { code: 'en', label: 'English', short: 'EN', tag: 'en-GB' },
+  { code: 'en', label: 'English', short: 'EN', tag: 'en-GB', hreflang: 'en' },
 ];
 
 export const langByCode = (code: LangCode): Lang => langs.find((l) => l.code === code)!;
 
-const LOCALE_PREFIX = new RegExp(`^/(${langs.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => l.code).join('|') || '(?!)'})(?=/|$)`);
+// Only non-default languages carry a path prefix; with English alone there is none.
+const prefixed = langs.filter((l) => l.code !== DEFAULT_LOCALE).map((l) => l.code);
+const LOCALE_PREFIX = prefixed.length ? new RegExp(`^/(${prefixed.join('|')})(?=/|$)`) : null;
 
 /** "/de/pricing/" → "de"; anything else → the default. */
 export function localeFromPath(path: string): LangCode {
-  return (path.match(LOCALE_PREFIX)?.[1] as LangCode) ?? DEFAULT_LOCALE;
+  return ((LOCALE_PREFIX && path.match(LOCALE_PREFIX)?.[1]) as LangCode) || DEFAULT_LOCALE;
 }
 
 /** "/de/pricing/" → "/pricing/"; "/pricing/" stays. */
 export function routeFromPath(path: string): string {
-  return path.replace(LOCALE_PREFIX, '') || '/';
+  return (LOCALE_PREFIX ? path.replace(LOCALE_PREFIX, '') : path) || '/';
 }
 
 /** The URL of a route in a language: English bare, others under their code. */
