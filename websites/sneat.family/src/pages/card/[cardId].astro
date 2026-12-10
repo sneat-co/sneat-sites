@@ -4,6 +4,7 @@ import FamilyCardMark from '../../components/FamilyCardMark.astro';
 import FamilyCardMockup from '../../components/FamilyCardMockup.astro';
 import CardConnection from '../../components/CardConnection.astro';
 import { CARD_STATES, cardDemoPaths, cardForPublicId, isConnectable } from '../../data/card-model.mjs';
+import { SITE } from '../../config';
 
 export function getStaticPaths() {
   return cardDemoPaths.map((cardId) => ({ params: { cardId } }));
@@ -39,7 +40,7 @@ const statusCopy = card.state === CARD_STATES.UNACTIVATED
         <p class="card-eyebrow">{statusCopy.eyebrow}</p>
         <h1>{statusCopy.title}</h1>
         <p class="destination-lede">{statusCopy.body}</p>
-        <a class="btn card-btn-primary" href={card.state === CARD_STATES.UNACTIVATED ? 'https://sneat.app/pwa/' : '/card/'}>{statusCopy.action}</a>
+        <a class="btn card-btn-primary" href={card.state === CARD_STATES.UNACTIVATED ? SITE.openAppUrl : '/card/'}>{statusCopy.action}</a>
         <p class="destination-note">Card # {card.displayNumber} · {card.edition}</p>
       </>}
       <p class="card-destination-footer"><a href="/card/">What is a Sneat.Family Card?</a><span aria-hidden="true">·</span><a href="/privacy/">Privacy</a></p>

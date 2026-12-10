@@ -9,11 +9,14 @@ export const SITE = {
   // Marketing description reused as the default meta description.
   description:
     'sneat.family brings calendars, children’s activities, contacts, reminders, documents and family coordination into one connected place — with an AI assistant on the way. Currently in private beta.',
-  // The application lives on sneat.app. The PWA front door is /pwa/.
+  // The application is Sneat App on sneat.app (backstage ADR 0039). Link to app
+  // routes, never to the sneat.app landing or the retired /pwa/ prefix (it
+  // redirects to the landing). `/login#<path>` returns to <path> after sign-in,
+  // so "Create account" lands in family-space creation.
   appUrl: 'https://sneat.app',
-  openAppUrl: 'https://sneat.app/pwa/',
-  signUpUrl: 'https://sneat.app/pwa/',
-  signInUrl: 'https://sneat.app/pwa/',
+  openAppUrl: 'https://sneat.app/main',
+  signUpUrl: 'https://sneat.app/login#/new-family',
+  signInUrl: 'https://sneat.app/login',
   companyUrl: 'https://sneat.co',
   // GA4 property for sneat.family (dedicated property in the Sneat GA account).
   // Wired into BaseLayout on every page via the consent-gated GoogleAnalytics
