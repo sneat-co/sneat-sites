@@ -7,6 +7,9 @@ export const PRICING = {
   monthly: 11,
   yearly: 99,
   trialDays: 30,
+  // Early adopter lifetime deal (founder, 2026-12-10): one payment, first 500 only.
+  lifetime: 242,
+  lifetimeCap: 500,
 } as const;
 
 const { symbol, monthly, yearly, trialDays } = PRICING;
@@ -16,6 +19,7 @@ export const YEARLY_SAVING_PCT = Math.round((1 - yearly / (monthly * 12)) * 100)
 
 export const PRICE_MONTHLY = `${symbol}${monthly}`;
 export const PRICE_YEARLY = `${symbol}${yearly}`;
+export const PRICE_LIFETIME = `${symbol}${PRICING.lifetime}`;
 
 /** "Free for 30 days, then €11 a month or €99 a year per family." */
 export const PRICE_LINE = `Free for ${trialDays} days, then ${PRICE_MONTHLY} a month or ${PRICE_YEARLY} a year per family.`;
