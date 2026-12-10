@@ -24,7 +24,7 @@ const plans = [
     alt: 'A family sits on the living-room floor in early January, putting stickers on a big year planner while the dog watches.' },
   { id: 'lifetime', name: 'Early adopter lifetime deal', price: PRICE_LIFETIME, per: 'once per family',
     tag: `First ${PRICING.lifetimeCap} only`,
-    note: 'The price of 22 monthly payments, kept for life. One payment instead of a monthly or yearly plan.',
+    note: `The price of ${Math.round(PRICING.lifetime / PRICING.monthly)} monthly payments, kept for life. One payment instead of a monthly or yearly plan.`,
     cta: 'Get the lifetime deal', img: 'price-lifetime',
     alt: 'Three generations of a family plant a young apple tree together in a sunny garden.' },
 ];

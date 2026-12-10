@@ -19,7 +19,8 @@ export default defineConfig({
   },
   // @astrojs/sitemap auto-discovers pages and excludes 404. Draft/utility pages
   // carry their own <meta noindex>, so keeping them in the sitemap is harmless.
-  integrations: [sitemap()],
+  // /app/ is a copy of the homepage whose canonical is /, so it stays out.
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/app/' })],
   ...(isDevelopmentServer ? {
     server: {
       host: 'sneat-family.dev.localhost',
