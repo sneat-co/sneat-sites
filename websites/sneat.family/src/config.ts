@@ -8,7 +8,7 @@ export const SITE = {
   tagline: 'One connected place for your family life.',
   // Marketing description reused as the default meta description.
   description:
-    'sneat.family brings calendars, children’s activities, contacts, reminders, documents and family coordination into one connected place — with an AI assistant on the way.',
+    'sneat.family brings calendars, children’s activities, contacts, reminders and family coordination into one connected place — with documents, renewals and an AI assistant on the way.',
   // The application is Sneat App on sneat.app (backstage ADR 0039). Link to app
   // routes, never to the sneat.app landing or the retired /pwa/ prefix (it
   // redirects to the landing). `/login#<path>` returns to <path> after sign-in,

@@ -37,9 +37,9 @@
 }
 .home h1, .home h2, .home h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
 /* Older shared pieces, brought into this system. */
-.home h4 { font-weight: 650; letter-spacing: 0; }
+.home h4 { font-family: var(--font-sans); font-weight: 650; letter-spacing: 0; }
 .home .eyebrow { text-transform: none; letter-spacing: 0; font-size: .98rem; font-weight: 600; color: var(--h-link); }
-.home a:not([class]) { color: var(--h-link); }
+:where(.home main) a:where(:not([class])) { color: var(--h-link); }
 .home .btn-primary { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
 .home .btn-primary:hover { background: var(--h-rose-h); color: var(--h-on-rose); box-shadow: none; }
 .home .btn-secondary { background: transparent; color: var(--h-ink); border-color: var(--h-line); box-shadow: inset 0 0 0 .5px var(--h-line); }
@@ -168,25 +168,25 @@ html[data-theme=dark]:has(body.home) { color-scheme: dark; }
 .intro-art img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 860px) { .split-intro { grid-template-columns: minmax(0, 1fr); } }
 
-/* /card/ in the site design (founder, 2026-12-10: every page consistent). The
+/* /card/ in the site design (the destination flow /card/<id>/ has no .home) (founder, 2026-12-10: every page consistent). The
    page's own --card-* colours map onto the site palette, so it follows light and
    dark; the card mock-up keeps its printed colours because it shows the product. */
-.home.family-card-page:not(.family-card-destination) { --card-ivory: var(--h-lilac); --card-paper: var(--h-bg); --card-navy: var(--h-ink); --card-navy-soft: var(--h-soft);
+.home.family-card-page { --card-ivory: var(--h-lilac); --card-paper: var(--h-bg); --card-navy: var(--h-ink); --card-navy-soft: var(--h-soft);
   --card-gold: var(--h-link); --card-gold-pale: var(--h-line); --card-sage: var(--h-faint); --card-line: var(--h-line);
   background: var(--h-bg); color: var(--h-ink); }
-.home.family-card-page:not(.family-card-destination) .card-hero, .home.family-card-page:not(.family-card-destination) .card-section-ecosystem, .home.family-card-page:not(.family-card-destination) .card-section-paper { background: var(--h-bg); }
-.home.family-card-page:not(.family-card-destination) .card-section-sizes, .home.family-card-page:not(.family-card-destination) .card-section-cta, .home.family-card-page:not(.family-card-destination) .card-section-navy { background: var(--h-lilac); color: var(--h-ink); }
-.home.family-card-page:not(.family-card-destination) .card-section-navy h2 { color: var(--h-ink); }
-.home.family-card-page:not(.family-card-destination) .card-section-navy .card-eyebrow, .home.family-card-page:not(.family-card-destination) .card-eyebrow { color: var(--h-link); text-transform: none; letter-spacing: 0; font-size: .98rem; font-weight: 600; }
-.home.family-card-page:not(.family-card-destination) .card-story-copy { color: var(--h-soft); }
-.home.family-card-page:not(.family-card-destination) .card-inline-link, .home.family-card-page:not(.family-card-destination) .card-text-link { color: var(--h-link); text-decoration-color: currentColor; }
-.home.family-card-page:not(.family-card-destination) .card-btn-primary, .home.family-card-page:not(.family-card-destination) .site-header .btn-primary { background: var(--h-rose); border-color: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
-.home.family-card-page:not(.family-card-destination) .card-btn-primary:hover, .home.family-card-page:not(.family-card-destination) .site-header .btn-primary:hover { background: var(--h-rose-h); }
-.home.family-card-page:not(.family-card-destination) h1, .home.family-card-page:not(.family-card-destination) h2, .home.family-card-page:not(.family-card-destination) h3 { color: var(--h-ink); letter-spacing: -.01em; }
-.home.family-card-page:not(.family-card-destination) .card-hero-copy h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; }
-.home.family-card-page:not(.family-card-destination) .card-hero-copy h1 em { color: inherit; font-family: inherit; font-style: normal; font-weight: inherit; }
-.home.family-card-page:not(.family-card-destination) .card-quiet-note { color: var(--h-faint); }
-.home.family-card-page:not(.family-card-destination) .family-card-pair { color-scheme: light; --card-ivory: #f6f0e3; --card-paper: #fffdf8; --card-navy: #14263b; --card-navy-soft: #31445a;
+.home.family-card-page .card-hero, .home.family-card-page .card-section-ecosystem, .home.family-card-page .card-section-paper { background: var(--h-bg); }
+.home.family-card-page .card-section-sizes, .home.family-card-page .card-section-cta, .home.family-card-page .card-section-navy { background: var(--h-lilac); color: var(--h-ink); }
+.home.family-card-page .card-section-navy h2 { color: var(--h-ink); }
+.home.family-card-page .card-section-navy .card-eyebrow, .home.family-card-page .card-eyebrow { color: var(--h-link); text-transform: none; letter-spacing: 0; font-size: .98rem; font-weight: 600; }
+.home.family-card-page .card-story-copy { color: var(--h-soft); }
+.home.family-card-page .card-inline-link, .home.family-card-page .card-text-link { color: var(--h-link); text-decoration-color: currentColor; }
+.home.family-card-page .card-btn-primary, .home.family-card-page .site-header .btn-primary { background: var(--h-rose); border-color: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
+.home.family-card-page .card-btn-primary:hover, .home.family-card-page .site-header .btn-primary:hover { background: var(--h-rose-h); border-color: var(--h-rose-h); color: var(--h-on-rose); }
+.home.family-card-page h1, .home.family-card-page h2, .home.family-card-page h3 { color: var(--h-ink); letter-spacing: -.01em; }
+.home.family-card-page .card-hero-copy h1 { font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04; }
+.home.family-card-page .card-hero-copy h1 em { color: inherit; font-family: inherit; font-style: normal; font-weight: inherit; }
+.home.family-card-page .card-quiet-note { color: var(--h-faint); }
+.home.family-card-page .family-card-pair { color-scheme: light; --card-ivory: #f6f0e3; --card-paper: #fffdf8; --card-navy: #14263b; --card-navy-soft: #31445a;
   --card-gold: #af8750; --card-gold-pale: #eadcc0; --card-sage: #8d9b82; --card-line: rgba(20, 38, 59, .16); }
 .card-art { margin: 40px auto 0; max-width: 760px; border-radius: 22px; overflow: hidden; box-shadow: var(--h-shadow); }
-.home.family-card-page:not(.family-card-destination) .app-pill { background: var(--h-page); border-color: var(--h-line); box-shadow: none; }
+.home.family-card-page .app-pill { background: var(--h-page); border-color: var(--h-line); box-shadow: none; }

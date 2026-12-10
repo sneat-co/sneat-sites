@@ -31,6 +31,11 @@ const {
   noindex = false, jsonld = [], canonicalPath,
 } = Astro.props;
 
+// The card destination flow (/card/<id>/) keeps its own light-only look, so it
+// does not take the site design (class home).
+const bodyClasses = (bodyClass ?? '').split(/\s+/).filter((c) => c && c !== 'home');
+const useHome = !bodyClasses.includes('family-card-destination');
+
 const canonicalPathname = canonicalPath ?? Astro.url.pathname;
 const canonical = new URL(canonicalPathname, Astro.site);
 // Every page lists the whole language set, itself included, plus x-default.
@@ -100,7 +105,7 @@ const allLd = [orgLd, siteLd, ...jsonld];
   <GoogleAnalytics id={SITE.gaId} />
   <slot name="head" />
 </head>
-<body class:list={['home', bodyClass !== 'home' && bodyClass]}>
+<body class:list={[useHome && 'home', ...bodyClasses]}>
   <a class="skip-link" href="#main">Skip to content</a>
   <script is:inline>document.documentElement.classList.add('js');</script>
   <Nav canonicalPath={canonicalPath} />

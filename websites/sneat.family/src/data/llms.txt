@@ -2,9 +2,9 @@
 
 > One connected place for your family life. sneat.family is the public home for
 > the Sneat Co. platform's family products — bringing calendars, children's
-> activities, contacts, reminders, documents, renewals and family coordination
-> into one shared, connected family space. The application itself runs on
-> sneat.app (Sneat App). An AI assistant is in development (coming soon).
+> activities, contacts, reminders and family coordination into one shared,
+> connected family space. The application itself runs on sneat.app (Sneat App).
+> Documents, renewals and an AI assistant are in development (coming soon).
 
 ## What sneat.family is
 - A connected family system, not a single-purpose calendar or organiser.

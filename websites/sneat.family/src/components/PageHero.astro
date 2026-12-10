@@ -3,13 +3,9 @@
 // illustration on the right (stacked on phones). Every content page has one
 // (founder, 2026-12-10: "consistent design and same illustrations rich approach").
 interface Crumb { label: string; href: string; }
-interface Props {
-  eyebrow?: string; title: string; lede?: string; crumbs?: Crumb[];
-  /** Name of a webp in /assets/img/home/ (e.g. "pg-parents"), or a path starting with "/". */
-  image?: string;
-  /** Describes the picture; required whenever image is set. */
-  imageAlt?: string;
-}
+/** image: a webp name in /assets/img/home/ (e.g. "pg-parents") or a path starting with "/"; imageAlt is required with it. */
+type ImageProps = { image: string; imageAlt: string } | { image?: undefined; imageAlt?: undefined };
+type Props = { eyebrow?: string; title: string; lede?: string; crumbs?: Crumb[] } & ImageProps;
 const { eyebrow, title, lede, crumbs, image, imageAlt } = Astro.props;
 ---
 <section class={`ph${image ? '' : ' ph-plain'}`}>

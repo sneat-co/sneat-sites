@@ -122,15 +122,6 @@ import { PRICE_LINE } from '../../data/pricing';
       color: var(--h-ink);
     }
 
-    .gn-page .site-header {
-      border-bottom-color: var(--h-line);
-      background: color-mix(in srgb, var(--h-bg) 92%, transparent);
-    }
-    .gn-page .brand { color: var(--h-ink); }
-    .gn-page .nav-links a { color: var(--h-soft); }
-    .gn-page .nav-links a:hover,
-    .gn-page .nav-links a[aria-current="page"] { color: var(--h-ink); }
-
     /* Hero / title */
     .gn-hero {
       text-align: center;
@@ -196,7 +187,7 @@ import { PRICE_LINE } from '../../data/pricing';
       height: auto;
       border-radius: 12px;
       display: block;
-      box-shadow: 0 8px 40px rgba(31,35,51,.16);
+      box-shadow: var(--h-shadow);
     }
 
     .gn-panel-caption {
@@ -263,18 +254,6 @@ import { PRICE_LINE } from '../../data/pricing';
       margin-bottom: 0;
     }
     .gn-end .gn-end-meta a { color: var(--h-soft); }
-
-    /* Footer on dark bg */
-    .gn-page .site-footer {
-      border-top-color: var(--h-line);
-      color: var(--h-faint);
-      background: var(--h-lilac);
-    }
-    .gn-page .site-footer .brand { color: var(--h-soft); }
-    .gn-page .footer-col h4 { color: var(--h-soft); }
-    .gn-page .site-footer a { color: var(--h-faint); }
-    .gn-page .site-footer a:hover { color: var(--h-link); }
-    .gn-page .footer-bottom { border-top-color: var(--h-line); }
 
     /* Responsive */
     @media (max-width: 640px) {

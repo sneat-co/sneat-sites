@@ -184,7 +184,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.12; letter-spa
 .theme-toggle:hover { background: var(--bg-alt); }
 .theme-toggle svg { width: 18px; height: 18px; }
 .theme-toggle [data-icon] { display: none; }
-/* Cards and the story page are fixed to one scheme, so the button would do nothing there. */
+/* The card destination flow (/card/<id>/) is light-only, so the button would do nothing there. */
 .family-card-destination .theme-toggle { display: none; }
 .nav > .lang { margin-left: 4px; }
 :root:not([data-theme]) .theme-toggle [data-icon=auto], :root[data-theme=light] .theme-toggle [data-icon=light], :root[data-theme=dark] .theme-toggle [data-icon=dark] { display: block; }
