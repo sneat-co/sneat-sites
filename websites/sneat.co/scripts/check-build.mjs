@@ -240,6 +240,8 @@ const required = [
   `${site}/about/origin-story/`,
   `${site}/for-investors/`,
   `${site}/for-investors/intelligence/`,
+  `${site}/for-investors/semantics/`,
+  `${site}/semantics/`,
 ];
 for (const url of required) {
   if (!pageLocs.includes(url)) fail(`sitemap is missing ${url}`);

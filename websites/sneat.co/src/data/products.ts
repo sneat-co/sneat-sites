@@ -42,10 +42,11 @@ export interface Product {
 
 export const products: Record<string, Product> = {
   // ── Front doors — the umbrella entry points ────────────────────────────────
-  sneat:       { id: "sneat",       name: "Sneat",        emoji: "🏡", href: "https://sneat.app",       category: "Front door", tags: ["Family"],      description: "The personal super-app for everyday life" },
+  sneat:       { id: "sneat",       name: "Sneat.app",    emoji: "🏡", href: "https://sneat.app",       category: "Front door", tags: ["Family"],      description: "The personal super-app for everyday life" },
   sneatFamily: { id: "sneatFamily", name: "Sneat.Family", emoji: "👨‍👩‍👧‍👦", href: "https://sneat.family",    category: "Front door", tags: ["Family"],      description: "One connected place for family life" },
-  sneatMoney:  { id: "sneatMoney",  name: "Sneat.Money",  emoji: "💰", href: "https://sneat.money",     category: "Front door", tags: ["Money"],       description: "The money & finance side of the Sneat graph" },
-  sneatDev:    { id: "sneatDev",    name: "Sneat.Dev",    emoji: "🧰", href: "https://sneat.dev",       category: "Front door", tags: ["Open source"], description: "The tools we built to ship an entire ecosystem" },
+  sneatMoney:  { id: "sneatMoney",  name: "Sneat.Money",  emoji: "💰", href: "https://sneat.money",     category: "Front door", tags: ["Money"],       description: "The money & finance side of the Sneat Co. graph" },
+  sneatDev:    { id: "sneatDev",    name: "Sneat Dev",    emoji: "🧰", href: "https://sneat.dev",       category: "Front door", tags: ["Open source"], description: "The developer tools we built to ship an entire ecosystem" },
+  sneatSemantics: { id: "sneatSemantics", name: "Sneat Semantics", emoji: "🧬", href: "https://sneat.co/semantics/", category: "Developer", tags: ["Open source", "AI"], description: "Understand systems. Anticipate consequences. Assure outcomes." },
 
   // ── Foundation — the graph primitives (who · what · when & where) ──────────
   calendarius: { id: "calendarius", name: "Calendarius",  emoji: "📅", href: "https://calendarius.app", category: "Foundation", tags: ["Events"],      description: "Your shared calendar" },
@@ -78,7 +79,7 @@ export const products: Record<string, Product> = {
   taxcalc:      { id: "taxcalc",      name: "TaxCalc",      emoji: "🧮", href: "https://taxcalc.pro",      category: "Money",                           description: "Tax calculations and optimization" },
   surpriseless: { id: "surpriseless", name: "Surpriseless", emoji: "🎁", href: "https://surpriseless.com", category: "Money", soon: true,               description: "Prevent financial surprises" },
   committed:    { id: "committed",    name: "Committed",    emoji: "🤞", href: "https://committedme.com",  category: "Money",                           description: "Keep your promises with a stake and a witness" },
-  budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat way" },
+  budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat.app way" },
   // Trackus is the extension/engine; AnyMeter.app is its product door and is
   // live — so the catalogue lists AnyMeter (Everyday) rather than a Trackus row.
 

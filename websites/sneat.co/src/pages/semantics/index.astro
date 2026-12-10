@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Sneat Semantics — Understand systems. Anticipate consequences. Assure outcomes."
+  description="Sneat Semantics provides intelligence and assurance infrastructure for complex interconnected systems, grounded in Meaningful Engineering."
+  ogTitle="Sneat Semantics — Sneat Co."
+  ogDescription="Understand systems. Anticipate consequences. Assure outcomes. Intelligence and assurance infrastructure grounded in Meaningful Engineering."
+  navActive="products"
+  navContext="Sneat Semantics"
+>
+
+  <!-- 1. Hero -->
+  <section class="section sem-hero">
+    <div class="container sem-narrow">
+      <div class="sem-pill-row" role="group" aria-label="Ecosystem posture">
+        <span class="sem-badge sem-badge-accent">Sneat Semantics</span>
+        <span class="sem-badge">Commercial Technology Ecosystem</span>
+        <a class="sem-badge sem-badge-link" href="https://meaningfulengineering.org/">Grounded in Meaningful Engineering &rarr;</a>
+      </div>
+      <h1 class="sem-h1">Understand systems.<br />Anticipate consequences.<br /><span class="sem-accent">Assure outcomes.</span></h1>
+      <p class="sem-lead">
+        <strong>Sneat Semantics</strong> is Sneat Co.&rsquo;s commercial technology ecosystem providing intelligence, understanding, coordination, and assurance infrastructure for complex interconnected systems. Software engineering is our first practical entry point; the architecture extends across data pipelines, distributed services, organizational processes, and AI agents.
+      </p>
+      <div class="sem-quote-box">
+        <blockquote>
+          &ldquo;The ability to change systems must never outgrow our ability to understand and verify them.&rdquo;
+        </blockquote>
+        <p class="sem-quote-meta">Central engineering principle of <a href="https://meaningfulengineering.org/">Meaningful Engineering</a> (founded by Sneat Co., open to everyone).</p>
+      </div>
+      <div class="hero-ctas" style="justify-content: flex-start; margin-top: 24px;">
+        <a href="mailto:hello@sneat.co?subject=Sneat%20Semantics%20Inquiry" class="btn btn-primary">Contact Sneat Co.</a>
+        <a href="/for-investors/semantics/" class="btn btn-secondary">For Investors</a>
+        <a href="https://meaningfulengineering.org/" class="btn btn-secondary">Read the Philosophy &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Three Value Propositions -->
+  <section class="section section-alt" aria-labelledby="pillars-heading">
+    <div class="container">
+      <div class="sem-section-head">
+        <p class="sem-kicker">01 &middot; Core Capabilities</p>
+        <h2 id="pillars-heading">Why AI acceleration demands semantic infrastructure</h2>
+        <p>AI coding agents dramatically lower the cost of generating code, yet understanding existing systems, anticipating cross-system consequences, and verifying outcomes remain expensive. Sneat Semantics turns understanding into a cumulative, evidence-backed asset.</p>
+      </div>
+      <div class="sem-three-col">
+        <article class="sem-panel">
+          <p class="sem-step-tag">01 / Understand</p>
+          <h3>Understanding</h3>
+          <ul class="sem-list">
+            <li>Reusable code &amp; dependency intelligence (CodeGrapher)</li>
+            <li>Shared open-source dependency intelligence (planned network tier)</li>
+            <li>Reusable intelligence across clean local repos &amp; shared-cache worktrees (cross-worktree <code>FileCache</code> reuse demonstrated in library test &amp; benchmark harness; not yet in CLI or MCP server)</li>
+            <li>Progressive AI context compilation instead of blind grep</li>
+            <li>Reduced repeated exploration and token waste (hypothesis under test)</li>
+          </ul>
+        </article>
+        <article class="sem-panel">
+          <p class="sem-step-tag">02 / Anticipate</p>
+          <h3>Anticipating consequences</h3>
+          <ul class="sem-list">
+            <li>Cross-system producer &amp; consumer contracts (OpenFlange)</li>
+            <li>Explicit semantic meaning references (MeaningGraph)</li>
+            <li>5-level semantic change impact &amp; blast-radius analysis</li>
+            <li>Discovery of implicit consumer assumptions before rollout</li>
+            <li>Coordination signals surfaced inside Sneat Cockpit</li>
+          </ul>
+        </article>
+        <article class="sem-panel">
+          <p class="sem-step-tag">03 / Assure</p>
+          <h3>Assuring outcomes</h3>
+          <ul class="sem-list">
+            <li>Semantic compatibility validation beyond schema checks</li>
+            <li>Differential rehearsals comparing baseline vs proposed builds</li>
+            <li>Distinction between deterministic evidence &amp; AI inference</li>
+            <li>Continuous alignment between SpecsCore intent &amp; runtime reality</li>
+            <li>Dependency-aware caching of verified evidence</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Banking Transaction Feed Preview -->
+  <section class="section" id="example" aria-labelledby="demo-heading">
+    <div class="container sem-narrow">
+      <div class="sem-section-head">
+        <p class="sem-kicker">02 &middot; Illustrative Reference Scenario</p>
+        <h2 id="demo-heading">Structurally compatible. Semantically broken.</h2>
+        <p>A change can compile cleanly, preserve API signatures and schemas, produce zero runtime exceptions, and still cause wrong business outcomes. Toggle the proposed optimization in this synthetic banking transaction feed scenario to inspect why.</p>
+      </div>
+
+      <div class="sem-demo-card">
+        <div class="sem-demo-controls" role="group" aria-label="Transaction feed scenario mode">
+          <button type="button" class="sem-toggle-btn is-active" data-feed-mode="baseline" aria-pressed="true">Baseline: Preserve all billable events</button>
+          <button type="button" class="sem-toggle-btn" data-feed-mode="proposed" aria-pressed="false">Proposed: Filter zero-value records</button>
+        </div>
+
+        <div class="sem-demo-metrics">
+          <div class="sem-metric-box">
+            <span class="sem-metric-label">Schema &amp; Compilation</span>
+            <strong id="semSchemaStatus" class="sem-ok">PASS &mdash; Valid</strong>
+          </div>
+          <div class="sem-metric-box">
+            <span class="sem-metric-label">Events Emitted</span>
+            <strong id="semEventsCount">1,000 billable events</strong>
+          </div>
+          <div class="sem-metric-box">
+            <span class="sem-metric-label">Reporting Sum</span>
+            <strong id="semReportTotal">EUR 51,000.00 (Unchanged)</strong>
+          </div>
+          <div class="sem-metric-box">
+            <span class="sem-metric-label">Service Fee Outcome (EUR 0.50/event)</span>
+            <strong id="semFeeOutcome" class="sem-ok">EUR 500.00 (Expected)</strong>
+          </div>
+        </div>
+
+        <p class="sem-demo-note" id="semDemoNote">
+          <strong>Baseline behavior:</strong> All 1,000 billable events (including 200 zero-value authorizations) flow through the OpenFlange contract. Both the amount aggregator and the fee calculator match SpecsCore requirements.
+        </p>
+
+        <p class="sem-demo-foot">
+          <span>Synthetic reference scenario &mdash; not an actual banking incident.</span>
+          <a href="https://meaningfulengineering.org/case-studies/transaction-feed/">Explore the full interactive case study &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Foundational Capabilities & Standards -->
+  <section class="section section-alt" aria-labelledby="stack-heading">
+    <div class="container">
+      <div class="sem-section-head">
+        <p class="sem-kicker">03 &middot; Ecosystem Architecture</p>
+        <h2 id="stack-heading">Open foundations and commercial capabilities</h2>
+        <p>Every foundational standard and engine is designed to remain independently useful without lock-in. References link authoritative specifications, semantic models, implementation intelligence, and verification evidence.</p>
+      </div>
+
+      <div class="sem-table-wrap">
+        <table class="sem-table">
+          <thead>
+            <tr>
+              <th scope="col">Component</th>
+              <th scope="col">Layer</th>
+              <th scope="col">Responsibility</th>
+              <th scope="col">Current Stage (Verified)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://meaninggraph.io/"><strong>MeaningGraph</strong></a></td>
+              <td>Open Standard</td>
+              <td>Unified semantic registry &amp; domain meanings (independent optional bindings to structural models)</td>
+              <td><span class="sem-pill sem-pill-live">Implemented CLI, Registry &amp; Core</span></td>
+            </tr>
+            <tr>
+              <td><strong>ModelSpec</strong></td>
+              <td>Open Standard</td>
+              <td>Structural data-model format &amp; CLI inside the MeaningGraph registry (independently usable for schemas without semantic meanings)</td>
+              <td><span class="sem-pill sem-pill-live">Implemented CLI &amp; Schemas</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://specscore.md/"><strong>SpecsCore</strong></a></td>
+              <td>Open Standard</td>
+              <td>What systems should do (intent, requirements, acceptance criteria)</td>
+              <td><span class="sem-pill sem-pill-live">Implemented CLI &amp; Format</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://openflange.org/"><strong>OpenFlange</strong></a></td>
+              <td>Open Standard</td>
+              <td>How information flows (executable pipes + proposed descriptive semantic contracts)</td>
+              <td><span class="sem-pill sem-pill-live">v0.1 Draft &amp; Go Runner</span> <span class="sem-pill">RFC 0005 Proposed</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://codegrapher.dev/"><strong>CodeGrapher</strong></a></td>
+              <td>Foundational Engine</td>
+              <td>Intelligence about what software actually does (structural graph + context compiler + semantic impact)</td>
+              <td><span class="sem-pill sem-pill-live">Structural CLI/MCP Live</span> <span class="sem-pill">Intelligence Prototype</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://rehearse.ink/"><strong>Rehearse</strong></a></td>
+              <td>Foundational Engine</td>
+              <td>Evidence that systems behave as intended (executable Markdown scenarios + differential systems assurance)</td>
+              <td><span class="sem-pill sem-pill-live">Rehearse Runner Live</span> <span class="sem-pill">Systems Assurance Planned</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://datatug.io/"><strong>DataTug</strong></a></td>
+              <td>Data Workbench</td>
+              <td>Data access, transformation, observation, and dataset comparison</td>
+              <td><span class="sem-pill sem-pill-live">Active CLI &amp; Web UI</span></td>
+            </tr>
+            <tr>
+              <td><strong>Collective Computation Infrastructure</strong></td>
+              <td>Shared Infra</td>
+              <td>Reusable computational artifacts across clean local sessions &amp; worktrees (<code>FileCache</code> cross-worktree reuse demonstrated in library test &amp; benchmark harness; not yet in CLI or MCP server); team &amp; public tiers proposed</td>
+              <td><span class="sem-pill">Library / Harness PoC</span> <span class="sem-pill">Shared Tiers Proposed</span></td>
+            </tr>
+            <tr>
+              <td><a href="https://cockpit.sneat.dev/"><strong>Sneat Cockpit</strong></a> &amp; <a href="https://sneat.dev/workbench/"><strong>Sneat Workbench</strong></a></td>
+              <td>Developer Apps (Sneat Dev)</td>
+              <td>Human coordination, risk visibility, isolated worktrees, and execution workflows</td>
+              <td><span class="sem-pill sem-pill-live">Core Tools Live</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Proposed Commercial Offerings & Open/Commercial Boundary -->
+  <section class="section" aria-labelledby="commercial-heading">
+    <div class="container">
+      <div class="sem-section-head">
+        <p class="sem-kicker">04 &middot; Commercial Direction (Proposed)</p>
+        <h2 id="commercial-heading">Open foundations, commercial intelligence &amp; enterprise assurance</h2>
+        <p>Self-hosted foundational engines stay genuinely capable without deliberate crippling. Commercial value focuses on shared public intelligence, managed execution, organizational synchronization, and cross-system assurance. <em>Names below represent proposed offerings, not finalized pricing commitments.</em></p>
+      </div>
+
+      <div class="sem-two-col">
+        <article class="sem-panel">
+          <h3>Open Foundations (Self-Hosted &amp; Local)</h3>
+          <ul class="sem-list">
+            <li>Open specifications &amp; JSON schemas (MeaningGraph, SpecsCore, OpenFlange)</li>
+            <li>Local deterministic structural indexing &amp; basic graph generation</li>
+            <li>Local intelligence generation &amp; private local caches</li>
+            <li>Bring-Your-Own-Key (BYOK) AI workflows &amp; extension SDKs</li>
+            <li>Portable Rehearse scenarios &amp; contract validators</li>
+          </ul>
+        </article>
+        <article class="sem-panel sem-panel-accent">
+          <h3>Proposed Commercial Offerings</h3>
+          <ul class="sem-list">
+            <li><strong>CodeGrapher Intelligence Network:</strong> Reusable public dependency intelligence &amp; reduced exploration cost</li>
+            <li><strong>Organizational Intelligence:</strong> Private reusable understanding shared securely across teams, repos &amp; agents</li>
+            <li><strong>Systems Assurance Infrastructure:</strong> Automated differential compatibility checks &amp; cross-system verification</li>
+            <li><strong>Enterprise Change Intelligence:</strong> Cross-product semantic blast-radius analysis &amp; Sneat Cockpit coordination</li>
+            <li><strong>Managed Collective Computation:</strong> Pooled cache-aware inference &amp; hosted artifact registries</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="sem-cta-band">
+        <div>
+          <h3>Explore the investment thesis and phased roadmap</h3>
+          <p>Review our epistemic reality-vs-ambition breakdown, measurable CodeGrapher benchmark plan, and Sneat Dev integration boundary.</p>
+        </div>
+        <div class="hero-ctas" style="justify-content: flex-start;">
+          <a href="/for-investors/semantics/" class="btn btn-primary">Sneat Semantics Investor Overview &rarr;</a>
+          <a href="https://sneat.dev/working-together/" class="btn btn-secondary">See Sneat Dev Integration</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style is:global>
+    .sem-narrow { max-width: 860px; }
+    .sem-hero { padding: 56px 0 64px; }
+    .sem-pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sem-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78em; font-weight: 700; background: var(--color-bg-alt); border: 1px solid var(--color-border); color: var(--color-text-secondary); }
+    .sem-badge-accent { background: #eef2ff; border-color: #c7d2fe; color: var(--color-accent); }
+    .sem-badge-link:hover { border-color: var(--color-accent); color: var(--color-accent); text-decoration: none; }
+    .sem-h1 { font-size: clamp(2.1rem, 4.3vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 20px; }
+    .sem-accent { color: var(--color-accent); }
+    .sem-lead { font-size: 1.15em; line-height: 1.62; color: var(--color-text-secondary); margin-bottom: 24px; }
+    .sem-quote-box { padding: 18px 22px; background: var(--color-bg-alt); border-left: 4px solid var(--color-accent); border-radius: 8px; }
+    .sem-quote-box blockquote { font-size: 1.08em; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .sem-quote-meta { font-size: 0.88em; color: var(--color-text-secondary); }
+    .sem-kicker { font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); margin-bottom: 8px; }
+    .sem-section-head { max-width: 780px; margin-bottom: 28px; }
+    .sem-section-head p { color: var(--color-text-secondary); }
+    .sem-three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .sem-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .sem-panel { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
+    .section-alt .sem-panel { background: #fff; }
+    .sem-panel-accent { border-color: #c7d2fe; background: #f8faff; }
+    .sem-step-tag { font-size: 0.76em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 6px; }
+    .sem-panel h3 { font-size: 1.2em; margin-bottom: 12px; }
+    .sem-list { list-style: none; padding: 0; }
+    .sem-list li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 0.93em; color: var(--color-text-secondary); }
+    .sem-list li::before { content: "\25B8"; position: absolute; left: 0; color: var(--color-accent); }
+
+    .sem-demo-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 12px; padding: 24px; }
+    .sem-demo-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .sem-toggle-btn { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--color-border); background: #fff; font: inherit; font-size: 0.9em; font-weight: 600; color: var(--color-text); cursor: pointer; }
+    .sem-toggle-btn.is-active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+    .sem-toggle-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .sem-demo-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .sem-metric-box { background: #fff; border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; }
+    .sem-metric-label { display: block; font-size: 0.78em; color: var(--color-text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sem-metric-box strong { font-size: 1.02em; }
+    .sem-ok { color: #166534; }
+    .sem-bad { color: #b91c1c; }
+    .sem-demo-note { background: #fff; border-left: 3px solid var(--color-accent); padding: 12px 16px; border-radius: 6px; font-size: 0.93em; color: var(--color-text-secondary); }
+    .sem-demo-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: 0.85em; color: var(--color-text-secondary); }
+
+    .sem-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--color-border); border-radius: 12px; }
+    .sem-table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
+    .sem-table th, .sem-table td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    .sem-table th { background: var(--color-bg-alt); font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary); }
+    .sem-table tr:last-child td { border-bottom: 0; }
+    .sem-pill { display: inline-block; font-size: 0.76em; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--color-bg-alt); border: 1px solid var(--color-border); color: var(--color-text-secondary); margin: 2px 4px 2px 0; }
+    .sem-pill-live { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+
+    .sem-cta-band { margin-top: 28px; padding: 24px 28px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .sem-cta-band h3 { margin-bottom: 4px; }
+    .sem-cta-band p { color: var(--color-text-secondary); font-size: 0.94em; max-width: 56ch; }
+
+    @media (max-width: 900px) {
+      .sem-three-col, .sem-two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .sem-demo-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script slot="scripts" is:inline>
+  (function () {
+    var btns = document.querySelectorAll('[data-feed-mode]');
+    var eventsEl = document.getElementById('semEventsCount');
+    var feeEl = document.getElementById('semFeeOutcome');
+    var noteEl = document.getElementById('semDemoNote');
+    var data = {
+      baseline: {
+        events: '1,000 billable events',
+        fee: 'EUR 500.00 (Expected)',
+        feeClass: 'sem-ok',
+        note: '<strong>Baseline behavior:</strong> All 1,000 billable events (including 200 zero-value authorizations) flow through the OpenFlange contract. Both the amount aggregator and the fee calculator match SpecsCore requirements.'
+      },
+      proposed: {
+        events: '800 events (200 zero-value dropped)',
+        fee: 'EUR 400.00 (-EUR 100.00 semantic regression)',
+        feeClass: 'sem-bad',
+        note: '<strong>Proposed optimization break:</strong> Schema validation still passes and reporting totals remain EUR 51,000.00, yet the fee calculator silently under-bills by EUR 100.00 because it depends on billable event presence, not monetary amount.'
+      }
+    };
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-feed-mode');
+        var d = data[mode];
+        if (!d) return;
+        btns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (eventsEl) eventsEl.textContent = d.events;
+        if (feeEl) {
+          feeEl.textContent = d.fee;
+          feeEl.className = d.feeClass;
+        }
+        if (noteEl) noteEl.innerHTML = d.note;
+      });
+    });
+  })();
+  </script>
+
+</BaseLayout>
