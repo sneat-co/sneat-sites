@@ -1,4 +1,5 @@
 ---
+import ThemeSwitch from '../../components/ThemeSwitch.astro';
 // PREVIEW ONLY — side-by-side review of the three homepage directions.
 // Relative links on purpose: the same HTML works under /home-options/ locally
 // and as the root of a published review page.
@@ -74,12 +75,13 @@ const options = [
   </style>
 </head>
 <body>
+  <ThemeSwitch />
   <main class="wrap">
     <h1>sneat.family homepage: three directions</h1>
     <p class="lede">
       Three different answers to “it does not look like a family website at all”. Each one is a full
       working homepage in the site’s real nav and footer, light by default with a dark theme that follows your
-      device setting. Following your notes, none of them uses orange or a heavy dark hero in the light theme.
+      device setting. Use the Light / Dark / Auto switch at the bottom right to view either theme; the choice carries into the option pages. Following your notes, none of them uses orange or a heavy dark hero in the light theme.
       Nothing is live: these exist only on a branch.
     </p>
 

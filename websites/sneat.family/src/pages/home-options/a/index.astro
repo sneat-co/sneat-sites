@@ -3,6 +3,7 @@
 // Warm, tactile and handmade: the family's week as paper on a red fridge.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import OptionFonts from '../../../components/OptionFonts.astro';
+import ThemeSwitch from '../../../components/ThemeSwitch.astro';
 import { SITE } from '../../../config';
 import { allCapabilities, STATUS_LABEL } from '../../../data/capabilities';
 
@@ -44,6 +45,7 @@ const soon = allCapabilities.filter((c) => c.status === 'soon');
   noindex
 >
   <OptionFonts slot="head" families="family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600&family=Caveat:wght@500;700" />
+  <ThemeSwitch />
 
   <section class="a-hero">
     <div class="a-wrap">
@@ -215,13 +217,20 @@ const soon = allCapabilities.filter((c) => c.status === 'soon');
     font-family: Figtree, system-ui, sans-serif; font-size: 17px;
   }
   @media (prefers-color-scheme: dark) {
-    .opt-a {
+    :root:not([data-theme=light]) .opt-a {
       --a-bg: #111a19; --a-wall: #16302f; --a-ink: #edf3f1; --a-soft: #b6c6c2; --a-faint: #8fa19d;
       --a-teal: #6fd0d6; --a-teal-h: #94e0e4; --a-on-teal: #08201f; --a-link: #8fdde2;
       --a-tint: #1a2423; --a-box: #1d2928; --a-line: #2b3b39;
       --a-door: linear-gradient(160deg, #d9e0de 0%, #c7d0ce 60%, #b5c0be 100%); --a-door-shadow: 0 30px 60px rgba(0,0,0,.5);
       --a-paper: #efe9dc; --a-butter: #f1d98a;
     }
+  }
+  :root[data-theme=dark] .opt-a {
+    --a-bg: #111a19; --a-wall: #16302f; --a-ink: #edf3f1; --a-soft: #b6c6c2; --a-faint: #8fa19d;
+    --a-teal: #6fd0d6; --a-teal-h: #94e0e4; --a-on-teal: #08201f; --a-link: #8fdde2;
+    --a-tint: #1a2423; --a-box: #1d2928; --a-line: #2b3b39;
+    --a-door: linear-gradient(160deg, #d9e0de 0%, #c7d0ce 60%, #b5c0be 100%); --a-door-shadow: 0 30px 60px rgba(0,0,0,.5);
+    --a-paper: #efe9dc; --a-butter: #f1d98a;
   }
   .opt-a h1, .opt-a h2, .opt-a h3 { font-family: Fredoka, Figtree, sans-serif; letter-spacing: 0; color: inherit; text-wrap: balance; }
   .opt-a .hand { font-family: Caveat, 'Comic Sans MS', cursive; }

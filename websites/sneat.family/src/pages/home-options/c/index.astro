@@ -4,6 +4,7 @@
 // mark, and the page shows the app doing its job straight away.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import OptionFonts from '../../../components/OptionFonts.astro';
+import ThemeSwitch from '../../../components/ThemeSwitch.astro';
 import { SITE } from '../../../config';
 import { allCapabilities, STATUS_LABEL, type Status } from '../../../data/capabilities';
 
@@ -46,6 +47,7 @@ const faqs = [
   noindex
 >
   <OptionFonts slot="head" families="family=Lexend:wght@400;500;600;700" />
+  <ThemeSwitch />
 
   <section class="c-hero">
     <div class="c-wrap c-hero-in">
@@ -168,11 +170,16 @@ const faqs = [
     font-family: Lexend, system-ui, sans-serif; font-size: 16.5px; line-height: 1.6;
   }
   @media (prefers-color-scheme: dark) {
-    .opt-c {
+    :root:not([data-theme=light]) .opt-c {
       --c-bg: #14141c; --c-ink: #f2f2f6; --c-soft: #babac8; --c-faint: #9696a6; --c-soft-bg: #1b1b25; --c-card: #222230;
       --c-sun-soft: #2a2516; --c-btn: #f9c74f; --c-on-btn: #1b1b26; --c-btn-h: #ffd66e; --c-quiet: #262634;
       --c-link: #8fb4ff; --c-line: #2e2e3d; --c-phone: #1d1d28; --c-tint: 28%;
     }
+  }
+  :root[data-theme=dark] .opt-c {
+    --c-bg: #14141c; --c-ink: #f2f2f6; --c-soft: #babac8; --c-faint: #9696a6; --c-soft-bg: #1b1b25; --c-card: #222230;
+    --c-sun-soft: #2a2516; --c-btn: #f9c74f; --c-on-btn: #1b1b26; --c-btn-h: #ffd66e; --c-quiet: #262634;
+    --c-link: #8fb4ff; --c-line: #2e2e3d; --c-phone: #1d1d28; --c-tint: 28%;
   }
   .opt-c h1, .opt-c h2, .opt-c h3 { font-family: Lexend, system-ui, sans-serif; letter-spacing: -.02em; color: inherit; text-wrap: balance; }
   .opt-c .site-header { background: color-mix(in srgb, var(--c-bg) 92%, transparent); }
@@ -210,7 +217,10 @@ const faqs = [
   .phone li span { display: grid; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--col) var(--c-tint), var(--c-phone)); border-left: 5px solid var(--col); font-size: .8rem; color: var(--c-soft); line-height: 1.3; }
   .phone li b { color: var(--c-ink); font-size: .92rem; }
   .phone-note { text-align: center; font-size: .72rem; color: var(--c-faint); margin-top: 10px; }
-  @media (prefers-color-scheme: dark) { .phone { box-shadow: 0 0 0 8px #3a3a4c, 0 30px 60px rgba(0,0,0,.5); } }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) .phone { box-shadow: 0 0 0 8px #3a3a4c, 0 30px 60px rgba(0,0,0,.5); }
+  }
+  :root[data-theme=dark] .phone { box-shadow: 0 0 0 8px #3a3a4c, 0 30px 60px rgba(0,0,0,.5); }
   @media (max-width: 880px) { .c-art { min-height: 0; display: grid; } .c-fam { position: relative; width: 100%; } .phone { position: relative; margin: -90px 0 0 auto; width: min(290px, 78%); } }
 
   .c-band { padding: clamp(56px, 8vw, 100px) 0; }

@@ -5,6 +5,7 @@
 // illustrations in the same animated-film style.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import OptionFonts from '../../../components/OptionFonts.astro';
+import ThemeSwitch from '../../../components/ThemeSwitch.astro';
 import { SITE } from '../../../config';
 import { allCapabilities, STATUS_LABEL, type Status } from '../../../data/capabilities';
 
@@ -34,6 +35,7 @@ const families = [
   noindex
 >
   <OptionFonts slot="head" families="family=Young+Serif&family=Instrument+Sans:wght@400;500;600" />
+  <ThemeSwitch />
 
   <section class="b-hero">
     <figure class="b-hero-art">
@@ -164,11 +166,16 @@ const families = [
     font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6;
   }
   @media (prefers-color-scheme: dark) {
-    .opt-b {
+    :root:not([data-theme=light]) .opt-b {
       --b-bg: #17131f; --b-page: #221c2d; --b-ink: #f3eef8; --b-soft: #c3bad0; --b-faint: #9d94ab;
       --b-rose: #f07b8f; --b-rose-h: #f597a7; --b-on-rose: #2a0f17; --b-link: #f7a3b2;
       --b-lilac: #201a2b; --b-line: #3a3149; --b-shadow: 0 24px 60px rgba(0,0,0,.55);
     }
+  }
+  :root[data-theme=dark] .opt-b {
+    --b-bg: #17131f; --b-page: #221c2d; --b-ink: #f3eef8; --b-soft: #c3bad0; --b-faint: #9d94ab;
+    --b-rose: #f07b8f; --b-rose-h: #f597a7; --b-on-rose: #2a0f17; --b-link: #f7a3b2;
+    --b-lilac: #201a2b; --b-line: #3a3149; --b-shadow: 0 24px 60px rgba(0,0,0,.55);
   }
   .opt-b h1, .opt-b h2, .opt-b h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
   .opt-b .site-header { background: color-mix(in srgb, var(--b-bg) 92%, transparent); }
