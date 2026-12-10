@@ -18,28 +18,118 @@ const description =
   <PageHead
     plate="Manifesto · Document DDD-001"
     title="Desire-Driven Development"
-    lead="Version 0.1 Draft. Engineering begins with human dissatisfaction, ambition, and empirical demand — not with an arbitrary Jira ticket or AI prompt."
+    lead="Version 0.1 Draft. In the age of AI, the most valuable skill is no longer knowing how to build something, but knowing what to desire and being able to verify that the desire has been fulfilled."
     crumbs={[{ label: 'Home', href: '/' }, { label: 'Desire-Driven Development' }]}
     badges={[
-      { label: 'DRAFT v0.1 · LIFECYCLE MANIFESTO', tone: 'copper' },
+      { label: 'DRAFT v0.1 · CENTRAL THESIS & LIFECYCLE', tone: 'copper' },
+      { label: 'DESIRE · JUDGMENT · ARTICULATION · VERIFICATION', tone: 'structural' },
       { label: 'UPSTREAM DISCOVERY -> VERIFIED OUTCOMES', tone: 'verified' },
     ]}
   />
 
   <section class="band band-card" aria-labelledby="ddd-thesis">
+    <div class="container hero-split" style="margin-bottom:32px;">
+      <div>
+        <div class="plate-kicker">Central Thesis · The AI-Era Shift</div>
+        <h2 id="ddd-thesis" style="margin-bottom:0.85rem;">The ability to desire becomes more valuable as the ability to implement becomes commoditized</h2>
+        <p style="font-size:1.03rem;">
+          For most of engineering history, our ambitions have been constrained by our ability to implement them. We often dismissed ideas not because they lacked value, but because realizing them was too expensive, complicated, or time-consuming.
+        </p>
+        <p>
+          AI dramatically lowers implementation friction. That does <strong>not</strong> make engineering knowledge obsolete — it shifts where human value lies: <strong>understanding, specifying, directing, and verifying</strong> rather than merely implementing.
+        </p>
+        <blockquote class="hero-axiom" style="font-size:1.25rem;margin-top:1.2rem;">
+          “In the age of AI, the most valuable skill is no longer knowing how to build something, but knowing what to desire and being able to verify that the desire has been fulfilled.”
+        </blockquote>
+        <p style="font-weight:600;color:var(--kem-ink);margin-top:1rem;">
+          Implementation becomes increasingly delegable. Desire, judgment, and responsibility remain human. We can delegate implementation, but we cannot delegate responsibility for the outcome.
+        </p>
+      </div>
+
+      <aside class="card card-inset" aria-label="Intellectual inspiration">
+        <h3 class="card-heading" style="font-size:1.35rem;">
+          <span class="card-index">Intellectual Inspiration</span>
+          <span>The upstream shift in one sentence</span>
+        </h3>
+        <blockquote class="hero-axiom" style="font-size:1.15rem;margin:0.4rem 0;">
+          «Нейросети теперь могут сделать что угодно, и главный навык — это захотеть».
+        </blockquote>
+        <p style="font-weight:600;color:var(--kem-ink);margin-top:0.4rem;">
+          “Neural networks can now do anything, and the most important skill is to want something.”
+        </p>
+        <p style="font-size:0.9rem;color:var(--kem-slate);">
+          Drawn from a Russian Telegram observation whose original author and surrounding context are not independently recorded here (intentionally left unreconstructed rather than guessed), this insight captures why upstream desire is no longer the cheap afterthought. We extend it with its essential counterweight: <strong>verifying that the desire has been fulfilled</strong>.
+        </p>
+        <div class="card-badges">
+          <span class="kem-badge kem-badge--inferred">ORIGINAL SOURCE UNATTRIBUTED</span>
+          <span class="card-badge-sep" aria-hidden="true">+</span>
+          <span class="kem-badge kem-badge--verified">EXTENDED WITH OUTCOME PROOF</span>
+        </div>
+      </aside>
+    </div>
+
     <div class="container">
-      <blockquote class="hero-axiom" style="max-width:52ch;font-size:1.45rem;margin-top:0;">
+      <div class="grid-2" style="margin-bottom:28px;">
+        <article class="card">
+          <h3 class="card-heading">
+            <span class="card-index">01</span>
+            <span>Desire — imagining what could exist</span>
+          </h3>
+          <p>Noticing unmet needs, everyday friction, or creative possibilities without filtering out good ambitions prematurely for fear of implementation cost.</p>
+          <div class="card-badges"><span class="kem-badge kem-badge--break">HUMAN ORIGIN</span></div>
+        </article>
+        <article class="card">
+          <h3 class="card-heading">
+            <span class="card-index">02</span>
+            <span>Judgment — deciding what is worth pursuing</span>
+          </h3>
+          <p>Distinguishing stakeholder desire from user need, checking demand, safety, operational risk, and maintenance burden before locking irreversible complexity.</p>
+          <div class="card-badges"><span class="kem-badge kem-badge--structural">ACCOUNTABILITY</span></div>
+        </article>
+        <article class="card">
+          <h3 class="card-heading">
+            <span class="card-index">03</span>
+            <span>Articulation — expressing intent clearly enough</span>
+          </h3>
+          <p>Turning vague ambition into crisp specifications, boundary contracts, and non-goals that both human collaborators and AI agents can execute faithfully.</p>
+          <div class="card-badges"><span class="kem-badge kem-badge--structural">EXPLICIT INTENT</span></div>
+        </article>
+        <article class="card">
+          <h3 class="card-heading">
+            <span class="card-index">04</span>
+            <span>Verification — proving the desire is fulfilled</span>
+          </h3>
+          <p>Establishing deterministically that code matches contracts and shipped reality resolved the actual human problem without corrupting neighboring systems.</p>
+          <div class="card-badges"><span class="kem-badge kem-badge--verified">DETERMINISTIC PROOF</span></div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <article class="card card-inset">
+          <h3 class="card-heading">
+            <span class="card-index">Companion 01</span>
+            <span>Desire-Driven Development</span>
+          </h3>
+          <p>Expands our ability to turn human desires into working reality through disciplined desire capture, validation, articulation, and delegated execution.</p>
+        </article>
+        <article class="card card-inset">
+          <h3 class="card-heading">
+            <span class="card-index">Companion 02</span>
+            <span>Meaningful Engineering</span>
+          </h3>
+          <p>Ensures the resulting reality corresponds to our desires and remains understood, coherent, and trustworthy as systems compound. <a href="/manifesto/">Read Manifesto v0.1 →</a></p>
+        </article>
+      </div>
+
+      <blockquote class="hero-axiom" style="max-width:52ch;font-size:1.25rem;margin-top:0;margin-bottom:24px;">
         “{SITE.desireThesis}”
       </blockquote>
-      <p class="prose" style="margin-bottom:28px;">
-        Traditional specifications arrive too late: once someone has already committed to building a feature, engineering teams optimize <em>how</em> to build it even if nobody needed it. Conversely, pure discovery workshops frequently evaporate before touching code contracts or release verification. <strong>Desire-Driven Development</strong> connects tiny everyday insights and customer pain points directly into verified engineering delivery and post-release learning.
-      </p>
 
       <KemDiagram
         scene="desire-lifecycle"
         plateId="PLATE 05"
         title="Expanding Desire-to-Learning Trajectory"
-        subtitle="Click any stage 01–08 or switch Micro-Idea mode"
+        subtitle="Click any stage 01–08 or step with Prev / Next"
       />
     </div>
   </section>
