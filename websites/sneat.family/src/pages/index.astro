@@ -10,32 +10,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AppScreen from '../components/AppScreen.astro';
 import { SITE } from '../config';
 import { allCapabilities, STATUS_LABEL, type Status } from '../data/capabilities';
-import { PRICING, PRICE_LINE } from '../data/pricing';
+import { PRICE_LINE, offersLd } from '../data/pricing';
 
 const order: Status[] = ['now', 'early', 'soon'];
 const heading: Record<Status, string> = {
   now: 'In Sneat App today',
   early: 'In early access',
-  soon: 'Coming next',
+  soon: STATUS_LABEL.soon,
 };
 const groups = order.map((s) => ({ s, items: allCapabilities.filter((c) => c.status === s) }));
 
 // Persona scenes. `screen` is the blank phone screen's box in the picture, in
 // percent, measured from the image's chroma-key screen; the matching
 // *-screen-mask.png keeps fingers in front of the screen. `fx` is the
-// horizontal point (0..1) the zoomed crop centres on.
+// horizontal point (0..1) the zoomed crop centres on; `fxm` is the same on
+// phones, where the zoom is larger (kept within 0.5/z of each edge).
 const scenes = [
-  { img: 'match-rsvp', kind: 'rsvp' as const, fx: 0.64,
+  { img: 'match-rsvp', kind: 'rsvp' as const, fx: 0.64, fxm: 0.777,
     screen: { left: 70.873, top: 13.284, width: 13.577, height: 48.672 },
     alt: 'A mum in her hallway holds up her phone, beaming, while her son in his football kit hugs a ball.',
     t: 'Saturday’s match, sorted in one tap',
     d: 'Coach Sam asks who’s playing. Maya answers for Leo from the hallway, and the reply is in the family calendar before the kit is packed.' },
-  { img: 'grandad-week', kind: 'week' as const, fx: 0.36,
+  { img: 'grandad-week', kind: 'week' as const, fx: 0.36, fxm: 0.241,
     screen: { left: 17.404, top: 9.989, width: 13.457, height: 49.841 },
     alt: 'A grandfather in his garden chair proudly holds up his phone, his dog lying on the grass beside him.',
     t: 'Grandad knows when to turn up',
     d: 'The family week is on his phone too: Leo’s match on Saturday, lunch at his on Sunday. No group-chat archaeology.' },
-  { img: 'school-pickup', kind: 'today' as const, fx: 0.7,
+  { img: 'school-pickup', kind: 'today' as const, fx: 0.7, fxm: 0.844,
     screen: { left: 78.888, top: 13.709, width: 13.696, height: 49.309 },
     alt: 'A dad at the school gate holds up his phone as his daughter runs towards him, waving.',
     t: 'Everyone knows whose pick-up it is',
@@ -70,10 +71,7 @@ const homeLd = {
   operatingSystem: 'Web',
   url: SITE.appUrl,
   description,
-  offers: [
-    { '@type': 'Offer', name: 'Monthly', price: String(PRICING.monthly), priceCurrency: PRICING.currency },
-    { '@type': 'Offer', name: 'Yearly', price: String(PRICING.yearly), priceCurrency: PRICING.currency },
-  ],
+  offers: offersLd(SITE.signUpUrl),
 };
 ---
 <BaseLayout
@@ -110,7 +108,7 @@ const homeLd = {
           <li>Reply to the coach about Saturday’s match</li>
           <li>Grandma’s new phone number</li>
           <li>Who’s doing pick-up on Friday</li>
-          <li>Sunday lunch at Grandma’s, 1pm</li>
+          <li>Sunday lunch at Grandad’s, 1pm</li>
         </ul>
         <p class="h-side-foot">In Sneat App, the whole family can see all of this.</p>
       </aside>
@@ -125,9 +123,9 @@ const homeLd = {
         {scenes.map((s) => (
           <article class="h-scene">
             <div class="h-scene-vp">
-              <figure class="h-scene-fig" style={`--fx:${s.fx}`}>
+              <figure class="h-scene-fig" style={`--fx:${s.fx};--fxm:${s.fxm}`}>
                 <img src={`/assets/img/home/${s.img}.webp`} width="1600" height="900" loading="lazy" alt={s.alt} />
-                <div class="h-slot" style={`left:${s.screen.left}%;top:${s.screen.top}%;width:${s.screen.width}%;height:${s.screen.height}%;--mask:url(/assets/img/home/${s.img}-screen-mask.png)`}>
+                <div class="h-slot" role="group" aria-label="Example Sneat App screen, simplified" style={`left:${s.screen.left}%;top:${s.screen.top}%;width:${s.screen.width}%;height:${s.screen.height}%;--mask:url(/assets/img/home/${s.img}-screen-mask.png)`}>
                   <AppScreen kind={s.kind} />
                 </div>
               </figure>
@@ -186,7 +184,7 @@ const homeLd = {
         {families.map((f) => (
           <figure class="h-fam">
             <img src={`/assets/img/home/${f.img}.webp`} width="1400" height="788" alt={f.alt} loading="lazy" />
-            <figcaption><b>{f.t}</b>{f.d}</figcaption>
+            <figcaption><b>{f.t}</b> {f.d}</figcaption>
           </figure>
         ))}
       </div>
@@ -201,12 +199,16 @@ const homeLd = {
         {groups.map((g) => (
           <div class={`h-col h-col-${g.s}`}>
             <h3>{heading[g.s]}</h3>
-            <dl>
-              {g.items.map((c) => (<>
-                <dt>{c.name}</dt>
-                <dd>{c.blurb}</dd>
-              </>))}
-            </dl>
+            {g.s === 'soon' ? (
+              <ul>{g.items.map((c) => <li>{c.name}</li>)}</ul>
+            ) : (
+              <dl>
+                {g.items.map((c) => (<>
+                  <dt>{c.name}</dt>
+                  <dd>{c.blurb}</dd>
+                </>))}
+              </dl>
+            )}
           </div>
         ))}
       </div>
@@ -243,7 +245,7 @@ const homeLd = {
         <a class="h-btn" href={SITE.signUpUrl} data-track="cta_create_account">Create your family space</a>
         <a class="h-btn h-btn-quiet" href={SITE.signInUrl} data-track="cta_sign_in">Sign in</a>
       </div>
-      <p class="h-small">{PRICE_LINE} The app opens on sneat.app.</p>
+      <p class="h-small">{PRICE_LINE} The app opens on <a class="h-link" href={SITE.appUrl}>sneat.app</a>.</p>
     </div>
   </section>
 </BaseLayout>
@@ -256,7 +258,7 @@ const homeLd = {
      LAYOUT: image-led hero with an overlapping text page; persona scenes; story; three steps; family gallery; honest feature index. */
   .home {
     color-scheme: light dark;
-    --h-bg: #ffffff; --h-page: #ffffff; --h-ink: #1f2333; --h-soft: #545a6e; --h-faint: #6f758a;
+    --h-bg: #ffffff; --h-page: #ffffff; --h-ink: #1f2333; --h-soft: #545a6e; --h-faint: #5d6377;
     --h-rose: #c8405a; --h-rose-h: #a8314a; --h-on-rose: #ffffff; --h-link: #a8314a;
     --h-lilac: #f6f2fa; --h-line: #d9d2e4; --h-shadow: 0 24px 60px rgba(31,35,51,.16);
     --bg: var(--h-bg); --bg-alt: var(--h-lilac); --ink: var(--h-ink); --ink-soft: var(--h-soft); --ink-faint: var(--h-faint);
@@ -273,7 +275,10 @@ const homeLd = {
   }
   .home h1, .home h2, .home h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; color: inherit; text-wrap: balance; }
   .home .site-header { background: color-mix(in srgb, var(--h-bg) 92%, transparent); }
-  .home .nav-cta .btn-primary { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
+  .home .nav-cta .btn-primary, .home .nav-cta .btn-primary:hover { background: var(--h-rose); color: var(--h-on-rose); box-shadow: none; }
+  .home .nav-cta .btn-primary:hover { background: var(--h-rose-h); }
+  html:has(body.home) { color-scheme: light dark; background: #ffffff; }
+  @media (prefers-color-scheme: dark) { html:has(body.home) { background: #17131f; } }
   @media (max-width: 960px) { .home #nav-menu.open { background: var(--h-bg); } }
   .home .site-footer { background: var(--h-lilac); margin-top: 0; }
   .home .brand { gap: 0; } .home .brand img { margin-right: 10px; }
@@ -293,13 +298,13 @@ const homeLd = {
   .h-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--h-rose); color: var(--h-on-rose); font-weight: 600; }
   .h-btn:hover { background: var(--h-rose-h); text-decoration: none; }
   .h-btn-quiet { background: transparent; color: var(--h-ink); box-shadow: inset 0 0 0 1.5px var(--h-line); }
-  .h-btn-quiet:hover { background: var(--h-lilac); }
+  .h-btn-quiet:hover { background: color-mix(in srgb, var(--h-ink) 8%, transparent); }
   .h-small { font-size: .88rem; color: var(--h-faint); margin-top: 14px; }
   .h-side { padding-bottom: 8px; }
   .h-side-title { font-family: 'Young Serif', Georgia, serif; font-size: 1.25rem; }
   .h-side ul { list-style: none; margin-top: 10px; }
-  .h-side li { padding: 10px 0; border-bottom: 1px solid var(--h-line); color: var(--h-soft); }
-  .h-side li::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 12px; vertical-align: -2px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--h-faint); }
+  .h-side li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--h-line); color: var(--h-soft); }
+  .h-side li::before { content: ''; width: 14px; height: 14px; transform: translateY(2px); border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--h-faint); }
   .h-side-foot { margin-top: 14px; color: var(--h-link); font-weight: 600; }
 
   .h-band { padding: clamp(56px, 8vw, 104px) 0; }
@@ -313,16 +318,20 @@ const homeLd = {
   .h-scene { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
   .h-scene:nth-child(even) .h-scene-vp { order: 2; }
   .h-scene-vp { --z: 1.7; overflow: hidden; border-radius: 22px; box-shadow: var(--h-shadow); }
-  .h-scene-fig { position: relative; margin: 0; width: calc(var(--z) * 100%); margin-left: calc((.5 - var(--fx) * var(--z)) * 100%); container-type: inline-size; }
+  .h-scene-fig { position: relative; margin: 0; width: calc(var(--z) * 100%); margin-left: calc((.5 - var(--f, var(--fx)) * var(--z)) * 100%); container-type: inline-size; }
   .h-scene-fig img { display: block; width: 100%; height: auto; }
   .h-slot { position: absolute; -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat; }
-  .h-slot .scr { border-radius: 0; padding-top: 2.6cqw; }
+  .h-slot .scr { border-radius: 0; padding-top: 2.2cqw; }
   .h-scene-text h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.15; }
   .h-scene-text p { color: var(--h-soft); margin-top: 12px; max-width: 46ch; }
-  @media (max-width: 820px) {
+  @media (max-width: 980px) {
     .h-scene { grid-template-columns: minmax(0, 1fr); }
     .h-scene:nth-child(even) .h-scene-vp { order: 0; }
-    .h-scene-vp { --z: 2.8; }
+    .h-scene-vp { --z: 2; }
+  }
+  @media (max-width: 620px) {
+    .h-scene-vp { --z: 3.2; }
+    .h-scene-fig { --f: var(--fxm); }
   }
 
   .h-story { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
@@ -348,13 +357,13 @@ const homeLd = {
   .h-fam b { display: block; font-family: 'Young Serif', Georgia, serif; font-weight: 400; font-size: 1.3rem; color: var(--h-ink); }
   @media (max-width: 700px) { .h-families { grid-template-columns: minmax(0, 1fr); } }
 
-  .h-index { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(24px, 4vw, 48px); margin-top: 40px; }
+  .h-index { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); margin-top: 40px; }
   .h-col h3 { font-size: 1.15rem; padding-bottom: 10px; border-bottom: 2px solid var(--h-ink); }
   .h-col-early h3 { border-color: #d98a2b; } .h-col-soon h3 { border-color: #9b8ae0; }
   .h-col dt { font-weight: 600; margin-top: 16px; }
   .h-col dd { margin: 2px 0 0; color: var(--h-soft); font-size: .95rem; }
-  .h-col-soon dd { display: none; }
-  .h-col-soon dt { font-weight: 500; color: var(--h-soft); }
+  .h-col-soon ul { list-style: none; }
+  .h-col-soon li { margin-top: 16px; color: var(--h-soft); }
   @media (max-width: 860px) { .h-index { grid-template-columns: minmax(0, 1fr); } }
 
   .h-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); }

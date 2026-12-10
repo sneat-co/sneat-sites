@@ -5,7 +5,6 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
 import { allCapabilities } from '../../data/capabilities';
-import { PRICE_LINE } from '../../data/pricing';
 
 const now = allCapabilities.filter((c) => c.status === 'now');
 const early = allCapabilities.filter((c) => c.status === 'early');
@@ -128,5 +127,5 @@ const expectations = [
     </div>
   </section>
 
-  <CtaBand heading="Ready to try the private beta?" sub={`${PRICE_LINE} Create your family space on sneat.app and start with whatever’s most useful to your family today.`} />
+  <CtaBand heading="Ready to try the private beta?" sub={`Create your family space on sneat.app and start with whatever’s most useful to your family today.`} />
 </BaseLayout>

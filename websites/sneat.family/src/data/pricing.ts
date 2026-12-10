@@ -21,5 +21,12 @@ export const PRICE_MONTHLY = `${symbol}${monthly}`;
 export const PRICE_YEARLY = `${symbol}${yearly}`;
 export const PRICE_LIFETIME = `${symbol}${PRICING.lifetime}`;
 
+/** schema.org Offer list for JSON-LD, shared by the homepage and the pricing page. */
+export const offersLd = (url: string) => [
+  { '@type': 'Offer', name: 'Monthly', price: String(monthly), priceCurrency: PRICING.currency, url },
+  { '@type': 'Offer', name: 'Yearly', price: String(yearly), priceCurrency: PRICING.currency, url },
+  { '@type': 'Offer', name: 'Early adopter lifetime deal', price: String(PRICING.lifetime), priceCurrency: PRICING.currency, url },
+];
+
 /** "Free for 30 days, then €11 a month or €99 a year per family." */
 export const PRICE_LINE = `Free for ${trialDays} days, then ${PRICE_MONTHLY} a month or ${PRICE_YEARLY} a year per family.`;

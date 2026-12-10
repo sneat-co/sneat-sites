@@ -6,7 +6,7 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
 import { allCapabilities } from '../../data/capabilities';
-import { PRICING, PRICE_LINE, PRICE_MONTHLY, PRICE_YEARLY, PRICE_LIFETIME, YEARLY_SAVING_PCT } from '../../data/pricing';
+import { PRICING, PRICE_LINE, PRICE_MONTHLY, PRICE_YEARLY, PRICE_LIFETIME, YEARLY_SAVING_PCT, offersLd as buildOffers } from '../../data/pricing';
 
 const included = allCapabilities.filter((c) => c.status === 'now' || c.status === 'early');
 
@@ -35,16 +35,7 @@ const offersLd = {
   '@type': 'Product',
   name: 'Sneat App family plan',
   description: PRICE_LINE,
-  offers: [
-    ...plans.map((p) => ({
-      '@type': 'Offer',
-      name: p.name,
-      price: String(p.id === 'monthly' ? PRICING.monthly : PRICING.yearly),
-      priceCurrency: PRICING.currency,
-      url: SITE.signUpUrl,
-    })),
-    { '@type': 'Offer', name: 'Early adopter lifetime deal', price: String(PRICING.lifetime), priceCurrency: PRICING.currency, url: SITE.signUpUrl },
-  ],
+  offers: buildOffers(SITE.signUpUrl),
 };
 ---
 <BaseLayout
@@ -58,8 +49,9 @@ const offersLd = {
     lede={`${PRICE_LINE} Everyone in your family space is included. Early adopters can pay once instead: ${PRICE_LIFETIME} for life.`}
   />
 
-  <section class="section">
+  <section class="section" aria-labelledby="plans-h">
     <div class="container">
+      <h2 id="plans-h" class="center" style="margin-bottom: var(--s4);">Choose how to pay</h2>
       <div class="grid grid-2" style="max-width: 820px; margin-inline: auto;">
         {plans.map((p) => (
           <div class={`plan${p.id === 'yearly' ? ' featured' : ''}`}>
