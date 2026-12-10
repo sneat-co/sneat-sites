@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
 ---
 <BaseLayout
   title="The sneat.family origin story — a familiar family story"
@@ -111,7 +112,7 @@ import { SITE } from '../../config';
   <section class="gn-end">
     <p>The Rushmores are fictional — but the chaos is real. sneat.family helps families like yours get, and stay, organised in one connected place.</p>
     <a href={SITE.signUpUrl} class="btn btn-primary" data-track="story_create_account">Create your family space</a>
-    <p class="gn-end-meta">Private beta · Free while in beta · The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
+    <p class="gn-end-meta">{PRICE_LINE} The app opens on <a href={SITE.appUrl}>sneat.app</a></p>
   </section>
 
   <style is:global>

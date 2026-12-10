@@ -37,7 +37,7 @@
 - Helping elderly parents: https://sneat.family/families/elderly-parents/
 - Connected products: https://sneat.family/products/
 - The origin story (a fictional family, real mental load): https://sneat.family/story/
-- Pricing (free during private beta): https://sneat.family/pricing/
+- Pricing (€11 a month or €99 a year per family, 30-day free trial): https://sneat.family/pricing/
 - Security & trust: https://sneat.family/security/
 - Privacy: https://sneat.family/privacy/
 

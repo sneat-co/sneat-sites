@@ -5,6 +5,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
 import { allCapabilities } from '../../data/capabilities';
+import { PRICE_LINE } from '../../data/pricing';
 
 const now = allCapabilities.filter((c) => c.status === 'now');
 const early = allCapabilities.filter((c) => c.status === 'early');
@@ -19,7 +20,7 @@ const expectations = [
 ---
 <BaseLayout
   title="The private beta — sneat.family"
-  description="What the sneat.family private beta means: it’s free, usable today on sneat.app, actively evolving, and shaped by your feedback. Here’s what to expect and how to help."
+  description="What the sneat.family private beta means: usable today on sneat.app, actively evolving, and shaped by your feedback. Here’s what to expect and how to help."
 >
   <PageHero
     eyebrow="Private beta"
@@ -94,7 +95,7 @@ const expectations = [
         </div>
       </div>
 
-      <p class="center mt-6"><a href="/features/">Explore all features</a> · <a href="/pricing/">Pricing during the beta</a></p>
+      <p class="center mt-6"><a href="/features/">Explore all features</a> · <a href="/pricing/">Pricing</a></p>
     </div>
   </section>
 
@@ -127,5 +128,5 @@ const expectations = [
     </div>
   </section>
 
-  <CtaBand heading="Ready to try the private beta?" sub="It’s free while in beta. Create your family space on sneat.app and start with whatever’s most useful to your family today." />
+  <CtaBand heading="Ready to try the private beta?" sub={`${PRICE_LINE} Create your family space on sneat.app and start with whatever’s most useful to your family today.`} />
 </BaseLayout>

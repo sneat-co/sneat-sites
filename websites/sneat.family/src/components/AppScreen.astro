@@ -1,0 +1,60 @@
+---
+// A simplified Sneat App phone screen drawn in HTML, so its words stay crisp,
+// translatable and readable by screen readers. It is laid over the blank phone
+// a persona holds in a homepage illustration; sizes use container units of the
+// figure it sits in (`cqw`), so it scales with the picture.
+// Only features with status 'now' in data/capabilities.ts may appear here.
+interface Props { kind: 'rsvp' | 'week' | 'today'; }
+const { kind } = Astro.props;
+---
+<div class={`scr scr-${kind}`}>
+  {kind === 'rsvp' && (<>
+    <p class="scr-bar"><span aria-hidden="true">‹</span> Leo</p>
+    <div class="scr-card">
+      <p class="scr-kicker">Invitation from Coach Sam</p>
+      <p class="scr-title">Football match v Hillcrest</p>
+      <p class="scr-meta">Saturday, 10:00 kick-off</p>
+      <p class="scr-meta">Hillcrest Park, pitch 2</p>
+    </div>
+    <p class="scr-q">Is Leo playing?</p>
+    <p class="scr-choice scr-yes"><span aria-hidden="true">✓</span> Leo’s in</p>
+    <p class="scr-choice">Can’t make it</p>
+    <p class="scr-note">Dad and Grandad can see this too</p>
+  </>)}
+  {kind === 'week' && (<>
+    <p class="scr-bar">This week</p>
+    <ul class="scr-list">
+      <li style="--c:#43aa8b"><b>Sat 10:00</b>Leo’s football match<i>Leo is playing</i></li>
+      <li style="--c:#9b8ae0"><b>Sun 13:00</b>Lunch at Grandad’s<i>Everyone</i></li>
+      <li style="--c:#4cc9f0"><b>Tue 16:00</b>Mia’s swimming<i>Mum drives</i></li>
+      <li style="--c:#f9c74f"><b>Thu 19:00</b>School concert<i>Mia singing</i></li>
+    </ul>
+  </>)}
+  {kind === 'today' && (<>
+    <p class="scr-bar">Today</p>
+    <ul class="scr-list">
+      <li style="--c:#4cc9f0"><b>15:15</b>School pick-up<i>Dad</i></li>
+      <li style="--c:#f9c74f"><b>16:00</b>Ballet, Ama<i>Dad drops off</i></li>
+      <li style="--c:#43aa8b"><b>18:30</b>Dinner at Nana’s<i>Everyone</i></li>
+    </ul>
+  </>)}
+</div>
+<style is:global>
+  .scr { position: absolute; inset: 0; overflow: hidden; border-radius: 1.4cqw; background: #fbfaff; color: #1f2333;
+    font-family: 'Instrument Sans Variable', system-ui, sans-serif; font-size: 1.08cqw; line-height: 1.25; padding: 1.6cqw 1.1cqw 1cqw; text-align: left; }
+  .scr p, .scr ul { margin: 0; }
+  .scr-bar { font-weight: 650; font-size: 1.35cqw; padding-bottom: .9cqw; }
+  .scr-bar span { color: #c8405a; margin-right: .3cqw; }
+  .scr-card { background: #fff; border-radius: .9cqw; padding: .9cqw; box-shadow: 0 .15cqw .5cqw rgba(31,35,51,.12); }
+  .scr-kicker { color: #6f758a; font-size: .9cqw; }
+  .scr-title { font-weight: 650; font-size: 1.25cqw; margin-top: .25cqw !important; }
+  .scr-meta { color: #545a6e; font-size: .95cqw; margin-top: .2cqw !important; }
+  .scr-q { font-weight: 650; margin: 1.1cqw 0 .6cqw !important; }
+  .scr-choice { border-radius: 99cqw; padding: .55cqw .8cqw; margin-top: .5cqw !important; text-align: center; font-weight: 600; box-shadow: inset 0 0 0 .12cqw #d9d2e4; }
+  .scr-yes { background: #1f7a52; color: #fff; box-shadow: none; }
+  .scr-note { color: #6f758a; font-size: .85cqw; text-align: center; margin-top: .9cqw !important; }
+  .scr-list { list-style: none; padding: 0; display: grid; gap: .6cqw; }
+  .scr-list li { display: grid; background: #fff; border-radius: .8cqw; padding: .6cqw .7cqw .6cqw .9cqw; border-left: .45cqw solid var(--c); box-shadow: 0 .1cqw .4cqw rgba(31,35,51,.1); }
+  .scr-list b { font-size: .85cqw; color: #6f758a; font-weight: 600; }
+  .scr-list i { font-style: normal; font-size: .85cqw; color: #545a6e; }
+</style>

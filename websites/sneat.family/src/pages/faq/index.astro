@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
 
 // Single source for the visible FAQ and the FAQPage JSON-LD, so they always match.
 const faqs = [
@@ -16,11 +17,11 @@ const faqs = [
   },
   {
     q: 'What can I use today, and what’s still coming?',
-    a: 'Available now: the shared family calendar, children’s activities, shared contacts and relationships, events and occasions, and extended or multi-household family. Early and evolving: reminders and shared responsibilities. Coming soon and clearly marked as such: family documents, renewals and expirations, household budgeting, important dates and records, and the Sneat AI assistant.',
+    a: 'Available now: the shared family calendar, children’s activities, shared contacts and relationships, events and occasions, invitations and replies, and extended or multi-household family. Early and evolving: reminders and shared responsibilities. Coming soon and clearly marked as such: family documents, renewals and expirations, household budgeting, important dates and records, and the Sneat AI assistant.',
   },
   {
-    q: 'Is it really free?',
-    a: 'Yes — sneat.family is free to use during the private beta. Longer-term pricing isn’t finalised yet. We’re leaning towards keeping everyday family basics free, with the possibility of an optional premium tier later, but we won’t surprise beta families with charges for something they were already relying on.',
+    q: 'How much does it cost?',
+    a: `${PRICE_LINE} One plan covers your whole family space, however many people are in it. Details are on the pricing page.`,
   },
   {
     q: 'Is my family’s data private, or do you sell it?',
@@ -60,7 +61,7 @@ const faqLd = {
 ---
 <BaseLayout
   title="Frequently asked questions — sneat.family"
-  description="Answers about sneat.family: what it is, what you can use today, whether it’s free, how your family’s data is handled, the AI assistant, and how sneat.family, sneat.app and sneat.co relate."
+  description="Answers about sneat.family: what it is, what you can use today, what it costs, how your family’s data is handled, the AI assistant, and how sneat.family, sneat.app and sneat.co relate."
   jsonld={[faqLd]}
 >
   <PageHero
