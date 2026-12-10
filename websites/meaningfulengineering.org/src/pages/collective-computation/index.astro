@@ -57,9 +57,14 @@ const description =
         {
           COLLECTIVE_CACHE_CATEGORIES.map((c) => (
             <article class="card">
-              <span class="card-index">{c.code} · Content-Addressed</span>
-              <h3>{c.title}</h3>
+              <h3 class="card-heading">
+                <span class="card-index">{c.code}</span>
+                <span>{c.title}</span>
+              </h3>
               <p style="font-size:0.92rem;">{c.detail}</p>
+              <div class="card-badges">
+                <span class="kem-badge kem-badge--structural">Content-Addressed</span>
+              </div>
             </article>
           ))
         }
@@ -70,22 +75,28 @@ const description =
   <section class="band band-card" aria-labelledby="trust-heading">
     <div class="container grid-3">
       <article class="card card-inset">
-        <span class="card-index">01 · Cryptographic Trust</span>
-        <h3 id="trust-heading">Verify locally, never trust blindly</h3>
+        <h3 id="trust-heading" class="card-heading">
+          <span class="card-index">01 · Cryptographic Trust</span>
+          <span>Verify locally, never trust blindly</span>
+        </h3>
         <p>
           Shared artifacts carry explicit <code>sha256</code> input digests, tool versions, and optional cryptographic provenance signatures. Consumers can re-verify any artifact deterministically in seconds.
         </p>
       </article>
       <article class="card card-inset">
-        <span class="card-index">02 · Clear Licensing</span>
-        <h3>Explicit open licenses</h3>
+        <h3 class="card-heading">
+          <span class="card-index">02 · Clear Licensing</span>
+          <span>Explicit open licenses</span>
+        </h3>
         <p>
           Collective schema, conformance, and documentation artifacts are tagged with machine-readable SPDX licenses (<code>Apache-2.0</code>, <code>MIT</code>, <code>CC-BY-4.0</code>) so enterprises know exact reuse rights.
         </p>
       </article>
       <article class="card card-inset">
-        <span class="card-index">03 · Ironclad Privacy</span>
-        <h3>Zero telemetry exfiltration</h3>
+        <h3 class="card-heading">
+          <span class="card-index">03 · Ironclad Privacy</span>
+          <span>Zero telemetry exfiltration</span>
+        </h3>
         <p>
           Proprietary source bodies, runtime secrets, customer PII, internal roadmaps, and unapproved AI drafts never touch the shared bus — enforced locally by egress rules rather than policy promises alone.
         </p>

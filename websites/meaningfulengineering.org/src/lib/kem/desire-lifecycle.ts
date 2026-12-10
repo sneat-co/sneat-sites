@@ -91,7 +91,7 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
   let mode: 'standard' | 'micro' = 'micro';
 
   const { svg, root } = createBaseSvg(
-    760,
+    860,
     360,
     'Expanding trajectory from Desire through Exploration, Demand Validation, Intent, Implementation, Verification, Outcome, and Learning',
     'ddd'
@@ -130,7 +130,7 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
 
     // Expanding trajectory coordinates (rising stepped arc across viewport)
     const points = DESIRE_STAGES.map((_, idx) => {
-      const x = 58 + idx * 91;
+      const x = 62 + idx * 105;
       const y = 266 - idx * 21;
       return { x, y };
     });
@@ -146,7 +146,7 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
         'marker-end': 'url(#kem-arrow-copper)',
       })
     );
-    root.appendChild(svgBadge(295, 42, 'copper', 'CONTINUOUS LEARNING RETURN', 210));
+    root.appendChild(svgBadge(325, 42, 'copper', 'CONTINUOUS LEARNING RETURN', 210));
 
     // Micro-idea contribution feed-in node when mode === 'micro'
     if (mode === 'micro') {
@@ -195,9 +195,9 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
       const st = SEMANTIC_STYLES[DESIRE_STAGES[i + 1].channel];
       root.appendChild(
         svgEl('line', {
-          x1: a.x + 28,
+          x1: a.x + 46,
           y1: a.y,
-          x2: b.x - 28,
+          x2: b.x - 46,
           y2: b.y,
           stroke: st.stroke,
           'stroke-width': 1.8,
@@ -212,7 +212,7 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
       const pt = points[idx];
       const isSelected = stage.step === activeStep;
       const st = SEMANTIC_STYLES[stage.channel];
-      const boxW = 76;
+      const boxW = 92;
       const boxH = 44 + idx * 3;
       const x = pt.x - boxW / 2;
       const y = pt.y - boxH / 2;
@@ -255,7 +255,7 @@ export function mountDesireLifecycle(container: HTMLElement): SceneHandle {
             'text-anchor': 'middle',
             fill: KEM_PALETTE.ink,
             'font-family': 'var(--font-sans)',
-            'font-size': 10.5,
+            'font-size': stage.name.split(' ')[0].length >= 12 ? 9.6 : 10.5,
             'font-weight': 700,
           },
           stage.name.split(' ')[0]

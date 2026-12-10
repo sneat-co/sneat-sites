@@ -32,22 +32,28 @@ const description =
 
       <div class="grid-3">
         <article class="card">
-          <span class="card-index">Hypothesis H1</span>
-          <h3>Bounded Graph Context vs Raw Repo Prompting</h3>
+          <h3 class="card-heading">
+            <span class="card-index">Hypothesis H1</span>
+            <span>Bounded Graph Context vs Raw Repo Prompting</span>
+          </h3>
           <p>
             Does supplying deterministic <code>CodeGrapher</code> cross-boundary callers and callees reduce silent downstream contract regressions compared to raw file-grep agent loops at equal token budgets?
           </p>
         </article>
         <article class="card">
-          <span class="card-index">Hypothesis H2</span>
-          <h3>Differential Rehearsal vs Unit Mock Suites</h3>
+          <h3 class="card-heading">
+            <span class="card-index">Hypothesis H2</span>
+            <span>Differential Rehearsal vs Unit Mock Suites</span>
+          </h3>
           <p>
             Across the 9 semantic incompatibility classes (zero-omission, unit drift, windowing shifts), how reliably does differential boundary replay expose breaks when producer-side unit tests report 100% pass?
           </p>
         </article>
         <article class="card">
-          <span class="card-index">Hypothesis H3</span>
-          <h3>Authority Gate Discipline</h3>
+          <h3 class="card-heading">
+            <span class="card-index">Hypothesis H3</span>
+            <span>Authority Gate Discipline</span>
+          </h3>
           <p>
             Does isolating AI-inferred annotations from authoritative specs prevent cascading spec corruption during multi-agent iterative refactoring?
           </p>
@@ -59,8 +65,10 @@ const description =
   <section class="band" aria-labelledby="methodology-heading">
     <div class="container grid-2">
       <article class="card">
-        <span class="card-index">Methodology</span>
-        <h2 id="methodology-heading" style="font-size:1.65rem;">Deterministic Fixture Suite Design</h2>
+        <h2 id="methodology-heading" class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">Methodology</span>
+          <span>Deterministic Fixture Suite Design</span>
+        </h2>
         <p>
           Rather than synthetic one-file coding puzzles, our benchmark architecture pairs multi-module Git repositories with seeded semantic faults modeled after real production failure classes (such as the <a href="/case-studies/transaction-feed/">Banking Transaction Feed</a>).
         </p>
@@ -72,8 +80,10 @@ const description =
       </article>
 
       <article class="card card-inset">
-        <span class="card-index">Epistemic Hygiene Notice &amp; Initial Deterministic Measurements</span>
-        <h2 style="font-size:1.65rem;">What Is Measured Today vs. What Remains Open</h2>
+        <h2 class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">Epistemic Hygiene Notice</span>
+          <span>What Is Measured Today vs. What Remains Open</span>
+        </h2>
         <div class="callout callout--verified" style="margin-top:8px;">
           <p style="font-size:0.92rem;">
             <strong>Initial Deterministic PoC Measurements (<code>go1.27.3</code>, <code>codegrapher</code> benchmark suite):</strong>

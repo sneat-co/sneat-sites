@@ -26,16 +26,20 @@ const description =
   <section class="band band-card" aria-labelledby="mission-heading">
     <div class="container grid-2">
       <article class="card">
-        <span class="card-index">01 · Mission</span>
-        <h2 id="mission-heading" style="font-size:1.65rem;">Keeping understanding ahead of change</h2>
+        <h2 id="mission-heading" class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">01</span>
+          <span>Keeping understanding ahead of change</span>
+        </h2>
         <p>
           As AI coding agents and distributed automation accelerate software and systems construction, teams risk creating vast systems nobody can verify end-to-end. Meaningful Engineering exists to articulate practical principles, open contracts, and deterministic tooling that scale human and machine comprehension alongside change velocity.
         </p>
       </article>
 
       <article class="card card-inset">
-        <span class="card-index">02 · Founding Attribution &amp; Legal Clarity</span>
-        <h2 style="font-size:1.65rem;">{SITE.attributionLine}</h2>
+        <h2 class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">02</span>
+          <span>{SITE.attributionLine}</span>
+        </h2>
         <p>
           {SITE.legalStatusNote} Initiated by Alexander Trakhimenok and <strong>Sneat Co.</strong>, every specification published on this site is intentionally decoupled from Sneat Co. commercial products (<strong>Sneat Semantics</strong>, <strong>Sneat Dev</strong>, <strong>Sneat Workbench</strong>, <strong>Sneat Cockpit</strong>) so governance can remain open and portable.
         </p>
@@ -46,8 +50,10 @@ const description =
   <section class="band" aria-labelledby="epistemic-heading">
     <div class="container grid-2">
       <article class="card">
-        <span class="card-index">03 · Epistemic Commitments</span>
-        <h2 id="epistemic-heading" style="font-size:1.65rem;">What we refuse to pretend</h2>
+        <h2 id="epistemic-heading" class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">03</span>
+          <span>What we refuse to pretend</span>
+        </h2>
         <ul style="margin:0.65rem 0 0;padding-left:1.3rem;color:var(--kem-slate);">
           <li><strong>No invented benchmarks:</strong> We publish zero fabricated LLM win-rate percentages before deterministic suites exist.</li>
           <li><strong>No fake foundation:</strong> We do not invent nonprofit boards or legal entities that have not been incorporated.</li>
@@ -57,8 +63,10 @@ const description =
       </article>
 
       <article class="card">
-        <span class="card-index">04 · Design System Notes</span>
-        <h2 style="font-size:1.65rem;">Kinetic Engineering Minimalism (§29)</h2>
+        <h2 class="card-heading" style="font-size:1.65rem;">
+          <span class="card-index">04</span>
+          <span>Kinetic Engineering Minimalism (§29)</span>
+        </h2>
         <p>
           This website follows <strong>Kinetic Engineering Minimalism</strong>: warm drafting paper (<code>#F6F4EE</code>), graphite ink (<code>#1C1E21</code>), copper markers (<code>#B84A1E</code>), editorial serif headings paired with technical sans/monospace, and interactive axonometric SVG plates built with <code>src/lib/kem/</code>.
         </p>

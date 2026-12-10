@@ -768,6 +768,85 @@ pre code {
   text-transform: uppercase;
 }
 
+.card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+.card-heading .card-index {
+  flex-shrink: 0;
+}
+
+.card-badges {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-badge-sep {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--kem-muted);
+}
+
+/* Manifesto Editorial Illustrations */
+.manifesto-principle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.manifesto-figure {
+  margin: 0;
+  background: var(--kem-paper);
+  border: 1px solid var(--kem-rule-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.manifesto-figure-bar {
+  padding: 7px 12px;
+  background: var(--kem-inset);
+  border-bottom: 1px solid var(--kem-rule);
+}
+
+.manifesto-figure-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--kem-ink);
+}
+
+.manifesto-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--kem-card);
+}
+
+.manifesto-figure-caption {
+  padding: 9px 12px;
+  border-top: 1px solid var(--kem-rule);
+  background: var(--kem-inset);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--kem-slate);
+}
+
+@media (max-width: 860px) {
+  .manifesto-principle-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .card-cta {
   margin-top: auto;
   padding-top: 8px;

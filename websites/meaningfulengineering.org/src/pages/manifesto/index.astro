@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import KemDiagram from '../../components/KemDiagram.astro';
 import AttributionBand from '../../components/AttributionBand.astro';
+import ManifestoHeroIllustration from '../../components/ManifestoHeroIllustration.astro';
+import ManifestoPrincipleIllustration from '../../components/ManifestoPrincipleIllustration.astro';
 import { MANIFESTO_FOUNDATION, MANIFESTO_PRINCIPLES } from '../../data/manifesto';
 
 const description =
@@ -27,15 +29,20 @@ const description =
   />
 
   <section class="band" aria-labelledby="opening-heading">
-    <div class="container" style="max-width:74ch;">
-      <div class="plate-kicker">Opening Statement</div>
-      <h2 id="opening-heading" style="margin-bottom:0.9rem;">Engineering with understanding, purpose, and assurance</h2>
-      {MANIFESTO_FOUNDATION.openingParagraphs.map((para) => (
-        <p style="font-size:1.08rem;">{para}</p>
-      ))}
-      <blockquote class="hero-axiom" style="margin-top:1.5rem;">
-        “{MANIFESTO_FOUNDATION.centralPrinciple}”
-      </blockquote>
+    <div class="container hero-split">
+      <div>
+        <div class="plate-kicker">Opening Statement</div>
+        <h2 id="opening-heading" style="margin-bottom:0.9rem;">Engineering with understanding, purpose, and assurance</h2>
+        {MANIFESTO_FOUNDATION.openingParagraphs.map((para) => (
+          <p style="font-size:1.08rem;">{para}</p>
+        ))}
+        <blockquote class="hero-axiom" style="margin-top:1.5rem;">
+          “{MANIFESTO_FOUNDATION.centralPrinciple}”
+        </blockquote>
+      </div>
+      <div>
+        <ManifestoHeroIllustration />
+      </div>
     </div>
   </section>
 
@@ -53,29 +60,36 @@ const description =
         {
           MANIFESTO_PRINCIPLES.map((p) => (
             <article class="card" id={`principle-${p.number}`}>
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;">
+              <h3 class="card-heading" style="font-family:var(--font-serif);font-size:1.55rem;font-weight:500;">
                 <span class="card-index">Principle {p.number}</span>
+                <span>{p.title}</span>
+              </h3>
+              <div class="manifesto-principle-layout">
+                <div>
+                  <p style="font-weight:600;color:var(--kem-ink);font-size:1.02rem;margin-top:0;">{p.axiom}</p>
+                  <p>{p.explanation}</p>
+                  <div class="grid-2" style="margin-top:12px;">
+                    <div class="callout callout--copper" style="padding:12px 16px;">
+                      <h4>Engineering Trade-off</h4>
+                      <p style="margin-top:4px;font-size:0.9rem;">{p.tradeOff}</p>
+                    </div>
+                    <div class="callout callout--verified" style="padding:12px 16px;">
+                      <h4>In Practice</h4>
+                      <p style="margin-top:4px;font-size:0.9rem;">{p.inPractice}</p>
+                    </div>
+                  </div>
+                  {p.openQuestion && (
+                    <div class="callout callout--inferred" style="margin-top:10px;">
+                      <h4>Open Draft Question (v0.2 Review)</h4>
+                      <p style="margin-top:6px;font-size:0.92rem;">{p.openQuestion}</p>
+                    </div>
+                  )}
+                </div>
+                <ManifestoPrincipleIllustration number={p.number} />
+              </div>
+              <div class="card-badges">
                 <span class="kem-badge kem-badge--structural">ME-{p.number}</span>
               </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.55rem;font-weight:500;">{p.title}</h3>
-              <p style="font-weight:600;color:var(--kem-ink);font-size:1.02rem;">{p.axiom}</p>
-              <p>{p.explanation}</p>
-              <div class="grid-2" style="margin-top:8px;">
-                <div class="callout callout--copper" style="padding:12px 16px;">
-                  <h4>Engineering Trade-off</h4>
-                  <p style="margin-top:4px;font-size:0.9rem;">{p.tradeOff}</p>
-                </div>
-                <div class="callout callout--verified" style="padding:12px 16px;">
-                  <h4>In Practice</h4>
-                  <p style="margin-top:4px;font-size:0.9rem;">{p.inPractice}</p>
-                </div>
-              </div>
-              {p.openQuestion && (
-                <div class="callout callout--inferred" style="margin-top:8px;">
-                  <h4>Open Draft Question (v0.2 Review)</h4>
-                  <p style="margin-top:6px;font-size:0.92rem;">{p.openQuestion}</p>
-                </div>
-              )}
             </article>
           ))
         }
@@ -112,8 +126,10 @@ const description =
   <section class="band band-inset" aria-labelledby="lineage-heading">
     <div class="container grid-2">
       <article class="card">
-        <span class="card-index">Section 03 · Intellectual Lineage</span>
-        <h2 id="lineage-heading" style="font-size:1.6rem;">Standing on older, tested shoulders</h2>
+        <h2 id="lineage-heading" class="card-heading" style="font-size:1.6rem;">
+          <span class="card-index">Section 03 · Intellectual Lineage</span>
+          <span>Standing on older, tested shoulders</span>
+        </h2>
         <p>
           Meaningful Engineering does not claim to invent verification or semantics from scratch. It synthesizes ideas proved across decades — Bertrand Meyer’s <em>Design by Contract</em>, Domain-Driven Design’s <em>Bounded Contexts</em>, Donald Knuth’s <em>Literate Programming</em>, W3C provenance graphs, and Model-Based Systems Engineering — adapted for an era where autonomous AI agents edit code at scale.
         </p>
@@ -121,8 +137,10 @@ const description =
       </article>
 
       <article class="card">
-        <span class="card-index">Section 04 · Governance &amp; Critique</span>
-        <h2 style="font-size:1.6rem;">Public v0.1 Review Process</h2>
+        <h2 class="card-heading" style="font-size:1.6rem;">
+          <span class="card-index">Section 04 · Governance &amp; Critique</span>
+          <span>Public v0.1 Review Process</span>
+        </h2>
         <p>
           This manifesto carries an explicit <strong>v0.1 Draft</strong> label because an engineering discipline cannot mature in private. Counterexamples, sharp disagreements over Principle 07 splitting, and competing implementations are explicitly invited.
         </p>

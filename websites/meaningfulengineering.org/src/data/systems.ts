@@ -3,6 +3,7 @@ export interface SemanticQuestion {
   question: string;
   meaning: string;
   toolAnchor: string;
+  toolAnchors: string[];
 }
 
 export const NINE_SEMANTIC_QUESTIONS: SemanticQuestion[] = [
@@ -11,54 +12,63 @@ export const NINE_SEMANTIC_QUESTIONS: SemanticQuestion[] = [
     question: 'What does this element actually mean in the real domain?',
     meaning: 'Distinguishes an authorization heartbeat (€0.00) from a missing payload or settled charge.',
     toolAnchor: 'MeaningGraph',
+    toolAnchors: ['MeaningGraph'],
   },
   {
     num: 'Q2',
     question: 'Who owns the canonical definition and can change it?',
     meaning: 'Establishes sovereign authority over schemas, policies, and deprecation windows.',
     toolAnchor: 'Federated Git / Registry URIs',
+    toolAnchors: ['Federated Git', 'Registry URIs'],
   },
   {
     num: 'Q3',
     question: 'What is explicitly guaranteed across this boundary?',
     meaning: 'Captures invariants like non-omission, idempotency, ordering, and currency precision.',
     toolAnchor: 'OpenFlange Contracts',
+    toolAnchors: ['OpenFlange Contracts'],
   },
   {
     num: 'Q4',
     question: 'What implicit assumptions are downstream consumers relying on?',
     meaning: 'Surfaces hidden dependencies such as count(events) === total_lifecycle_events.',
     toolAnchor: 'CodeGrapher + SpecsCore',
+    toolAnchors: ['CodeGrapher', 'SpecsCore'],
   },
   {
     num: 'Q5',
     question: 'What breaks across repos, pipes, or organizations if this changes?',
     meaning: 'Computes deterministic call-graph and contract blast radius before merge.',
     toolAnchor: 'CodeGrapher Impact',
+    toolAnchors: ['CodeGrapher Impact'],
   },
   {
     num: 'Q6',
     question: 'What deterministic evidence proves the guarantee still holds?',
     meaning: 'Executes differential fixtures comparing baseline outputs against proposed changes.',
     toolAnchor: 'Rehearse',
+    toolAnchors: ['Rehearse'],
   },
   {
     num: 'Q7',
     question: 'Which claims are authoritative versus AI-inferred hypotheses?',
     meaning: 'Enforces an explicit trust boundary between verified specs and probabilistic guesses.',
     toolAnchor: 'Authority Taxonomy',
+    toolAnchors: ['Authority Taxonomy'],
   },
   {
     num: 'Q8',
     question: 'How does behavior degrade across failure, retry, or partial partitions?',
     meaning: 'Defines exact semantics under backpressure, duplicate delivery, and schema evolution.',
     toolAnchor: 'Systems Assurance',
+    toolAnchors: ['Systems Assurance'],
   },
   {
     num: 'Q9',
     question: 'What human, financial, or operational outcome depends on it?',
     meaning: 'Anchors technical invariants to real customer pain, billing integrity, or safety.',
     toolAnchor: 'Desire Lifecycle',
+    toolAnchors: ['Desire Lifecycle'],
   },
 ];
 

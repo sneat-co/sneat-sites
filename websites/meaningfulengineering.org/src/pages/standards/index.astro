@@ -45,14 +45,23 @@ const badgeTone = {
         {
           STANDARDS_CATALOG.map((item) => (
             <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="kem-mono" style="font-size:0.82rem;color:var(--kem-muted);">{item.domain}</span>
-                <span class={`kem-badge ${badgeTone[item.badgeType]}`}>{item.maturity}</span>
-              </div>
-              <h3 style="font-family:var(--font-serif);font-size:1.5rem;font-weight:500;">{item.name}</h3>
+              <h3 class="card-heading" style="font-family:var(--font-serif);font-size:1.5rem;font-weight:500;">
+                <span class="card-index">{item.domain}</span>
+                <span>{item.name}</span>
+              </h3>
               <p style="font-weight:600;color:var(--kem-ink);font-size:0.95rem;">{item.role}</p>
               <p>{item.summary}</p>
-              <div class="btn-row" style="margin-top:auto;padding-top:8px;">
+              <div class="card-badges">
+                {
+                  item.maturity.split(' · ').map((tag, idx) => (
+                    <>
+                      {idx > 0 && <span class="card-badge-sep" aria-hidden="true">+</span>}
+                      <span class={`kem-badge ${badgeTone[item.badgeType]}`}>{tag}</span>
+                    </>
+                  ))
+                }
+              </div>
+              <div class="btn-row" style="padding-top:8px;">
                 <a class="btn btn-secondary" href={item.repoUrl} target="_blank" rel="noopener">
                   Inspect public GitHub →
                 </a>
@@ -67,8 +76,10 @@ const badgeTone = {
   <section class="band" aria-labelledby="governance-standards">
     <div class="container grid-2">
       <article class="card card-inset">
-        <span class="card-index">Maturity Honesty</span>
-        <h2 id="governance-standards" style="font-size:1.55rem;">What our maturity labels mean</h2>
+        <h2 id="governance-standards" class="card-heading" style="font-size:1.55rem;">
+          <span class="card-index">Maturity Honesty</span>
+          <span>What our maturity labels mean</span>
+        </h2>
         <ul style="margin:0.6rem 0 0;padding-left:1.25rem;color:var(--kem-slate);">
           <li><strong>Reference Tooling · Active:</strong> Implemented binary/CLI actively dogfooded across repositories.</li>
           <li><strong>Bootstrap · Active / Consolidating:</strong> Usable specification format with active schema migration and consolidation.</li>
@@ -76,8 +87,10 @@ const badgeTone = {
         </ul>
       </article>
       <article class="card card-inset">
-        <span class="card-index">Independent Adoption</span>
-        <h2 style="font-size:1.55rem;">Build competing implementations freely</h2>
+        <h2 class="card-heading" style="font-size:1.55rem;">
+          <span class="card-index">Independent Adoption</span>
+          <span>Build competing implementations freely</span>
+        </h2>
         <p>
           Every specification schema and format URI resolves openly. Any organization can build an alternative linter, runtime runner, IDE extension, or visualization layer without royalties or partner permissions.
         </p>

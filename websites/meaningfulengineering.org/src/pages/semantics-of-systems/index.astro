@@ -78,12 +78,21 @@ const SYSTEM_DOMAINS = [
         {
           NINE_SEMANTIC_QUESTIONS.map((item) => (
             <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="card-heading">
                 <span class="card-index">{item.num}</span>
-                <span class="kem-badge kem-badge--structural">{item.toolAnchor}</span>
-              </div>
-              <h3>{item.question}</h3>
+                <span>{item.question}</span>
+              </h3>
               <p style="font-size:0.93rem;">{item.meaning}</p>
+              <div class="card-badges">
+                {
+                  item.toolAnchors.map((anchor, idx) => (
+                    <>
+                      {idx > 0 && <span class="card-badge-sep" aria-hidden="true">+</span>}
+                      <span class="kem-badge kem-badge--structural">{anchor}</span>
+                    </>
+                  ))
+                }
+              </div>
             </article>
           ))
         }

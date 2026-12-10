@@ -77,8 +77,10 @@ const jsonLd = JSON.stringify({
   <section class="band band-card" aria-labelledby="problem-heading">
     <div class="container grid-2">
       <article class="card">
-        <span class="card-index">01 · The Failure Mode</span>
-        <h2 id="problem-heading" style="font-size:1.75rem;">Syntax checks pass while meaning breaks.</h2>
+        <h2 id="problem-heading" class="card-heading" style="font-size:1.75rem;">
+          <span class="card-index">01 · The Failure Mode</span>
+          <span>Syntax checks pass while meaning breaks.</span>
+        </h2>
         <p>
           Modern pipelines validate JSON schemas, TypeScript types, and unit mocks in seconds. Yet downstream clearing ledgers miscalculate invoices, retries double-bill users, and filtered events quietly drop critical signals — all while CI reports green.
         </p>
@@ -89,8 +91,10 @@ const jsonLd = JSON.stringify({
       </article>
 
       <article class="card">
-        <span class="card-index">02 · Why Now</span>
-        <h2 style="font-size:1.75rem;">Agentic write velocity outpaced verification.</h2>
+        <h2 class="card-heading" style="font-size:1.75rem;">
+          <span class="card-index">02 · Why Now</span>
+          <span>Agentic write velocity outpaced verification.</span>
+        </h2>
         <p>
           Autonomous coding agents can refactor across ten repositories in minutes. When change velocity rises by an order of magnitude, informal tribal knowledge and manual code review collapse immediately.
         </p>
@@ -175,38 +179,50 @@ const jsonLd = JSON.stringify({
 
       <div class="grid-3">
         <a class="card card-link" href="/manifesto/">
-          <span class="card-index">01 · Philosophy</span>
-          <h3>Meaningful Engineering Manifesto</h3>
+          <h3 class="card-heading">
+            <span class="card-index">01 · Philosophy</span>
+            <span>Meaningful Engineering Manifesto</span>
+          </h3>
           <p>Seven v0.1 principles, explicit trade-offs, intellectual lineage, and the open question on Principle 7.</p>
           <span class="card-cta">Read Manifesto →</span>
         </a>
         <a class="card card-link" href="/desire-driven-development/">
-          <span class="card-index">02 · Upstream &amp; Outcomes</span>
-          <h3>Desire-Driven Development</h3>
+          <h3 class="card-heading">
+            <span class="card-index">02 · Upstream &amp; Outcomes</span>
+            <span>Desire-Driven Development</span>
+          </h3>
           <p>Tracing small human signals through validation, intent, verification, and real-world learning.</p>
           <span class="card-cta">Explore Lifecycle →</span>
         </a>
         <a class="card card-link" href="/system-of-semantics/">
-          <span class="card-index">03 · Federation</span>
-          <h3>System of Semantics</h3>
+          <h3 class="card-heading">
+            <span class="card-index">03 · Federation</span>
+            <span>System of Semantics</span>
+          </h3>
           <p>How SpecsCore, OpenFlange, MeaningGraph, CodeGrapher, and Rehearse link via URI without central lock-in.</p>
           <span class="card-cta">Inspect Architecture →</span>
         </a>
         <a class="card card-link" href="/semantic-systems-engineering/">
-          <span class="card-index">04 · Practice &amp; Lineage</span>
-          <h3>Semantic Systems Engineering</h3>
+          <h3 class="card-heading">
+            <span class="card-index">04 · Practice &amp; Lineage</span>
+            <span>Semantic Systems Engineering</span>
+          </h3>
           <p>Grounded synthesis alongside ESA OSMoSE, SysML v2, ODCS, OpenLineage, W3C PROV, SHACL, and Contract Design.</p>
           <span class="card-cta">Review Prior Art →</span>
         </a>
         <a class="card card-link" href="/standards/">
-          <span class="card-index">05 · Specifications</span>
-          <h3>Open Standards &amp; Initiatives</h3>
+          <h3 class="card-heading">
+            <span class="card-index">05 · Specifications</span>
+            <span>Open Standards &amp; Initiatives</span>
+          </h3>
           <p>Draft and active specifications with transparent maturity labels and vendor-neutral repositories.</p>
           <span class="card-cta">Browse Standards →</span>
         </a>
         <a class="card card-link" href="/architecture/">
-          <span class="card-index">06 · Blast Radius</span>
-          <h3>5-Level Change Propagation</h3>
+          <h3 class="card-heading">
+            <span class="card-index">06 · Blast Radius</span>
+            <span>5-Level Change Propagation</span>
+          </h3>
           <p>How local code edits escalate across Structural, Contractual, Behavioural, Semantic, and Business levels.</p>
           <span class="card-cta">Trace Blast Radius →</span>
         </a>

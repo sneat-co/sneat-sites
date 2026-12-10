@@ -27,15 +27,19 @@ const description =
   <section class="band band-card" aria-labelledby="flagship-heading">
     <div class="container">
       <article class="card" style="border-color:var(--kem-copper);border-width:1.5px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;">
-          <span class="card-index">Flagship Case Study · CS-001</span>
-          <span class="kem-badge kem-badge--break">⚠ -EUR 100.00 SILENT SEMANTIC BREAK</span>
-        </div>
-        <h2 id="flagship-heading" style="font-size:1.9rem;">Banking Transaction Feed Optimization</h2>
+        <h2 id="flagship-heading" class="card-heading" style="font-size:1.9rem;">
+          <span class="card-index">CS-001</span>
+          <span>Banking Transaction Feed Optimization</span>
+        </h2>
         <p style="max-width:74ch;">
           A well-intentioned optimization drops <code>amount_cents == 0</code> fee/reconciliation events to shrink payload size from <strong>1,000 events</strong> to <strong>800 events</strong>. Structural schemas report 100% pass, yet a downstream clearing aggregator calculating <code>EUR 0.50 / event</code> drops from <strong>EUR 500.00</strong> to <strong>EUR 400.00</strong>.
         </p>
-        <div class="btn-row" style="margin-top:8px;">
+        <div class="card-badges">
+          <span class="kem-badge kem-badge--structural">FLAGSHIP CASE STUDY</span>
+          <span class="card-badge-sep" aria-hidden="true">+</span>
+          <span class="kem-badge kem-badge--break">⚠ -EUR 100.00 SILENT SEMANTIC BREAK</span>
+        </div>
+        <div class="btn-row" style="padding-top:8px;">
           <a class="btn btn-copper" href="/case-studies/transaction-feed/">Open Interactive Banking Feed Demo →</a>
           <a class="btn btn-secondary" href="/systems-assurance/">Why structural checks miss this</a>
         </div>
@@ -57,13 +61,15 @@ const description =
         {
           INCOMPATIBILITY_CLASSES.map((c) => (
             <article class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 class="card-heading">
                 <span class="card-index">{c.id}</span>
-                <span class="kem-badge kem-badge--break">⚠ SCHEMA BLIND</span>
-              </div>
-              <h3>{c.name}</h3>
+                <span>{c.name}</span>
+              </h3>
               <p style="font-size:0.92rem;"><strong>Failure:</strong> {c.example}</p>
               <p style="font-size:0.88rem;color:var(--kem-muted);"><strong>Why syntax misses:</strong> {c.whySchemaMisses}</p>
+              <div class="card-badges">
+                <span class="kem-badge kem-badge--break">⚠ SCHEMA BLIND</span>
+              </div>
             </article>
           ))
         }
