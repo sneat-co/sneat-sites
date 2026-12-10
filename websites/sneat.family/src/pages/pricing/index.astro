@@ -20,11 +20,11 @@ const plans = [
     alt: 'A dad lifts his toddler daughter so she can flip the kitchen calendar over to a new month.' },
   { id: 'yearly', name: 'Yearly', price: PRICE_YEARLY, per: 'a year per family', featured: true,
     note: `${YEARLY_SAVING_PCT}% less than paying monthly. Free for the first ${PRICING.trialDays} days.`,
-    cta: 'Start your free trial', img: 'price-yearly',
+    tag: `Save ${YEARLY_SAVING_PCT}%`, cta: 'Start your free trial', img: 'price-yearly',
     alt: 'A family sits on the living-room floor in early January, putting stickers on a big year planner while the dog watches.' },
   { id: 'lifetime', name: 'Early adopter lifetime deal', price: PRICE_LIFETIME, per: 'once per family',
     tag: `First ${PRICING.lifetimeCap} only`,
-    note: 'Pay about two years, keep it for life. One payment instead of a monthly or yearly plan.',
+    note: 'The price of 22 monthly payments, kept for life. One payment instead of a monthly or yearly plan.',
     cta: 'Get the lifetime deal', img: 'price-lifetime',
     alt: 'Three generations of a family plant a young apple tree together in a sunny garden.' },
 ];
@@ -70,13 +70,10 @@ const productLd = {
       {plans.map((p) => (
         <article class={`p-plan${p.featured ? ' p-featured' : ''}`}>
           <figure class="p-art">
-            <img src={`/assets/img/home/${p.img}.webp`} width="1400" height="788" alt={p.alt} loading={p.featured ? 'eager' : 'lazy'} />
+            <img src={`/assets/img/home/${p.img}.webp`} width="1400" height="788" alt={p.alt} />
           </figure>
           <div class="p-body">
-            <div class="p-tagrow">
-              {p.tag && <p class="p-tag">{p.tag}</p>}
-              {p.featured && <p class="p-tag">Save {YEARLY_SAVING_PCT}%</p>}
-            </div>
+            <div class={`p-tagrow${p.tag ? '' : ' p-tagrow-empty'}`}>{p.tag && <p class="p-tag">{p.tag}</p>}</div>
             <h2>{p.name}</h2>
             <p class="p-price">{p.price} <span>{p.per}</span></p>
             <p class="p-note">{p.note}</p>
@@ -140,14 +137,14 @@ const productLd = {
   .p-art img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
   .p-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px 24px 26px; flex: 1; }
   .p-tagrow { min-height: 26px; }
-  @media (max-width: 960px) { .p-tagrow:empty { display: none; } }
+  @media (max-width: 960px) { .p-tagrow-empty { display: none; } }
   .p-tag { font-size: .82rem; font-weight: 650; color: var(--h-link); background: color-mix(in srgb, var(--h-rose) 12%, transparent);
     padding: 3px 10px; border-radius: 999px; }
   .p-body h2 { font-size: 1.45rem; line-height: 1.15; }
   .p-price { font-family: 'Young Serif', Georgia, serif; font-size: 2.6rem; line-height: 1.05; color: var(--h-ink); }
   .p-price span { font-family: 'Instrument Sans Variable', system-ui, sans-serif; font-size: .95rem; color: var(--h-faint); }
   .p-note { color: var(--h-soft); padding-bottom: 14px; }
-  .p-body > .h-btn { align-self: stretch; justify-content: center; margin-top: auto; }
+  .p-body > .h-btn { align-self: stretch; justify-content: center; text-align: center; margin-top: auto; }
 
   .p-included { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px clamp(24px, 5vw, 64px); align-items: start; }
   .p-included ul { list-style: none; display: grid; gap: 10px; }
@@ -160,9 +157,9 @@ const productLd = {
   @media (max-width: 760px) { .p-faq { grid-template-columns: minmax(0, 1fr); } }
   .p-faq details { border-bottom: 1px solid var(--h-line); }
   .p-faq details:first-child { border-top: 1px solid var(--h-line); }
-  .p-faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--h-ink); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .p-faq summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--h-ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
   .p-faq summary::-webkit-details-marker { display: none; }
-  .p-faq summary::after { content: '+'; color: var(--h-link); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
+  .p-faq summary::after { flex: none; content: '+'; content: '+' / ''; color: var(--h-link); font-size: 1.3rem; line-height: 1; transition: transform .2s ease; }
   .p-faq details[open] summary::after { transform: rotate(45deg); }
   .p-faq details p { color: var(--h-soft); padding-bottom: 18px; max-width: 62ch; }
   @media (prefers-reduced-motion: reduce) { .p-faq summary::after { transition: none; } }

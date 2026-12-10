@@ -7,7 +7,6 @@
    COLOUR+TYPE: white pages, ink, sunset rose accent, soft lilac bands; dark theme = evening plum pages. Young Serif + Instrument Sans (self-hosted).
    LAYOUT: image-led hero with an overlapping text page; persona scenes; story; three steps; family gallery; honest feature index. */
 .home {
-  color-scheme: light dark;
   --h-bg: #ffffff; --h-page: #ffffff; --h-ink: #1f2333; --h-soft: #545a6e; --h-faint: #5d6377;
   --h-rose: #c8405a; --h-rose-h: #a8314a; --h-on-rose: #ffffff; --h-link: #a8314a;
   --h-lilac: #f6f2fa; --h-line: #d9d2e4; --h-shadow: 0 24px 60px rgba(31,35,51,.16);

@@ -22,7 +22,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         <a class="btn btn-primary btn-sm" href={SITE.signUpUrl} data-track="nav_create_account">Create account</a>
       </div>
     </div>
-    <button class="theme-toggle" type="button" aria-label="Theme: auto, follows your device. Switch to light." title="Theme">
+    <button class="theme-toggle" type="button" aria-label="Theme: auto, follows your device. Switch to light." title="Theme: auto, follows your device. Switch to light.">
       <svg data-icon="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
@@ -41,9 +41,14 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     function set(t) {
       if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
       try { if (t === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, t); } catch (e) {}
-      btn.setAttribute('aria-label', label[t]);
+      sync();
     }
-    btn.setAttribute('aria-label', label[current()]);
+    function sync() { btn.setAttribute('aria-label', label[current()]); btn.title = label[current()]; }
+    function apply(t) { if (t === 'light' || t === 'dark') root.dataset.theme = t; else delete root.dataset.theme; sync(); }
+    sync();
+    // Keep other open tabs and back/forward-cache restores in step.
+    window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { try { apply(localStorage.getItem(KEY)); } catch (x) {} } });
     btn.addEventListener('click', function () { set(order[(order.indexOf(current()) + 1) % order.length]); });
   })();
 </script>
