@@ -12,7 +12,8 @@ export const SITE = {
   // The application is Sneat App on sneat.app (backstage ADR 0039). Link to app
   // routes, never to the sneat.app landing or the retired /pwa/ prefix (it
   // redirects to the landing). `/login#<path>` returns to <path> after sign-in,
-  // so "Create account" lands in family-space creation.
+  // so "Create account" lands in space creation (/new-family offers Family
+  // or Friends; it has no sign-in guard, so always enter it through /login#).
   appUrl: 'https://sneat.app',
   openAppUrl: 'https://sneat.app/main',
   signUpUrl: 'https://sneat.app/login#/new-family',
