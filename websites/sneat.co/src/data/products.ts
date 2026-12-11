@@ -42,7 +42,7 @@ export interface Product {
 
 export const products: Record<string, Product> = {
   // ── Front doors — the umbrella entry points ────────────────────────────────
-  sneat:       { id: "sneat",       name: "Sneat.app",    emoji: "🏡", href: "https://sneat.app",       category: "Front door", tags: ["Family"],      description: "The personal super-app for everyday life" },
+  sneat:       { id: "sneat",       name: "Sneat App",    emoji: "🏡", href: "https://sneat.app",       category: "Front door", tags: ["Family"],      description: "The personal super-app for everyday life" },
   sneatFamily: { id: "sneatFamily", name: "Sneat.Family", emoji: "👨‍👩‍👧‍👦", href: "https://sneat.family",    category: "Front door", tags: ["Family"],      description: "One connected place for family life" },
   sneatMoney:  { id: "sneatMoney",  name: "Sneat.Money",  emoji: "💰", href: "https://sneat.money",     category: "Front door", tags: ["Money"],       description: "The money & finance side of the Sneat Co. graph" },
   sneatDev:    { id: "sneatDev",    name: "Sneat Dev",    emoji: "🧰", href: "https://sneat.dev",       category: "Front door", tags: ["Open source"], description: "The developer tools we built to ship an entire ecosystem" },
@@ -79,7 +79,7 @@ export const products: Record<string, Product> = {
   taxcalc:      { id: "taxcalc",      name: "TaxCalc",      emoji: "🧮", href: "https://taxcalc.pro",      category: "Money",                           description: "Tax calculations and optimization" },
   surpriseless: { id: "surpriseless", name: "Surpriseless", emoji: "🎁", href: "https://surpriseless.com", category: "Money", soon: true,               description: "Prevent financial surprises" },
   committed:    { id: "committed",    name: "Committed",    emoji: "🤞", href: "https://committedme.com",  category: "Money",                           description: "Keep your promises with a stake and a witness" },
-  budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat.app way" },
+  budgetus:     { id: "budgetus",     name: "Budgetus",     emoji: "💵",                                   category: "Money", soon: true,               description: "Budgeting, the Sneat App way" },
   // Trackus is the extension/engine; AnyMeter.app is its product door and is
   // live — so the catalogue lists AnyMeter (Everyday) rather than a Trackus row.
 
