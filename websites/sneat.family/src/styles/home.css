@@ -153,16 +153,16 @@ html[data-theme=dark]:has(body.home) { color-scheme: dark; }
   .h-index-art { grid-column: auto; }
 }
 /* Illustration frame shared by the homepage bands below the scenes. */
-.h-art { margin: 0; overflow: hidden; border-radius: 22px; box-shadow: var(--h-shadow); }
+.h-art { margin: 0; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 1px var(--h-line), var(--h-shadow); }
 .h-art img { display: block; width: 100%; height: auto; }
 
 .h-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
 .h-trust-text h2 { margin-bottom: 18px; }
 /* Text first in the DOM (heading before picture); the picture sits left on wide screens. */
-@media (min-width: 761px) { .h-trust-art { order: -1; } }
+.h-trust-art { order: -1; }
 .h-trust p { color: var(--h-soft); }
 .h-trust p + p { margin-top: 12px; }
-@media (max-width: 760px) { .h-trust { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .h-trust { grid-template-columns: minmax(0, 1fr); } .h-trust-art { order: 0; } }
 .h-card-band { padding-block: clamp(40px, 6vw, 72px); }
 .h-cardrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
 .h-cardrow-cta { margin-top: 24px; }
