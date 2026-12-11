@@ -65,7 +65,7 @@ const productLd = {
   <section class="p-plans-band" aria-label="Plans">
     <div class="h-wrap p-plans">
       {plans.map((p) => (
-        <article class={`p-plan${p.featured ? ' p-featured' : ''}`}>
+        <article id={p.id} class={`p-plan${p.featured ? ' p-featured' : ''}`}>
           <figure class="p-art">
             <img src={`/assets/img/home/${p.img}.webp`} width="1400" height="788" alt={p.alt} />
           </figure>
@@ -127,7 +127,7 @@ const productLd = {
   .p-plans-band { padding-bottom: clamp(56px, 8vw, 104px); }
   .p-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); align-items: stretch; }
   @media (max-width: 960px) { .p-plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
-  .p-plan { display: flex; flex-direction: column; background: var(--h-page); border-radius: 22px; overflow: hidden;
+  .p-plan { scroll-margin-top: 96px; display: flex; flex-direction: column; background: var(--h-page); border-radius: 22px; overflow: hidden;
     box-shadow: 0 0 0 1px var(--h-line), 0 12px 32px rgba(31,35,51,.08); }
   .p-featured { box-shadow: 0 0 0 2px var(--h-rose), var(--h-shadow); }
   .p-art { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; }

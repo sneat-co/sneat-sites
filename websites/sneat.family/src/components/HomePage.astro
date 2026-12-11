@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AppScreen from './AppScreen.astro';
 import { SITE } from '../config';
 import { allCapabilities, STATUS_LABEL, type Status } from '../data/capabilities';
-import { PRICE_LINE, offersLd } from '../data/pricing';
+import { PRICE_LINE, LIFETIME_LINE, offersLd } from '../data/pricing';
 
 interface Props {
   /** Canonical path when this page is served as a copy ("/" on /app/). */
@@ -106,6 +106,7 @@ const homeLd = {
           <a class="h-btn h-btn-quiet" href={SITE.signInUrl} data-track="hero_sign_in">Sign in</a>
         </div>
         <p class="h-small">{PRICE_LINE} <a class="h-link" href="/pricing/">Pricing</a></p>
+        <p class="h-small h-ltd"><a class="h-link" href="/pricing/#lifetime" data-track="hero_lifetime_deal">{LIFETIME_LINE}<span aria-hidden="true">&nbsp;→</span></a></p>
         <p class="h-small h-madeup">The family in these pictures is made up. Sunday nights like this one aren’t.</p>
       </div>
       <aside class="h-side" aria-label="What one parent is holding in their head tonight">
@@ -234,6 +235,9 @@ const homeLd = {
             )}
           </div>
         ))}
+        <figure class="h-art h-index-art">
+          <img src="/assets/img/home/family-space.webp" width="1400" height="788" loading="lazy" alt="A boy in socks reaches for his football bag on the hallway hooks, next to a swimming bag, the dog’s lead, grandma’s scarf, the keys and a wall calendar, while the dog wags its tail." />
+        </figure>
       </div>
       <p class="h-small">“{STATUS_LABEL.soon}” means it isn’t in the app yet. <a class="h-link" href="/features/">All features</a></p>
     </div>
@@ -244,19 +248,25 @@ const homeLd = {
       <div>
         <h2>Meet Sneat.Family Cards</h2>
         <p class="h-sub">A premium physical card that starts a private connection with a tap or scan, with a practical family size guide on the back.</p>
+        <p class="h-cardrow-cta"><a class="h-btn h-btn-quiet" href="/card/">Explore Sneat.Family Cards</a></p>
       </div>
-      <p><a class="h-btn h-btn-quiet" href="/card/">Explore Sneat.Family Cards</a></p>
+      <figure class="h-art">
+        <img src="/assets/img/home/family-card.webp" width="1400" height="788" loading="lazy" alt="At the school gate, a dad holds up a small plain card and a mum taps it with her phone, both smiling, as children with backpacks run into the playground." />
+      </figure>
     </div>
   </section>
 
   <section class="h-band h-tint">
     <div class="h-wrap h-trust">
-      <h2>Private, the way family things should be</h2>
-      <div>
+      <div class="h-trust-text">
+        <h2>Private, the way family things should be</h2>
         <p>Your family’s information is never sold and never used to target ads.</p>
         <p>You decide who sees what, person by person: the childminder can see pick-up times without seeing everything else.</p>
         <p><a class="h-link" href="/security/">How we look after your information</a></p>
       </div>
+      <figure class="h-art h-trust-art">
+        <img src="/assets/img/home/private-home.webp" width="1400" height="788" loading="lazy" alt="A family home at dusk behind a latched garden gate: through one window the family laughs at the kitchen table, through another a child reads in bed, and a cat sits on the wall." />
+      </figure>
     </div>
   </section>
 
@@ -269,6 +279,9 @@ const homeLd = {
         <a class="h-btn h-btn-quiet" href={SITE.signInUrl} data-track="cta_sign_in">Sign in</a>
       </div>
       <p class="h-small">{PRICE_LINE} The app opens on <a class="h-link" href={SITE.appUrl}>sneat.app</a>.</p>
+      <figure class="h-art h-end-art">
+        <img src="/assets/img/home/sunday-night.webp" width="1400" height="788" loading="lazy" alt="Sunday evening on the sofa: a mum with her feet up and a mug of tea, her phone face down, her partner laughing at a film, two children in pyjamas sharing popcorn under a blanket, and the dog asleep on the rug." />
+      </figure>
     </div>
   </section>
 </BaseLayout>

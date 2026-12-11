@@ -21,6 +21,9 @@ export const PRICE_MONTHLY = `${symbol}${monthly}`;
 export const PRICE_YEARLY = `${symbol}${yearly}`;
 export const PRICE_LIFETIME = `${symbol}${PRICING.lifetime}`;
 
+/** Hero nudge for the lifetime deal (founder, 2026-12-11). No live count of what's left: nothing tracks it yet. */
+export const LIFETIME_LINE = `Or ${PRICE_LIFETIME} once, for good: first ${PRICING.lifetimeCap} families only`;
+
 /** schema.org Offer list for JSON-LD, shared by the homepage and the pricing page. */
 export const offersLd = (url: string) => [
   { '@type': 'Offer', name: 'Monthly', price: String(monthly), priceCurrency: PRICING.currency, url },

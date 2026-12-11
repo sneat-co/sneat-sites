@@ -78,6 +78,7 @@ html[data-theme=dark]:has(body.home) { color-scheme: dark; }
 .h-btn-quiet { background: transparent; color: var(--h-ink); box-shadow: inset 0 0 0 1.5px var(--h-line); }
 .h-btn-quiet:hover { background: color-mix(in srgb, var(--h-ink) 8%, transparent); }
 .h-small { font-size: .88rem; color: var(--h-faint); margin-top: 14px; }
+.h-small.h-ltd { margin-top: 6px; font-weight: 600; }
 .h-side { padding-bottom: 8px; }
 .h-side-title { font-family: 'Young Serif', Georgia, serif; font-size: 1.25rem; }
 .h-side ul { list-style: none; margin-top: 10px; }
@@ -143,17 +144,33 @@ html[data-theme=dark]:has(body.home) { color-scheme: dark; }
 .h-col dd { margin: 2px 0 0; color: var(--h-soft); font-size: .95rem; }
 .h-col-soon ul { list-style: none; }
 .h-col-soon li { margin-top: 16px; color: var(--h-soft); }
-@media (max-width: 860px) { .h-index { grid-template-columns: minmax(0, 1fr); } }
+/* The first column is the long one: the picture fills the space under the two short columns. */
+.h-index > .h-col:first-child { grid-row: span 2; }
+.h-index-art { grid-column: 2 / 4; align-self: end; }
+@media (max-width: 860px) {
+  .h-index { grid-template-columns: minmax(0, 1fr); }
+  .h-index > .h-col:first-child { grid-row: auto; }
+  .h-index-art { grid-column: auto; }
+}
+/* Illustration frame shared by the homepage bands below the scenes. */
+.h-art { margin: 0; overflow: hidden; border-radius: 22px; box-shadow: var(--h-shadow); }
+.h-art img { display: block; width: 100%; height: auto; }
 
-.h-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); }
+.h-trust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.h-trust-text h2 { margin-bottom: 18px; }
+/* Text first in the DOM (heading before picture); the picture sits left on wide screens. */
+@media (min-width: 761px) { .h-trust-art { order: -1; } }
 .h-trust p { color: var(--h-soft); }
 .h-trust p + p { margin-top: 12px; }
 @media (max-width: 760px) { .h-trust { grid-template-columns: minmax(0, 1fr); } }
 .h-card-band { padding-block: clamp(40px, 6vw, 72px); }
-.h-cardrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.h-cardrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
+.h-cardrow-cta { margin-top: 24px; }
+@media (max-width: 760px) { .h-cardrow { grid-template-columns: minmax(0, 1fr); } }
 .h-end-in { text-align: center; }
 .h-end-in h2, .h-end-in .h-sub { margin-inline: auto; }
 .h-end-in .h-ctas { justify-content: center; }
+.h-end-art { max-width: 760px; margin: 40px auto 0; }
 
 /* "Why one connected place" (folded in from the retired /why-sneat/ page). */
 .h-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px clamp(24px, 5vw, 64px); align-items: start; }
