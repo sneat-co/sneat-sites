@@ -16,13 +16,13 @@ const { cardNumber } = Astro.props;
     </label>
     <label class="connection-option">
       <input type="radio" name="connection-type" value="invite" />
-      <span><strong>Share a private invite</strong><small>Continue in Sneat.app whenever you’re ready.</small></span>
+      <span><strong>Share a private invite</strong><small>Continue in Sneat App whenever you’re ready.</small></span>
     </label>
   </div>
   <label class="connection-name"><span>Your first name <em>(optional for this demo)</em></span><input name="first-name" autocomplete="given-name" placeholder="For example, Morgan" /></label>
   <label class="connection-consent"><input type="checkbox" /> <span>I understand this starts a request. It does not share contact, family, address, health or other private information.</span></label>
   <button class="btn card-btn-primary" type="button" data-send-request disabled>Send connection request</button>
-  <p class="connection-help">No Sneat Co. account is needed to start. You choose whether to create one or open Sneat.app later.</p>
+  <p class="connection-help">No Sneat Co. account is needed to start. You choose whether to create one or open Sneat App later.</p>
   <p class="connection-result" hidden aria-live="polite"></p>
 </section>
 <script is:inline>
@@ -38,7 +38,7 @@ const { cardNumber } = Astro.props;
       button.disabled = true;
       button.textContent = 'Connection request prepared';
       result.hidden = false;
-      result.textContent = 'Demo complete: in production, Sneat.app would deliver a revocable request to the card owner for approval.';
+      result.textContent = 'Demo complete: in production, Sneat App would deliver a revocable request to the card owner for approval.';
     });
   })();
 </script>

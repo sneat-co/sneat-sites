@@ -1,5 +1,5 @@
 ---
-// Animated "Sneat universe" hero: Sneat.app is the central star, product
+// Animated "Sneat universe" hero: Sneat App is the central star, product
 // families orbit it as coloured planets, and some planets carry satellite
 // sub-products that revolve around them. Pure inline SVG + scoped CSS keyframes
 // (no JS, no SMIL) so it server-renders, works with JS disabled and is fully
@@ -84,7 +84,7 @@ const starfield = [
     class="eco-svg"
     viewBox={`0 0 ${W} ${H}`}
     role="img"
-    aria-label="The Sneat Co. universe — Sneat.app at the centre, with the Foundational, Sneat.Money, Sneat.Work, Open Source and Eventius product families orbiting around it, each with its apps as moons."
+    aria-label="The Sneat Co. universe — Sneat App at the centre, with the Foundational, Sneat.Money, Sneat.Work, Open Source and Eventius product families orbiting around it, each with its apps as moons."
   >
     <defs>
       <radialGradient id="eco-star" cx="42%" cy="38%" r="70%">
@@ -116,12 +116,12 @@ const starfield = [
       {spokes.map((s) => <line class="spoke" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />)}
     </g>
 
-    <!-- The star: Sneat.app -->
+    <!-- The star: Sneat App -->
     <a class="body-link" href={STAR.href} aria-label={`${STAR.name} — ${STAR.description}`}>
       <g class="star">
         <circle class="star-glow" cx={CX} cy={CY} r={72} filter="url(#eco-soft)" />
         <circle class="star-core" cx={CX} cy={CY} r={STAR_R} fill="url(#eco-star)" />
-        <text class="star-name" x={CX} y={CY}>Sneat.app</text>
+        <text class="star-name" x={CX} y={CY}>Sneat App</text>
         <title>{STAR.name} — {STAR.description}</title>
       </g>
     </a>
@@ -175,7 +175,7 @@ const starfield = [
     ))}
   </svg>
   <figcaption id="eco-cap" class="sr-only">
-    Sneat.app at the centre of its family of apps — six planets (Eventius, Sneat.Work, Open Source, Foundational, Belongings and Sneat.Money) slowly revolve around it, each with its apps orbiting as moons.
+    Sneat App at the centre of its family of apps — six planets (Eventius, Sneat.Work, Open Source, Foundational, Belongings and Sneat.Money) slowly revolve around it, each with its apps orbiting as moons.
   </figcaption>
 </figure>
 

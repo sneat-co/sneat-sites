@@ -1,5 +1,5 @@
 // Model for the animated "Sneat universe" hero on the home page (see
-// src/components/EcosystemHero.astro). Sneat.app is the central star; SIX
+// src/components/EcosystemHero.astro). Sneat App is the central star; SIX
 // product-family "planets" orbit it in a hexagon that mirrors the six outer
 // nodes of the Sneat logo (red · orange · yellow · green · cyan · purple),
 // each planet carrying its apps as "satellites" that revolve around it.
@@ -47,7 +47,7 @@ export interface Planet {
 /** The central star — the consumer super-app everything funnels into. */
 export const STAR = {
   id: "sneat",
-  name: "Sneat.app",
+  name: "Sneat App",
   emoji: products.sneat.emoji,
   href: "https://sneat.app",
   description: "The personal super-app for everyday life",
