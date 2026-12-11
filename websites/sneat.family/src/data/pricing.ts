@@ -25,11 +25,16 @@ export const PRICE_LIFETIME = `${symbol}${PRICING.lifetime}`;
 export const LIFETIME_LINE = `Or ${PRICE_LIFETIME} once, for good: first ${PRICING.lifetimeCap} families only`;
 
 /** schema.org Offer list for JSON-LD, shared by the homepage and the pricing page. */
+// Prices are VAT-inclusive (founder, 2026-12-11): said in every Offer's priceSpecification.
+const offer = (name: string, price: number, url: string) => ({
+  '@type': 'Offer', name, price: String(price), priceCurrency: PRICING.currency, url,
+  priceSpecification: { '@type': 'PriceSpecification', price: String(price), priceCurrency: PRICING.currency, valueAddedTaxIncluded: true },
+});
 export const offersLd = (url: string) => [
-  { '@type': 'Offer', name: 'Monthly', price: String(monthly), priceCurrency: PRICING.currency, url },
-  { '@type': 'Offer', name: 'Yearly', price: String(yearly), priceCurrency: PRICING.currency, url },
-  { '@type': 'Offer', name: 'Early adopter lifetime deal', price: String(PRICING.lifetime), priceCurrency: PRICING.currency, url },
+  offer('Monthly', monthly, url),
+  offer('Yearly', yearly, url),
+  offer('Early adopter lifetime deal', PRICING.lifetime, url),
 ];
 
-/** "Free for 30 days, then €11 a month or €99 a year per family." */
-export const PRICE_LINE = `Free for ${trialDays} days, then ${PRICE_MONTHLY} a month or ${PRICE_YEARLY} a year per family.`;
+/** "Free for 30 days, then €11 a month or €99 a year per family, VAT included." Prices are VAT-inclusive (founder, 2026-12-11). */
+export const PRICE_LINE = `Free for ${trialDays} days, then ${PRICE_MONTHLY} a month or ${PRICE_YEARLY} a year per family, VAT included.`;
