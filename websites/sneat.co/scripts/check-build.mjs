@@ -232,6 +232,7 @@ if (pageLocs.some((loc) => !loc.startsWith(`${site}/`))) fail('sitemap contains 
 const required = [
   `${site}/`,
   `${site}/products/`,
+  `${site}/intelligence-ecosystem/`,
   `${site}/verticals/`,
   `${site}/sport/`,
   `${site}/open-source/`,
@@ -246,6 +247,25 @@ const required = [
 for (const url of required) {
   if (!pageLocs.includes(url)) fail(`sitemap is missing ${url}`);
 }
+
+const intelligence = read(join(dist, 'intelligence-ecosystem/index.html'));
+if (intelligence) {
+  if ((intelligence.match(/<h1\b/g) ?? []).length !== 1) fail('intelligence ecosystem must have exactly one H1');
+  for (const href of [
+    'https://riposter.app/',
+    'https://worthythoughts.com/',
+    'https://painspotter.app/',
+    'https://scoutios.com/',
+    '/products/',
+  ]) {
+    if (!intelligence.includes(`href="${href}"`)) fail(`intelligence ecosystem is missing destination ${href}`);
+  }
+  for (const id of ['products', 'how-it-connects', 'riposter', 'worthy', 'painspotter']) {
+    if (!intelligence.includes(`id="${id}"`)) fail(`intelligence ecosystem is missing anchor ${id}`);
+  }
+}
+const productsPage = read(join(dist, 'products/index.html'));
+if (!productsPage.includes('href="/intelligence-ecosystem/"')) fail('products page must link to the intelligence ecosystem');
 
 if (failures.length) {
   console.error(`sneat.co build check failed (${failures.length}):`);

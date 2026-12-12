@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const products = [
+  {
+    id: 'riposter',
+    name: 'Riposter',
+    job: 'Join conversations where you can help.',
+    audience: 'For founders, experts and community teams',
+    description: 'Find relevant discussions and prepare thoughtful, grounded replies. You review what you say before it is published.',
+    status: 'Private beta',
+    href: 'https://riposter.app/',
+    symbol: '↗',
+  },
+  {
+    id: 'worthy',
+    name: 'WorthyThoughts',
+    job: 'Find ideas worth your attention.',
+    audience: 'For curious readers and researchers',
+    description: 'Designed to surface valuable thoughts buried in articles and discussions, with the original author’s words kept separate from AI context.',
+    status: 'Coming soon',
+    href: 'https://worthythoughts.com/',
+    symbol: '✦',
+  },
+  {
+    id: 'painspotter',
+    name: 'PainSpotter',
+    job: 'Understand problems worth solving.',
+    audience: 'For founders and product teams',
+    description: 'Designed to connect recurring frustrations and workarounds with their source evidence, helping you decide which problems deserve a closer look.',
+    status: 'Coming soon',
+    href: 'https://painspotter.app/',
+    symbol: '◎',
+  },
+];
+---
+
+<BaseLayout
+  title="Sneat Intelligence Ecosystem — Sneat Co."
+  description="Explore Riposter, WorthyThoughts, PainSpotter and Scoutios: connected tools for useful conversations, valuable ideas and problems worth solving."
+  canonical="https://sneat.co/intelligence-ecosystem/"
+  navActive="products"
+  navContext="Intelligence"
+>
+  <section class="section ie-hero">
+    <div class="container">
+      <p class="ie-eyebrow">Sneat Intelligence Ecosystem</p>
+      <h1>Find the signal.<br /><span>Choose what to do next.</span></h1>
+      <p class="ie-lead">A family of tools for learning from online conversations. Discover an idea, understand a customer’s problem, or join a discussion where your experience can help.</p>
+      <div class="hero-ctas ie-ctas">
+        <a href="#products" class="btn btn-primary">Find your starting point</a>
+        <a href="#how-it-connects" class="ie-text-link">How the tools connect <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="products" aria-labelledby="products-heading">
+    <div class="container">
+      <div class="ie-section-head">
+        <p class="ie-eyebrow">Start with your job</p>
+        <h2 id="products-heading">Which question brought you here?</h2>
+        <p>Each product has its own focus. Riposter is in private beta; the other products are coming soon. Visit their sites for the latest access information.</p>
+      </div>
+      <div class="ie-products">
+        {products.map((product) => (
+          <article class="card ie-product" id={product.id}>
+            <div class="ie-product-top">
+              <span class="ie-symbol" aria-hidden="true">{product.symbol}</span>
+              <span class:list={['ie-status', { 'ie-status-beta': product.id === 'riposter' }]}>{product.status}</span>
+            </div>
+            <h3>{product.name}</h3>
+            <p class="ie-job">{product.job}</p>
+            <p class="ie-audience">{product.audience}</p>
+            <p class="ie-description">{product.description}</p>
+            <a class="ie-text-link" href={product.href}>Explore {product.name} <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-connects" aria-labelledby="connect-heading">
+    <div class="container">
+      <div class="ie-foundation">
+        <div>
+          <p class="ie-eyebrow">The shared foundation · Coming soon</p>
+          <h2 id="connect-heading">Scoutios looks for meaning in the conversation.</h2>
+          <p>The same discussion can contain a useful idea, a recurring frustration and a chance to help. Scoutios is being designed to recognise these signals in context and make them useful to each product.</p>
+          <p>For developers, the longer-term plan is a discovery API: describe what matters to your application and receive relevant signals. The public API is planned.</p>
+          <a class="ie-text-link" href="https://scoutios.com/">Explore Scoutios <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ie-map" aria-label="Planned ecosystem: Scoutios connects conversation signals to Riposter, WorthyThoughts and PainSpotter">
+          <p class="ie-map-source">Articles, discussions and replies</p>
+          <span class="ie-map-arrow" aria-hidden="true">↓</span>
+          <div class="ie-map-core"><strong>Scoutios</strong><span>Find meaning in context</span></div>
+          <span class="ie-map-arrow" aria-hidden="true">↓</span>
+          <ul class="ie-map-destinations">
+            <li><a href="#riposter">Riposter</a><span>Conversations</span></li>
+            <li><a href="#worthy">WorthyThoughts</a><span>Ideas</span></li>
+            <li><a href="#painspotter">PainSpotter</a><span>Problems</span></li>
+          </ul>
+          <p class="ie-map-note">The planned connection between the products.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="example-heading">
+    <div class="container ie-example">
+      <div class="ie-section-head">
+        <p class="ie-eyebrow">One conversation, different next steps</p>
+        <h2 id="example-heading">Imagine a founder reading this.</h2>
+        <blockquote>“Every Friday I copy customer feedback into a spreadsheet. I still can’t tell which problems keep coming back.”</blockquote>
+        <p class="ie-example-note">Illustrative example of how the products are intended to work together.</p>
+      </div>
+      <dl class="ie-outcomes">
+        <div><dt>Keep the insight</dt><dd>WorthyThoughts could surface the idea that collecting feedback and understanding it are different jobs.</dd></div>
+        <div><dt>Investigate the problem</dt><dd>PainSpotter could connect this frustration with similar reports and the evidence behind them.</dd></div>
+        <div><dt>Have a useful conversation</dt><dd>Riposter could help you prepare a relevant reply or a question about the founder’s current workaround, for you to review.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container ie-next">
+      <div>
+        <h2>Start with the question you need to answer.</h2>
+        <p>Choose a product above to explore its focus and current access. Building the solution yourself? <a href="https://sneat.dev/">Explore the Sneat Dev tools</a>.</p>
+      </div>
+      <a href="/products/" class="ie-text-link">All Sneat Co. products <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <style>
+    .ie-hero { padding-bottom: 80px; }
+    .ie-eyebrow { color: var(--color-accent); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.1; letter-spacing: -.04em; max-width: 850px; margin-bottom: 24px; }
+    h1 span { color: var(--color-accent); }
+    .ie-lead { max-width: 680px; color: var(--color-text-secondary); font-size: 1.2rem; line-height: 1.7; }
+    .ie-ctas { justify-content: flex-start; align-items: center; margin-top: 32px; gap: 24px; }
+    .ie-text-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 650; }
+    .ie-section-head { max-width: 720px; margin-bottom: 32px; }
+    .ie-section-head > p:last-child { color: var(--color-text-secondary); }
+    .ie-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .ie-product { display: flex; flex-direction: column; padding: 28px; }
+    .ie-product-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .ie-symbol { font-size: 2rem; line-height: 1; color: var(--color-accent); }
+    .ie-status { font-size: .72rem; color: var(--color-text-secondary); padding: 4px 10px; background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: 999px; white-space: nowrap; }
+    .ie-status-beta { color: #23523d; background: #edf7f0; border-color: #c6dfcf; }
+    .ie-product h3 { font-size: 1.3rem; margin-bottom: 12px; }
+    .ie-product .ie-job { font-size: 1.15rem; line-height: 1.4; font-weight: 650; color: var(--color-text); margin-bottom: 12px; }
+    .ie-product .ie-audience { font-size: .8rem; margin-bottom: 20px; }
+    .ie-description { flex: 1; margin-bottom: 24px; }
+    .ie-foundation { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+    .ie-foundation > div > p:not(.ie-eyebrow) { color: var(--color-text-secondary); margin-bottom: 20px; }
+    .ie-map { text-align: center; border-top: 2px solid var(--color-accent); padding: 28px 0 0; }
+    .ie-map .ie-map-source { margin-bottom: 0; font-size: .9rem; }
+    .ie-map-arrow { display: block; color: var(--color-accent); font-size: 1.4rem; margin: 8px; }
+    .ie-map-core { background: #edf0ff; padding: 18px; border-radius: 8px; }
+    .ie-map-core strong { display: block; font-size: 1.3rem; }
+    .ie-map-core > span { display: block; font-size: .85rem; color: var(--color-text-secondary); }
+    .ie-map-destinations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
+    .ie-map-destinations a { font-size: .85rem; font-weight: 700; }
+    .ie-map-destinations span { display: block; font-size: .75rem; color: var(--color-text-secondary); }
+    .ie-map .ie-map-note { font-size: .75rem; margin: 24px 0 0; }
+    blockquote { border-left: 3px solid var(--color-accent); padding-left: 24px; font-size: 1.35rem; line-height: 1.6; margin: 24px 0 16px; }
+    .ie-example-note { font-size: .85rem; }
+    .ie-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--color-border); padding-top: 32px; }
+    .ie-outcomes dt { font-weight: 700; margin-bottom: 8px; }
+    .ie-outcomes dd { color: var(--color-text-secondary); font-size: .95rem; }
+    .ie-next { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .ie-next > div { max-width: 660px; }
+    .ie-next p { color: var(--color-text-secondary); }
+    .ie-next > a { flex-shrink: 0; }
+    a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; border-radius: 2px; }
+    @media (max-width: 900px) {
+      .ie-products { grid-template-columns: 1fr; }
+      .ie-product-top { margin-bottom: 16px; }
+      .ie-foundation { grid-template-columns: 1fr; gap: 40px; }
+      .ie-next { display: block; }
+      .ie-next > a { margin-top: 24px; }
+    }
+    @media (max-width: 640px) {
+      .ie-hero { padding-bottom: 64px; }
+      .ie-lead { font-size: 1.1rem; }
+      .ie-ctas { flex-wrap: wrap; gap: 20px; }
+      .ie-ctas .btn { font-size: 1rem; white-space: normal; }
+      .ie-outcomes { grid-template-columns: 1fr; gap: 24px; }
+      .ie-map-destinations { gap: 8px; }
+      .ie-map-destinations a { font-size: .75rem; }
+      .ie-map-destinations span { font-size: .7rem; }
+      blockquote { font-size: 1.15rem; padding-left: 18px; }
+    }
+  </style>
+</BaseLayout>
