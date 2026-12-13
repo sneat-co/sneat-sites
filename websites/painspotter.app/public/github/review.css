@@ -1,0 +1,47 @@
+[hidden] { display: none; }
+#link-count { font-size: .96rem; color: var(--indigo); }
+.container { max-width: 860px; }
+.header-inner > a:last-child { font-size: .9rem; font-weight: 650; }
+main.container { margin-block: clamp(32px, 6vw, 64px); }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.08; text-wrap: balance; }
+.lead { margin-top: 16px; }
+h2 { font-size: 1.38rem; line-height: 1.25; letter-spacing: -.025em; }
+#review-title { scroll-margin-block-start: 90px; }
+p { color: var(--muted); margin-top: 8px; }
+.input-panel { background: white; border: 1px solid var(--border); border-radius: 14px; padding: clamp(18px, 3vw, 28px); }
+label { display: block; font-size: .94rem; font-weight: 650; margin-top: 16px; }
+textarea, input, select {
+  display: block;
+  width: 100%;
+  margin: 8px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #8794a8;
+  border-radius: 7px;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--ink);
+  background: white;
+  resize: vertical;
+}
+#links { font-family: var(--mono); font-size: .94rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+button { font: inherit; border: 0; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.link-button { color: var(--indigo); background: transparent; font-size: .94rem; font-weight: 620; text-align: left; }
+.link-button:hover, .next a { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+.hint, .next, #status, #copy-status { margin-top: 16px; font-size: .92rem; }
+#status:empty, #copy-status:empty { margin: 0; }
+#status, #copy-status, #count { font-weight: 600; color: #3730a3; }
+#status.error, .error { color: #9a3412; }
+#review, .method { margin-top: 36px; border-top: 1px solid var(--border); padding-top: 28px; }
+#reports { margin: 12px 0 20px; }
+article { padding-block: 20px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+article a { font: 600 .87rem var(--mono); }
+article h3 { margin-top: 6px; font-size: 1.1rem; line-height: 1.4; }
+article textarea { field-sizing: content; min-height: 7rem; max-height: 20rem; }
+article select { max-width: 250px; }
+@media (max-width: 400px) {
+  .container { padding-inline: 14px; }
+  .header-inner > a:last-child { font-size: .82rem; }
+  .brand { gap: 6px; font-size: 1rem; }
+}

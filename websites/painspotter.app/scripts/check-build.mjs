@@ -1,3 +1,4 @@
+import { hasScopedPolicy } from './check-policy.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +9,7 @@ const site = 'https://painspotter.app';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/report.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
@@ -19,6 +20,8 @@ if (!/"pattern"\s*:\s*"painspotter\.app"/.test(wrangler)) fail('wrangler.jsonc m
 const descs = new Set();
 for (const [rel, expectedCanon, expectNoindex] of [
   ['index.html', `${site}/`, false],
+  ['github/index.html', `${site}/github/`, false],
+  ['daily/index.html', `${site}/daily/`, false],
   ['privacy/index.html', `${site}/privacy/`, false],
   ['404.html', null, true],
 ]) {
@@ -36,6 +39,18 @@ for (const [rel, expectedCanon, expectNoindex] of [
     fail(`${rel} missing For Investors footer link`);
   }
 }
+
+const read = file => readFileSync(join(dist, file), 'utf8');
+if (!read('sitemap.xml').includes('<loc>https://painspotter.app/github/</loc>')) fail('missing GitHub research page in sitemap');
+if (!read('sitemap.xml').includes('<loc>https://painspotter.app/daily/</loc>')) fail('missing daily report in sitemap');
+for (const file of ['index.html', 'github/index.html', 'privacy/index.html']) {
+  if (!read(file).includes('href="/daily/"')) fail(file + ' missing daily report');
+}
+if (!read('index.html').includes('href="/github/"')) fail('missing homepage entry point');
+for (const file of ['index.html', 'github/index.html']) {
+  if (!read(file).includes('href="https://riposter.app/my/github"')) fail(file + ' missing Riposter source search');
+}
+if (!hasScopedPolicy(read('_headers'))) fail('GitHub API access must be scoped to the review tool');
 
 if (failures.length) {
   console.error(`painspotter.app check failed (${failures.length}):\n- ` + failures.join('\n- '));

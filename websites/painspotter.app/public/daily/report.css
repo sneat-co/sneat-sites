@@ -1,0 +1,42 @@
+.container { max-width: 860px; }
+.header-inner > a:last-child { font-size: .9rem; font-weight: 650; }
+main { padding-block: clamp(32px, 6vw, 64px); }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.08; }
+.lead { margin: 14px 0 20px; }
+p { color: var(--muted); }
+#status { font-size: .93rem; font-weight: 600; color: #3730a3; }
+#status.stale { color: var(--orange-hover); }
+section { margin-top: 32px; }
+h2 { font-size: 1.38rem; line-height: 1.25; letter-spacing: -.025em; margin-bottom: 6px; }
+#groups, #leads { margin-top: 16px; }
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 14px 20px;
+}
+#groups article, #leads { background: white; border: 1px solid var(--border); border-radius: 12px; }
+#groups article + article { margin-top: 14px; }
+#leads article + article { border-top: 1px solid var(--border); }
+h3 { font-size: 1.06rem; line-height: 1.4; letter-spacing: -.01em; }
+h3 span { display: inline-block; font-size: .84rem; color: var(--orange-hover); margin-left: 12px; }
+article > a { font-size: .92rem; font-weight: 650; padding-block: 4px; }
+ul { list-style: none; grid-column: 1 / -1; }
+li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; justify-content: space-between; }
+li a { font: 500 .88rem/1.5 var(--mono); overflow-wrap: anywhere; padding-block: 6px; }
+time { color: var(--muted); font-size: .87rem; }
+.method { border-top: 1px solid var(--border); padding-top: 28px; }
+.method p { margin-top: 12px; }
+.method a { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+@media (max-width: 540px) {
+  article { padding: 14px; grid-template-columns: 1fr; }
+  article > a { grid-row: 3; justify-self: start; }
+  ul { margin-block: 4px; }
+}
+@media (max-width: 400px) {
+  .container { padding-inline: 14px; }
+  .header-inner > a:last-child { font-size: .82rem; }
+  .brand { gap: 6px; font-size: 1rem; }
+}

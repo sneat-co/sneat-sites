@@ -1,0 +1,100 @@
+import { readFileSync } from 'node:fs';
+import { hasScopedPolicy } from './check-policy.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { counts, loadReports, parseSources, suggestNote, summary } from '../dist/github/evidence.js';
+
+const root = 'https://github.com/cli/cli/issues/3292';
+const reply = root + '#issuecomment-456';
+const refs = parseSources('#sources=cli/cli/3292,cli/cli/3292/456', true);
+const issue = { html_url: root, number: 3292, title: 'Switching accounts', body: 'I cannot switch profiles.' };
+const comment = {
+  html_url: reply, issue_url: 'https://api.github.com/repos/cli/cli/issues/3292',
+  id: 456, body: 'My workaround is to use separate windows.',
+};
+
+test('Riposter fragments and pasted links refer to the same deduplicated sources', () => {
+  assert.deepEqual(parseSources(root + '\r\n' + reply), refs);
+  assert.equal(parseSources('#sources=CLI/CLI/3292,cli/cli/3292', true).length, 1);
+  assert.equal(parseSources('#sources=' + Array.from({length: 10}, (_, i) => 'foo/.github/' + (i + 1)).join(','), true).length, 10);
+  for (const bad of ['foo/bar/0', 'foo/bar/01', 'foo/bar/5/00', 'foo/bar/55?x', 'foo/../123', 'foo/%2e/123',
+    'foo%2Fbar/23', 'foo/bar/42%2Cfoo/bar/9', 'foo/bar/1/2/3', Array(11).fill('foo/bar/2').join(',')]) {
+    assert.throws(() => parseSources('#sources=' + bad, true));
+  }
+  for (const bad of [root + '?token=foo', reply + '#extra', 'https://notgithub.com/a/b/issues/1',
+    'https://github.com/../repo/issues/1', 'https://github.com/owner/repo/pull/42', '', 'A'.repeat(2401)]) {
+    assert.throws(() => parseSources(bad));
+  }
+});
+
+test('explicit pain sentences outrank generic comments about a problem', () => {
+  const obstacle = 'This is a daily pain point for anyone switching profiles.';
+  const fix = 'The workaround is to open another terminal.';
+  const other = 'The patch was closed for a problem with the label.';
+  assert.equal(suggestNote([obstacle, other, fix].join(' ')), obstacle + '\n' + fix);
+  assert.equal(suggestNote(other + ' The friction affects daily work.'), 'The friction affects daily work.');
+  assert.equal(suggestNote('<!-- A problem with the form. -->\n> Can’t quote this.\n' + fix), fix);
+});
+
+test('loads public links without ambient credentials, reuses issue reads and distinguishes thread counts', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    calls.push({url, opts});
+    return Response.json(url.endsWith('/456') ? comment : issue);
+  });
+  const result = await loadReports(refs, new AbortController().signal);
+  assert.deepEqual(calls.map(c => c.url), [comment.issue_url, 'https://api.github.com/repos/cli/cli/issues/comments/456']);
+  for (const { opts } of calls) {
+    assert.equal(opts.credentials, 'omit');
+    assert.equal(opts.cache, 'no-store');
+    assert.equal(opts.redirect, 'error');
+    assert.equal(opts.referrerPolicy, 'no-referrer');
+  }
+  assert.equal(result[1].note, comment.body);
+  assert.equal(counts(result), '2 sources across 1 distinct issue');
+  result[0].verdict = 'Unrelated';
+  result[1].verdict = 'Contradicts';
+  result[1].note = 'Edited note';
+  const text = summary('Our claim', result, 'Does this still happen?');
+  assert.match(text, /Contradicts/);
+  assert.match(text, /Edited note/);
+  assert.ok(text.includes(reply));
+  assert.doesNotMatch(text, /Unrelated|cannot switch/);
+});
+
+test('rejects private or unavailable sources, PRs and mismatched comments while retaining other evidence', async t => {
+  const load = () => loadReports(refs, new AbortController().signal);
+  const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, pull_request: {} }));
+  assert.ok((await load()).every(item => item.error));
+  for (const status of [404, 403, 429]) {
+    mock.mock.mockImplementation(async () => new Response(null, {status}));
+    assert.ok((await load()).every(item => item.error));
+  }
+  for (const key of ['issue_url', 'html_url', 'id']) {
+    mock.mock.mockImplementation(async url => Response.json(url.endsWith('/456') ? { ...comment, [key]: 'other' } : issue));
+    const result = await load();
+    assert.equal(result[0].note, issue.body);
+    assert.ok(result[1].error);
+    assert.ok(!summary('', result, '').includes(reply));
+  }
+});
+
+test('template comments and code never become evidence or join two unrelated fragments', () => {
+  const note = 'I cannot switch to my work account.';
+  const boilerplate = '<!-- Our daily pain point\nis hidden. -->';
+  assert.equal(suggestNote(boilerplate + note + '<!-- The workaround is incomplete'), note);
+  assert.equal(suggestNote('short' + boilerplate + 'word'), '');
+  assert.equal(suggestNote('```\nThis issue is a pain point.\n```' + note), note);
+  assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
+});
+
+test('the only added CSP source must be the exact public GitHub API origin on the tool', () => {
+  const rules = readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.ok(hasScopedPolicy(rules));
+  for (const wrong of ['https://api.github.com.invalid', 'https://other.invalid/api.github.com',
+    'https://api.github.com https://other.invalid', 'https://api.github.com@other.invalid']) {
+    assert.equal(hasScopedPolicy(rules.replace('https://api.github.com', wrong)), false);
+  }
+  assert.equal(hasScopedPolicy(rules.replace('/github/*', '/*')), false);
+  assert.equal(hasScopedPolicy(rules.replace('! Content-Security-Policy', '')), false);
+});

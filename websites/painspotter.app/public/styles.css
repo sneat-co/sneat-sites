@@ -137,3 +137,11 @@ a:hover { text-decoration: underline; }
 @media (max-width: 480px) {
   .status-pill { display: none; }
 }
+
+.research-hint { margin-top: 20px; color: var(--muted); max-width: 62ch; }
+.research-hint a, #ecosystem .card a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+@media (max-width: 380px) {
+  .header-inner { padding-inline: 14px; gap: 8px; }
+  .nav-cta { padding-inline: 9px; }
+  .hero h1 { font-size: 1.95rem; }
+}
