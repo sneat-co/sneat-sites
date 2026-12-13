@@ -27,6 +27,8 @@
 - Why one connected place: https://sneat.family/#why
 - Tech stack (on sneat.app): https://sneat.app/en/about/tech-stack/
 - Features: https://sneat.family/features/
+- Family calendar (built for weekly routines; change one date without breaking the series): https://sneat.family/family-calendar/
+- Kids' weekly classes, clubs and lessons calendar: https://sneat.family/recurring-kids-activities/
 - AI assistant (coming soon): https://sneat.family/features/#ai
 - For busy parents: https://sneat.family/families/parents/
 - Children & activities: https://sneat.family/families/children-and-activities/

@@ -14,6 +14,7 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     title: 'Product',
     links: [
       { id: 'features', label: 'Features', href: '/features/' },
+      { id: 'calendar', label: 'Family calendar', href: '/family-calendar/' },
       { id: 'ai', label: 'AI assistant (coming soon)', href: '/features/#ai' },
       { id: 'cards', label: 'Sneat.Family Cards', href: '/card/' },
       { id: 'pricing', label: 'Pricing', href: '/pricing/' },
@@ -25,6 +26,7 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
       { id: 'why', label: 'Why one connected place?', href: '/#why' },
       { id: 'parents', label: 'For parents', href: '/families/parents/' },
       { id: 'children', label: 'Children & activities', href: '/families/children-and-activities/' },
+      { id: 'kids-activities', label: 'Kids’ classes & clubs calendar', href: '/recurring-kids-activities/' },
       { id: 'elderly', label: 'Elderly parents', href: '/families/elderly-parents/' },
       { id: 'story', label: 'The origin story', href: '/story/' },
     ],

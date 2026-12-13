@@ -1,0 +1,183 @@
+# sneat.family — long-term SEO strategy
+
+**Status:** Draft, phase 1 started 2026-12-13
+**Owner:** founder · **Site:** `websites/sneat.family` (Astro → Cloudflare)
+**Related:** `sneat-specs/spec/decisions/0004-sneat-family-domain-and-positioning.md`
+
+## 1. The bet in one paragraph
+
+General "family calendar app" searches belong to listicles (ClickUp, Care.com,
+Mommy Poppins) and to big brands (Cozi, Skylight, TimeTree, FamCal), and a new
+domain will not outrank them for years. What none of them answer well is the
+**weekly routine of children's activities**: swimming on Tuesdays, football on
+Monday and Thursday, piano every other Saturday. One lesson gets cancelled, one
+moves for a match, and the rest of the term stays as it was. Sneat's calendar
+was built around exactly that. A recurring *happening* has slots on chosen
+weekdays, one occurrence can be moved or removed and the change undone, the
+whole series can be edited, and each activity belongs to a family member. So we
+enter search through **recurring kids' activities**, a long-tail parent problem
+we can answer better than anyone, and widen from there to the family calendar,
+then to family admin (assets, documents, renewals, budget) as those ship.
+
+Positioning stays as decision 0004 sets it: Sneat is a connected family system,
+not a calendar utility. The calendar is the **search entry point**, not the
+brand story: search pages lead with the calendar problem, then show how it
+connects to children, contacts and the rest.
+
+## 2. Keyword research
+
+### Method and limits (read before trusting any tier)
+
+- No paid keyword tool was used. Tiers below come from SERP inspection (who
+  ranks, what intent the page answers) and third-party hints (Exploding Topics
+  shows ~2.9K/month for "family shared calendar", trending up).
+- The search tool returned **US** results; the site writes en-GB and prices in
+  EUR. UK, Ireland and EU English SERPs must be checked separately.
+- **Every volume is an estimate to validate** in Google Search Console (after
+  verification) and Google Keyword Planner. Re-tier after 8 weeks of GSC data.
+
+Difficulty: **H** = listicles/big brands own page one; **M** = mixed, some
+forum/app-store results; **L** = thin or off-target results (a real opening).
+
+### Cluster A: recurring kids' activities (primary, phase 1)
+
+| Keyword | Intent | Est. volume | Difficulty | Target page |
+|---|---|---|---|---|
+| kids activity schedule app | find a tool | mid | M | `/recurring-kids-activities/` |
+| calendar for kids activities | find a tool | mid | M | `/recurring-kids-activities/` |
+| app to track kids after-school activities | find a tool | low | L–M | `/recurring-kids-activities/` |
+| weekly schedule for kids classes / weekly kids timetable | plan | mid | M | `/recurring-kids-activities/` |
+| recurring events calendar app family | find a tool | low | L | `/family-calendar/` |
+| cancel one occurrence of a recurring event (family calendar) | how-to | low | L | guide (phase 2) |
+| how to organise kids' extracurricular activities | how-to | mid | M | guide (phase 2) |
+| kids club and lessons organiser | find a tool | low | L | `/recurring-kids-activities/` |
+| who's doing pick-up app / school run rota | find a tool | low | L–M | guide (phase 2) |
+
+Why it is winnable: the "recurring + kids' classes" query today returns
+tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
+*teacher's* problem. The *parent's* version of the same query has no good page.
+
+### Cluster B: family calendar (secondary, compounding)
+
+| Keyword | Intent | Est. volume | Difficulty | Target page |
+|---|---|---|---|---|
+| family calendar app | find a tool | high | H | `/family-calendar/` |
+| shared family calendar | find a tool | high | H | `/family-calendar/` |
+| best family calendar app | compare | high | H | none now (listicle-owned) |
+| family organiser app (UK spelling) | find a tool | mid | M | homepage |
+| family planner app | find a tool | mid | M | homepage |
+| co-parenting calendar / two-household calendar | find a tool | mid | M | `/families/parents/` + guide (phase 2) |
+| family calendar for grandparents | find a tool | low | L | `/families/elderly-parents/` |
+| Cozi alternative / TimeTree alternative | switch | low–mid | M | factual comparison (phase 3, see §6) |
+
+### Cluster C: family admin (phase 3, when the product ships)
+
+| Keyword | Status in product | Plan |
+|---|---|---|
+| household inventory app / home asset tracker | Assetus exists; **not on the site** | page when the founder confirms it is live for families |
+| track car MOT and insurance renewal / renewal reminder app | `soon` | page when renewals ship |
+| family document organiser | `soon` | page when documents ship |
+| family budget app / shared household budget | `soon` | page when budgeting ships; agree split with sneat.money first |
+
+No pages for features that are not live: thin "coming soon" pages rank badly
+and contradict the honesty rule in `capabilities.ts`.
+
+### Domain ownership (avoid competing with ourselves)
+
+| Domain | Owns |
+|---|---|
+| sneat.family | family calendar, kids' activities, family admin, family budget *for households* |
+| sneat.money | money apps (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes |
+| calendarius.app | **decision needed**: today a separate Calendarius landing. If it targets the same calendar terms, it splits authority. Recommend: noindex it or point it at sneat.family/family-calendar/ |
+| sneat.app | the app; no SEO marketing (decision 0004) |
+
+## 3. Site architecture
+
+Hub-and-spoke, few pages, each owning one intent (pages were folded on
+2026-12-10; keep the count low):
+
+```
+/                                   brand + "family organiser" terms
+├── /family-calendar/               HUB: family calendar app, shared family calendar
+│   ├── /recurring-kids-activities/ SPOKE: kids' classes, weekly timetable (phase 1)
+│   ├── /families/parents/          SPOKE: two homes, co-parenting (exists)
+│   └── /families/elderly-parents/  SPOKE: grandparents (exists)
+├── /families/children-and-activities/  people view of a child's activities (exists; links to the spoke)
+└── /guides/…                       phase 2: how-to articles feeding the spokes
+```
+
+Every spoke links up to the hub; the hub links to every spoke; the homepage
+and footer link to the hub.
+
+## 4. Roadmap
+
+### Phase 1: foundation and entry pages (now, December 2026)
+
+1. `/family-calendar/` hub and `/recurring-kids-activities/` spoke, with
+   keyword-bearing titles, FAQPage + BreadcrumbList JSON-LD, and links from the
+   footer, homepage, features and children pages. **Done in this change.**
+2. `llms.txt` lists both pages. **Done in this change.**
+3. Founder: verify sneat.family in Google Search Console and Bing Webmaster
+   Tools, submit `sitemap-index.xml`.
+4. Founder decision: homepage `<title>` currently carries no search term
+   (`sneat.family — Every family has one person who remembers everything`).
+   Proposed: `Family organiser & shared family calendar | sneat.family`, keeping
+   the line as the on-page H1.
+
+### Phase 2: guides that earn links (January to March 2027)
+
+One article a fortnight, each answering one parent problem, with a real worked
+example and a link to its spoke. Starting set:
+
+- How to keep track of kids' after-school activities (without a spreadsheet)
+- What to do when one lesson is cancelled: managing a weekly timetable
+- A weekly school-run and pick-up rota that two parents can share
+- Free printable weekly activity planner (PDF + "do it in Sneat" CTA): the most
+  linkable asset in this niche
+- Two homes, one calendar: co-parenting schedules that work
+
+### Phase 3: widen (from April 2027)
+
+- Cluster C pages as each capability turns `now`.
+- Factual comparison pages ("Sneat and Cozi: which suits recurring activities")
+  if decision 0004 allows them; no attacking competitors.
+- Localisation: the language switcher exists; the first non-English locale
+  should be chosen from GSC impressions by country.
+
+### Off-page (ongoing)
+
+- Product directories: AlternativeTo, Product Hunt, G2/Capterra (family
+  category), app-store listings linking back to sneat.family.
+- Parent communities and club newsletters: offer the printable planner.
+- Sports clubs via Sneat Club (sneat.club): every club that invites parents to
+  RSVP is a natural link and referral source.
+
+## 5. Measurement
+
+| Metric | Source | Phase 1 target (by end of March 2027) |
+|---|---|---|
+| Indexed pages | GSC | all sitemap pages indexed |
+| Impressions for cluster A terms | GSC | growing month on month; first page-one long-tail term |
+| Clicks to sign-up (`*_create_account` events) from SEO landings | GA4 | tracked per landing |
+| Referring domains | GSC links / Ahrefs free | 10+ |
+
+Review this document quarterly; re-tier keywords from real GSC data.
+
+## 6. Product gaps search exposes
+
+Parents searching this niche expect these; each is a ranking and conversion gap:
+
+- **Import / subscribe to calendar feeds** (club and school ICS feeds, Google
+  Calendar sync). Not supported today; the pages make no such claim.
+- **Term dates and holiday skips** for a weekly class. Not verified in the UI;
+  not claimed.
+- **Series end date** (a 10-week course). Not verified; not claimed.
+
+## 7. Decisions needed
+
+1. Amend decision 0004: calendar as the search entry point, brand narrative
+   unchanged.
+2. Homepage `<title>` change (phase 1, item 4).
+3. calendarius.app: noindex, redirect or keep separate?
+4. Assets (Assetus) for families: live enough to market?
+5. Search Console and Bing Webmaster verification (founder access needed).
