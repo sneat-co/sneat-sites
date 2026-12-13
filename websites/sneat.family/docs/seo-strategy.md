@@ -160,8 +160,9 @@ and footer link to the hub.
    2026-12-13). Make sure the submitted sitemap is `sitemap-index.xml` (not
    `/sitemap.xml`, which is a 404). Bing Webmaster Tools: still to add (it can
    import the site from Search Console).
-4. Homepage `<title>` now carries search terms: `Family organiser: shared
-   calendar, budget, bills and assets | sneat.family`; the brand line stays the
+4. Homepage `<title>` now carries search terms: `Family calendar, budget,
+   bills and assets in one connected place | sneat.family` (no "organiser":
+   ADR 0004 rejects that framing); the brand line stays the
    on-page headline and OG title. **Done.**
 5. `/family-assets/`, `/family-budget/`, `/family-debts/` hubs (founder
    2026-12-13: treat Assetus, Budgetus and Debtus as ready for landing

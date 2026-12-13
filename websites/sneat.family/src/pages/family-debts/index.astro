@@ -16,9 +16,9 @@ import { breadcrumbLd, faqLd } from '../../data/seo';
 const path = '/family-debts/';
 
 const steps = [
-  { n: '1', t: 'Record it in seconds', d: 'I lent or I borrowed, who with, how much, in which currency, and a note: “Concert tickets for Mum’s birthday.”' },
+  { n: '1', t: 'Record it once', d: 'I lent or I borrowed, who with, how much, in which currency, and a note: “Concert tickets for Mum’s birthday.”' },
   { n: '2', t: 'See the balance per person', d: 'Each person shows a running balance: they owe you, or you owe them. No more trying to remember who paid for what.' },
-  { n: '3', t: 'Add a due date if it has one', d: 'The loan for the deposit is due back in June? Put the date on it.' },
+  { n: '3', t: 'Add a due date if it has one', d: 'The loan for the deposit is due back in June? Put the date on it, and add it to the family calendar.' },
   { n: '4', t: 'Settle up', d: 'Record a repayment, in full or in part, and the balance updates. When everything is cleared, everyone is settled up.' },
 ];
 
@@ -28,7 +28,7 @@ const faqs = [
   { q: 'Can I record partial repayments?',
     a: 'Yes. Settle up any amount; the balance with that person updates and the repayment stays in the history.' },
   { q: 'Does it handle different currencies?',
-    a: 'Yes. Each transfer has its own currency, useful when family lives in another country.' },
+    a: 'Yes. Each transfer has its own currency; today that is euro or US dollar.' },
   { q: 'Does it move money?',
     a: 'No. It records who owes whom; you pay each other however you normally do.' },
   { q: 'How is this different from the family budget?',
@@ -61,8 +61,8 @@ const jsonld = [
     <div class="container narrow">
       <p class="lede">
         Money between family and friends is easy to lend and hard to remember. A few months later
-        nobody is sure whether it was €150 or €200, or whether it was already paid back. A written,
-        shared record keeps it friendly: the numbers are clear, so nobody has to bring it up.
+        nobody is sure whether it was €150 or €200, or whether it was already paid back. A written
+        record keeps it friendly: the numbers are clear, so there is nothing to argue about.
       </p>
     </div>
   </section>

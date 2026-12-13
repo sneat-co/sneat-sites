@@ -30,7 +30,7 @@
 - Features: https://sneat.family/features/
 - Family calendar (built for weekly routines; change one date without breaking the series): https://sneat.family/family-calendar/
 - Kids' weekly classes, clubs and lessons calendar: https://sneat.family/recurring-kids-activities/
-- Family assets and renewals (cars, home, appliances, valuables, documents): https://sneat.family/family-assets/
+- Family assets and renewals (cars, home, appliances, valuables, passports and licences): https://sneat.family/family-assets/
 - Family budget and household bills: https://sneat.family/family-budget/
 - Who owes whom (money lent to family and friends): https://sneat.family/family-debts/
 - AI assistant (coming soon): https://sneat.family/features/#ai

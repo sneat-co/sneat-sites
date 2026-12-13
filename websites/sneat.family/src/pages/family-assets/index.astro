@@ -4,7 +4,7 @@
 // docs/seo-strategy.md, cluster E). Founder, 2026-12-13: treat Assetus as ready.
 // Claims match the Assetus UI: categories (vehicle, property, appliance,
 // electronics, valuables, sports equipment, digital asset, document, utility),
-// Dates (car tax, test, next service, lease), warranties, documents (passport,
+// Dates (car tax, test, next service; lease dates are stored but not listed as renewals), warranties, documents (passport,
 // ID card, driving licence, insurance linked to a vehicle, warranty), Upcoming
 // renewals (Overdue / Due soon), History, Mileage and fuel, Transfer asset.
 // Not claimed: notifications, photos, file uploads, valuations from the market.
@@ -19,18 +19,18 @@ const path = '/family-assets/';
 
 const kinds = [
   { e: '🚗', t: 'Cars', d: 'Registration, make and model, with the car tax, test and next service dates, plus mileage and fuel costs.' },
-  { e: '🏡', t: 'Home and property', d: 'The house or flat, with its address, and the utilities and services that keep it running.' },
+  { e: '🏡', t: 'Home and property', d: 'The house or flat with its address; utilities such as energy and broadband are kept as their own records with renewal dates.' },
   { e: '🧺', t: 'Appliances and electronics', d: 'The washing machine, the laptop and the TV, each with its warranty end date.' },
   { e: '💍', t: 'Valuables', d: 'Jewellery, art and the things worth knowing about if you ever need to claim.' },
-  { e: '🚲', t: 'Sports equipment', d: 'Bikes, skis and kit, so you know what the family has and where it is.' },
-  { e: '🛂', t: 'Documents', d: 'Passports, ID cards, driving licences and insurance policies, with their numbers and expiry dates.' },
+  { e: '🚲', t: 'Sports equipment', d: 'Bikes, skis and kit, with make, model and the frame or serial number, so you know what the family has.' },
+  { e: '🛂', t: 'Documents', d: 'Passports, ID cards, driving licences and insurance policies: their numbers and expiry dates (storing the files themselves is coming soon).' },
 ];
 
 const faqs = [
   { q: 'What is a family asset tracker?',
     a: 'A shared record of what your family owns: cars, the home, appliances, electronics, valuables and important documents, with the dates and details that matter for each. Everyone in the family space sees the same list, so it doesn’t live in one person’s head or one person’s email.' },
   { q: 'Can I see what needs renewing soon?',
-    a: 'Yes. Sneat App gathers every upcoming renewal into one list: car tax and test, insurance, passports and licences, warranties and leases. Each is marked overdue or due soon.' },
+    a: 'Yes. Sneat App gathers every upcoming renewal into one list: car tax and test, insurance, passports and licences, warranties and utility contracts. Each is marked overdue or due soon.' },
   { q: 'Can I link car insurance to the car it covers?',
     a: 'Yes. An insurance policy is recorded as a document with its number and validity, and linked to the vehicle it insures.' },
   { q: 'Does it keep a history of each asset?',
@@ -102,9 +102,9 @@ const jsonld = [
           <span class="eyebrow">Renewals</span>
           <h2>One list of what’s due</h2>
           <p class="lede">
-            Car tax, the car test, insurance, passports, licences, warranties and leases all come
-            together in one upcoming renewals list. Anything overdue is marked overdue; anything close is
-            marked due soon.
+            Car tax, the car test, insurance, passports, licences, warranties and utility contracts all come
+            together in one upcoming renewals list. Anything overdue is marked overdue; everything else
+            due in the coming year is marked due soon.
           </p>
           <p class="mt-3">
             Each date belongs to an asset, so the insurance renewal sits with the car it covers and the
