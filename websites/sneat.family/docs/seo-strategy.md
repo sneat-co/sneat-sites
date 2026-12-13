@@ -177,7 +177,7 @@ Parents searching this niche expect these; each is a ranking and conversion gap:
   or be cancelled; moving the day means editing the whole series.
 - **Fortnightly repeats** and **series edits from a given date**. Not supported.
 
-## 8. Claims verified against the UI (2026-12-13)
+## 7. Claims verified against the UI (2026-12-13)
 
 Grep these labels in `sneat-co/calendarius/frontend/libs/extensions/calendarius/ui/src/lib/components`
 before writing new calendar copy:
@@ -191,7 +191,7 @@ before writing new calendar copy:
 | Assign to a family member, filter by person | "Assign to member"; `calendar-filter/contacts-filter` |
 | Invitation replies the family can see | `src/data/capabilities.ts` `rsvp` (founder-confirmed 2026-12-10) |
 
-## 7. Decisions needed
+## 8. Decisions needed
 
 1. Amend decision 0004: calendar as the search entry point, brand narrative
    unchanged.
