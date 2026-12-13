@@ -117,8 +117,10 @@ and footer link to the hub.
    keyword-bearing titles, FAQPage + BreadcrumbList JSON-LD, and links from the
    footer, homepage, features and children pages. **Done in this change.**
 2. `llms.txt` lists both pages. **Done in this change.**
-3. Founder: verify sneat.family in Google Search Console and Bing Webmaster
-   Tools, submit `sitemap-index.xml`.
+3. Google Search Console: sneat.family added by the founder (confirmed
+   2026-12-13). Make sure the submitted sitemap is `sitemap-index.xml` (not
+   `/sitemap.xml`, which is a 404). Bing Webmaster Tools: still to add (it can
+   import the site from Search Console).
 4. Founder decision: homepage `<title>` currently carries no search term
    (`sneat.family — Every family has one person who remembers everything`).
    Proposed: `Family organiser & shared family calendar | sneat.family`, keeping
@@ -198,4 +200,4 @@ before writing new calendar copy:
 2. Homepage `<title>` change (phase 1, item 4).
 3. calendarius.app: noindex, redirect or keep separate?
 4. Assets (Assetus) for families: live enough to market?
-5. Search Console and Bing Webmaster verification (founder access needed).
+5. Bing Webmaster Tools: import the site from Search Console (founder access needed).
