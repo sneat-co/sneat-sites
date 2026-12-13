@@ -10,10 +10,10 @@ General "family calendar app" searches belong to listicles (ClickUp, Care.com,
 Mommy Poppins) and to big brands (Cozi, Skylight, TimeTree, FamCal), and a new
 domain will not outrank them for years. What none of them answer well is the
 **weekly routine of children's activities**: swimming on Tuesdays, football on
-Monday and Thursday, piano every other Saturday. One lesson gets cancelled, one
-moves for a match, and the rest of the term stays as it was. Sneat's calendar
+Monday and Thursday, piano on Saturday. One lesson gets cancelled, one
+starts later for a match, and the rest of the term stays as it was. Sneat's calendar
 was built around exactly that. A recurring *happening* has slots on chosen
-weekdays, one occurrence can be moved or removed and the change undone, the
+weekdays, one occurrence can have its time changed or be cancelled and the change undone, the
 whole series can be edited, and each activity belongs to a family member. So we
 enter search through **recurring kids' activities**, a long-tail parent problem
 we can answer better than anyone, and widen from there to the family calendar,
@@ -172,6 +172,24 @@ Parents searching this niche expect these; each is a ranking and conversion gap:
 - **Term dates and holiday skips** for a weekly class. Not verified in the UI;
   not claimed.
 - **Series end date** (a 10-week course). Not verified; not claimed.
+- **Move one occurrence to another day** (a lesson swapped from Tuesday to
+  Thursday this week only). Today one occurrence can only have its time changed
+  or be cancelled; moving the day means editing the whole series.
+- **Fortnightly repeats** and **series edits from a given date**. Not supported.
+
+## 8. Claims verified against the UI (2026-12-13)
+
+Grep these labels in `sneat-co/calendarius/frontend/libs/extensions/calendarius/ui/src/lib/components`
+before writing new calendar copy:
+
+| Claim | UI evidence |
+|---|---|
+| Weekly on any weekdays, monthly, yearly | `happening-slot-form.component.ts` `repeatsOptions` |
+| Cancel one occurrence, undo it | `slot-context-menu.component.html` "Cancel 1 on", "Revoke cancellation"; shown as "canceled" in `day-slot-item` |
+| Change one occurrence's time, undo it | "Adjust time for", "Cancel time adjustment" |
+| Change the whole series' day or time | "Edit series" / "Change date or time" |
+| Assign to a family member, filter by person | "Assign to member"; `calendar-filter/contacts-filter` |
+| Invitation replies the family can see | `src/data/capabilities.ts` `rsvp` (founder-confirmed 2026-12-10) |
 
 ## 7. Decisions needed
 
