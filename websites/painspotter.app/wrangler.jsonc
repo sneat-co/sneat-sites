@@ -14,7 +14,7 @@
   ],
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/daily", "/api/daily/settings"],
+    "run_worker_first": ["/api/daily", "/api/daily/settings", "/api/daily/scan"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

@@ -1,5 +1,6 @@
+import { scanControls } from './scan.js';
 import { signIn, logOut } from './auth.js';
-import { nextRun } from './plan.js';
+import { nextRun, planChanged } from './plan.js';
 import { getSources, setSources } from './sources.js';
 
 const byId = id => document.getElementById(id);
@@ -10,6 +11,7 @@ const format = date => new Intl.DateTimeFormat('en-GB', {
 let user;
 let current;
 let busy = false;
+const scans = scanControls(() => ({ user, current, busy, dirty: Boolean(changed()) }), () => render(true));
 
 for (const day of [1, 2, 3, 4, 5, 6, 0]) {
   const name = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][day];
@@ -35,8 +37,7 @@ function draft() {
 }
 
 function changed() {
-  const plan = draft();
-  return current && Object.keys(plan).some(k => JSON.stringify(plan[k]) !== JSON.stringify(current[k]));
+  return current && planChanged(draft(), current);
 }
 
 function active(plan) {
@@ -44,6 +45,7 @@ function active(plan) {
 }
 
 function edit() {
+  scans.sync();
   clearFieldError();
   const plan = draft();
   const additions = ['repositories', 'organizations'].reduce((n, k) =>
@@ -70,20 +72,20 @@ function render(keepDraft = false) {
   byId('pause').hidden = !current?.enabled;
   byId('save').hidden = Boolean(current?.enabled);
   byId('enable').textContent = current?.enabled ? 'Save changes' : 'Save and enable';
-  byId('action-title').textContent = current?.enabled ? 'Update harvesting' : 'Start harvesting';
+  byId('action-title').textContent = current?.enabled ? 'Update harvesting' : 'Schedule harvesting';
   byId('impact').textContent = current?.enabled
     ? 'Save to apply edits. Pausing or removing every source turns harvesting off.'
-    : 'Save with harvesting off or enable the schedule for the shared public report.';
+    : 'For a one-time scan, save while off and use Scan now above. Enable the schedule for recurring scans.';
   if (current) {
     byId('usage').textContent = (current.used || 0) + ' AI inputs used today.';
     byId('authentication').textContent = current.app ? 'GitHub App configured for discovery.' : 'Discovery uses GitHub’s public API.';
-    byId('state').textContent = current.enabled ? 'Harvesting on' : 'Harvesting off';
+    byId('state').textContent = current.enabled ? 'Schedule on' : 'Schedule off';
     byId('state').classList.toggle('active', current.enabled);
-    byId('next').textContent = current.nextRun ? 'Next scan · ' + format(current.nextRun) : 'No scan scheduled.';
+    byId('next').textContent = current.nextRun ? 'Next scan · ' + format(current.nextRun) : 'No automatic scan scheduled.';
     const running = current.progress?.filter(p => p.page > 1 || p.offset > 0) || [];
     byId('progress').textContent = running.length ? 'Organization progress · ' +
       running.map(p => p.name + ' · page ' + p.page + ' · ' + p.offset + ' checked').join(', ') : '';
-    const labels = { success: 'Completed', partial: 'Some sources unavailable', failed: 'Failed. Check repository access', running: 'In progress', cancelled: 'Cancelled' };
+    const labels = { success: 'Completed', partial: 'Some sources unavailable', failed: 'Failed. Check repository access', running: 'In progress', cancelled: 'Cancelled', unknown: 'Status unavailable' };
     byId('last').textContent = current.lastRun ? 'Last scan · ' + format(current.lastRun) + ' · ' + labels[current.status] : '';
   }
   if (!keepDraft) {
@@ -134,6 +136,7 @@ function resetNotice() {
 
 function lock(value) {
   busy = value;
+  scans.sync();
   byId('editor').disabled = busy || !current;
   for (const id of ['login', 'logout', 'pause', 'reload']) byId(id).disabled = busy;
 }
@@ -178,9 +181,10 @@ async function request(body, keepDraft = false) {
     if (!res.ok) throw Error();
     current = await res.json();
     render(keepDraft);
+    scans.loaded();
     if (body) {
       byId('notice').textContent = keepDraft ? 'Harvesting paused.' + (changed() ? ' Your edits are still unsaved.' : '')
-        : current.enabled ? 'Schedule saved. Harvesting is on.' : 'Settings saved. Harvesting is off.';
+        : current.enabled ? 'Schedule saved.' : 'Settings saved. The schedule is off.';
       byId('notice').scrollIntoView({ block: 'nearest' });
     }
   } catch (error) {

@@ -6,7 +6,7 @@
 
 > Approve the bounded settings and 24-hour AI cache
 
-Earlier approvals on 13 December 2026 were “Yes, one shared public report managed by operators” and “Approve the public report and first run”. The operator must explicitly select sources, a schedule and a daily limit. No deployment creates settings, schedules a scan or runs a bootstrap.
+Earlier approvals on 13 December 2026 were “Yes, one shared public report managed by operators” and “Approve the public report and first run”. The operator must explicitly select sources and a daily limit. Recurring scans also require a schedule. No deployment creates settings, schedules a scan or runs a bootstrap.
 
 ## Operator controls
 
@@ -18,6 +18,12 @@ Open `/daily/settings/` and use a Google account with Riposter operator access. 
 - Up to five new sources are checked immediately. Larger imports defer verification to the scanner to protect GitHub quota. Public repositories with issues enabled are eligible. Organization discovery requests public repositories in creation order, one page of 100 at a time. It keeps a page number and offset and rechecks the list on subsequent passes. GitHub changes during a pass can shift page boundaries. A later pass picks up newly eligible sources.
 - A schedule starts a pass. Four repositories can be attempted every 15 minutes. A batch checks at most one organization page. Priority advances work by up to two time slots, while age prevents starvation. Pending work may continue after midnight. A missed or unavailable source can be checked again on a later pass. A batch can still publish from its successful sources.
 - The daily limit counts short excerpts sent for embedding. The coordinator spreads the remaining budget across outstanding batches, reserves before provider calls and releases unused capacity on finalization. A cancelled or interrupted batch can retain its reservation for that UTC day. When exhausted, outstanding work waits until the next UTC day. A single alarm handles both pacing and cache expiry.
+
+## Scan now and progress
+
+Save at least one active source and a daily AI limit. Choose **Save while off** to leave scheduling disabled. **Scan now** publishes one batch to the shared public report, even when scheduling is off. It checks up to four repositories by priority, including at most one organization page. Paused sources and individual overrides still apply. The run leaves the operator's schedule unchanged. It can delay the next batch to respect the shared 15-minute interval or daily limits. With scheduling off it leaves no alarm or candidate cache.
+
+The same operator check protects both methods of `/api/daily/scan`. POST accepts only the saved revision. One manual batch reuses the same accounting and records as a scheduled batch. GET joins the active batch without starting one and returns 204 while idle. The settings page checks a known scheduled start once and can reconnect on request. Streams contain transient progress followed by the validated report on successful publication. Closing the page disconnects the observer. It does not cancel the batch. Neither live events nor browser tokens are stored. No automatic POST retries are made. Provider failures or concurrent edits can leave the previous report visible. Cloudflare KV may take a short time to reflect a publication outside the inline preview.
 
 ## Optional discovery authorization
 

@@ -45,9 +45,9 @@ export async function readReport(env, now) {
 }
 
 export async function refresh(env, repositories, now, request = fetch, options = {}) {
-  const { prior = [], limit = maxIssues, failed } = options;
+  const { prior = [], limit = maxIssues, failed, update } = options;
   const generated = new Date(now).toISOString();
-  const samples = await harvest(repositories, now, request, failed);
+  const samples = await harvest(repositories, now, request, failed, update);
   if (failed?.length === repositories.length) throw Error('All sources failed');
   const entries = new Map();
   const id = ref => ref.split('/').slice(0, 3).join('/').toLowerCase();
@@ -55,13 +55,14 @@ export async function refresh(env, repositories, now, request = fetch, options =
     if (Date.parse(item.link.date) > now - week) entries.set(id(item.link.ref), item);
   }
   const inputs = samples.filter(({ source }) => !entries.has(id(source.project + '/' + source.number)));
+  update?.({ stage: 'grouping' });
   const fresh = await embed(inputs, env.AI, limit);
   for (const item of fresh) entries.set(id(item.link.ref), item);
   const candidates = [...entries.values()].slice(-maxIssues);
   const allowed = repositories.concat(prior.map(c => c.link.ref.split('/').slice(0, 2).join('/')));
   const report = projectReport({ generated, groups: group(candidates) }, now, allowed);
   return {
-    candidates, used: fresh.length,
+    candidates, used: fresh.length, report,
     publish: () => env.REPORT.put(key, JSON.stringify(report), { expirationTtl: week / 1000 }),
   };
 }

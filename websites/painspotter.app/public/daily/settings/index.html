@@ -46,6 +46,21 @@
       </div>
       <button id="pause" class="btn btn-outline" type="button" hidden>Pause harvesting</button>
     </section>
+    <section id="scan-panel" aria-label="Scan now and live progress" hidden>
+      <div class="line">
+        <h2>Scan activity</h2>
+        <button id="scan-now" type="button" class="btn btn-primary" aria-describedby="scan-impact scan-hint">Scan now</button>
+      </div>
+      <p id="scan-impact">Check up to four saved repositories, highest priority first. This updates the public report and uses today’s AI allowance. No schedule required. Scans are spaced at least 15 minutes apart.</p>
+      <p id="scan-hint"></p>
+      <div id="scan-activity" hidden>
+        <p id="scan-status" role="status" aria-live="polite"></p>
+        <progress id="scan-progress" aria-label="Repositories checked" hidden></progress>
+        <div id="scan-results"></div>
+        <a id="scan-report" href="/daily/" target="_blank" rel="noopener noreferrer" hidden>Open public report ↗</a>
+      </div>
+      <button id="scan-reconnect" type="button" class="text-btn">Check scan progress</button>
+    </section>
     <p id="notice" role="status"></p>
     <form id="form" autocomplete="off">
       <fieldset id="editor" disabled>
@@ -96,8 +111,8 @@
           <p id="authentication"></p>
         </section>
         <section class="actions">
-          <h2 id="action-title">Start harvesting</h2>
-          <p id="impact">Save with harvesting off or enable the schedule for the shared public report.</p>
+          <h2 id="action-title">Schedule harvesting</h2>
+          <p id="impact">For a one-time scan, save while off and use Scan now above. Enable the schedule for recurring scans.</p>
           <p>Pausing stops future scans. Published links expire within seven days.</p>
           <div class="buttons">
             <button type="button" class="btn btn-primary" id="enable">Save and enable</button>

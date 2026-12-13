@@ -1,3 +1,4 @@
+import { scanFeed } from './scan.js';
 import { defaults } from '../public/daily/settings/plan.js';
 import { batch, nextBatch, queue, spacing, tomorrow } from './batches.js';
 import { refresh } from './report.js';
@@ -34,11 +35,18 @@ export class GitHubHarvester {
     return plan;
   }
 
+  progress(plan) {
+    return plan.work.filter(w => w.kind === 'organizations').map(({ name, page, offset }) => ({ name, page, offset }));
+  }
+
   view(plan) {
     const { work, expires, date, ...publicPlan } = plan;
+    // A previous isolate may have stopped mid-run. Only a live feed can
+    // support a running status. The reservation still counts toward quota.
+    if (publicPlan.status === 'running' && !this.active) publicPlan.status = 'failed';
     return Response.json({
       ...publicPlan, app: Boolean(this.env.GITHUB_APP_ID && this.env.GITHUB_INSTALLATION_ID && this.env.GITHUB_PRIVATE_KEY),
-      progress: work.filter(w => w.kind === 'organizations').map(({ name, page, offset }) => ({ name, page, offset })),
+      progress: this.progress(plan),
     });
   }
 
@@ -53,6 +61,25 @@ export class GitHubHarvester {
   }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === '/scan') {
+      if (request.method === 'GET') return this.active?.subscribe() ?? new Response(null, { status: 204 });
+      const { revision } = await request.json();
+      const now = Date.now();
+      const plan = await this.current(now);
+      const reject = (status, error, retryAt) => Response.json({ error, retryAt }, { status });
+      if (plan.revision !== revision) return reject(409, 'conflict');
+      if (this.active) return reject(409, 'running');
+      if (![...plan.repositories, ...plan.organizations].some(s => !s.paused)) return reject(422, 'sources');
+      if (!plan.budget) return reject(422, 'budget');
+      if (plan.used >= plan.budget || plan.batches >= 96) return reject(429, 'limit', iso(tomorrow(now)));
+      const ready = Date.parse(plan.lastRun) + spacing;
+      if (ready > now) return reject(429, 'cooldown', iso(ready));
+      const feed = scanFeed('manual', iso(now));
+      const response = feed.subscribe();
+      // Keep completing the batch if a browser disconnects. Never retry a POST.
+      this.ctx.waitUntil(this.run(plan, now, feed, true));
+      return response;
+    }
     if (request.method === 'GET') return this.view(await this.current(Date.now()));
     const changes = await request.json();
     const now = Date.now();
@@ -84,7 +111,24 @@ export class GitHubHarvester {
       await this.schedule(plan);
       return;
     }
-    const prior = plan.expires ? await store.get('candidates') || [] : [];
+    if (this.active) return;
+    await this.run(plan, now, scanFeed('scheduled', iso(now)), false);
+  }
+
+  async run(plan, now, feed, manual) {
+    this.active = feed;
+    let result;
+    try {
+      result = await this.execute(plan, now, feed.update, manual);
+    } finally {
+      feed.update({ stage: 'complete', status: 'failed', ...result });
+      this.active = null;
+    }
+  }
+
+  async execute(plan, now, update, manual) {
+    const store = this.ctx.storage;
+    const prior = plan.expires > now ? await store.get('candidates') || [] : [];
     // Reserve the highest possible cost before provider I/O. Pausing or
     // changing settings cannot reclaim potentially spent inputs or batches.
     const available = plan.budget - plan.used;
@@ -93,43 +137,50 @@ export class GitHubHarvester {
     plan.batches++;
     plan.lastRun = iso(now);
     plan.status = 'running';
-    plan.nextRun = iso(now + spacing);
+    plan.nextRun = plan.enabled ? iso(now + spacing) : null;
     await this.schedule(plan);
 
     let report;
     let attempted = 0;
+    let more = false;
     try {
-      const { repos, failures, remaining } = await batch(plan, now, this.env);
+      const { repos, failures, remaining } = await batch(plan, now, this.env, { manual, update });
+      more = remaining > 0;
       const failed = [];
       plan.status = failures ? 'partial' : 'success';
       if (repos.length) {
         // Spread the available AI quota over the outstanding work.
-        const limit = Math.min(reserved, Math.ceil(available / (1 + Math.ceil(remaining / 4))));
+        const limit = manual ? reserved : Math.min(reserved, Math.ceil(available / (1 + Math.ceil(remaining / 4))));
         const AI = { run: (model, input) => {
           if (Date.now() >= tomorrow(now)) throw Error('Day changed');
           attempted += input.text.length;
           return this.env.AI.run(model, input);
         } };
-        report = await refresh({ REPORT: this.env.REPORT, AI }, repos, now, fetch, { prior, limit, failed });
+        report = await refresh({ REPORT: this.env.REPORT, AI }, repos, now, fetch, { prior, limit, failed, update });
         if (failed.length) plan.status = 'partial';
       } else if (failures) plan.status = 'failed';
     } catch {
       plan.status = 'failed';
     }
 
-    await this.ctx.blockConcurrencyWhile(async () => {
+    return this.ctx.blockConcurrencyWhile(async () => {
       const current = await this.current(Date.now());
-      if (current.revision !== plan.revision || current.lastRun !== plan.lastRun || !current.enabled) return;
+      if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) {
+        return { status: 'cancelled', revision: current.revision };
+      }
       plan.used -= reserved - attempted;
       const changes = [];
+      let published;
       if (Date.now() >= tomorrow(now)) {
         plan.status = 'cancelled';
         delete plan.expires;
         changes.push(store.delete('candidates'));
       } else if (report) {
         try {
+          update({ stage: 'publishing' });
           await report.publish();
-          if (report.candidates.length) {
+          published = report.report;
+          if (plan.enabled && report.candidates.length) {
             plan.expires = tomorrow(now);
             changes.push(store.put('candidates', report.candidates));
           }
@@ -139,6 +190,8 @@ export class GitHubHarvester {
       }
       plan.nextRun = nextBatch(plan, now);
       await this.schedule(plan, changes);
+      return { status: plan.status, report: published, more, used: plan.used, batches: plan.batches,
+        nextRun: plan.nextRun, revision: plan.revision, inputs: attempted, progress: this.progress(plan) };
     });
   }
 }
