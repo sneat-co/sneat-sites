@@ -47,6 +47,10 @@ function unit(vector) {
 export const labels = new Set(topics.keys());
 
 export async function cluster(samples, ai) {
+  return group(await embed(samples, ai, maxIssues));
+}
+
+export async function embed(samples, ai, limit) {
   if (samples.length > maxIssues) throw Error('Sample exceeds budget');
   const reports = [];
   for (const { source, time, text } of samples) {
@@ -58,6 +62,7 @@ export async function cluster(samples, ai) {
     ).map(([label]) => label);
     if (!matches.length) continue;
     const ref = [source.project, source.number, source.comment].filter(Boolean).join('/');
+    if (reports.length >= limit) break;
     reports.push({ text, matches, link: { ref, date: new Date(time).toISOString() } });
   }
   const vectors = [];
@@ -68,6 +73,13 @@ export async function cluster(samples, ai) {
     vectors.push(...result.data.map(unit));
   }
 
+  // Excerpts never cross the boundary into the private candidate cache.
+  return reports.map(({ matches, link }, i) => ({ matches, link, vector: vectors[i] }));
+}
+
+export function group(reports) {
+  if (reports.length > maxIssues) throw Error('Too many candidates');
+  const vectors = reports.map(item => item.vector);
   // Complete linkage. Every pair across a proposed merge must be similar.
   // This avoids combining unrelated issues through a chain of weak neighbours.
   const similarity = vectors.map(a => vectors.map(b => a.reduce((sum, n, k) => sum + n * b[k], 0)));

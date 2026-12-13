@@ -6,7 +6,7 @@
   "description": "painspotter.app \u2014 Evidence-based problem and opportunity intelligence and public GitHub research",
   "scripts": {
     "build": "rm -rf dist && cp -R public dist && esbuild src/auth.js --bundle --format=esm --minify --outfile=dist/daily/settings/auth.js",
-    "check": "node scripts/check-build.mjs && node --check dist/github/review.js && node --check dist/daily/report.js && node --check dist/daily/settings/settings.js && node --test scripts/*.test.mjs",
+    "check": "node scripts/check-build.mjs && node --check dist/github/review.js && node --check dist/daily/report.js && node --check dist/daily/settings/settings.js && node --check dist/daily/settings/sources.js && node --test scripts/*.test.mjs",
     "deploy": "pnpm build && pnpm check && wrangler deploy"
   },
   "devDependencies": {

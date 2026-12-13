@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>GitHub harvesting settings | PainSpotter</title>
-  <meta name="description" content="Choose public GitHub repositories, schedule issue and comment scans and manage the shared PainSpotter report with operator access.">
+  <meta name="description" content="Monitor public GitHub repositories or organizations, set schedules and manage the AI input limit for the shared PainSpotter report.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/daily/settings/settings.css">
@@ -42,6 +42,7 @@
         <h2 id="state"></h2>
         <p id="next"></p>
         <p id="last"></p>
+        <p id="progress"></p>
       </div>
       <button id="pause" class="btn btn-outline" type="button" hidden>Pause harvesting</button>
     </section>
@@ -49,14 +50,26 @@
     <form id="form" autocomplete="off">
       <fieldset id="editor" disabled>
         <section>
-          <div class="line"><h2>Repositories</h2><span id="count"></span></div>
-          <p id="hint">Enter a public repository as owner/repo or paste its GitHub URL. Issues must be enabled.</p>
-          <div id="repositories"></div>
-          <button type="button" class="text-btn" id="add">+ Add repository</button>
+          <div class="line"><h2>Sources</h2><span id="count"></span></div>
+          <p>Track public issues and comments. An organization automatically includes new public repositories with issues enabled.</p>
+          <div class="buttons">
+            <button type="button" class="btn btn-outline" id="add-repository">+ Add repository</button>
+            <button type="button" class="btn btn-outline" id="add-organization">+ Add organization</button>
+          </div>
+          <p id="empty">No sources yet. Add a repository or an organization to get started.</p>
+          <div id="search" hidden>
+            <label for="filter">Find a source</label>
+            <input id="filter" type="search" placeholder="Search by name" autocomplete="off">
+          </div>
+          <p id="dirty" role="status" hidden>Unsaved changes. Save below to apply them.</p>
+          <ul id="sources"></ul>
+          <p id="matches" role="status"></p>
+          <p id="overrides" hidden>To change one repository in an organization, add it separately. Its own settings take priority. Pause that repository to exclude it. Removing it restores organization coverage.</p>
+          <p id="validation" hidden>For more than five new sources we check availability when scanning. Private repositories are always skipped.</p>
         </section>
         <section>
-          <h2>Schedule</h2>
-          <p>Run once on each selected day. All times are in UTC.</p>
+          <h2>Default schedule</h2>
+          <p>Start on the selected days in UTC. Large scans run in batches. You can set different days and times for individual sources.</p>
           <fieldset>
             <legend>Scan days</legend>
             <div class="days" id="days"></div>
@@ -72,6 +85,16 @@
             <p id="preview" aria-live="polite"></p>
           </div>
         </section>
+        <section>
+          <h2>AI processing</h2>
+          <label for="budget">Daily limit for AI inputs</label>
+          <div class="time-row">
+            <input type="number" inputmode="numeric" id="budget" min="1" max="300" step="1" aria-describedby="budget-hint">
+            <p id="budget-hint">1 to 300 short excerpts across all sources. Resets at midnight UTC.</p>
+          </div>
+          <p id="usage"></p>
+          <p id="authentication"></p>
+        </section>
         <section class="actions">
           <h2 id="action-title">Start harvesting</h2>
           <p id="impact">Save with harvesting off or enable the schedule for the shared public report.</p>
@@ -84,6 +107,34 @@
         </section>
       </fieldset>
     </form>
+    <dialog id="source-dialog" aria-labelledby="dialog-title">
+      <form id="source-form" autocomplete="off">
+        <h2 id="dialog-title"></h2>
+        <label id="source-label" for="source-name"></label>
+        <textarea id="source-name" rows="2" spellcheck="false" autocapitalize="off" maxlength="22000" aria-describedby="source-hint"></textarea>
+        <p id="source-hint"></p>
+        <div class="choices">
+          <label>Priority
+            <select id="priority"><option value="high">High</option><option value="normal">Normal</option><option value="low">Low</option></select>
+          </label>
+          <label><input id="source-paused" type="checkbox"> Pause this source</label>
+        </div>
+        <p>Higher priority sources go first when several scans are due.</p>
+        <label class="custom"><input type="checkbox" id="custom"> Use a different schedule</label>
+        <fieldset id="override" hidden>
+          <legend>Scan days</legend>
+          <div id="source-days" class="days"></div>
+          <label class="custom" for="source-time">Start time (UTC)</label>
+          <input id="source-time" type="time">
+        </fieldset>
+        <p id="source-error" role="alert"></p>
+        <div class="buttons">
+          <button type="submit" class="btn btn-primary" id="apply-source">Add to list</button>
+          <button type="button" class="btn btn-outline" id="cancel-source">Cancel</button>
+        </div>
+        <p>Save the list on the settings page to apply your changes.</p>
+      </form>
+    </dialog>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">

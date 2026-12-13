@@ -1,6 +1,8 @@
 import { parseSources } from '../../github/evidence.js';
 
-export const limit = 3;
+export const limits = { repositories: 100, organizations: 10 };
+export const kinds = Object.keys(limits);
+export const defaults = name => ({ name, paused: false, priority: 'normal', days: [], time: '' });
 
 // Match Riposter's repository input. Use the same identifier parser as review.
 export function repository(value) {
@@ -30,4 +32,10 @@ export function nextRun({ days, time, lastRun }, now) {
     date.setUTCDate(date.getUTCDate() + 1);
   }
   return null;
+}
+
+export function organization(value) {
+  if (typeof value !== 'string') return '';
+  const slug = value.trim().replace(/^https:\/\/github\.com\/(?:orgs\/)?/i, '').replace(/\/$/, '');
+  return /^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(slug) && !slug.includes('--') ? slug : '';
 }
