@@ -12,3 +12,14 @@
 /private-beta /pricing/ 301
 /about/tech-stack/ https://sneat.app/en/about/tech-stack/ 301
 /about/tech-stack https://sneat.app/en/about/tech-stack/ 301
+
+# SEO pages shortened (2026-12-13): the domain already says "family",
+# so paths do not repeat it.
+/family-calendar/ /calendar/ 301
+/family-calendar /calendar/ 301
+/family-assets/ /assets/ 301
+/family-assets /assets/ 301
+/family-budget/ /budget/ 301
+/family-budget /budget/ 301
+/family-debts/ /debts/ 301
+/family-debts /debts/ 301

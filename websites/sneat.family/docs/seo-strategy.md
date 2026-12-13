@@ -60,7 +60,7 @@ forum/app-store results; **L** = thin or off-target results (a real opening).
 | calendar for kids activities | find a tool | mid | M | `/recurring-kids-activities/` |
 | app to track kids after-school activities | find a tool | low | L–M | `/recurring-kids-activities/` |
 | weekly schedule for kids classes / weekly kids timetable | plan | mid | M | `/recurring-kids-activities/` |
-| recurring events calendar app family | find a tool | low | L | `/family-calendar/` |
+| recurring events calendar app family | find a tool | low | L | `/calendar/` |
 | cancel one occurrence of a recurring event (family calendar) | how-to | low | L | guide (phase 2) |
 | how to organise kids' extracurricular activities | how-to | mid | M | guide (phase 2) |
 | kids club and lessons organiser | find a tool | low | L | `/recurring-kids-activities/` |
@@ -74,8 +74,8 @@ tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
 
 | Keyword | Intent | Est. volume | Difficulty | Target page |
 |---|---|---|---|---|
-| family calendar app | find a tool | high | H | `/family-calendar/` |
-| shared family calendar | find a tool | high | H | `/family-calendar/` |
+| family calendar app | find a tool | high | H | `/calendar/` |
+| shared family calendar | find a tool | high | H | `/calendar/` |
 | best family calendar app | compare | high | H | none now (listicle-owned) |
 | family organiser app (UK spelling) | find a tool | mid | M | homepage |
 | family planner app | find a tool | mid | M | homepage |
@@ -87,8 +87,8 @@ tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
 
 | Keyword | Intent | Est. volume | Difficulty | Target page |
 |---|---|---|---|---|
-| shared family address book / family contacts app | find a tool | low–mid | L–M | `/family-contacts/` (phase 2) |
-| emergency contacts list for family / babysitter | plan | mid | M | guide + `/family-contacts/` |
+| shared family address book / family contacts app | find a tool | low–mid | L–M | `/contacts/` (phase 2) |
+| emergency contacts list for family / babysitter | plan | mid | M | guide + `/contacts/` |
 | keep track of kids' friends' parents / coaches contacts | how-to | low | L | guide |
 | contacts for elderly parent's carers | plan | low | L | `/families/elderly-parents/` |
 
@@ -96,17 +96,17 @@ tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
 
 | Keyword | Product status | Plan |
 |---|---|---|
-| family budget app / shared household budget | Budgetus | `/family-budget/` (built) |
-| household bills tracker / monthly bills organiser | Budgetus (bills, regular monthly commitments) | `/family-budget/` (built) |
-| track money lent to family and friends / who owes whom app / IOU tracker | Debtus | `/family-debts/` (built) |
+| family budget app / shared household budget | Budgetus | `/budget/` (built) |
+| household bills tracker / monthly bills organiser | Budgetus (bills, regular monthly commitments) | `/budget/` (built) |
+| track money lent to family and friends / who owes whom app / IOU tracker | Debtus | `/debts/` (built) |
 | split expenses with family / between parents | Splitus (sneat.money) | family-framed page only; generic terms stay on sneat.money |
 
 ### Cluster E: household admin (phase 1 for assets and renewals)
 
 | Keyword | Product status | Plan |
 |---|---|---|
-| household inventory app / home asset tracker / family asset tracker | Assetus | `/family-assets/` (built) |
-| car tax and insurance renewal / passport expiry tracker | Assetus renewals list | `/family-assets/` now; spoke guide in phase 2 |
+| household inventory app / home asset tracker / family asset tracker | Assetus | `/assets/` (built) |
+| car tax and insurance renewal / passport expiry tracker | Assetus renewals list | `/assets/` now; spoke guide in phase 2 |
 | family document organiser | `soon` | page when documents ship |
 
 No pages for features that are not live: thin "coming soon" pages rank badly
@@ -129,19 +129,24 @@ frame belongs to the product's own domain.
 ## 3. Site architecture
 
 Hub-and-spoke, few pages, each owning one intent (pages were folded on
-2026-12-10; keep the count low):
+2026-12-10; keep the count low).
+
+URLs do not repeat the domain's word: `/calendar/`, not `/family-calendar/`
+(the `/family-*/` paths of 2026-12-13 301 to the short ones). "family" is
+already in the hostname, which search engines read; the page title and H1
+carry the full phrase.
 
 ```
 /                                   brand + "family organiser" terms
-├── /family-calendar/               HUB: family calendar app, shared family calendar
+├── /calendar/                      HUB: family calendar app, shared family calendar
 │   ├── /recurring-kids-activities/ SPOKE: kids' classes, weekly timetable (phase 1)
 │   ├── /families/parents/          SPOKE: two homes, co-parenting (exists)
 │   └── /families/elderly-parents/  SPOKE: grandparents (exists)
 ├── /families/children-and-activities/  people view of a child's activities (exists; links to the spoke)
-├── /family-contacts/               HUB, phase 2: shared family address book, emergency contacts
-├── /family-assets/                 HUB: home inventory, cars, documents, renewals (built)
-├── /family-budget/                 HUB: household bills, monthly commitments (built)
-│   └── /family-debts/              SPOKE: who owes whom (built)
+├── /contacts/                      HUB, phase 2: shared family address book, emergency contacts
+├── /assets/                        HUB: home inventory, cars, documents, renewals (built)
+├── /budget/                        HUB: household bills, monthly commitments (built)
+│   └── /debts/                     SPOKE: who owes whom (built)
 └── /guides/…                       phase 2: how-to articles feeding the spokes
 ```
 
@@ -152,7 +157,7 @@ and footer link to the hub.
 
 ### Phase 1: foundation and entry pages (now, December 2026)
 
-1. `/family-calendar/` hub and `/recurring-kids-activities/` spoke, with
+1. `/calendar/` hub and `/recurring-kids-activities/` spoke, with
    keyword-bearing titles, FAQPage + BreadcrumbList JSON-LD, and links from the
    footer, homepage, features and children pages. **Done in this change.**
 2. `llms.txt` lists both pages. **Done in this change.**
@@ -164,7 +169,7 @@ and footer link to the hub.
    bills and assets in one connected place | sneat.family` (no "organiser":
    ADR 0004 rejects that framing); the brand line stays the
    on-page headline and OG title. **Done.**
-5. `/family-assets/`, `/family-budget/`, `/family-debts/` hubs (founder
+5. `/assets/`, `/budget/`, `/debts/` hubs (founder
    2026-12-13: treat Assetus, Budgetus and Debtus as ready for landing
    materials). **Done in this change.**
 
@@ -182,7 +187,7 @@ example and a link to its spoke. Starting set:
 
 ### Phase 3: widen (from April 2027)
 
-- Cluster C (contacts) hub `/family-contacts/` in phase 2, since contacts are live.
+- Cluster C (contacts) hub `/contacts/` in phase 2, since contacts are live.
 - Spokes under assets (car renewals, passport expiry) and budget (cost of kids' activities) as guides show demand in GSC.
 - Factual comparison pages ("Sneat and Cozi: which suits recurring activities")
   if decision 0004 allows them; no attacking competitors.
