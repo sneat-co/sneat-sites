@@ -4,13 +4,17 @@
   "compatibility_date": "2025-01-01",
   "main": "src/index.js",
   "ai": { "binding": "AI" },
-  "triggers": { "crons": ["35 8 * * *"] },
+  "triggers": { "crons": [] },
+  "durable_objects": {
+    "bindings": [{ "name": "HARVESTER", "class_name": "GitHubHarvester" }]
+  },
+  "migrations": [{ "tag": "github-harvester-v1", "new_sqlite_classes": ["GitHubHarvester"] }],
   "kv_namespaces": [
     { "binding": "REPORT", "id": "ad0b32cfbc9b452d9a1b1d79b8a7e126" }
   ],
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/daily"],
+    "run_worker_first": ["/api/daily", "/api/daily/settings"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

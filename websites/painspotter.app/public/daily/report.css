@@ -1,6 +1,6 @@
 .container { max-width: 860px; }
 .header-inner > a:last-child { font-size: .9rem; font-weight: 650; }
-main { padding-block: clamp(32px, 6vw, 64px); }
+main.container { padding-block: clamp(32px, 6vw, 64px); }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.045em; line-height: 1.08; }
 .lead { margin: 14px 0 20px; }
 p { color: var(--muted); }
@@ -40,3 +40,4 @@ time { color: var(--muted); font-size: .87rem; }
   .header-inner > a:last-child { font-size: .82rem; }
   .brand { gap: 6px; font-size: 1rem; }
 }
+#status + a { margin-top: 16px; }

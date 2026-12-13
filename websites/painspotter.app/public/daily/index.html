@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Daily GitHub pain points report | PainSpotter</title>
-  <meta name="description" content="Explore recent GitHub issues and workarounds in VS Code, GitHub CLI and Docker Compose. Review AI groups and check the original reports yourself.">
+  <title>GitHub pain points report | PainSpotter</title>
+  <meta name="description" content="Explore problems and workarounds in recent public GitHub issues. Compare related reports grouped by AI and review the original sources.">
   <link rel="canonical" href="https://painspotter.app/daily/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://painspotter.app/daily/">
-  <meta property="og:title" content="Daily GitHub pain points report | PainSpotter">
-  <meta property="og:description" content="See where developers get stuck across three public repositories. Follow the evidence back to GitHub.">
+  <meta property="og:title" content="GitHub pain points report | PainSpotter">
+  <meta property="og:description" content="See where developers get stuck in public GitHub repositories. Follow the evidence back to GitHub.">
   <meta property="og:image" content="https://painspotter.app/og-image.png">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -28,10 +28,11 @@
     </div>
   </header>
   <main class="container" id="main">
-    <p class="eyebrow">Daily report · Last 7 days</p>
+    <p class="eyebrow">Public report · Last 7 days</p>
     <h1>GitHub pain points</h1>
-    <p class="lead">See where developers get stuck in GitHub CLI, VS Code and Docker Compose. Compare related issues or follow a single lead back to GitHub.</p>
+    <p class="lead">See where developers get stuck in public repositories. Compare related issues or follow a single lead back to GitHub.</p>
     <p id="status" role="status"></p>
+    <a class="btn btn-outline" href="/daily/settings/">Manage harvesting →</a>
     <noscript>Enable JavaScript to see the latest report.</noscript>
     <section id="repeated" hidden>
       <h2>Similar reports</h2>
@@ -45,7 +46,7 @@
     </section>
     <section class="method">
       <h2>How we pick reports</h2>
-      <p>At 08:35 UTC each day we sample up to 50 recent public issues and 50 comments per repository in <strong>cli/cli</strong>, <strong>microsoft/vscode</strong> and <strong>docker/compose</strong>. A new comment on an older issue can qualify. We skip pull requests and bot accounts.</p>
+      <p>When operators enable harvesting, each scheduled scan samples up to 50 public issues and 50 comments per selected repository. A new comment on an older issue can qualify. We skip pull requests and bot accounts.</p>
       <p>We look for English descriptions of problems or workarounds. AI compares short excerpts from up to 60 distinct issues. We show up to 12 topics, starting with topics that have the most similar reports across separate issues. We link to one source per issue.</p>
       <p>This sample can miss problems and include resolved issues. Similar wording can have different causes. Counts measure issues in this sample. Several issues may come from the same person.</p>
       <p>Looking for a different product? <a href="https://riposter.app/my/github">Search GitHub in Riposter ↗</a> and <a href="/github/">review your own links</a>.</p>

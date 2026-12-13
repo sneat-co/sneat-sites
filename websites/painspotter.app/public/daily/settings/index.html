@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>GitHub harvesting settings | PainSpotter</title>
+  <meta name="description" content="Choose public GitHub repositories, schedule issue and comment scans and manage the shared PainSpotter report with operator access.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/daily/settings/settings.css">
+  <script type="module" src="/daily/settings/settings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="PainSpotter home">
+        <span class="brand-mark" aria-hidden="true">PS</span><span>PainSpotter</span>
+      </a>
+      <a href="/daily/">View report ↗</a>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <p class="eyebrow">Public report settings</p>
+    <h1>GitHub harvesting</h1>
+    <p class="lead">Choose where to look for recurring problems. PainSpotter groups related issues and comments with AI and publishes the topics, counts, dates and source links.</p>
+    <noscript>Enable JavaScript to manage harvesting.</noscript>
+    <section class="account" aria-label="Operator access">
+      <div>
+        <strong id="account">Sign in to manage this report</strong>
+        <p id="access">Use your Riposter operator account. The empty form below is a preview.</p>
+      </div>
+      <button id="login" class="btn btn-primary" type="button">Sign in with Google</button>
+      <button id="logout" class="btn btn-outline" type="button" hidden>Sign out</button>
+    </section>
+    <div class="notice" role="alert" id="error" tabindex="-1" hidden></div>
+    <button id="reload" type="button" class="text-btn" hidden>Load latest settings and discard edits</button>
+    <section id="summary" class="summary" aria-label="Current schedule" hidden>
+      <div>
+        <h2 id="state"></h2>
+        <p id="next"></p>
+        <p id="last"></p>
+      </div>
+      <button id="pause" class="btn btn-outline" type="button" hidden>Pause harvesting</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <form id="form" autocomplete="off">
+      <fieldset id="editor" disabled>
+        <section>
+          <div class="line"><h2>Repositories</h2><span id="count"></span></div>
+          <p id="hint">Enter a public repository as owner/repo or paste its GitHub URL. Issues must be enabled.</p>
+          <div id="repositories"></div>
+          <button type="button" class="text-btn" id="add">+ Add repository</button>
+        </section>
+        <section>
+          <h2>Schedule</h2>
+          <p>Run once on each selected day. All times are in UTC.</p>
+          <fieldset>
+            <legend>Scan days</legend>
+            <div class="days" id="days"></div>
+          </fieldset>
+          <div class="presets">
+            <button type="button" class="text-btn" id="daily">Every day</button>
+            <button type="button" class="text-btn" id="weekdays">Weekdays</button>
+            <button type="button" class="text-btn" id="clear">Clear days</button>
+          </div>
+          <label for="time">Start time (UTC)</label>
+          <div class="time-row">
+            <input id="time" type="time" step="60">
+            <p id="preview" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="actions">
+          <h2 id="action-title">Start harvesting</h2>
+          <p id="impact">Save with harvesting off or enable the schedule for the shared public report.</p>
+          <p>Pausing stops future scans. Published links expire within seven days.</p>
+          <div class="buttons">
+            <button type="button" class="btn btn-primary" id="enable">Save and enable</button>
+            <button type="button" class="btn btn-outline" id="save">Save while off</button>
+            <button type="button" class="text-btn" id="discard" hidden>Discard edits</button>
+          </div>
+        </section>
+      </fieldset>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-note">© 2026 <a href="https://sneat.co/">Sneat Co.</a></span>
+      <div class="footer-links">
+        <a href="/daily/">Report</a><a href="/privacy/">Privacy</a>
+        <a href="https://sneat.co/for-investors/intelligence/">For Investors</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

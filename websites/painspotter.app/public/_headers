@@ -10,3 +10,9 @@
 /github/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; connect-src https://api.github.com
+
+/daily/settings/*
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://apis.google.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://auth.sneat.co; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com

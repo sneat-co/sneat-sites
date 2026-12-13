@@ -9,7 +9,7 @@ const site = 'https://painspotter.app';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/report.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
@@ -23,6 +23,7 @@ for (const [rel, expectedCanon, expectNoindex] of [
   ['github/index.html', `${site}/github/`, false],
   ['daily/index.html', `${site}/daily/`, false],
   ['privacy/index.html', `${site}/privacy/`, false],
+  ['daily/settings/index.html', null, true],
   ['404.html', null, true],
 ]) {
   const html = readFileSync(join(dist, rel), 'utf8');
@@ -50,6 +51,10 @@ if (!read('index.html').includes('href="/github/"')) fail('missing homepage entr
 for (const file of ['index.html', 'github/index.html']) {
   if (!read(file).includes('href="https://riposter.app/my/github"')) fail(file + ' missing Riposter source search');
 }
+for (const file of ['index.html', 'daily/index.html']) {
+  if (!read(file).includes('href="/daily/settings/"')) fail(file + ' missing harvesting controls');
+}
+if (!/"crons"\s*:\s*\[\s*\]/.test(wrangler)) fail('Do not deploy a preset schedule');
 if (!hasScopedPolicy(read('_headers'))) fail('GitHub API access must be scoped to the review tool');
 
 if (failures.length) {

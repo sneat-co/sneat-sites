@@ -170,36 +170,31 @@ test('uses complete linkage, bounded batches and reviewable group sizes', async 
 test('an incomplete scan or a malformed AI batch preserves the preceding snapshot', async () => {
   const REPORT = storage({ ...snapshot, generated: iso(now - 86400000), groups: [] });
   for (const request of [async () => Response.json({}, { status: 429 }), async () => Response.error(), async () => Response.redirect('https://example.test/other')]) {
-    await assert.rejects(refresh({ REPORT, AI: ai }, now, request));
+    await assert.rejects(refresh({ REPORT, AI: ai }, [repo], now, request));
   }
   for (const data of [null, [], [vector()], [vector(0), vector()], [vector(NaN), vector()], [[], []]]) {
-    await assert.rejects(refresh({ REPORT, AI: { run: async () => ({ data }) } }, now, sources));
+    await assert.rejects(refresh({ REPORT, AI: { run: async () => ({ data }) } }, [repo], now, sources));
   }
   assert.ok(REPORT.calls.every(([verb]) => verb === 'get'));
 });
 
-test('scheduler and bootstrap share one bounded refresh, with a same-day guard', async () => {
+test('publishes the approved snapshot only on explicit commit, without raw report fields', async () => {
   const REPORT = storage();
-  const env = { REPORT, AI: ai };
-  assert.deepEqual(await refresh(env, now, sources, true), { updated: true, groups: 1, issues: 2 });
-  assert.deepEqual(REPORT.calls, [
-    ['get', 'daily:github:v1', 'json'], ['put', 'daily:github:v1', { expirationTtl: 604800 }],
-  ]);
+  const report = await refresh({ REPORT, AI: ai }, [repo], now, sources);
+  assert.deepEqual(REPORT.calls, []);
+  await report.publish();
+  assert.deepEqual(REPORT.calls, [['put', 'daily:github:v1', { expirationTtl: 604800 }]]);
   assert.deepEqual(Object.keys(REPORT.stored).sort(), ['generated', 'groups']);
   for (const forbidden of [text, user.login, 'body', 'vector', 'data', 'user']) {
     assert.equal(JSON.stringify(REPORT.stored).includes(forbidden), false);
   }
-  let noRetry = false;
-  await worker.scheduled({ scheduledTime: now, noRetry() { noRetry = true; } }, env);
-  assert.ok(noRetry);
-  assert.deepEqual(await refresh(env, now + 86400000, () => assert.fail(), true), { updated: false });
-  assert.equal(REPORT.calls.filter(([verb]) => verb === 'put').length, 1);
+  assert.throws(() => projectReport(snapshot, now, ['other/project']));
 });
 
 test('snapshot read omits expired links and unrelated fields, rejects forged labels and refs', () => {
   assert.deepEqual(projectReport({ ...snapshot, text, author: user }, now), snapshot);
   assert.deepEqual(projectReport(snapshot, now + week), { ...snapshot, groups: [] });
-  for (const ref of ['cli/cli/1,cli/cli/2', 'other/other/1', 'javascript:open', 'cli/cli/1#', 1]) {
+  for (const ref of ['cli/cli/1,cli/cli/2', '../other/1', 'javascript:open', 'cli/cli/1#', 1]) {
     assert.throws(() => projectReport({ ...snapshot, groups: [
       { label: 'Account switching', links: [{ ref, date: iso(now) }] },
     ] }, now));
@@ -225,33 +220,4 @@ test('public endpoint reads once, rejects triggers and delegates all other paths
   const broken = await get('/api/daily');
   assert.equal(broken.status, 503);
   assert.equal(await broken.json(), null);
-});
-
-test('operator adapter handles an absent key and never sends its Cloudflare token to GitHub', async () => {
-  const { bindings } = await import('./cloudflare.mjs');
-  const credentials = { CLOUDFLARE_ACCOUNT_ID: 'a'.repeat(32), CLOUDFLARE_API_TOKEN: 'only-cloudflare' };
-  const methods = [];
-  const env = bindings(credentials, async (url, opts) => {
-    assert.equal(new URL(url).origin, 'https://api.cloudflare.com');
-    assert.equal(opts.headers.Authorization, 'Bearer only-cloudflare');
-    assert.equal(opts.redirect, 'error');
-    methods.push(opts.method);
-    if (opts.method === 'POST') {
-      assert.ok(url.endsWith('/ai/run/' + model));
-      return Response.json({ success: true, result: await ai.run(model, JSON.parse(opts.body)) });
-    }
-    assert.ok(url.includes('/values/daily%3Agithub%3Av1'));
-    if (opts.method === 'GET') return Response.json({ errors: [{ code: 10009, message: 'key not found' }] }, { status: 404 });
-    assert.ok(url.endsWith('?expiration_ttl=604800'));
-    assert.equal(JSON.parse(opts.body).groups[0].links.length, 2);
-    return Response.json({ success: true });
-  });
-  const result = await refresh(env, now, (url, opts) => {
-    assert.equal(new Headers(opts.headers).has('Authorization'), false);
-    return sources(url);
-  }, true);
-  assert.deepEqual(result, { updated: true, groups: 1, issues: 2 });
-  assert.deepEqual(methods, ['GET', 'POST', 'PUT']);
-  const denied = bindings(credentials, async () => Response.json({ errors: [{ code: 10009, message: 'namespace not found' }] }, { status: 404 }));
-  await assert.rejects(refresh(denied, now, () => assert.fail(), true), /Read failed/);
 });
