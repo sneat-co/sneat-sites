@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Daily GitHub pain points report | PainSpotter</title>
+  <meta name="description" content="Explore recent GitHub issues and workarounds in VS Code, GitHub CLI and Docker Compose. Review AI groups and check the original reports yourself.">
+  <link rel="canonical" href="https://painspotter.app/daily/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://painspotter.app/daily/">
+  <meta property="og:title" content="Daily GitHub pain points report | PainSpotter">
+  <meta property="og:description" content="See where developers get stuck across three public repositories. Follow the evidence back to GitHub.">
+  <meta property="og:image" content="https://painspotter.app/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/daily/report.css">
+  <script type="module" src="/daily/report.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="PainSpotter home">
+        <span class="brand-mark" aria-hidden="true">PS</span><span>PainSpotter</span>
+      </a>
+      <a href="/github/">Review my links →</a>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <p class="eyebrow">Daily report · Last 7 days</p>
+    <h1>GitHub pain points</h1>
+    <p class="lead">See where developers get stuck in GitHub CLI, VS Code and Docker Compose. Compare related issues or follow a single lead back to GitHub.</p>
+    <p id="status" role="status"></p>
+    <noscript>Enable JavaScript to see the latest report.</noscript>
+    <section id="repeated" hidden>
+      <h2>Similar reports</h2>
+      <p>AI found similar descriptions in separate issues. Choose “Compare issues” to check the sources side by side.</p>
+      <div id="groups"></div>
+    </section>
+    <section id="isolated" hidden>
+      <h2>Single leads</h2>
+      <p>Each lead comes from one issue. Look for more examples before treating it as a pattern.</p>
+      <div id="leads"></div>
+    </section>
+    <section class="method">
+      <h2>How we pick reports</h2>
+      <p>At 08:35 UTC each day we sample up to 50 recent public issues and 50 comments per repository in <strong>cli/cli</strong>, <strong>microsoft/vscode</strong> and <strong>docker/compose</strong>. A new comment on an older issue can qualify. We skip pull requests and bot accounts.</p>
+      <p>We look for English descriptions of problems or workarounds. AI compares short excerpts from up to 60 distinct issues. We show up to 12 topics, starting with topics that have the most similar reports across separate issues. We link to one source per issue.</p>
+      <p>This sample can miss problems and include resolved issues. Similar wording can have different causes. Counts measure issues in this sample. Several issues may come from the same person.</p>
+      <p>Looking for a different product? <a href="https://riposter.app/my/github">Search GitHub in Riposter ↗</a> and <a href="/github/">review your own links</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-note">© 2026 <a href="https://sneat.co/">Sneat Co.</a></span>
+      <div class="footer-links">
+        <a href="/">PainSpotter</a><a href="/privacy/">Privacy</a>
+        <a href="https://sneat.co/for-investors/intelligence/">For Investors</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

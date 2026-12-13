@@ -2,7 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "painspotter-app",
   "compatibility_date": "2025-01-01",
+  "main": "src/index.js",
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["35 8 * * *"] },
+  "kv_namespaces": [
+    { "binding": "REPORT", "id": "ad0b32cfbc9b452d9a1b1d79b8a7e126" }
+  ],
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/daily"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
