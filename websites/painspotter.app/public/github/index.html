@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Find product pain points in GitHub issues | PainSpotter</title>
+  <meta name="description" content="Compare public GitHub issues and comments, spot workarounds and test a product idea against conflicting evidence. Copy your findings with source links.">
+  <link rel="canonical" href="https://painspotter.app/github/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://painspotter.app/github/">
+  <meta property="og:title" content="Find product pain points in GitHub issues | PainSpotter">
+  <meta property="og:description" content="Review public reports and workarounds side by side. Keep the sources behind each finding.">
+  <meta property="og:image" content="https://painspotter.app/og-image.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/github/review.css">
+  <script type="module" src="/github/review.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="PainSpotter home">
+        <span class="brand-mark" aria-hidden="true">PS</span><span>PainSpotter</span>
+      </a>
+      <a href="https://riposter.app/my/github" target="_blank" rel="noopener noreferrer">Open Riposter ↗</a>
+    </div>
+  </header>
+  <main class="container" id="main">
+    <p class="eyebrow">GitHub research</p>
+    <h1>Is this a recurring problem?</h1>
+    <p class="lead">Compare reports of the same frustration. Look for workarounds and check whether someone already found a fix.</p>
+    <noscript>Enable JavaScript to load public reports and review them in this tab.</noscript>
+    <section class="input-panel" aria-labelledby="input-title">
+      <h2 id="input-title">Public GitHub links <span id="link-count"></span></h2>
+      <p id="instructions">Paste up to ten issue or comment links, one per line.</p>
+      <textarea id="links" rows="3" aria-labelledby="input-title" aria-describedby="instructions" spellcheck="false" autocomplete="off" placeholder="https://github.com/cli/cli/issues/12459"></textarea>
+      <div class="row">
+        <button id="load" class="btn btn-primary" type="button" disabled>Load reports</button>
+        <button id="example" class="link-button" type="button" hidden>Try an example · Switching accounts</button>
+        <button id="clear" class="link-button" type="button" hidden>Clear</button>
+      </div>
+      <p class="hint">When you load reports, your browser asks GitHub directly without signing in. Your notes stay in this tab. Copy them before leaving.</p>
+      <p role="status" id="status"></p>
+    </section>
+    <p class="next">Need more sources? <a href="https://riposter.app/my/github" target="_blank" rel="noopener noreferrer">Search issues and comments in Riposter ↗</a> for phrases like “have to manually” or “the only workaround”.</p>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Weigh the evidence</h2>
+      <p id="count"></p>
+      <label for="claim">What problem are you testing?</label>
+      <input id="claim" maxlength="240" autocomplete="off" placeholder="Who gets stuck, and when?">
+      <p class="hint">Suggested notes use sentence matching. Check them against the originals and edit as needed. Multiple comments on one issue count as one thread.</p>
+      <div id="reports"></div>
+      <label for="gap">What do you still need to learn?</label>
+      <textarea rows="2" id="gap" maxlength="1000" autocomplete="off" placeholder="Does the workaround still fail for anyone?"></textarea>
+      <div class="row">
+        <button id="copy" class="btn btn-primary" type="button">Copy summary with sources</button>
+        <span role="status" id="copy-status"></span>
+      </div>
+      <textarea aria-label="Summary to copy manually" readonly id="manual" rows="8" hidden></textarea>
+    </section>
+    <template id="report">
+      <article>
+        <a target="_blank" rel="noopener noreferrer"></a>
+        <h3></h3>
+        <label>Evidence note
+          <textarea rows="3" maxlength="1000" autocomplete="off" placeholder="What happened? How did the reporter work around it?"></textarea>
+        </label>
+        <label>How does this affect your claim?
+          <select autocomplete="off">
+            <option>Unreviewed</option>
+            <option>Supports</option>
+            <option>Contradicts</option>
+            <option>Unrelated</option>
+          </select>
+        </label>
+      </article>
+    </template>
+    <section class="method">
+      <h2>How to interpret the reports</h2>
+      <p>Look for the same task failing in separate threads. A ten-step workaround shows effort. A later comment describing a built-in fix may change the conclusion. Follow each link to check dates, versions and context.</p>
+      <p>A busy issue can reflect one person troubleshooting. Ask another user how often they encounter the problem before prioritising a solution.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-note">© 2026 <a href="https://sneat.co/">Sneat Co.</a></span>
+      <div class="footer-links">
+        <a href="/">PainSpotter</a><a href="/privacy/">Privacy</a>
+        <a href="https://sneat.co/for-investors/intelligence/">For Investors</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

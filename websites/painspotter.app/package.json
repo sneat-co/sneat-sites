@@ -3,10 +3,10 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "painspotter.app — Evidence-based problem and opportunity intelligence (coming soon)",
+  "description": "painspotter.app — Evidence-based problem and opportunity intelligence and public GitHub research",
   "scripts": {
     "build": "rm -rf dist && cp -R public dist",
-    "check": "node scripts/check-build.mjs",
+    "check": "node scripts/check-build.mjs && node --check dist/github/review.js && node --test scripts/evidence.test.mjs",
     "deploy": "pnpm build && pnpm check && wrangler deploy"
   },
   "devDependencies": {
