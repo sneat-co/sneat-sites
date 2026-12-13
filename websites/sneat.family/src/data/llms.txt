@@ -28,11 +28,11 @@
 - Why one connected place: https://sneat.family/#why
 - Tech stack (on sneat.app): https://sneat.app/en/about/tech-stack/
 - Features: https://sneat.family/features/
-- Family calendar (built for weekly routines; change one date without breaking the series): https://sneat.family/family-calendar/
+- Family calendar (built for weekly routines; change one date without breaking the series): https://sneat.family/calendar/
 - Kids' weekly classes, clubs and lessons calendar: https://sneat.family/recurring-kids-activities/
-- Family assets and renewals (cars, home, appliances, valuables, passports and licences): https://sneat.family/family-assets/
-- Family budget and household bills: https://sneat.family/family-budget/
-- Who owes whom (money lent to family and friends): https://sneat.family/family-debts/
+- Family assets and renewals (cars, home, appliances, valuables, passports and licences): https://sneat.family/assets/
+- Family budget and household bills: https://sneat.family/budget/
+- Who owes whom (money lent to family and friends): https://sneat.family/debts/
 - AI assistant (coming soon): https://sneat.family/features/#ai
 - For busy parents: https://sneat.family/families/parents/
 - Children & activities: https://sneat.family/families/children-and-activities/

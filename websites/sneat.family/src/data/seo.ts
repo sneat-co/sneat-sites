@@ -3,7 +3,7 @@ import { SITE } from '../config';
 
 export interface Crumb { name: string; path: string; }
 
-/** BreadcrumbList JSON-LD; paths are root-relative ("/family-calendar/"). */
+/** BreadcrumbList JSON-LD; paths are root-relative ("/calendar/"). */
 export const breadcrumbLd = (crumbs: Crumb[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
