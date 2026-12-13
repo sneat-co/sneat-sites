@@ -49,12 +49,14 @@ export function tomorrow(now) {
   return d.setUTCHours(24, 0, 0, 0);
 }
 
-export async function batch(plan, now, env) {
+export async function batch(plan, now, env, { manual = false, update } = {}) {
   const client = metadataClient(env);
   // Weight breaks ties and advances priority sources, but an older queued
   // source eventually wins even against a very large high-priority org.
-  const rank = item => item.due - spacing * weights[item.priority];
-  const due = plan.work.filter(w => w.due && w.due <= now).sort((a, b) => rank(a) - rank(b));
+  const rank = item => (manual ? now : item.due) - spacing * weights[item.priority];
+  const due = plan.work.filter(w => manual
+    ? plan[w.kind].some(item => item.name === w.name && !item.paused)
+    : w.due && w.due <= now).sort((a, b) => rank(a) - rank(b));
   const ignored = new Set(plan.repositories.map(repo => repo.name.toLowerCase()));
   const repos = [];
   let discovery = false;
@@ -68,11 +70,12 @@ export async function batch(plan, now, env) {
       continue;
     }
     const source = plan[work.kind].find(item => item.name === work.name);
-    const later = following(source, plan, now);
-    work.due = later;
+    // A one-off run does not consume any future scheduled occurrence.
+    if (!manual) work.due = following(source, plan, now);
     try {
       if (org) {
         discovery = true;
+        update?.({ stage: 'discovery', name: work.name });
         const { names, more } = await client.discover(work.name, work.page);
         while (work.offset < names.length && attempts < batchSize) {
           const name = names[work.offset++];
@@ -83,7 +86,7 @@ export async function batch(plan, now, env) {
         }
         if (work.offset < names.length || more) {
           remaining += names.length - work.offset + (more ? batchSize : 0);
-          work.due = now + spacing;
+          if (!manual) work.due = now + spacing;
           if (work.offset >= names.length) {
             work.page++;
             work.offset = 0;
@@ -94,6 +97,7 @@ export async function batch(plan, now, env) {
         }
       } else {
         attempts++;
+        if (work.pending) update?.({ stage: 'discovery', name: work.name });
         const name = work.pending ? await client.repository(work.name) : work.canonical || work.name;
         if (!name) throw Error('Unavailable');
         work.canonical = name;

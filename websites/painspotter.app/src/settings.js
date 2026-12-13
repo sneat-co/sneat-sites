@@ -50,7 +50,7 @@ export function validate(data) {
   return plan;
 }
 
-async function readPlan(request) {
+async function readPlan(request, scan = false) {
   if (!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type') || '') || !request.body) return null;
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
@@ -67,7 +67,10 @@ async function readPlan(request) {
     input += decoder.decode(value, { stream: true });
   }
   try {
-    return validate(JSON.parse(input + decoder.decode()));
+    const body = JSON.parse(input + decoder.decode());
+    if (!scan) return validate(body);
+    return body && Object.keys(body).length === 1 && Number.isSafeInteger(body.revision) && body.revision >= 0
+      ? { revision: body.revision } : null;
   } catch {
     return null;
   }
@@ -79,6 +82,13 @@ export async function settings(request, env, send = fetch) {
     const status = await operator(request, send);
     if (status !== 200) return fail(status, 'access');
     const stub = env.HARVESTER.getByName('public-github');
+    if (new URL(request.url).pathname === '/api/daily/scan') {
+      const scan = 'https://internal/scan';
+      if (request.method === 'GET') return await stub.fetch(scan);
+      const input = await readPlan(request, true);
+      if (!input) return fail(400, 'settings');
+      return await stub.fetch(scan, { method: 'POST', body: JSON.stringify(input) });
+    }
     const endpoint = 'https://internal/settings';
     if (request.method === 'GET') return await stub.fetch(endpoint);
     const plan = await readPlan(request);

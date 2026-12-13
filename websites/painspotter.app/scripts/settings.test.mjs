@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { GitHubHarvester } from '../src/index.js';
 import { settings, validate } from '../src/settings.js';
-import { nextRun, repository, defaults } from '../public/daily/settings/plan.js';
+import { nextRun, repository, defaults, planChanged } from '../public/daily/settings/plan.js';
 
 const endpoint = 'https://painspotter.app/api/daily/settings';
 const plan = {
@@ -42,7 +42,7 @@ function coordinator() {
     async setAlarm(at) { alarm = at; },
     async deleteAlarm() { alarm = null; },
   };
-  const ctx = { storage, blockConcurrencyWhile: task => task() };
+  const ctx = { storage, blockConcurrencyWhile: task => task(), waitUntil(task) { this.task = task; } };
   const env = {
     REPORT: { async put(key, value, options) {
       assert.equal(key, 'daily:github:v1');
@@ -387,4 +387,170 @@ test('a change clears private vectors, and a bad source cannot discard a success
   assert.equal(c.snapshot().alarm, null);
   assert.equal(c.snapshot().candidates, undefined);
   assert.equal(c.snapshot().record.used, 1);
+});
+
+const scanEndpoint = 'https://painspotter.app/api/daily/scan';
+
+function scanRequest(body) {
+  return new Request(scanEndpoint, {
+    method: body === undefined ? 'GET' : 'POST',
+    headers: { Authorization: 'Bearer fixture', 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+async function events(response) {
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('Content-Type'), /^application\/x-ndjson/);
+  assert.match(response.headers.get('Cache-Control'), /no-store/);
+  return (await response.text()).trim().split('\n').map(line => JSON.parse(line));
+}
+
+test('operator scan route rejects invalid access or payloads and an empty plan never seeds storage', async () => {
+  const c = coordinator();
+  for (const method of ['GET', 'POST', 'PUT', 'DELETE', 'HEAD']) {
+    const res = await worker.fetch(new Request(scanEndpoint, { method }), c.binding);
+    assert.equal(res.status, ['GET', 'POST'].includes(method) ? 401 : 405);
+  }
+  for (const body of [undefined, { revision: 0 }]) {
+    const res = await settings(scanRequest(body), c.binding, async () => Response.json({ ...session, roles: { isOperator: false } }));
+    assert.equal(res.status, 403);
+  }
+  const scan = body => settings(scanRequest(body), c.binding, send());
+  for (const invalid of [{}, { revision: '0' }, { revision: -1 }, { revision: 0, repositories: ['Other/Repo'] }]) {
+    assert.equal((await scan(invalid)).status, 400);
+  }
+  assert.equal((await scan()).status, 204);
+  assert.equal((await scan({ revision: 0 })).status, 422);
+  assert.equal(c.snapshot().record, undefined);
+  await c.object.fetch(request({ ...plan, enabled: false, budget: null }));
+  assert.equal((await scan({ revision: 1 })).status, 422);
+  await c.object.fetch(request({ ...plan, revision: 1, enabled: false, repositories: [{ ...defaults('Team/Hidden'), paused: true }] }));
+  assert.equal((await scan({ revision: 2 })).status, 422);
+  assert.equal(c.snapshot().alarm, null);
+});
+
+test('one-off without a calendar streams and publishes one priority batch, leaving scheduling off', async t => {
+  const c = coordinator();
+  startClock(t);
+  const names = ['One', 'Two', 'Three', 'Four', 'Five'];
+  const repositories = names.map(name => defaults('Team/' + name));
+  repositories[0].paused = true;
+  repositories[4].priority = 'high';
+  await c.object.fetch(request({ ...blankPlan(), revision: 0, repositories, budget: 6 }));
+  const scan = body => settings(scanRequest(body), c.binding, send());
+  assert.equal((await scan({ revision: 0 })).status, 409);
+  t.mock.method(globalThis, 'fetch', async url => {
+    const path = new URL(url).pathname;
+    return Response.json(path.endsWith('/comments') ? [] : [fixture(path.split('/').slice(2, 4).join('/'))]);
+  });
+  const result = await events(await scan({ revision: 1 }));
+  assert.equal(result[0].stage, 'starting');
+  assert.equal(result[0].mode, 'manual');
+  assert.deepEqual(result.filter(e => e.stage === 'repository').map(e => e.name),
+    ['Team/Five', 'Team/Two', 'Team/Three', 'Team/Four']);
+  assert.deepEqual(result.filter(e => e.stage === 'checked').map(e => e.completed), [1, 2, 3, 4]);
+  assert.deepEqual(result.slice(-3).map(e => e.stage), ['grouping', 'publishing', 'complete']);
+  assert.equal(result.at(-1).status, 'success');
+  assert.equal(result.at(-1).inputs, 4);
+  assert.equal(result.at(-1).total, 4);
+  assert.deepEqual(result.at(-1).report, c.snapshot().published);
+  assert.ok(c.snapshot().published.groups.length);
+  assert.doesNotMatch(JSON.stringify(result), /vector|Search results fail|user|token|Bearer|Team\/One/);
+  assert.equal(c.snapshot().record.enabled, false);
+  assert.equal(c.snapshot().record.nextRun, null);
+  assert.equal(c.snapshot().alarm, null);
+  assert.equal(c.snapshot().candidates, undefined);
+  const retry = await scan({ revision: 1 });
+  assert.equal(retry.status, 429);
+  assert.equal((await retry.json()).error, 'cooldown');
+  assert.equal(c.snapshot().record.used, 4);
+  assert.equal(c.snapshot().record.batches, 1);
+});
+
+test('observer can join a scheduled or manual scan and disconnect without starting another batch', async t => {
+  startClock(t);
+  const github = t.mock.method(globalThis, 'fetch', async () => Response.json([]));
+  for (const manual of [true, false]) {
+    const c = coordinator();
+    await c.object.fetch(request(plan));
+    const at = c.snapshot().alarm;
+    if (!manual) Date.now.mock.mockImplementation(() => at);
+    const entered = Promise.withResolvers();
+    const available = Promise.withResolvers();
+    github.mock.mockImplementationOnce(async () => { entered.resolve(); await available.promise; return Response.json([]); });
+    const scan = body => settings(scanRequest(body), c.binding, send());
+    const started = manual ? await scan({ revision: 1 }) : c.object.alarm();
+    await entered.promise;
+    if (manual) await started.body.cancel();
+    const observed = await scan();
+    const busy = await scan({ revision: 1 });
+    assert.equal(busy.status, 409);
+    assert.equal((await busy.json()).error, 'running');
+    available.resolve();
+    const result = await events(observed);
+    await started;
+    assert.equal(result[0].stage, 'repository');
+    assert.equal(result[0].mode, manual ? 'manual' : 'scheduled');
+    assert.equal(result.at(-1).status, 'success');
+    assert.deepEqual(result.at(-1).report.groups, []);
+    assert.equal((await scan()).status, 204);
+    assert.equal(c.snapshot().record.batches, 1);
+    assert.ok(c.snapshot().record.enabled);
+    assert.ok(c.snapshot().alarm >= Date.now() + 15 * 60000);
+  }
+});
+
+test('manual scan honors org exclusions and AI limit, returns only validated report on partial success', async t => {
+  const c = coordinator();
+  startClock(t);
+  await c.object.fetch(request({ ...plan, budget: 1, organizations: [defaults('Team')],
+    repositories: [{ ...defaults('Team/Blocked'), paused: true }] }));
+  t.mock.method(globalThis, 'fetch', async url => {
+    const path = new URL(url).pathname;
+    if (path.startsWith('/orgs/')) {
+      return Response.json(['Team/Blocked', 'Team/Visible', 'Team/Missing'].map(full_name => ({ ...metadata, full_name })));
+    }
+    if (path.startsWith('/repos/Team/Missing/')) return Response.error();
+    assert.ok(path.startsWith('/repos/Team/Visible/'));
+    return Response.json(path.endsWith('/comments') ? [] : [fixture('Team/Visible'), fixture('Team/Visible', 2)]);
+  });
+  const scan = () => settings(scanRequest({ revision: 1 }), c.binding, send());
+  const result = await events(await scan());
+  assert.ok(result.some(e => e.stage === 'discovery'));
+  assert.ok(!JSON.stringify(result).includes('Team/Blocked'));
+  assert.equal(result.at(-1).status, 'partial');
+  assert.equal(result.at(-1).report.groups[0].links.length, 1);
+  assert.equal(c.snapshot().record.used, 1);
+  assert.equal((await (await scan()).json()).error, 'limit');
+});
+
+test('failed or cancelled manual scans never stream a stale report or provider details', async t => {
+  startClock(t);
+  const github = t.mock.method(globalThis, 'fetch', async () => { throw Error('provider details'); });
+  const c = coordinator();
+  await c.object.fetch(request(plan));
+  const scan = revision => settings(scanRequest({ revision }), c.binding, send());
+  const failed = await events(await scan(1));
+  assert.equal(failed.at(-1).status, 'failed');
+  assert.ok(!JSON.stringify(failed).includes('provider details'));
+  assert.equal(failed.at(-1).report, undefined);
+  const later = Date.now() + 15 * 60000;
+  Date.now.mock.mockImplementation(() => later);
+  github.mock.mockImplementationOnce(async () => {
+    await c.object.fetch(request({ revision: 1, enabled: false }));
+    return Response.json([]);
+  });
+  assert.equal((await events(await scan(1))).at(-1).status, 'cancelled');
+  assert.equal(c.snapshot().published, undefined);
+  assert.equal(c.snapshot().alarm, null);
+});
+
+test('editor compares schedule days as sets, including repository-specific overrides', () => {
+  const saved = { days: [0, 1, 2, 3, 4, 5, 6], repositories: [{ ...defaults('Team/A'), days: [0, 2] }] };
+  const draft = { days: [1, 2, 3, 4, 5, 6, 0], repositories: [{ ...defaults('Team/A'), days: [2, 0] }] };
+  assert.equal(planChanged(draft, saved), false);
+  assert.equal(planChanged({ ...draft, days: [1, 2] }, saved), true);
+  assert.equal(planChanged({ ...draft, repositories: [] }, saved), true);
+  assert.deepEqual(saved.days, [0, 1, 2, 3, 4, 5, 6]);
 });

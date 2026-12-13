@@ -16,6 +16,16 @@ export function repository(value) {
   }
 }
 
+// The editor starts the week on Monday. API saves can use Sunday first.
+export function planChanged(draft, current) {
+  function normalise(key, value) {
+    return key === 'days' ? [...value].sort() : value;
+  }
+  return Object.keys(draft).some(key =>
+    JSON.stringify({ [key]: draft[key] }, normalise) !== JSON.stringify({ [key]: current[key] }, normalise)
+  );
+}
+
 export function validTime(value) {
   return typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }

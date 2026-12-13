@@ -71,10 +71,12 @@ async function sample(repo, comment, now, request) {
 
 // Read fixed-size samples, sharing the budget between projects. GitHub's since
 // filter uses update time. The actual issue/comment creation time governs recency.
-export async function harvest(repositories, now, request = fetch, failed) {
+export async function harvest(repositories, now, request = fetch, failed, update) {
   if (!Number.isFinite(now) || !repositories.length || repositories.length > 4) throw Error('Invalid sample');
   const pools = [];
+  let completed = 0;
   for (const repo of repositories) {
+    update?.({ stage: 'repository', name: repo, completed, total: repositories.length });
     if (parseSources('#sources=' + repo + '/1', true)[0].project !== repo) throw Error('Invalid repository');
     try {
       const issues = await sample(repo, false, now, request);
@@ -84,6 +86,8 @@ export async function harvest(repositories, now, request = fetch, failed) {
       if (!failed) throw error;
       failed.push(repo);
     }
+    completed++;
+    update?.({ stage: 'checked', completed, total: repositories.length });
   }
   const picked = new Map();
   while (picked.size < maxIssues && pools.some(pool => pool.length)) {
