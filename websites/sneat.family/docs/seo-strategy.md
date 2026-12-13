@@ -136,6 +136,9 @@ Hub-and-spoke, few pages, each owning one intent (pages were folded on
 │   ├── /families/parents/          SPOKE: two homes, co-parenting (exists)
 │   └── /families/elderly-parents/  SPOKE: grandparents (exists)
 ├── /families/children-and-activities/  people view of a child's activities (exists; links to the spoke)
+├── /family-contacts/               HUB, phase 2: shared family address book, emergency contacts
+├── /family-money/                  HUB, phase 3: family budget + who owes whom (when live)
+├── /household/                     HUB, phase 3: assets, documents, renewals (when live)
 └── /guides/…                       phase 2: how-to articles feeding the spokes
 ```
 
