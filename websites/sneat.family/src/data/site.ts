@@ -15,6 +15,9 @@ export const footerCols: { title: string; links: NavItem[] }[] = [
     links: [
       { id: 'features', label: 'Features', href: '/features/' },
       { id: 'calendar', label: 'Family calendar', href: '/family-calendar/' },
+      { id: 'assets', label: 'Family assets & renewals', href: '/family-assets/' },
+      { id: 'budget', label: 'Family budget & bills', href: '/family-budget/' },
+      { id: 'debts', label: 'Who owes whom', href: '/family-debts/' },
       { id: 'ai', label: 'AI assistant (coming soon)', href: '/features/#ai' },
       { id: 'cards', label: 'Sneat.Family Cards', href: '/card/' },
       { id: 'pricing', label: 'Pricing', href: '/pricing/' },

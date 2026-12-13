@@ -1,0 +1,130 @@
+---
+// SEO page for "track money lent to family and friends", "who owes whom app",
+// "IOU tracker" (see docs/seo-strategy.md, cluster D). Founder, 2026-12-13:
+// treat Debtus as ready. Claims match the Debtus UI: New transfer (I lent /
+// I borrowed, Counterparty, Amount, Currency, Note), Balance By contact (They
+// owe you / You owe), Due date, History per contact, Repayment, Settle up
+// (Amount to settle), "Everyone is settled up". Not claimed: payments,
+// reminders sent to the other person, interest.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
+import { breadcrumbLd, faqLd } from '../../data/seo';
+
+const path = '/family-debts/';
+
+const steps = [
+  { n: '1', t: 'Record it in seconds', d: 'I lent or I borrowed, who with, how much, in which currency, and a note: “Concert tickets for Mum’s birthday.”' },
+  { n: '2', t: 'See the balance per person', d: 'Each person shows a running balance: they owe you, or you owe them. No more trying to remember who paid for what.' },
+  { n: '3', t: 'Add a due date if it has one', d: 'The loan for the deposit is due back in June? Put the date on it.' },
+  { n: '4', t: 'Settle up', d: 'Record a repayment, in full or in part, and the balance updates. When everything is cleared, everyone is settled up.' },
+];
+
+const faqs = [
+  { q: 'How do I keep track of money lent to family and friends?',
+    a: 'Write down each loan when it happens, with the person, the amount and a note, and keep a running balance per person. Sneat App does the arithmetic and keeps the history, so nobody has to rely on memory.' },
+  { q: 'Can I record partial repayments?',
+    a: 'Yes. Settle up any amount; the balance with that person updates and the repayment stays in the history.' },
+  { q: 'Does it handle different currencies?',
+    a: 'Yes. Each transfer has its own currency, useful when family lives in another country.' },
+  { q: 'Does it move money?',
+    a: 'No. It records who owes whom; you pay each other however you normally do.' },
+  { q: 'How is this different from the family budget?',
+    a: 'The budget is the household’s income, bills and spending. Debts are what you lend to or borrow from people. Both live in the same family space.' },
+  { q: 'How much does it cost?', a: PRICE_LINE },
+];
+
+const jsonld = [
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Family debts', path }]),
+  faqLd(faqs),
+];
+---
+<BaseLayout
+  title="Who owes whom: track money lent to family and friends | sneat.family"
+  description="Record money you lend or borrow, see a running balance per person, set due dates and settle up in full or in part. A simple IOU tracker for families."
+  jsonld={jsonld}
+>
+  <PageHero
+    eyebrow="Family debts"
+    title="Who owes whom, without the awkward conversation"
+    lede="Money lent to a sister, borrowed from Dad, the concert tickets you paid for. Record it once, see the balance with each person, and settle up when it’s paid back."
+    crumbs={[{ label: 'Home', href: '/' }]}
+  >
+    <p class="mt-4">
+      <a class="h-btn" href={SITE.signUpUrl} data-track="family_debts_create_account">Start tracking who owes whom</a>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="lede">
+        Money between family and friends is easy to lend and hard to remember. A few months later
+        nobody is sure whether it was €150 or €200, or whether it was already paid back. A written,
+        shared record keeps it friendly: the numbers are clear, so nobody has to bring it up.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">How it works</span>
+        <h2>From “I’ll pay you back” to settled up</h2>
+      </div>
+      <div class="grid grid-2 mt-6">
+        {steps.map((s) => (
+          <div class="card reveal">
+            <div class="card-icon">{s.n}</div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Connected</span>
+          <h2>The people are already there</h2>
+          <p class="lede">
+            Balances are kept by contact, so the people you lend to are the same people in your
+            family’s shared contacts, each with their own history.
+          </p>
+          <p class="mt-4"><a class="btn btn-secondary" href="/family-budget/">See the family budget</a></p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>👩 Anna (sister) · they owe you €150</h3><p>Deposit for the holiday flat, due back in June.</p></div>
+            <div class="card"><h3>👴 Dad · you owe €60</h3><p>Concert tickets for Mum’s birthday.</p></div>
+            <div class="card"><h3>🧑 Tom · settled up</h3><p>Paid back in two parts.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Family debts FAQ</h2>
+      <div class="faq mt-4">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Know who owes whom"
+    sub="Create your family space on sneat.app and record the first loan. The balance keeps itself."
+  />
+</BaseLayout>

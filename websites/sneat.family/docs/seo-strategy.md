@@ -17,8 +17,8 @@ system, not a calendar utility or a budgeting tool.
 |---|---|---|
 | Calendar & kids' activities | live (`now`) | **1: entry point** |
 | Shared family contacts | live (`now`) | 2 |
-| Family money: budget + debts (who owes whom) | budget `soon`; Debtus is a standalone app, not yet on sneat.family | 3, when live for families |
-| Household admin: assets, documents, renewals | Assetus exists but is not on the site; documents/renewals `soon` | 3, when live for families |
+| Family money: budget, bills, who owes whom | Budgetus + Debtus, treated as ready (founder 2026-12-13) | **1: pages built** |
+| Household admin: assets and renewals | Assetus, treated as ready (founder 2026-12-13); documents `soon` | **1: page built** |
 
 **Why calendar goes first.** General "family calendar app" searches belong to
 listicles (ClickUp, Care.com, Mommy Poppins) and big brands (Cozi, Skylight,
@@ -92,20 +92,21 @@ tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
 | keep track of kids' friends' parents / coaches contacts | how-to | low | L | guide |
 | contacts for elderly parent's carers | plan | low | L | `/families/elderly-parents/` |
 
-### Cluster D: family money, budget and debts (phase 3, when live for families)
+### Cluster D: family money, budget, bills and debts (phase 1)
 
 | Keyword | Product status | Plan |
 |---|---|---|
-| family budget app / shared household budget | budget `soon` | `/family-budget/` when live |
-| track money lent to family and friends / who owes whom app | Debtus (standalone) | `/family-money/` once Debtus is part of the family space |
+| family budget app / shared household budget | Budgetus | `/family-budget/` (built) |
+| household bills tracker / monthly bills organiser | Budgetus (bills, regular monthly commitments) | `/family-budget/` (built) |
+| track money lent to family and friends / who owes whom app / IOU tracker | Debtus | `/family-debts/` (built) |
 | split expenses with family / between parents | Splitus (sneat.money) | family-framed page only; generic terms stay on sneat.money |
 
-### Cluster E: household admin (phase 3, when live for families)
+### Cluster E: household admin (phase 1 for assets and renewals)
 
 | Keyword | Product status | Plan |
 |---|---|---|
-| household inventory app / home asset tracker | Assetus exists; **not on the site** | page when confirmed live for families |
-| car MOT and insurance renewal reminder | `soon` (renewals) | page when renewals ship |
+| household inventory app / home asset tracker / family asset tracker | Assetus | `/family-assets/` (built) |
+| car tax and insurance renewal / passport expiry tracker | Assetus renewals list | `/family-assets/` now; spoke guide in phase 2 |
 | family document organiser | `soon` | page when documents ship |
 
 No pages for features that are not live: thin "coming soon" pages rank badly
@@ -116,6 +117,7 @@ and contradict the honesty rule in `capabilities.ts`.
 | Domain | Owns |
 |---|---|
 | sneat.family | every **family-framed** term: family calendar, kids' activities, family contacts, family budget, family debts, household admin |
+| assetus.app | **general** asset terms (inventory for anyone, any space type); sneat.family takes the family-framed ones |
 | calendarius.app | **general** calendar terms for life and work (recurring events calendar, personal/work scheduling). Calendarius is not family-specific, so it does not compete; family pages link to it as the engine, and it links to sneat.family for families |
 | sneat.money | **generic** money terms (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes. Family-framed money terms belong to sneat.family |
 
@@ -137,8 +139,9 @@ Hub-and-spoke, few pages, each owning one intent (pages were folded on
 │   └── /families/elderly-parents/  SPOKE: grandparents (exists)
 ├── /families/children-and-activities/  people view of a child's activities (exists; links to the spoke)
 ├── /family-contacts/               HUB, phase 2: shared family address book, emergency contacts
-├── /family-money/                  HUB, phase 3: family budget + who owes whom (when live)
-├── /household/                     HUB, phase 3: assets, documents, renewals (when live)
+├── /family-assets/                 HUB: home inventory, cars, documents, renewals (built)
+├── /family-budget/                 HUB: household bills, monthly commitments (built)
+│   └── /family-debts/              SPOKE: who owes whom (built)
 └── /guides/…                       phase 2: how-to articles feeding the spokes
 ```
 
@@ -157,10 +160,12 @@ and footer link to the hub.
    2026-12-13). Make sure the submitted sitemap is `sitemap-index.xml` (not
    `/sitemap.xml`, which is a 404). Bing Webmaster Tools: still to add (it can
    import the site from Search Console).
-4. Founder decision: homepage `<title>` currently carries no search term
-   (`sneat.family — Every family has one person who remembers everything`).
-   Proposed: `Family organiser & shared family calendar | sneat.family`, keeping
-   the line as the on-page H1.
+4. Homepage `<title>` now carries search terms: `Family organiser: shared
+   calendar, budget, bills and assets | sneat.family`; the brand line stays the
+   on-page headline and OG title. **Done.**
+5. `/family-assets/`, `/family-budget/`, `/family-debts/` hubs (founder
+   2026-12-13: treat Assetus, Budgetus and Debtus as ready for landing
+   materials). **Done in this change.**
 
 ### Phase 2: guides that earn links (January to March 2027)
 
@@ -177,7 +182,7 @@ example and a link to its spoke. Starting set:
 ### Phase 3: widen (from April 2027)
 
 - Cluster C (contacts) hub `/family-contacts/` in phase 2, since contacts are live.
-- Cluster D (budget, debts) and E (household admin) pages as each capability is live for families.
+- Spokes under assets (car renewals, passport expiry) and budget (cost of kids' activities) as guides show demand in GSC.
 - Factual comparison pages ("Sneat and Cozi: which suits recurring activities")
   if decision 0004 allows them; no attacking competitors.
 - Localisation: the language switcher exists; the first non-English locale
@@ -234,7 +239,4 @@ before writing new calendar copy:
 
 1. Amend decision 0004: calendar as the search entry point, brand narrative
    unchanged.
-2. Homepage `<title>` change (phase 1, item 4).
-3. Debtus (who owes whom) and budgeting: when are they part of the family space in Sneat App, so sneat.family can market them?
-4. Assets (Assetus) for families: live enough to market?
-5. Bing Webmaster Tools: import the site from Search Console (founder access needed).
+2. Bing Webmaster Tools: import the site from Search Console (founder access needed).
