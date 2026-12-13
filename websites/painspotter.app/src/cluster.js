@@ -52,7 +52,7 @@ export async function cluster(samples, ai) {
   for (const { source, time, text } of samples) {
     // Words like “image”, “compose” and “service” are ambiguous outside
     // Docker Compose. Other projects need an explicit container reference.
-    const docker = source.project === 'docker/compose' && /\b(compose|services?|images?)\b/i.test(text);
+    const docker = /^(?:docker|docker-compose|containers)\//i.test(source.project) && /\b(compose|services?|images?)\b/i.test(text);
     const matches = [...topics].filter(([label, pattern]) =>
       pattern.test(text) || (label === 'Containers and services' && docker)
     ).map(([label]) => label);

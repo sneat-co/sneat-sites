@@ -2,7 +2,6 @@ import { parseSources } from '../public/github/evidence.js';
 import { harvest, maxIssues, week } from './harvest.js';
 import { cluster, labels, maxGroups } from './cluster.js';
 
-const repositories = ['cli/cli', 'microsoft/vscode', 'docker/compose'];
 const key = 'daily:github:v1';
 
 function check(condition) {
@@ -17,18 +16,21 @@ function timestamp(date) {
 
 // Reconstruct the public response from allowed fields. A broken or stale
 // snapshot must never expose arbitrary KV contents or expired evidence.
-export function projectReport(snapshot, now) {
+export function projectReport(snapshot, now, repositories) {
   const generated = timestamp(snapshot.generated);
   check(generated <= now && Array.isArray(snapshot.groups) && snapshot.groups.length <= maxGroups);
   const seen = new Set();
+  const projects = new Set();
   const groups = snapshot.groups.map(({ label, links }) => {
     check(labels.has(label) && Array.isArray(links) && links.length >= 1 && links.length <= 10);
     const valid = [];
     for (const { ref, date } of links) {
       check(typeof ref === 'string' && !ref.includes(','));
       const [source] = parseSources('#sources=' + ref, true);
-      check(repositories.includes(source.project) && !seen.has(source.issue));
-      seen.add(source.issue);
+      projects.add(source.project.toLowerCase());
+      check(projects.size <= 3 && !seen.has(source.issue.toLowerCase()));
+      if (repositories) check(repositories.includes(source.project));
+      seen.add(source.issue.toLowerCase());
       const time = timestamp(date);
       check(time <= generated && time > generated - week);
       if (time > now - week) valid.push({ ref, date });
@@ -44,15 +46,12 @@ export async function readReport(env, now) {
   return stored === null ? null : projectReport(stored, now);
 }
 
-export async function refresh(env, now, request = fetch, bootstrap = false) {
-  const previous = await readReport(env, now);
+export async function refresh(env, repositories, now, request = fetch) {
   const generated = new Date(now).toISOString();
-  if (previous && (bootstrap || previous.generated.slice(0, 10) === generated.slice(0, 10))) {
-    return { updated: false };
-  }
   const samples = await harvest(repositories, now, request);
   const groups = await cluster(samples, env.AI);
-  const report = projectReport({ generated, groups }, now);
-  await env.REPORT.put(key, JSON.stringify(report), { expirationTtl: week / 1000 });
-  return { updated: true, groups: groups.length, issues: groups.reduce((n, group) => n + group.links.length, 0) };
+  const report = projectReport({ generated, groups }, now, repositories);
+  return {
+    publish: () => env.REPORT.put(key, JSON.stringify(report), { expirationTtl: week / 1000 }),
+  };
 }

@@ -2,7 +2,6 @@ import { parseSources } from '../github/evidence.js';
 
 const byId = id => document.getElementById(id);
 const status = byId('status');
-const day = 86400000;
 const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 const generatedFormat = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
@@ -46,11 +45,10 @@ async function display() {
   if (!response.ok) throw Error();
   const report = await response.json();
   if (!report) {
-    status.textContent = 'No current report is available. The next scan is scheduled for 08:35 UTC.';
+    status.textContent = 'No current report. Operators can choose repositories and schedule a scan below.';
     return;
   }
   const generated = new Date(report.generated);
-  const stale = Date.now() - generated.getTime() > day + 3600000;
   const repeated = report.groups.filter(group => group.links.length > 1);
   const singles = report.groups.filter(group => group.links.length === 1);
   const total = report.groups.reduce((n, group) => n + group.links.length, 0);
@@ -61,10 +59,6 @@ async function display() {
   if (!total) lines.push('No qualifying reports remain in the last seven days.');
   else if (!repeated.length) lines.push('No close matches across issues.');
   status.textContent = lines.join(' · ');
-  if (stale) {
-    status.classList.add('stale');
-    status.prepend('This report is overdue for an update. ');
-  }
   byId('groups').replaceChildren(...repeated.map(topic));
   byId('leads').replaceChildren(...singles.map(topic));
   byId('repeated').hidden = !repeated.length;

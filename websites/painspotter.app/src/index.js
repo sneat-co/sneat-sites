@@ -1,4 +1,6 @@
-import { readReport, refresh } from './report.js';
+import { readReport } from './report.js';
+import { settings } from './settings.js';
+export { GitHubHarvester } from './coordinator.js';
 
 function json(request, data, status) {
   const headers = {
@@ -14,22 +16,22 @@ function json(request, data, status) {
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/api/daily') return env.ASSETS.fetch(request);
+    const path = new URL(request.url).pathname;
+    if (path === '/api/daily/settings') {
+      if (!['GET', 'PUT'].includes(request.method)) {
+        const response = json(request, null, 405);
+        response.headers.set('Allow', 'GET, PUT');
+        return response;
+      }
+      const result = await settings(request, env);
+      return json(request, await result.json(), result.status);
+    }
+    if (path !== '/api/daily') return env.ASSETS.fetch(request);
     if (!['GET', 'HEAD'].includes(request.method)) return json(request, null, 405);
     try {
       return json(request, await readReport(env, Date.now()), 200);
     } catch {
       return json(request, null, 503);
-    }
-  },
-
-  async scheduled(controller, env) {
-    controller.noRetry();
-    try {
-      await refresh(env, controller.scheduledTime);
-    } catch {
-      // Provider exceptions may contain an excerpt or a response body.
-      throw Error('Daily GitHub refresh failed. Previous report left unchanged.');
     }
   },
 };

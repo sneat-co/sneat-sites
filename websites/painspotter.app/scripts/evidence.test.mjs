@@ -88,7 +88,7 @@ test('template comments and code never become evidence or join two unrelated fra
   assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
 });
 
-test('the only added CSP source must be the exact public GitHub API origin on the tool', () => {
+test('scope GitHub and sign-in origins to their respective tools', () => {
   const rules = readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
   assert.ok(hasScopedPolicy(rules));
   for (const wrong of ['https://api.github.com.invalid', 'https://other.invalid/api.github.com',
@@ -96,5 +96,7 @@ test('the only added CSP source must be the exact public GitHub API origin on th
     assert.equal(hasScopedPolicy(rules.replace('https://api.github.com', wrong)), false);
   }
   assert.equal(hasScopedPolicy(rules.replace('/github/*', '/*')), false);
+  assert.equal(hasScopedPolicy(rules.replace('/daily/settings/*', '/daily/*')), false);
+  assert.equal(hasScopedPolicy(rules.replace('https://auth.sneat.co', 'https://other.invalid')), false);
   assert.equal(hasScopedPolicy(rules.replace('! Content-Security-Policy', '')), false);
 });
