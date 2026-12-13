@@ -4,25 +4,38 @@
 **Owner:** founder · **Site:** `websites/sneat.family` (Astro → Cloudflare)
 **Related:** `sneat-specs/spec/decisions/0004-sneat-family-domain-and-positioning.md`
 
-## 1. The bet in one paragraph
+## 1. The bet
 
-General "family calendar app" searches belong to listicles (ClickUp, Care.com,
-Mommy Poppins) and to big brands (Cozi, Skylight, TimeTree, FamCal), and a new
-domain will not outrank them for years. What none of them answer well is the
-**weekly routine of children's activities**: swimming on Tuesdays, football on
-Monday and Thursday, piano on Saturday. One lesson gets cancelled, one
-starts later for a match, and the rest of the term stays as it was. Sneat's calendar
-was built around exactly that. A recurring *happening* has slots on chosen
-weekdays, one occurrence can have its time changed or be cancelled and the change undone, the
-whole series can be edited, and each activity belongs to a family member. So we
-enter search through **recurring kids' activities**, a long-tail parent problem
-we can answer better than anyone, and widen from there to the family calendar,
-then to family admin (assets, documents, renewals, budget) as those ship.
+sneat.family is the family operating system: calendar and children's
+activities, shared contacts, money (household budget, and who owes whom), and
+household admin (assets, documents, renewals). SEO is built as **pillars**, one
+per family job, each with its own hub page, all linking into the connected
+family space. Positioning stays as decision 0004 sets it: a connected family
+system, not a calendar utility or a budgeting tool.
 
-Positioning stays as decision 0004 sets it: Sneat is a connected family system,
-not a calendar utility. The calendar is the **search entry point**, not the
-brand story: search pages lead with the calendar problem, then show how it
-connects to children, contacts and the rest.
+| Pillar | Product today | SEO phase |
+|---|---|---|
+| Calendar & kids' activities | live (`now`) | **1: entry point** |
+| Shared family contacts | live (`now`) | 2 |
+| Family money: budget + debts (who owes whom) | budget `soon`; Debtus is a standalone app, not yet on sneat.family | 3, when live for families |
+| Household admin: assets, documents, renewals | Assetus exists but is not on the site; documents/renewals `soon` | 3, when live for families |
+
+**Why calendar goes first.** General "family calendar app" searches belong to
+listicles (ClickUp, Care.com, Mommy Poppins) and big brands (Cozi, Skylight,
+TimeTree, FamCal); a new domain will not outrank them for years. What none of
+them answer well is the **weekly routine of children's activities**: swimming
+on Tuesdays, football on Monday and Thursday, piano on Saturday. One lesson gets
+cancelled, one starts later for a match, and the rest of the term stays as it
+was. Sneat's calendar was built around exactly that: a recurring activity has
+slots on chosen weekdays, one occurrence can have its time changed or be
+cancelled and the change undone, the whole series can be edited, and each
+activity belongs to a family member. So search enters through **recurring kids'
+activities**, a long-tail parent problem we answer better than anyone, and
+widens pillar by pillar as each capability is live.
+
+The calendar is the first **search entry point**, not the brand story: search
+pages lead with the calendar problem, then show how it connects to children,
+contacts and the rest.
 
 ## 2. Keyword research
 
@@ -70,14 +83,30 @@ tutoring and booking platforms (Preply, Outschool, TakeLessons) that answer the
 | family calendar for grandparents | find a tool | low | L | `/families/elderly-parents/` |
 | Cozi alternative / TimeTree alternative | switch | low–mid | M | factual comparison (phase 3, see §6) |
 
-### Cluster C: family admin (phase 3, when the product ships)
+### Cluster C: shared family contacts (phase 2, live today)
 
-| Keyword | Status in product | Plan |
+| Keyword | Intent | Est. volume | Difficulty | Target page |
+|---|---|---|---|---|
+| shared family address book / family contacts app | find a tool | low–mid | L–M | `/family-contacts/` (phase 2) |
+| emergency contacts list for family / babysitter | plan | mid | M | guide + `/family-contacts/` |
+| keep track of kids' friends' parents / coaches contacts | how-to | low | L | guide |
+| contacts for elderly parent's carers | plan | low | L | `/families/elderly-parents/` |
+
+### Cluster D: family money, budget and debts (phase 3, when live for families)
+
+| Keyword | Product status | Plan |
 |---|---|---|
-| household inventory app / home asset tracker | Assetus exists; **not on the site** | page when the founder confirms it is live for families |
-| track car MOT and insurance renewal / renewal reminder app | `soon` | page when renewals ship |
+| family budget app / shared household budget | budget `soon` | `/family-budget/` when live |
+| track money lent to family and friends / who owes whom app | Debtus (standalone) | `/family-money/` once Debtus is part of the family space |
+| split expenses with family / between parents | Splitus (sneat.money) | family-framed page only; generic terms stay on sneat.money |
+
+### Cluster E: household admin (phase 3, when live for families)
+
+| Keyword | Product status | Plan |
+|---|---|---|
+| household inventory app / home asset tracker | Assetus exists; **not on the site** | page when confirmed live for families |
+| car MOT and insurance renewal reminder | `soon` (renewals) | page when renewals ship |
 | family document organiser | `soon` | page when documents ship |
-| family budget app / shared household budget | `soon` | page when budgeting ships; agree split with sneat.money first |
 
 No pages for features that are not live: thin "coming soon" pages rank badly
 and contradict the honesty rule in `capabilities.ts`.
@@ -86,9 +115,13 @@ and contradict the honesty rule in `capabilities.ts`.
 
 | Domain | Owns |
 |---|---|
-| sneat.family | family calendar, kids' activities, family admin, family budget *for households* |
-| sneat.money | money apps (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes |
-| calendarius.app | **decision needed**: today a separate Calendarius landing. If it targets the same calendar terms, it splits authority. Recommend: noindex it or point it at sneat.family/family-calendar/ |
+| sneat.family | every **family-framed** term: family calendar, kids' activities, family contacts, family budget, family debts, household admin |
+| calendarius.app | **general** calendar terms for life and work (recurring events calendar, personal/work scheduling). Calendarius is not family-specific, so it does not compete; family pages link to it as the engine, and it links to sneat.family for families |
+| sneat.money | **generic** money terms (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes. Family-framed money terms belong to sneat.family |
+
+Rule of thumb: if the query contains "family", "kids", "parents", "household"
+or a family role, it belongs to sneat.family; the same task without a family
+frame belongs to the product's own domain.
 | sneat.app | the app; no SEO marketing (decision 0004) |
 
 ## 3. Site architecture
@@ -140,7 +173,8 @@ example and a link to its spoke. Starting set:
 
 ### Phase 3: widen (from April 2027)
 
-- Cluster C pages as each capability turns `now`.
+- Cluster C (contacts) hub `/family-contacts/` in phase 2, since contacts are live.
+- Cluster D (budget, debts) and E (household admin) pages as each capability is live for families.
 - Factual comparison pages ("Sneat and Cozi: which suits recurring activities")
   if decision 0004 allows them; no attacking competitors.
 - Localisation: the language switcher exists; the first non-English locale
@@ -198,6 +232,6 @@ before writing new calendar copy:
 1. Amend decision 0004: calendar as the search entry point, brand narrative
    unchanged.
 2. Homepage `<title>` change (phase 1, item 4).
-3. calendarius.app: noindex, redirect or keep separate?
+3. Debtus (who owes whom) and budgeting: when are they part of the family space in Sneat App, so sneat.family can market them?
 4. Assets (Assetus) for families: live enough to market?
 5. Bing Webmaster Tools: import the site from Search Console (founder access needed).
