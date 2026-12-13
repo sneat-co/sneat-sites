@@ -8,22 +8,24 @@ const minSimilarity = 0.78;
 // Labels are selected from a closed vocabulary. A shared label is required
 // for an understandable heading but cannot form a group by itself.
 const topics = new Map([
-  ['Account switching', /\bswitch\w* (?:between )?(?:github )?accounts?\b/i],
+  ['Account switching', /\bswitch(?:ing|es|ed)? (?:between )?(?:github )?accounts?\b/i],
   ['Local AI models', /\b(local (?:AI|models?|LLMs?)|ollama|lm studio)\b/i],
-  ['Remote agents', /\b(?:cloud|remote|background|coding) agents?\b/i],
+  ['Remote agents', /\b(?:cloud|remote) agents?\b/i],
   ['Agent sessions', /\bagents?\b/i],
-  ['Chat and code assistants', /\b(copilot|chat|assistant|LLMs?|AI models?|prompts?)\b/i],
-  ['Code suggestions', /\b(autocomplete|completion\w*|suggestions?|intellisense)\b/i],
+  ['Chat and code assistants', /\b(copilot|chat|assistant|LLMs?|AI models?)\b/i],
+  ['Code suggestions', /\b(autocomplete|completions?|code suggestions?|intellisense)\b/i],
   ['Extensions', /\b(extensions?|plugins?)\b/i],
-  ['Remote workspaces', /\b(remote|ssh|wsl|dev ?containers?)\b/i],
+  ['Remote workspaces', /\b(remote (?:workspaces?|hosts?|sessions?|connections?)|ssh|wsl|dev ?containers?)\b/i],
   ['Container builds', /\b(docker build|compose build|dockerfile|buildx)\b/i],
-  ['Containers and services', /\b(containers?|compose|docker|services?|images?)\b/i],
-  ['Authentication', /\b(sign[ -]?in|log[ -]?in|logged in|auth\w*|accounts?|permissions?)\b/i],
+  ['Containers and services', /\b(containers?|docker)\b/i],
+  ['Service restarts', /\b(?:restart(?:ing|ed)? (?:the |a )?services?|services? restarts?)\b/i],
+  ['Document images', /\bimages?\b.*\b(documents?|markdown)\b|\b(documents?|markdown)\b.*\bimages?\b/i],
+  ['Authentication', /\b(sign[ -]?in|log[ -]?in|logged in|auth|oauth|authenticat(?:e[sd]?|ing|ion)|authori[sz](?:e[sd]?|ing|ation))\b/i],
   ['Pull requests', /\b([Pp]ull [Rr]equests?|PRs?)\b/],
-  ['Repository operations', /\b(repos?|repositor(?:y|ies)|git|branches?|commits?|clon\w+)\b/i],
+  ['Repository operations', /\b(repos?|repositor(?:y|ies)|git|branch(?:es)?|commits?|clon(?:e[sd]?|ing))\b/i],
   ['Releases and updates', /\b(releases?|update[sd]?|upgrad\w+|install\w*)\b/i],
   ['Terminal and commands', /\b(terminal|CLI|shell|commands?|powershell)\b/i],
-  ['Search results', /\b(search\w*|find|filter\w*)\b/i],
+  ['Search results', /\b(search(?:es|ing|ed)?|find in files|filter(?:ing|s|ed)?)\b/i],
   ['Debugging', /\b(debug\w*|breakpoints?)\b/i],
   ['Editing and navigation', /\b(editor|tabs?|cursor|scroll\w*|keyboard|shortcuts?|focus)\b/i],
   ['Files and workspaces', /\b(files?|folders?|workspace\w*|director(?:y|ies))\b/i],
@@ -48,7 +50,12 @@ export async function cluster(samples, ai) {
   if (samples.length > maxIssues) throw Error('Sample exceeds budget');
   const reports = [];
   for (const { source, time, text } of samples) {
-    const matches = [...topics].filter(([, pattern]) => pattern.test(text)).map(([label]) => label);
+    // Words like “image”, “compose” and “service” are ambiguous outside
+    // Docker Compose. Other projects need an explicit container reference.
+    const docker = source.project === 'docker/compose' && /\b(compose|services?|images?)\b/i.test(text);
+    const matches = [...topics].filter(([label, pattern]) =>
+      pattern.test(text) || (label === 'Containers and services' && docker)
+    ).map(([label]) => label);
     if (!matches.length) continue;
     const ref = [source.project, source.number, source.comment].filter(Boolean).join('/');
     reports.push({ text, matches, link: { ref, date: new Date(time).toISOString() } });

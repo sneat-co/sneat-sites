@@ -127,6 +127,31 @@ test('semantic similarity determines groups, weak links, singletons and unground
   }))[0].links.length, 1);
 });
 
+test('topic labels distinguish authoring, authentication, and Docker-specific language', async () => {
+  const cases = [
+    [repo, 'The author cannot delete a branch.', 'Repository operations'],
+    [repo, 'I cannot see the authenticated user.', 'Authentication'],
+    [repo, 'OAuth authorization failed again.', 'Authentication'],
+    [repo, 'The authoritative branch is missing.', 'Repository operations'],
+    ['microsoft/vscode', 'I am unable to find the image in my document.', 'Document images'],
+    ['microsoft/vscode', 'I cannot compose the message.', undefined],
+    ['microsoft/vscode', 'Restarting the service is the only way to recover.', 'Service restarts'],
+    ['microsoft/vscode', 'The remote git branch is missing.', 'Repository operations'],
+    ['microsoft/vscode', 'I cannot pull the Docker image.', 'Containers and services'],
+    ['docker/compose', 'The image cannot be pulled.', 'Containers and services'],
+    ['docker/compose', 'I cannot restart a service.', 'Containers and services'],
+    ['docker/compose', 'Compose fails to start.', 'Containers and services'],
+  ];
+  for (const [project, text, label] of cases) {
+    const item = sample(1, text);
+    item.source.project = project;
+    assert.equal((await cluster([item], ai))[0]?.label, label, text);
+  }
+  const prior = { ...snapshot, groups: [{ label: 'Containers and services',
+    links: [{ ref: 'microsoft/vscode/1', date: iso(now) }] }] };
+  assert.deepEqual(projectReport(prior, now), prior);
+});
+
 test('uses complete linkage, bounded batches and reviewable group sizes', async () => {
   const chain = await cluster([sample(1), sample(2), sample(3)], {
     run: async () => ({ data: [vector(4, -3), vector(), vector(4, 3)] }),
