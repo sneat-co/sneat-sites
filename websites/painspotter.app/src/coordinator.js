@@ -165,7 +165,9 @@ export class GitHubHarvester {
 
     return this.ctx.blockConcurrencyWhile(async () => {
       const current = await this.current(Date.now());
-      if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) return { status: 'cancelled' };
+      if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) {
+        return { status: 'cancelled', revision: current.revision };
+      }
       plan.used -= reserved - attempted;
       const changes = [];
       let published;

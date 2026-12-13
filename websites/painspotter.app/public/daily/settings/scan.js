@@ -5,6 +5,7 @@ const clock = value => new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit',
 }).format(value) + ' UTC';
 const spacing = 15 * 60000;
+const reloadHint = 'Settings changed. Reload the latest settings before scanning.';
 
 function explain({ current, dirty }) {
   if (dirty) return current.enabled ? 'Save or discard your changes before scanning.'
@@ -65,6 +66,7 @@ export function scanControls(session, render) {
   let wake;
   let cooldown;
   let watching;
+  let stale;
 
   function clear() {
     activity.hidden = progress.hidden = report.hidden = true;
@@ -82,10 +84,12 @@ export function scanControls(session, render) {
       observer = undefined;
       clearTimeout(wake);
       watching = undefined;
+      stale = undefined;
       clear();
       return;
     }
-    const reason = explain(state);
+    if (stale === current) byId('reload').hidden = false;
+    const reason = stale === current ? reloadHint : explain(state);
     byId('scan-hint').textContent = observer ? '' : reason;
     start.disabled = Boolean(busy || observer || reason);
     check.disabled = Boolean(busy || observer);
@@ -102,6 +106,16 @@ export function scanControls(session, render) {
         wake = setTimeout(() => observe(false), Date.parse(watching) - now + 1500);
       }
     }
+  }
+
+  // Refresh only the run label when settings have changed elsewhere. A full
+  // settings refresh would overwrite the operator’s unsaved source edits.
+  function changedElsewhere(current, started, status) {
+    stale = current;
+    if (started && (!current.lastRun || started >= current.lastRun)) {
+      Object.assign(current, { lastRun: started, status });
+    } else if (current.status === 'running') current.status = 'unknown';
+    render();
   }
 
   function show(event) {
@@ -127,23 +141,38 @@ export function scanControls(session, render) {
       status.textContent = label + ' · ' + steps[stage];
       return;
     }
+    // A settings response can arrive before the last buffered scan event.
+    // Never roll back that newer snapshot or attach old results to it.
+    if (event.revision < current.revision || event.started < current.lastRun) {
+      clear();
+      return;
+    }
     status.textContent = label + ' · ' + summary(event);
+    if (event.revision > current.revision ||
+        (event.revision === undefined && event.status === 'cancelled' && current.status !== 'cancelled')) {
+      changedElsewhere(current, event.started, event.status);
+      return;
+    }
     if (event.report) {
       report.hidden = false;
       results.replaceChildren(...event.report.groups.map(topic));
     }
-    if (event.revision === current.revision) {
+    // Cancellation after a local pause has no counters of its own. Keep
+    // the values returned by the save, including its new schedule.
+    current.lastRun = event.started;
+    current.status = event.status;
+    if (event.used !== undefined) {
       Object.assign(current, {
-        used: event.used, batches: event.batches, lastRun: event.started, status: event.status, nextRun: event.nextRun, progress: event.progress,
+        used: event.used, batches: event.batches, nextRun: event.nextRun, progress: event.progress,
       });
-      render();
     }
+    render();
   }
 
   async function observe(manual) {
     const state = session();
     const { current, user, busy } = state;
-    if (!current || observer || busy || (manual && explain(state))) return;
+    if (!current || observer || busy || (manual && (current === stale || explain(state)))) return;
     const controller = new AbortController();
     observer = controller;
     byId('notice').textContent = '';
@@ -153,6 +182,12 @@ export function scanControls(session, render) {
     activity.hidden = progress.hidden = false;
     progress.removeAttribute('value');
     status.textContent = manual ? 'Starting scan…' : 'Checking for an active scan…';
+    function disconnected() {
+      if (current === session().current && current.status === 'running') {
+        current.status = 'unknown';
+        render();
+      }
+    }
     try {
       const headers = { Authorization: 'Bearer ' + await user.getIdToken() };
       if (manual) headers['Content-Type'] = 'application/json';
@@ -171,27 +206,31 @@ export function scanControls(session, render) {
         const latest = await res.json();
         if (observer !== controller || current !== session().current) return;
         if (latest.revision !== current.revision) {
-          status.textContent = 'Settings changed. Reload the latest settings before scanning.';
-          byId('reload').hidden = false;
+          status.textContent = 'Scan status refreshed.';
+          changedElsewhere(current, latest.lastRun, latest.status);
           return;
         }
         Object.assign(current, latest);
         render();
-        status.textContent = 'No active scan. View the public report for the latest results.';
-        report.hidden = false;
+        status.textContent = latest.status === 'running' ? 'A scan just started. Check scan progress to follow it.'
+          : 'No active scan. View the public report for the latest results.';
+        report.hidden = latest.status === 'running';
         return;
       }
       if (!response.ok) {
         const { error, retryAt } = await response.json();
+        if (observer !== controller || current !== session().current) return;
         if (error === 'running') {
           observer = undefined;
           return observe(false);
         }
         status.textContent = retryAt ? 'Scan available again at ' + clock(Date.parse(retryAt)) + '.'
-          : error === 'conflict' ? 'Settings changed. Reload the latest settings before scanning.'
+          : error === 'conflict' ? 'Scan could not start.'
           : error === 'access' ? 'Check your operator access and sign in again.'
+          : !manual ? 'Could not join this scan. Check scan progress to reconnect.'
           : 'Unable to start a scan. Check your saved sources and AI limit.';
-        if (error === 'conflict') byId('reload').hidden = false;
+        if (error === 'conflict') changedElsewhere(current);
+        else disconnected();
         return;
       }
       await readEvents(response, event => {
@@ -199,6 +238,8 @@ export function scanControls(session, render) {
       });
     } catch {
       if (observer === controller) {
+        if (current !== session().current) return clear();
+        disconnected();
         status.textContent = 'Live updates disconnected. Check scan progress to reconnect without starting another scan.';
       }
     } finally {
@@ -216,6 +257,9 @@ export function scanControls(session, render) {
   return {
     sync,
     loaded() {
+      // A local save can settle just after its cancellation event arrived.
+      stale = undefined;
+      byId('reload').hidden = true;
       if (!observer) clear();
       if (session().current.status === 'running') queueMicrotask(() => observe(false));
     },

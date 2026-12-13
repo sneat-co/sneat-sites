@@ -541,7 +541,9 @@ test('failed or cancelled manual scans never stream a stale report or provider d
     await c.object.fetch(request({ revision: 1, enabled: false }));
     return Response.json([]);
   });
-  assert.equal((await events(await scan(1))).at(-1).status, 'cancelled');
+  const cancelled = (await events(await scan(1))).at(-1);
+  assert.equal(cancelled.status, 'cancelled');
+  assert.equal(cancelled.revision, 2);
   assert.equal(c.snapshot().published, undefined);
   assert.equal(c.snapshot().alarm, null);
 });
