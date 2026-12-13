@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { hasScopedPolicy } from './check-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { counts, loadReports, parseSources, suggestNote, summary } from '../dist/github/evidence.js';
@@ -75,4 +77,24 @@ test('rejects private or unavailable sources, PRs and mismatched comments while 
     assert.ok(result[1].error);
     assert.ok(!summary('', result, '').includes(reply));
   }
+});
+
+test('template comments and code never become evidence or join two unrelated fragments', () => {
+  const note = 'I cannot switch to my work account.';
+  const boilerplate = '<!-- Our daily pain point\nis hidden. -->';
+  assert.equal(suggestNote(boilerplate + note + '<!-- The workaround is incomplete'), note);
+  assert.equal(suggestNote('short' + boilerplate + 'word'), '');
+  assert.equal(suggestNote('```\nThis issue is a pain point.\n```' + note), note);
+  assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
+});
+
+test('the only added CSP source must be the exact public GitHub API origin on the tool', () => {
+  const rules = readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.ok(hasScopedPolicy(rules));
+  for (const wrong of ['https://api.github.com.invalid', 'https://other.invalid/api.github.com',
+    'https://api.github.com https://other.invalid', 'https://api.github.com@other.invalid']) {
+    assert.equal(hasScopedPolicy(rules.replace('https://api.github.com', wrong)), false);
+  }
+  assert.equal(hasScopedPolicy(rules.replace('/github/*', '/*')), false);
+  assert.equal(hasScopedPolicy(rules.replace('! Content-Security-Policy', '')), false);
 });

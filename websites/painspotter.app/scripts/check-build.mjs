@@ -1,3 +1,4 @@
+import { hasScopedPolicy } from './check-policy.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,10 +45,7 @@ if (!read('index.html').includes('href="/github/"')) fail('missing homepage entr
 for (const file of ['index.html', 'github/index.html']) {
   if (!read(file).includes('href="https://riposter.app/my/github"')) fail(file + ' missing Riposter source search');
 }
-const headers = read('_headers');
-const [common, tool] = headers.split('/github/*');
-if (common.includes('api.github.com') || !tool?.includes('! Content-Security-Policy') ||
-    !tool.includes('connect-src https://api.github.com')) fail('GitHub API access must be scoped to the review tool');
+if (!hasScopedPolicy(read('_headers'))) fail('GitHub API access must be scoped to the review tool');
 
 if (failures.length) {
   console.error(`painspotter.app check failed (${failures.length}):\n- ` + failures.join('\n- '));

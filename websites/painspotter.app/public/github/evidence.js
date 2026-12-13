@@ -32,8 +32,10 @@ const pain = /\b(can['’]t|cannot|doesn['’]t|unable|unexpected|missing|broken
 
 // Use the original words. Surface both a symptom and a possible resolution when available.
 export function suggestNote(body) {
-  const lines = String(body || '').replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '')
-    .split(/\r?\n|(?<=[.!?])\s+/).map(line => line.trim())
+  // Keep prose segments separate so text on either side of a template
+  // comment or fenced code block never becomes a newly invented sentence.
+  const lines = String(body || '').split(/<!--[\s\S]*?(?:-->|$)|```[\s\S]*?(?:```|$)/)
+    .flatMap(segment => segment.split(/\r?\n|(?<=[.!?])\s+/)).map(line => line.trim())
     .filter(line => line.length > 10 && !/^[#>]/.test(line));
   const symptom = lines.find(line => explicitPain.test(line)) || lines.find(line => pain.test(line));
   const remedy = lines.find(line => workaround.test(line) && line !== symptom);
