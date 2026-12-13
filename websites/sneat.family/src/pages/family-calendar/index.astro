@@ -1,0 +1,120 @@
+---
+// SEO hub for "family calendar app" / "shared family calendar" (see
+// docs/seo-strategy.md). Every claim here matches the live Calendarius UI in
+// Sneat App; calendar import/sync, term dates and series end dates are NOT
+// claimed because the product does not offer them yet.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
+import { breadcrumbLd, faqLd } from '../../data/seo';
+
+const path = '/family-calendar/';
+
+const strengths = [
+  { e: '🔁', t: 'Built for the weekly routine', d: 'Lessons, clubs and training repeat every week, on more than one day. Set the days once and the routine fills the calendar.' },
+  { e: '✂️', t: 'Change one week, keep the rest', d: 'Swimming cancelled this Tuesday? Mark that one date as cancelled, or change its time. Every other week stays as it was, and you can undo it.' },
+  { e: '🧒', t: 'Every event belongs to someone', d: 'Assign an activity to the child or adult it is for, then filter the calendar to one person and see their week.' },
+  { e: '👨‍👩‍👧', t: 'One calendar the family shares', d: 'Parents, grandparents and carers see the same week, so nobody works from an old screenshot or a fridge note.' },
+  { e: '📇', t: 'Connected to the people involved', d: 'The coach, the teacher and the friends’ parents sit in the family’s shared contacts, linked to the activity they run.' },
+  { e: '✅', t: 'Replies the family can see', d: 'Answer a match or party invitation for yourself or your child, so the organiser knows who’s coming and the family sees it too.' },
+];
+
+const faqs = [
+  { q: 'What makes sneat.family different from a normal shared calendar?',
+    a: 'Sneat App is built around the things a family repeats: weekly lessons, clubs and training. You set the routine once, cancel or change the time of a single week when plans change, and every activity is linked to the family member it belongs to.' },
+  { q: 'Which repeat patterns are supported?',
+    a: 'Weekly on any combination of weekdays, monthly, and yearly. A class on Monday and Thursday is one recurring activity with two days, not two separate events.' },
+  { q: 'Can grandparents and carers see the calendar?',
+    a: 'Yes. Invite them into your family space and they see the same calendar. Family is often broader than one home, so relatives in other households can join too.' },
+  { q: 'Does it import Google Calendar or school calendar feeds?',
+    a: 'Not yet. Today you add your family’s routine in Sneat App itself. We will say so here when importing is available.' },
+  { q: 'How much does it cost?', a: PRICE_LINE },
+];
+
+const jsonld = [
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Family calendar', path }]),
+  faqLd(faqs),
+];
+---
+<BaseLayout
+  title="Family calendar app for weekly routines and kids’ activities | sneat.family"
+  description="A shared family calendar built for things that repeat: weekly lessons, clubs and training. Change one date without breaking the series, and see each person’s week."
+  jsonld={jsonld}
+>
+  <PageHero
+    eyebrow="Family calendar"
+    title="A family calendar for the weeks that repeat"
+    lede="Most family life is a routine: swimming on Tuesday, football on Monday and Thursday, piano on Saturday. Sneat App keeps that routine in one shared calendar, and lets you change one week without rebuilding the rest."
+    crumbs={[{ label: 'Home', href: '/' }]}
+    image="sunday-night"
+    imageAlt="Late on a Sunday evening, a mum stands at the kitchen counter with her phone and a sticky note, a wall calendar and a laptop behind her."
+  >
+    <p class="mt-4">
+      <a class="h-btn" href={SITE.signUpUrl} data-track="family_calendar_create_account">Create your family calendar</a>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split-intro">
+      <p class="lede">
+        A family calendar has a particular job. The same lessons, clubs and pick-ups come back every week, and then the exceptions arrive: a
+        cancelled class, a match that pushes training later. sneat.family is designed for
+        that pattern, and for the people who share it: the same family space holds your contacts,
+        events and the children each activity belongs to.
+      </p>
+      <figure class="intro-art"><img src="/assets/img/home/pg-children-2.webp" width="1400" height="788" loading="lazy" alt="A boy packs goggles and a towel into his swimming bag while his dad checks a guitar case by the door, under a colourful weekly timetable." /></figure>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What a family calendar should do</span>
+        <h2>Shared, recurring, and linked to the people in it</h2>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {strengths.map((s) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{s.e}</div>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Find your situation</span>
+      <h2>How families use the calendar</h2>
+      <div class="grid grid-3 mt-6">
+        <a class="card card-hover" href="/recurring-kids-activities/"><h3>⚽ Kids’ classes and clubs</h3><p>Weekly lessons, training and matches, with one-off changes that don’t break the term.</p></a>
+        <a class="card card-hover" href="/families/parents/"><h3>🏘️ Busy parents and two homes</h3><p>School runs, pick-ups and who’s doing what, shared between parents and households.</p></a>
+        <a class="card card-hover" href="/families/elderly-parents/"><h3>👵 Caring for a parent</h3><p>Appointments and visits shared between siblings, so care doesn’t fall on one person.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Family calendar FAQ</h2>
+      <div class="faq mt-4">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Put your family’s week in one calendar"
+    sub="Create your family space on sneat.app, add this week’s routine, and invite the people who share it."
+  />
+</BaseLayout>

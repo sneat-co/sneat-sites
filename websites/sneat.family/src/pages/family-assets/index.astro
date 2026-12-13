@@ -1,0 +1,145 @@
+---
+// SEO hub for family asset management: "household inventory app", "home asset
+// tracker", "family asset tracker", "car tax and insurance renewal" (see
+// docs/seo-strategy.md, cluster E). Founder, 2026-12-13: treat Assetus as ready.
+// Claims match the Assetus UI: categories (vehicle, property, appliance,
+// electronics, valuables, sports equipment, digital asset, document, utility),
+// Dates (car tax, test, next service; lease dates are stored but not listed as renewals), warranties, documents (passport,
+// ID card, driving licence, insurance linked to a vehicle, warranty), Upcoming
+// renewals (Overdue / Due soon), History, Mileage and fuel, Transfer asset.
+// Not claimed: notifications, photos, file uploads, valuations from the market.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
+import { breadcrumbLd, faqLd } from '../../data/seo';
+
+const path = '/family-assets/';
+
+const kinds = [
+  { e: '🚗', t: 'Cars', d: 'Registration, make and model, with the car tax, test and next service dates, plus mileage and fuel costs.' },
+  { e: '🏡', t: 'Home and property', d: 'The house or flat with its address; utilities such as energy and broadband are kept as their own records with renewal dates.' },
+  { e: '🧺', t: 'Appliances and electronics', d: 'The washing machine, the laptop and the TV, each with its warranty end date.' },
+  { e: '💍', t: 'Valuables', d: 'Jewellery, art and the things worth knowing about if you ever need to claim.' },
+  { e: '🚲', t: 'Sports equipment', d: 'Bikes, skis and kit, with make, model and the frame or serial number, so you know what the family has.' },
+  { e: '🛂', t: 'Documents', d: 'Passports, ID cards, driving licences and insurance policies: their numbers and expiry dates (storing the files themselves is coming soon).' },
+];
+
+const faqs = [
+  { q: 'What is a family asset tracker?',
+    a: 'A shared record of what your family owns: cars, the home, appliances, electronics, valuables and important documents, with the dates and details that matter for each. Everyone in the family space sees the same list, so it doesn’t live in one person’s head or one person’s email.' },
+  { q: 'Can I see what needs renewing soon?',
+    a: 'Yes. Sneat App gathers every upcoming renewal into one list: car tax and test, insurance, passports and licences, warranties and utility contracts. Each is marked overdue or due soon.' },
+  { q: 'Can I link car insurance to the car it covers?',
+    a: 'Yes. An insurance policy is recorded as a document with its number and validity, and linked to the vehicle it insures.' },
+  { q: 'Does it keep a history of each asset?',
+    a: 'Yes. Each asset has its own history, so you can see what changed and when.' },
+  { q: 'What happens when we sell or hand something on?',
+    a: 'You can transfer an asset to another space in Sneat App, for example from your family to a grown-up child’s own space, or mark it as archived.' },
+  { q: 'How does it connect to the family budget?',
+    a: 'Budget entries can be linked to an asset, so the car’s insurance and running costs sit with the car. See the family budget page for how bills and spending work.' },
+  { q: 'How much does it cost?', a: PRICE_LINE },
+];
+
+const jsonld = [
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Family assets', path }]),
+  faqLd(faqs),
+];
+---
+<BaseLayout
+  title="Family asset tracker: home inventory, cars, documents and renewals | sneat.family"
+  description="Keep track of everything your family owns, from cars and the home to appliances, valuables and passports. See every renewal in one list, marked overdue or due soon."
+  jsonld={jsonld}
+>
+  <PageHero
+    eyebrow="Family assets"
+    title="Everything your family owns, and when it needs renewing"
+    lede="Cars, the home, appliances, valuables and the documents that go with them, in one shared place. Car tax, insurance, passports and warranties come up in one renewals list before they catch you out."
+    crumbs={[{ label: 'Home', href: '/' }]}
+    image="private-home"
+    imageAlt="Evening light falls on a family home; through the windows a family shares dinner while a cat sits on the garden wall."
+  >
+    <p class="mt-4">
+      <a class="h-btn" href={SITE.signUpUrl} data-track="family_assets_create_account">Start your family inventory</a>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split-intro">
+      <p class="lede">
+        Every household runs on things that need looking after: a car with its tax, test and service
+        dates, a boiler under warranty, passports that expire in the middle of a holiday booking.
+        Usually that knowledge sits in one person’s head and a drawer of paperwork. sneat.family keeps
+        it with the family, next to the calendar, the contacts and the budget.
+      </p>
+      <figure class="intro-art"><img src="/assets/img/home/pg-parents-2.webp" width="1400" height="788" loading="lazy" alt="A dad drives while his two children chat happily in the back seats of the family car." /></figure>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What you can keep track of</span>
+        <h2>A home inventory that knows the dates</h2>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {kinds.map((k) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{k.e}</div>
+            <h3>{k.t}</h3>
+            <p>{k.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Renewals</span>
+          <h2>One list of what’s due</h2>
+          <p class="lede">
+            Car tax, the car test, insurance, passports, licences, warranties and utility contracts all come
+            together in one upcoming renewals list. Anything overdue is marked overdue; everything else
+            due in the coming year is marked due soon.
+          </p>
+          <p class="mt-3">
+            Each date belongs to an asset, so the insurance renewal sits with the car it covers and the
+            warranty with the appliance it protects.
+          </p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🚗 Car tax · due soon</h3><p>The family car, renews yearly.</p></div>
+            <div class="card"><h3>🛂 Passport · due soon</h3><p>Alisa’s passport, before the summer trip.</p></div>
+            <div class="card"><h3>🧺 Warranty · overdue</h3><p>The washing machine’s warranty has ended.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Family assets FAQ</h2>
+      <div class="faq mt-4">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-4">Related: <a href="/family-budget/">family budget and bills</a> · <a href="/family-calendar/">family calendar</a></p>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Know what you own, and what’s due"
+    sub="Create your family space on sneat.app, add the car and one passport, and see your first renewals list."
+  />
+</BaseLayout>

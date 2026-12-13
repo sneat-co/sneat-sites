@@ -1,0 +1,143 @@
+---
+// SEO page for "family budget app", "household bills tracker", "shared
+// household budget" (see docs/seo-strategy.md, cluster D). Founder,
+// 2026-12-13: treat budget and bills management as ready. Claims match the
+// Budgetus UI: known income and expenses, Once / Monthly, Planned / Known
+// expected / Recorded actual, Target amount per month, link to People and
+// Assets, per-member expenses, Recorded shared bills, Regular monthly
+// commitments, Largest known costs, masked gift lines, only space owners and
+// admins save financial items. Not claimed: bank connections or imports,
+// automatic categorisation, bill payment, notifications.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config';
+import { PRICE_LINE } from '../../data/pricing';
+import { breadcrumbLd, faqLd } from '../../data/seo';
+
+const path = '/family-budget/';
+
+const features = [
+  { e: '🧾', t: 'Bills and monthly commitments', d: 'Rent or mortgage, energy, phones, childcare and club fees: the regular monthly costs, in one view.' },
+  { e: '📊', t: 'Planned against actual', d: 'Set a target amount per month for each line, then compare what you planned with what you recorded.' },
+  { e: '👧', t: 'Costs by person', d: 'Link an expense to the family member it is for, and see what each person’s clubs, lessons and kit really cost.' },
+  { e: '🚗', t: 'Costs by asset', d: 'Link the car’s insurance and running costs to the car, and the boiler service to the home.' },
+  { e: '🔝', t: 'Your largest costs', d: 'See the biggest known costs first, so the conversation about where money goes starts in the right place.' },
+  { e: '🎁', t: 'Gifts stay a surprise', d: 'Mask the title of a gift line in the shared budget view, so a birthday present doesn’t give itself away.' },
+];
+
+const faqs = [
+  { q: 'What is the best way to track household bills as a family?',
+    a: 'List the regular monthly commitments once, with a target amount for each, then record what was actually paid. A shared family budget means both parents see the same numbers instead of one person keeping a private spreadsheet.' },
+  { q: 'Does it connect to my bank?',
+    a: 'No. You add known income and expenses yourself, one-off or monthly. That keeps the budget focused on what the family has agreed, and keeps your bank login out of it.' },
+  { q: 'Can I see what our children’s activities cost?',
+    a: 'Yes. Link each expense to the family member it is for, and see the costs for that person: swimming fees, music lessons, football kit.' },
+  { q: 'Who can change the budget?',
+    a: 'Only the owners and admins of your family space can save financial items, so the numbers stay the ones you agreed.' },
+  { q: 'Which currencies are supported?',
+    a: 'Each entry carries its own currency: euro, pound sterling or US dollar.' },
+  { q: 'What about money we lend to family or friends?',
+    a: 'That is tracked separately as debts, so you always know who owes whom. See the family debts page.' },
+  { q: 'How much does it cost?', a: PRICE_LINE },
+];
+
+const jsonld = [
+  breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Family budget', path }]),
+  faqLd(faqs),
+];
+---
+<BaseLayout
+  title="Family budget app: household bills, monthly costs and spending | sneat.family"
+  description="A shared family budget for household bills and monthly commitments. Plan against actual, see costs by person and by asset, and keep gift lines a surprise."
+  jsonld={jsonld}
+>
+  <PageHero
+    eyebrow="Family budget"
+    title="A family budget both parents can actually see"
+    lede="The bills, the monthly commitments and what each child’s activities cost, in one shared budget. Plan a target for each line, record what was paid, and see where the money really goes."
+    crumbs={[{ label: 'Home', href: '/' }]}
+    image="pg-contact"
+    imageAlt="A mum works on her laptop at the kitchen table with a cup of coffee, while the cat sleeps beside her."
+  >
+    <p class="mt-4">
+      <a class="h-btn" href={SITE.signUpUrl} data-track="family_budget_create_account">Start your family budget</a>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container narrow">
+      <p class="lede">
+        In most households one person knows what the bills add up to, and the other finds out when
+        something goes wrong. A shared family budget changes that: the regular commitments are written
+        down once, everyone sees the same numbers, and the monthly check-in is a quick look, not an
+        evening with a spreadsheet.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">What the budget shows</span>
+        <h2>Bills, targets and who each cost is for</h2>
+      </div>
+      <div class="grid grid-3 mt-6">
+        {features.map((f) => (
+          <div class="card card-hover reveal">
+            <div class="card-icon">{f.e}</div>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Connected</span>
+          <h2>A budget that knows your family</h2>
+          <p class="lede">
+            On its own, a budget is a list of amounts. In sneat.family, the swimming fee belongs to the
+            child who swims, the insurance belongs to the car it covers, and the class itself sits in the
+            family calendar.
+          </p>
+          <p class="mt-4">
+            <a class="btn btn-secondary" href="/family-assets/">See family assets</a>
+            <a class="btn btn-secondary" href="/family-debts/">See family debts</a>
+          </p>
+        </div>
+        <div class="split-media">
+          <div class="stack">
+            <div class="card"><h3>🧾 Regular monthly commitments</h3><p>Mortgage, energy, phones, childcare.</p></div>
+            <div class="card"><h3>👧 Alisa · this month</h3><p>Swimming, piano and a new costume for drama.</p></div>
+            <div class="card"><h3>🚗 Family car</h3><p>Insurance, tax and the next service.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Family budget FAQ</h2>
+      <div class="faq mt-4">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Put the household bills in one shared place"
+    sub="Create your family space on sneat.app, add this month’s regular commitments, and set a target for each."
+  />
+</BaseLayout>

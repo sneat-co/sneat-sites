@@ -1,8 +1,10 @@
 // Connected products in the Sneat platform that make sense as distinct
 // family-facing utilities. Inclusion + status is accuracy-gated: we only list
 // products that genuinely exist, and label them honestly. Products that are
-// idea/placeholder-only (Yardius, Surpriseless, Budgetus, Kids-club) or
-// business-facing (Schoolus / School Portal) are deliberately omitted.
+// idea/placeholder-only (Yardius, Surpriseless, Kids-club) or
+// business-facing (Schoolus / School Portal) are deliberately omitted. Budgetus,
+// Assetus and Debtus are capabilities inside Sneat App (capabilities.ts), not
+// listed here as separate products (founder 2026-12-13).
 import type { Status } from './capabilities';
 
 export interface Product {

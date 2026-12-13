@@ -50,6 +50,9 @@ CTAs carry `data-track` (fired via `window.sneatTrack` when GA is enabled):
 optional `data-track-label`) to any link/button.
 
 ## Accessibility / SEO
+SEO strategy, keyword map and roadmap: [`docs/seo-strategy.md`](docs/seo-strategy.md).
+Shared BreadcrumbList/FAQPage JSON-LD builders: `src/data/seo.ts`.
+
 WCAG 2.2 AA target (skip link, semantic landmarks, visible focus,
 reduced-motion, alt text, keyboard nav). Per-page title/description/canonical,
 OG/Twitter, JSON-LD (Organization + WebSite + SoftwareApplication + FAQPage),

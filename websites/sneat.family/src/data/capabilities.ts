@@ -71,10 +71,20 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       { id: 'documents', name: 'Family documents', emoji: '📄', status: 'soon',
         blurb: 'Store, request and share the documents a family needs — organised around the people they belong to.' },
-      { id: 'renewals', name: 'Renewals & expirations', emoji: '🔔', status: 'soon',
-        blurb: 'Stay ahead of passports, insurance, subscriptions and MOTs, so nothing lapses by surprise.' },
-      { id: 'budget', name: 'Household budgeting', emoji: '💷', status: 'soon',
-        blurb: 'A clearer view of shared family money and what’s coming up — planned as part of the connected picture.' },
+      // Assets and renewals: founder, 2026-12-13, "assume assetus is ready". Claims
+      // match the Assetus UI (asset categories, Dates, Upcoming renewals with
+      // Overdue / Due soon, History, Transfer asset). No notifications claimed.
+      { id: 'assets', name: 'Family assets', emoji: '🏠', status: 'now',
+        blurb: 'Keep track of what the family owns — cars, the home, appliances, electronics, valuables and sports kit — with the dates, details and history of each.',
+        points: ['Cars with tax, test and service dates', 'Warranties on appliances and electronics', 'Transfer an asset to another space'] },
+      { id: 'renewals', name: 'Renewals & expirations', emoji: '🔔', status: 'now',
+        blurb: 'See every upcoming renewal in one list — passports, licences, insurance, warranties, car tax and tests — marked overdue or due soon.' },
+      // Budget, bills and debts: founder, 2026-12-13, treat Budgetus and Debtus as
+      // ready for landing materials. Claims match their UIs (see the page headers).
+      { id: 'budget', name: 'Family budget & bills', emoji: '💷', status: 'now',
+        blurb: 'Household bills and regular monthly commitments in one shared budget, with a target for each line, planned against actual, and costs by person and by asset.' },
+      { id: 'debts', name: 'Who owes whom', emoji: '🤝', status: 'now',
+        blurb: 'Record money lent to or borrowed from family and friends, see the balance with each person, and settle up in full or in part.' },
       { id: 'records', name: 'Important dates & records', emoji: '📌', status: 'soon',
         blurb: 'Keep the dates and household records that are easy to lose track of, close to the people they concern.' },
     ],
