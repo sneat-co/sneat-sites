@@ -1,0 +1,108 @@
+import { kinds, nextRun } from '../public/daily/settings/plan.js';
+import { metadataClient } from './discovery.js';
+
+export const spacing = 15 * 60000;
+const batchSize = 4;
+const weights = { high: 2, normal: 1, low: 0 };
+
+function schedule(source, plan) {
+  // Global lastRun is the time of any batch. It cannot suppress the next
+  // occurrence of a different source or a scan that ran across midnight.
+  const { days, time } = source.time ? source : plan;
+  return { days, time };
+}
+
+function following(source, plan, now) {
+  return Date.parse(nextRun(schedule(source, plan), now));
+}
+
+// Keep one progress entry per configured source, never an org inventory.
+// A cursor refers to a page of eligible names and an offset within that page.
+export function queue(before, plan, now) {
+  return kinds.flatMap(kind => plan[kind].map(source => {
+    const { name, paused } = source;
+    const old = before[kind].find(s => s.name === name);
+    const previous = before.work?.find(w => w.name === name);
+    const changed = !old || !before.enabled || old.paused || !previous?.due
+      || JSON.stringify([schedule(old, before).days, schedule(old, before).time])
+        !== JSON.stringify([schedule(source, plan).days, schedule(source, plan).time]);
+    const due = !plan.enabled || paused ? null : changed ? following(source, plan, now) : previous.due;
+    return {
+      name, kind, due, priority: source.priority,
+      pending: previous?.pending || plan.pending?.includes(name) || false,
+      canonical: previous?.canonical,
+      page: previous?.page || 1, offset: previous?.offset || 0,
+    };
+  }));
+}
+
+export function nextBatch(plan, now) {
+  const due = plan.work.filter(w => w.due).map(w => w.due);
+  if (!plan.enabled || !due.length) return null;
+  let earliest = Math.max(Math.min(...due), plan.lastRun ? Date.parse(plan.lastRun) + spacing : 0);
+  if (plan.used >= plan.budget || plan.batches >= 96) earliest = Math.max(earliest, tomorrow(now));
+  return new Date(earliest).toISOString();
+}
+
+export function tomorrow(now) {
+  const d = new Date(now);
+  return d.setUTCHours(24, 0, 0, 0);
+}
+
+export async function batch(plan, now, env) {
+  const client = metadataClient(env);
+  // Weight breaks ties and advances priority sources, but an older queued
+  // source eventually wins even against a very large high-priority org.
+  const rank = item => item.due - spacing * weights[item.priority];
+  const due = plan.work.filter(w => w.due && w.due <= now).sort((a, b) => rank(a) - rank(b));
+  const ignored = new Set(plan.repositories.map(repo => repo.name.toLowerCase()));
+  const repos = [];
+  let discovery = false;
+  let attempts = 0;
+  let failures = 0;
+  let remaining = 0;
+  for (const work of due) {
+    const org = work.kind === 'organizations';
+    if (attempts === batchSize || (org && discovery)) {
+      remaining += org ? batchSize : 1;
+      continue;
+    }
+    const source = plan[work.kind].find(item => item.name === work.name);
+    const later = following(source, plan, now);
+    work.due = later;
+    try {
+      if (org) {
+        discovery = true;
+        const { names, more } = await client.discover(work.name, work.page);
+        while (work.offset < names.length && attempts < batchSize) {
+          const name = names[work.offset++];
+          if (!ignored.has(name.toLowerCase())) {
+            attempts++;
+            repos.push(name);
+          }
+        }
+        if (work.offset < names.length || more) {
+          remaining += names.length - work.offset + (more ? batchSize : 0);
+          work.due = now + spacing;
+          if (work.offset >= names.length) {
+            work.page++;
+            work.offset = 0;
+          }
+        } else {
+          work.page = 1;
+          work.offset = 0;
+        }
+      } else {
+        attempts++;
+        const name = work.pending ? await client.repository(work.name) : work.canonical || work.name;
+        if (!name) throw Error('Unavailable');
+        work.canonical = name;
+        repos.push(name);
+      }
+      work.pending = false;
+    } catch {
+      failures++;
+    }
+  }
+  return { repos, failures, remaining };
+}

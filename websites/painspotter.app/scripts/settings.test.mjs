@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker, { GitHubHarvester } from '../src/index.js';
 import { settings, validate } from '../src/settings.js';
-import { nextRun, repository } from '../public/daily/settings/plan.js';
+import { nextRun, repository, defaults } from '../public/daily/settings/plan.js';
 
 const endpoint = 'https://painspotter.app/api/daily/settings';
 const plan = {
-  revision: 0, repositories: ['Example/Public'], days: [1, 2, 3, 4, 5], time: '09:10', enabled: true,
+  revision: 0, repositories: [defaults('Example/Public')], organizations: [], budget: 60, days: [1, 2, 3, 4, 5], time: '09:10', enabled: true,
 };
 const session = { ok: true, mode: 'firestore', user: { uid: 'operator' }, roles: { isOperator: true } };
 const metadata = { full_name: 'Example/Public', has_issues: true, visibility: 'public', private: false };
@@ -22,19 +22,23 @@ function request(body) {
 function coordinator() {
   const ops = [];
   let record;
+  let candidates;
   let alarm;
   let published;
   const storage = {
     async get(key) {
+      if (key === 'candidates') return structuredClone(candidates);
       assert.equal(key, 'settings');
       ops.push('read');
       return structuredClone(record);
     },
     async put(key, data) {
+      if (key === 'candidates') { candidates = structuredClone(data); return; }
       assert.equal(key, 'settings');
       ops.push('write');
       record = structuredClone(data);
     },
+    async delete(key) { assert.equal(key, 'candidates'); candidates = undefined; },
     async setAlarm(at) { alarm = at; },
     async deleteAlarm() { alarm = null; },
   };
@@ -49,10 +53,10 @@ function coordinator() {
   };
   const object = new GitHubHarvester(ctx, env);
   return {
-    ops, object, env, snapshot: () => ({ record, alarm, published }),
+    ops, object, env, snapshot: () => ({ record, alarm, published, candidates }),
     binding: { HARVESTER: { getByName(name) {
       assert.equal(name, 'public-github');
-      return { fetch(url, opts) {
+      return { fetch(url, opts = {}) {
         assert.equal(new Headers(opts.headers).has('Authorization'), false);
         return object.fetch(new Request(url, opts));
       } };
@@ -76,8 +80,15 @@ test('accepts empty paused settings, rejects invalid and unbounded plans', () =>
   for (const invalid of [
     { time: '09' }, { time: '24:00' }, { time: '13:60' }, { time: '09:30:01' }, { time: '' }, { time: 910 },
     { days: [1, 1] }, { days: [7] }, { days: [-1] }, { days: ['1'] }, { days: [] },
-    { repositories: [] }, { repositories: ['a/b', 'A/B'] }, { repositories: ['x/y', 'a/b', 'c/d', 'e/f'] },
-    { repositories: ['a/..'] }, { enabled: 1 }, { enabled: 'false' }, { revision: undefined },
+    { repositories: [] }, { repositories: [defaults('a/b'), defaults('A/B')] },
+    { repositories: Array.from({ length: 101 }, (_, i) => defaults('org/repo-' + i)) },
+    { organizations: Array.from({ length: 11 }, (_, i) => defaults('org-' + i)) },
+    { organizations: [defaults('a/b')] }, { organizations: [{ ...defaults('org'), paused: 'true' }] },
+    { organizations: [{ ...defaults('org'), priority: 'invalid' }] },
+    { organizations: [{ ...defaults('org'), days: [1] }] },
+    { organizations: [{ ...defaults('org'), time: '10:00' }] },
+    { budget: null }, { budget: 0 }, { budget: 301 }, { budget: 12.5 },
+    { repositories: [defaults('a/..')] }, { enabled: 1 }, { enabled: 'false' }, { revision: undefined },
     { revision: -1 }, { revision: 1.1 }, { nextRun: 'tomorrow' }, { credentials: 'x' },
   ]) assert.equal(validate({ ...plan, ...invalid }), null);
 });
@@ -133,7 +144,7 @@ test('operator saves only verified public repositories and cannot set arbitrary 
   assert.equal((await settings(request(plan), binding, send(new Response(null, { status: 429 })))).status, 503);
   assert.equal((await settings(request({ ...plan, repositories: ['x'.repeat(5000)] }), binding, send())).status, 400);
   assert.equal((await settings(request({ ...plan, status: 'succeeded' }), binding, send())).status, 400);
-  assert.deepEqual(ops, []);
+  assert.ok(ops.every(op => op === 'read'));
 });
 
 test('view stays empty without seeding, saves canonical names, rejects stale edits and cancels alarms on pause', async () => {
@@ -141,17 +152,18 @@ test('view stays empty without seeding, saves canonical names, rejects stale edi
   const api = body => settings(request(body), binding, send());
   const blank = await (await api()).json();
   assert.deepEqual(blank, {
-    revision: 0, enabled: false, repositories: [], time: '', days: [], nextRun: null, lastRun: null, status: 'never',
+    revision: 0, ...blankPlan(), nextRun: null, lastRun: null, status: 'never',
+    used: 0, batches: 0, app: false, progress: [],
   });
   assert.deepEqual(ops, ['read']);
   assert.equal(snapshot().record, undefined);
-  const saved = await (await api({ ...plan, repositories: ['https://github.com/example/public/'] })).json();
+  const saved = await (await api({ ...plan, repositories: [defaults('https://github.com/example/public/')] })).json();
   assert.deepEqual(saved.repositories, plan.repositories);
-  assert.deepEqual(ops, ['read', 'read', 'write']);
+  assert.deepEqual(ops, ['read', 'read', 'read', 'write']);
   assert.equal(saved.revision, 1);
   assert.equal(Date.parse(saved.nextRun), snapshot().alarm);
   assert.equal((await api(plan)).status, 409);
-  assert.deepEqual(saved, snapshot().record);
+  assert.deepEqual(saved, await (await api()).json());
   let calls = 0;
   const paused = await settings(request({ enabled: false, revision: 1 }), binding, async () => {
     calls++;
@@ -169,7 +181,7 @@ test('view stays empty without seeding, saves canonical names, rejects stale edi
 });
 
 function blankPlan() {
-  return { enabled: false, repositories: [], days: [], time: '' };
+  return { enabled: false, repositories: [], organizations: [], days: [], time: '', budget: null };
 }
 
 test('wake-up claims one UTC date, publishes only once and rearms before scanning', async t => {
@@ -224,4 +236,155 @@ test('pause during an in-flight scan prevents stale publication, failed scans le
   assert.equal(snapshot().alarm, null);
   assert.equal(snapshot().record.status, 'cancelled');
   assert.equal(snapshot().published, undefined);
+});
+
+function startClock(t, instant = '2026-12-14T09:00:00Z') {
+  const start = Date.parse(instant);
+  t.mock.method(Date, 'now', () => start);
+  return async c => {
+    const at = c.snapshot().alarm;
+    assert.ok(at >= Date.now());
+    Date.now.mock.mockImplementation(() => at);
+    await c.object.alarm();
+  };
+}
+
+function fixture(name, number = 1) {
+  return { user: { type: 'User', login: 'example' }, number,
+    html_url: 'https://github.com/' + name + '/issues/' + number,
+    created_at: new Date(Date.now() - 60000).toISOString(), title: 'Search results fail to load in the editor.' };
+}
+
+test('100 repositories spread across alarms, 4 failed metadata checks consume all slots', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  const repos = Array.from({ length: 100 }, (_, i) => defaults('org/repo-' + i));
+  const result = await settings(request({ ...plan, repositories: repos }), c.binding, async url => {
+    assert.equal(url, 'https://api.sneat.cloud/v0/riposter/session');
+    return Response.json(session);
+  });
+  assert.equal(result.status, 200);
+  let count = 0;
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url, 'https://api.github.com/repos/org/repo-' + count++);
+    return new Response(null, { status: 404 });
+  });
+  for (let i = 0; i < 25; i++) {
+    await wake(c);
+    assert.equal(count, 4 * (i + 1));
+    assert.equal(c.snapshot().record.status, 'failed');
+  }
+  assert.equal(c.snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
+  assert.equal(c.snapshot().record.used, 0);
+});
+
+test('overrides exclude paused members and honor priority, days and a custom time', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  const custom = { ...defaults('Team/Special'), time: '10:30', days: [1] };
+  await c.object.fetch(request({
+    ...plan, repositories: [{ ...defaults('team/hidden'), paused: true }, custom, defaults('Other/One')],
+    organizations: [{ ...defaults('Team'), priority: 'high' }],
+  }));
+  const calls = [];
+  let members = ['Team/Hidden', 'Team/Special', 'Team/Two', 'Team/Three', 'Team/Four', 'Team/Five', 'Team/Six'];
+  t.mock.method(globalThis, 'fetch', async url => {
+    const path = new URL(url).pathname;
+    if (path === '/orgs/Team/repos') return Response.json(members.map(full_name => ({ ...metadata, full_name })));
+    if (path.endsWith('/comments')) return Response.json([]);
+    const name = path.split('/').slice(2, 4).join('/');
+    calls.push(name);
+    return Response.json([fixture(name)]);
+  });
+  await wake(c);
+  assert.deepEqual(calls, ['Team/Two', 'Team/Three', 'Team/Four', 'Team/Five']);
+  assert.equal(c.snapshot().record.nextRun, '2026-12-14T09:25:00.000Z');
+  assert.equal(c.snapshot().candidates.length, 4);
+  assert.ok(c.snapshot().candidates.every(entry => !('text' in entry) && entry.vector.length === 384));
+  await wake(c);
+  assert.deepEqual(calls.slice(4).sort(), ['Other/One', 'Team/Six']);
+  assert.equal(c.snapshot().published.groups[0].links.length, 6);
+  assert.equal(c.snapshot().record.nextRun, '2026-12-14T10:30:00.000Z');
+  await wake(c);
+  assert.equal(calls.at(-1), 'Team/Special');
+  assert.equal(c.snapshot().published.groups[0].links.length, 7);
+  const view = await (await c.object.fetch(request())).text();
+  assert.ok(!view.includes('vector') && !view.includes('Team/Six'));
+  assert.ok(!JSON.stringify(c.snapshot().published).includes('vector'));
+  assert.equal(c.snapshot().alarm, Date.parse('2026-12-15T00:00:00Z'));
+  await wake(c);
+  assert.equal(c.snapshot().candidates, undefined);
+  members = ['Team/New'];
+  await wake(c);
+  assert.ok(calls.includes('Team/New'));
+  assert.equal(calls.filter(s => s === 'Team/Special').length, 1);
+});
+
+test('organization cursors advance beyond page one without starving lower priority sources', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  const orgs = ['First', 'Second', 'Third'].map((name, i) => ({ ...defaults(name), priority: i < 2 ? 'high' : 'low' }));
+  await c.object.fetch(request({ ...plan, repositories: [], organizations: orgs }));
+  const seen = new Set();
+  t.mock.method(globalThis, 'fetch', async url => {
+    const { pathname, searchParams } = new URL(url);
+    if (pathname.startsWith('/orgs/')) {
+      const org = pathname.split('/')[2];
+      const page = Number(searchParams.get('page'));
+      const names = Array.from({ length: page === 1 ? 100 : 2 }, (_, i) => org + '/repo-' + (i + 100 * (page - 1)));
+      return Response.json(names.map(full_name => ({ ...metadata, full_name })));
+    }
+    if (!pathname.endsWith('/comments')) seen.add(pathname.split('/').slice(2, 4).join('/'));
+    return Response.json([]);
+  });
+  for (let i = 0; i < 78; i++) await wake(c);
+  for (const org of orgs) assert.ok(seen.has(org.name + '/repo-101'));
+  assert.equal(seen.size, 306);
+  assert.ok(c.snapshot().record.work.every(w => w.page === 1 && w.offset === 0));
+  assert.equal(c.snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
+});
+
+test('AI usage survives edits, is charged for failed calls and resets with UTC date', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  const sources = Array.from({ length: 6 }, (_, i) => defaults('Team/Tool' + i));
+  const body = { ...plan, repositories: sources, budget: 2 };
+  await c.object.fetch(request(body));
+  let charged = 0;
+  c.env.AI.run = async (_, { text }) => { charged += text.length; throw Error('unavailable'); };
+  t.mock.method(globalThis, 'fetch', async url => {
+    const path = new URL(url).pathname;
+    const name = path.split('/').slice(2, 4).join('/');
+    return Response.json(path.endsWith('/comments') ? [] : [fixture(name), fixture(name, 2)]);
+  });
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'failed');
+  assert.equal(c.snapshot().record.used, 1);
+  await c.object.fetch(request({ ...body, revision: 1 }));
+  await wake(c);
+  assert.equal(charged, 2);
+  assert.equal(c.snapshot().record.used, 2);
+  await c.object.fetch(request({ ...body, revision: 2, repositories: [defaults('Team/Extra')], time: '22:00' }));
+  assert.equal(c.snapshot().record.nextRun, '2026-12-15T00:00:00.000Z');
+  await wake(c);
+  assert.equal(c.snapshot().record.used, 2);
+  assert.equal(charged, 4);
+});
+
+test('a change clears private vectors, and a bad source cannot discard a successful source', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request({ ...plan, repositories: [defaults('Bad/Tool'), defaults('Good/Tool')] }));
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (new URL(url).pathname.startsWith('/repos/Bad/')) return Response.error();
+    return Response.json(url.includes('/comments') ? [] : [fixture('Good/Tool')]);
+  });
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().candidates.length, 1);
+  assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Good/Tool/1');
+  await c.object.fetch(request({ revision: 1, enabled: false }));
+  assert.equal(c.snapshot().alarm, null);
+  assert.equal(c.snapshot().candidates, undefined);
+  assert.equal(c.snapshot().record.used, 1);
 });

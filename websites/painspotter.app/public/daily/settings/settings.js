@@ -1,8 +1,8 @@
 import { signIn, logOut } from './auth.js';
-import { repository, limit, nextRun } from './plan.js';
+import { nextRun } from './plan.js';
+import { getSources, setSources } from './sources.js';
 
 const byId = id => document.getElementById(id);
-const inputs = () => [...byId('repositories').querySelectorAll('input')];
 const days = () => [...byId('days').querySelectorAll('input')];
 const format = date => new Intl.DateTimeFormat('en-GB', {
   weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC',
@@ -22,69 +22,42 @@ for (const day of [1, 2, 3, 4, 5, 6, 0]) {
   title.textContent = name.slice(0, 3);
   label.append(input, title);
   byId('days').append(label);
-}
-
-function row(value = '') {
-  const wrap = document.createElement('div');
-  wrap.className = 'repo';
-  const input = document.createElement('input');
-  input.type = 'text';
-  input.maxLength = 180;
-  input.spellcheck = false;
-  input.autocapitalize = 'none';
-  input.setAttribute('aria-describedby', 'hint');
-  input.placeholder = 'owner/repo';
-  input.value = value;
-  const remove = document.createElement('button');
-  remove.type = 'button';
-  remove.className = 'text-btn';
-  remove.textContent = 'Remove';
-  remove.addEventListener('click', () => {
-    wrap.remove();
-    if (!inputs().length) row();
-    edit();
-    inputs().at(-1).focus();
-  });
-  wrap.append(input, remove);
-  byId('repositories').append(wrap);
-  return input;
+  byId('source-days').append(label.cloneNode(true));
 }
 
 function draft() {
   return {
-    repositories: inputs().map(i => i.value.trim()).filter(Boolean),
+    ...getSources(),
     days: days().filter(i => i.checked).map(i => Number(i.value)),
     time: byId('time').value,
+    budget: byId('budget').value ? Number(byId('budget').value) : null,
   };
 }
 
 function changed() {
   const plan = draft();
-  return current && (
-    plan.repositories.join('\n') !== current.repositories.join('\n') || plan.time !== current.time
-    || plan.days.length !== current.days.length || plan.days.some(day => !current.days.includes(day))
-  );
+  return current && Object.keys(plan).some(k => JSON.stringify(plan[k]) !== JSON.stringify(current[k]));
+}
+
+function active(plan) {
+  return [...plan.repositories, ...plan.organizations].filter(s => !s.paused);
 }
 
 function edit() {
   clearFieldError();
-  const fields = inputs();
-  fields.forEach((input, i) => {
-    input.setAttribute('aria-label', 'Repository ' + (i + 1));
-    const remove = input.nextElementSibling;
-    remove.setAttribute('aria-label', 'Remove repository ' + (i + 1));
-    remove.hidden = !input.value && fields.length === 1;
-  });
   const plan = draft();
-  byId('count').textContent = plan.repositories.length + ' of ' + limit;
-  byId('add').hidden = fields.length >= limit;
-  byId('discard').hidden = !changed();
-  const date = nextRun({ ...plan, lastRun: current?.lastRun }, Date.now());
+  const additions = ['repositories', 'organizations'].reduce((n, k) =>
+    n + plan[k].filter(item => !current?.[k].some(s => s.name.toLowerCase() === item.name.toLowerCase())).length, 0);
+  byId('validation').hidden = additions <= 5;
+  byId('dirty').hidden = byId('discard').hidden = !changed();
+  if (changed() && !busy) byId('notice').textContent = '';
+  const date = current?.enabled && !changed() ? current.nextRun :
+    active(plan).map(item => nextRun(item.time ? item : plan, Date.now())).filter(Boolean).sort()[0];
   const prefix = current?.enabled ? 'Next scan · ' : 'Next if enabled · ';
   byId('preview').textContent = date ? prefix + format(date) : 'Choose days and a time to see the next run.';
   byId('save').disabled = !changed();
   byId('enable').disabled = Boolean(current?.enabled && !changed());
-  if (current?.enabled) byId('enable').textContent = plan.repositories.length ? 'Save changes' : 'Save and turn off';
+  if (current?.enabled) byId('enable').textContent = active(plan).length ? 'Save changes' : 'Save and turn off';
 }
 
 function render(keepDraft = false) {
@@ -99,18 +72,27 @@ function render(keepDraft = false) {
   byId('enable').textContent = current?.enabled ? 'Save changes' : 'Save and enable';
   byId('action-title').textContent = current?.enabled ? 'Update harvesting' : 'Start harvesting';
   byId('impact').textContent = current?.enabled
-    ? 'Your changes apply to the next scheduled scan. Removing every repository turns harvesting off.'
+    ? 'Save to apply edits. Pausing or removing every source turns harvesting off.'
     : 'Save with harvesting off or enable the schedule for the shared public report.';
   if (current) {
+    byId('usage').textContent = (current.used || 0) + ' AI inputs used today.';
+    byId('authentication').textContent = current.app ? 'GitHub App configured for discovery.' : 'Discovery uses GitHub’s public API.';
     byId('state').textContent = current.enabled ? 'Harvesting on' : 'Harvesting off';
     byId('state').classList.toggle('active', current.enabled);
     byId('next').textContent = current.nextRun ? 'Next scan · ' + format(current.nextRun) : 'No scan scheduled.';
-    const labels = { success: 'Completed', failed: 'Failed. Check repository access', running: 'In progress', cancelled: 'Cancelled' };
+    const running = current.progress?.filter(p => p.page > 1 || p.offset > 0) || [];
+    byId('progress').textContent = running.length ? 'Organization progress · ' +
+      running.map(p => p.name + ' · page ' + p.page + ' · ' + p.offset + ' checked').join(', ') : '';
+    const labels = { success: 'Completed', partial: 'Some sources unavailable', failed: 'Failed. Check repository access', running: 'In progress', cancelled: 'Cancelled' };
     byId('last').textContent = current.lastRun ? 'Last scan · ' + format(current.lastRun) + ' · ' + labels[current.status] : '';
   }
   if (!keepDraft) {
-    byId('repositories').replaceChildren();
-    for (const name of current?.repositories.length ? current.repositories : ['']) row(name);
+    setSources(current);
+    byId('budget').value = current?.budget || '';
+    if (!current) {
+      byId('usage').textContent = '';
+      byId('authentication').textContent = '';
+    }
     days().forEach(i => { i.checked = Boolean(current?.days.includes(Number(i.value))); });
     byId('time').value = current?.time || '';
   }
@@ -125,7 +107,7 @@ function problem(message, field) {
     hint.textContent = message;
     field.setAttribute('aria-invalid', 'true');
     field.setAttribute('aria-errormessage', hint.id);
-    const anchor = field.closest('.repo, .days, .time-row');
+    const anchor = field.closest('.buttons, .days, .time-row');
     anchor.after(hint);
     field.focus({ preventScroll: true });
     anchor.scrollIntoView({ block: 'center' });
@@ -188,10 +170,9 @@ async function request(body, keepDraft = false) {
       return;
     }
     if (res.status === 422) {
-      const { index } = await res.json();
-      const field = inputs().filter(i => i.value.trim())[index];
-      lock(false);
-      problem('Check ' + field.value + '. It must be public, available at this address and have issues enabled.', field);
+      const { index, kind } = await res.json();
+      const name = body[kind]?.[index]?.name;
+      problem('Check ' + (name || 'the source') + '. It must be public and available at this address. Repositories need issues enabled.');
       return;
     }
     if (!res.ok) throw Error();
@@ -219,17 +200,12 @@ function save(enabled) {
   if (!current || busy) return;
   resetNotice();
   const plan = draft();
-  const names = new Set();
-  for (const input of inputs()) {
-    if (!input.value.trim()) continue;
-    const name = repository(input.value).toLowerCase();
-    if (!name) return problem('Enter owner/repo or the full GitHub repository URL.', input);
-    if (names.has(name)) return problem('Each repository can appear only once.', input);
-    names.add(name);
-  }
-  if (enabled && !names.size) return problem('Add a repository to enable harvesting.', inputs()[0]);
-  if (enabled && !plan.days.length) return problem('Choose at least one scan day.', days()[0]);
+  if (enabled && !active(plan).length) return problem('Add or resume a source before enabling.', byId('add-repository'));
+  if (enabled && !plan.days.length) return problem('Choose at least one default scan day.', days()[0]);
   if (enabled && !plan.time) return problem('Set a start time in UTC.', byId('time'));
+  if ((enabled || plan.budget !== null) && (!Number.isInteger(plan.budget) || plan.budget < 1 || plan.budget > 300)) {
+    return problem('Choose a daily limit between 1 and 300.', byId('budget'));
+  }
   request({ ...plan, enabled, revision: current.revision });
 }
 
@@ -242,11 +218,6 @@ byId('logout').addEventListener('click', async () => {
 byId('pause').addEventListener('click', () => request({ enabled: false, revision: current.revision }, true));
 byId('reload').addEventListener('click', () => request());
 byId('editor').addEventListener('input', edit);
-byId('add').addEventListener('click', () => {
-  const input = inputs().find(i => !i.value.trim()) || row();
-  edit();
-  input.focus();
-});
 for (const [id, values] of [['daily', [0, 1, 2, 3, 4, 5, 6]], ['weekdays', [1, 2, 3, 4, 5]], ['clear', []]]) {
   byId(id).addEventListener('click', () => {
     days().forEach(i => { i.checked = values.includes(Number(i.value)); });
@@ -255,6 +226,6 @@ for (const [id, values] of [['daily', [0, 1, 2, 3, 4, 5, 6]], ['weekdays', [1, 2
 }
 byId('discard').addEventListener('click', () => { resetNotice(); render(); });
 byId('form').addEventListener('submit', event => event.preventDefault());
-byId('enable').addEventListener('click', () => save(!current.enabled || draft().repositories.length > 0));
+byId('enable').addEventListener('click', () => save(!current.enabled || active(draft()).length > 0));
 byId('save').addEventListener('click', () => save(false));
 render();

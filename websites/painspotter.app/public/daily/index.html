@@ -46,8 +46,8 @@
     </section>
     <section class="method">
       <h2>How we pick reports</h2>
-      <p>When operators enable harvesting, each scheduled scan samples up to 50 public issues and 50 comments per selected repository. A new comment on an older issue can qualify. We skip pull requests and bot accounts.</p>
-      <p>We look for English descriptions of problems or workarounds. AI compares short excerpts from up to 60 distinct issues. We show up to 12 topics, starting with topics that have the most similar reports across separate issues. We link to one source per issue.</p>
+      <p>When operators enable harvesting, we check public repositories selected individually or discovered through GitHub organizations. We sample up to 50 public issues and 50 comments per repository, in scheduled batches. A new comment on an older issue can qualify. We skip pull requests and bot accounts.</p>
+      <p>We look for English descriptions of problems or workarounds. AI compares short excerpts across batches, subject to a daily limit. The report shows up to 60 distinct issues. We show up to 12 topics, starting with topics that have the most similar reports across separate issues. We link to one source per issue.</p>
       <p>This sample can miss problems and include resolved issues. Similar wording can have different causes. Counts measure issues in this sample. Several issues may come from the same person.</p>
       <p>Looking for a different product? <a href="https://riposter.app/my/github">Search GitHub in Riposter ↗</a> and <a href="/github/">review your own links</a>.</p>
     </section>

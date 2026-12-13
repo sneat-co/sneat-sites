@@ -1,6 +1,6 @@
 import { parseSources } from '../public/github/evidence.js';
 import { harvest, maxIssues, week } from './harvest.js';
-import { cluster, labels, maxGroups } from './cluster.js';
+import { embed, group, labels, maxGroups } from './cluster.js';
 
 const key = 'daily:github:v1';
 
@@ -20,15 +20,13 @@ export function projectReport(snapshot, now, repositories) {
   const generated = timestamp(snapshot.generated);
   check(generated <= now && Array.isArray(snapshot.groups) && snapshot.groups.length <= maxGroups);
   const seen = new Set();
-  const projects = new Set();
   const groups = snapshot.groups.map(({ label, links }) => {
     check(labels.has(label) && Array.isArray(links) && links.length >= 1 && links.length <= 10);
     const valid = [];
     for (const { ref, date } of links) {
       check(typeof ref === 'string' && !ref.includes(','));
       const [source] = parseSources('#sources=' + ref, true);
-      projects.add(source.project.toLowerCase());
-      check(projects.size <= 3 && !seen.has(source.issue.toLowerCase()));
+      check(!seen.has(source.issue.toLowerCase()));
       if (repositories) check(repositories.includes(source.project));
       seen.add(source.issue.toLowerCase());
       const time = timestamp(date);
@@ -46,12 +44,24 @@ export async function readReport(env, now) {
   return stored === null ? null : projectReport(stored, now);
 }
 
-export async function refresh(env, repositories, now, request = fetch) {
+export async function refresh(env, repositories, now, request = fetch, options = {}) {
+  const { prior = [], limit = maxIssues, failed } = options;
   const generated = new Date(now).toISOString();
-  const samples = await harvest(repositories, now, request);
-  const groups = await cluster(samples, env.AI);
-  const report = projectReport({ generated, groups }, now, repositories);
+  const samples = await harvest(repositories, now, request, failed);
+  if (failed?.length === repositories.length) throw Error('All sources failed');
+  const entries = new Map();
+  const id = ref => ref.split('/').slice(0, 3).join('/').toLowerCase();
+  for (const item of prior) {
+    if (Date.parse(item.link.date) > now - week) entries.set(id(item.link.ref), item);
+  }
+  const inputs = samples.filter(({ source }) => !entries.has(id(source.project + '/' + source.number)));
+  const fresh = await embed(inputs, env.AI, limit);
+  for (const item of fresh) entries.set(id(item.link.ref), item);
+  const candidates = [...entries.values()].slice(-maxIssues);
+  const allowed = repositories.concat(prior.map(c => c.link.ref.split('/').slice(0, 2).join('/')));
+  const report = projectReport({ generated, groups: group(candidates) }, now, allowed);
   return {
+    candidates, used: fresh.length,
     publish: () => env.REPORT.put(key, JSON.stringify(report), { expirationTtl: week / 1000 }),
   };
 }
