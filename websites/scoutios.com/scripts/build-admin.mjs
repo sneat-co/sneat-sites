@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
@@ -8,11 +7,7 @@ const config = { bundle: true, format: 'esm', minify: true, absWorkingDir: fileU
 await Promise.all([
   build({
     ...config,
-    stdin: {
-      // Both operator consoles use the same Firebase project, Google flow and memory-only session.
-      contents: await readFile(new URL('../painspotter.app/src/auth.js', root), 'utf8'),
-      resolveDir: config.absWorkingDir,
-    },
+    entryPoints: ['src/operator-auth.js'],
     outfile: 'dist/admin/auth.js',
   }),
   build({

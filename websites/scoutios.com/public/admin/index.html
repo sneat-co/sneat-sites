@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Monitoring admin | Scoutios</title>
   <meta name="description" content="Operator controls for Scoutios monitoring, public GitHub sources, and the PainSpotter, Riposter, and WorthyThoughts modules.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=binoculars" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/admin/admin.css">
   <script type="module" src="/admin/admin.js"></script>
@@ -16,7 +16,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header admin-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Scoutios home"><span class="brand-mark" aria-hidden="true">IO</span>Scoutios</a>
+      <a class="brand" href="/" aria-label="Scoutios home"><img class="brand-logo" src="/logo.svg" alt="" width="544" height="102"></a>
       <button id="logout" type="button" class="quiet" hidden>Sign out</button>
     </div>
   </header>
@@ -26,25 +26,50 @@
       <p>Manage what Scoutios monitors, what it extracts, and where the results go.</p>
     </div>
     <section class="panel sign-in" id="sign-in" aria-labelledby="sign-in-title">
-      <div>
-        <h2 id="sign-in-title">Operator access</h2>
-        <p>Sign in with the Google account you use for Riposter operator access.</p>
-        <p class="message" id="auth-message" role="alert" hidden></p>
-        <noscript>Enable JavaScript to sign in and manage monitoring.</noscript>
+      <p class="auth-label">Sneat Co. Account</p>
+      <h2 id="sign-in-title">Sign in with Sneat Co.</h2>
+      <p id="auth-instructions">Use your Sneat Co. operator account to manage Scoutios.</p>
+      <p class="message" id="auth-message" role="status" aria-live="polite" hidden></p>
+      <div class="auth-actions" id="auth-actions" hidden>
+        <button type="button" id="cancel-login" hidden>Stop waiting</button>
+        <button type="button" id="retry-access" class="primary" hidden>Retry access</button>
       </div>
-      <button type="button" id="login" class="primary">Sign in with Google</button>
+      <fieldset id="auth-fields" disabled>
+        <legend class="sr-only">Sneat Co. sign-in methods</legend>
+        <div class="auth-providers">
+          <button type="button" id="login" data-auth-provider="google">Continue with Google</button>
+          <button type="button" data-auth-provider="github">Continue with GitHub</button>
+          <button type="button" data-auth-provider="apple">Continue with Apple</button>
+          <button type="button" data-auth-provider="microsoft">Continue with Microsoft</button>
+        </div>
+        <div class="auth-divider"><span>or with email</span></div>
+        <div class="auth-tabs" role="group" aria-label="Email authentication mode">
+          <button type="button" aria-pressed="true" data-auth-mode="signin">Sign in</button>
+          <button type="button" aria-pressed="false" data-auth-mode="signup">Create account</button>
+        </div>
+        <form class="auth-email-form" id="auth-email-form" method="post">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" name="email" type="email" placeholder="you@domain.com" autocomplete="email" inputmode="email" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" minlength="6" required>
+          <p class="detail" id="auth-signup-note" hidden>Scoutios operator access is granted separately.</p>
+          <div class="auth-actions">
+            <button type="submit" id="auth-submit" class="primary">Sign in</button>
+            <button type="button" id="auth-reset" class="quiet">Forgot password?</button>
+          </div>
+        </form>
+      </fieldset>
+      <noscript>Enable JavaScript to sign in and manage monitoring.</noscript>
     </section>
     <div id="workspace" hidden>
       <nav class="jump" aria-label="On this page">
         <a href="#modules">Modules</a>
-        <a href="#sources">Shared sources</a>
+        <a href="#sources">Sources</a>
         <a href="#outputs">Recent outputs</a>
         <a href="#personal">Personal monitoring</a>
       </nav>
-      <dl class="overview" aria-label="Shared monitoring summary">
-        <div><dt>Shared GitHub sources</dt><dd id="source-total">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
-        <div><dt>PainSpotter schedule</dt><dd id="schedule-total">—</dd></div>
-        <div><dt>Awaiting editorial review</dt><dd id="review-total">—</dd></div>
+      <dl class="overview" aria-label="Monitoring summary">
+        <div><dt>Configured sources</dt><dd id="source-total" aria-live="polite">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
       </dl>
       <section id="modules" class="panel" aria-labelledby="modules-title">
         <header class="panel-header">
@@ -66,6 +91,10 @@
             </div>
             <button type="button" data-load="sources">Refresh<span class="sr-only"> shared sources</span></button>
           </header>
+          <details class="editor source-count-help">
+            <summary>How sources are counted</summary>
+            <p class="detail">The total includes paused sources available to this account. Each configured repository or organization counts once. GitHub-wide watches share one search scope, and Hacker News searches share one feed.</p>
+          </details>
           <p class="message" data-message="sources" role="status" hidden></p>
           <div id="source-settings" hidden>
             <p id="schedule" class="schedule"></p>

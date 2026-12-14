@@ -8,7 +8,7 @@ const site = 'https://scoutios.com';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['admin/admin.js', 'admin/auth.js', 'admin/admin.css', 'index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['admin/admin.js', 'admin/auth.js', 'admin/admin.css', 'index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
@@ -33,10 +33,20 @@ for (const [rel, expectedCanon, expectNoindex] of [
   if (!expectedCanon && c) fail(`${rel} should not emit canonical on noindex page`);
   const hasNoindex = /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/.test(html);
   if (hasNoindex !== expectNoindex) fail(`${rel} noindex mismatch`);
+  const logo = rel === 'admin/index.html' ? 'logo.svg' : 'logo-on-dark.svg';
+  if (!html.includes(`class="brand-logo" src="/${logo}"`) || !html.includes('aria-label="Scoutios home"')) {
+    fail(`${rel} missing accessible Scoutios logo`);
+  }
+  if (!html.includes('href="/favicon.svg?v=binoculars" type="image/svg+xml" sizes="any"')) fail(`${rel} missing scalable favicon`);
   if (rel !== '404.html' && !html.includes('href="https://sneat.co/for-investors/intelligence/"')) {
     fail(`${rel} missing For Investors footer link`);
   }
 }
+
+const admin = readFileSync(join(dist, 'admin/index.html'), 'utf8');
+const overview = admin.match(/<dl class="overview"[^>]*>([\s\S]*?)<\/dl>/)?.[1];
+const measurements = Array.from((overview || '').matchAll(/<dt>([^<]*)<\/dt>/g), match => match[1]);
+if (measurements.join() !== 'Configured sources') fail('admin overview must show the all-sources total');
 
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
 if (!home.includes('href="/admin/"')) fail('homepage must link to the admin panel');
