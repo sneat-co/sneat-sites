@@ -12,6 +12,8 @@ on:
     branches: [main]
     paths:
       - websites/sneat.family/**
+      # Strategy docs are not part of the built site.
+      - '!websites/sneat.family/docs/**'
 
 concurrency:
   group: deploy-sneat-family-${{ github.ref }}
