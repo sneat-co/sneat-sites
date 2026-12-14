@@ -49,7 +49,7 @@ export async function cluster(samples, embedBatch) {
   return group(await embed(samples, embedBatch, maxCandidates));
 }
 
-export async function embed(samples, embedBatch, limit) {
+export async function embed(samples, embedBatch, limit, defer) {
   if (samples.length > maxCandidates) throw Error('Sample exceeds budget');
   const reports = [];
   for (const { source, time, text } of samples) {
@@ -67,13 +67,19 @@ export async function embed(samples, embedBatch, limit) {
   const vectors = [];
   for (let i = 0; i < reports.length; i += 20) {
     const items = reports.slice(i, i + 20).map(({ text, link }) => ({ ref: link.ref, text }));
-    const result = await embedBatch(items);
+    let result;
+    try {
+      result = await embedBatch(items);
+    } catch (error) {
+      if (!defer?.(error) || !vectors.length) throw error;
+      break;
+    }
     if (!Array.isArray(result?.data) || result.data.length !== items.length) throw Error('Incomplete embeddings');
     vectors.push(...result.data.map(unit));
   }
 
   // Excerpts never cross the boundary into the private candidate cache.
-  return reports.map(({ matches, link }, i) => ({ matches, link, vector: vectors[i] }));
+  return reports.slice(0, vectors.length).map(({ matches, link }, i) => ({ matches, link, vector: vectors[i] }));
 }
 
 export function group(reports) {

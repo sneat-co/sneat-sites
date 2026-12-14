@@ -56,7 +56,7 @@ export async function harvest(registry, batches, now, { failed, update } = {}) {
         pools.push(candidates.sort((a, b) => b.time - a.time));
       } catch (error) {
         if (!failed) throw error;
-        failed.push(name);
+        failed(name, error);
       }
       completed++;
       update?.({ stage: 'checked', completed, total: batches.length });

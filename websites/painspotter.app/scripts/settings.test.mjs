@@ -276,6 +276,81 @@ function fixture(name, number = 1) {
     created_at: new Date(Date.now() - 60000).toISOString(), title: 'Search results fail to load in the editor.' };
 }
 
+function busy(seconds = 1) {
+  return Response.json({ error: 'provider_busy' }, { status: 503, headers: { 'Retry-After': String(seconds) } });
+}
+
+test('a busy collector keeps a scheduled repository due at the existing pacing interval', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request(plan));
+  c.collector.sample = () => busy();
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'failed');
+  assert.equal(c.snapshot().record.batches, 1);
+  assert.equal(c.snapshot().record.used, 0);
+  assert.equal(c.snapshot().alarm, Date.now() + 15 * 60000);
+  assert.equal(c.snapshot().published, undefined);
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'success');
+  assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Example/Public/1');
+  assert.equal(c.snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
+});
+
+test('an organization resumes at the first deferred member and respects a longer Retry-After', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request({ ...plan, repositories: [], organizations: [defaults('Team')] }));
+  const repos = ['Team/First', 'Team/Deferred', 'Team/Last'];
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(new URL(url).pathname, '/orgs/Team/repos');
+    return Response.json(repos.map(full_name => ({ ...metadata, full_name })));
+  });
+  c.collector.sample = ({ op, repo }) => {
+    if (op === 'github-issues') return Response.json([fixture(repo)]);
+    return repo === repos[1] ? busy(2400) : Response.json([]);
+  };
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().record.used, 2);
+  assert.equal(c.snapshot().record.work[0].offset, 1);
+  assert.equal(c.snapshot().alarm, Date.now() + 40 * 60000);
+  const refs = () => c.snapshot().published.groups.flatMap(({ links }) => links.map(({ ref }) => ref)).sort();
+  assert.deepEqual(refs(), ['Team/First/1', 'Team/Last/1']);
+  const calls = c.calls.length;
+  await c.object.alarm();
+  assert.equal(c.calls.length, calls);
+  assert.equal(c.snapshot().alarm, Date.now() + 40 * 60000);
+  c.collector.sample = ({ op, repo }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  await wake(c);
+  assert.deepEqual(c.calls.slice(calls).filter(({ op }) => op === 'github-issues').map(({ repo }) => repo), repos.slice(1));
+  assert.deepEqual(refs(), repos.map(repo => repo + '/1').sort());
+  assert.equal(c.snapshot().record.work[0].offset, 0);
+  assert.equal(c.snapshot().record.used, 3);
+});
+
+test('an admission-deferred embedding batch retains completed vectors and retries scheduled sources', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request(plan));
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues'
+    ? Array.from({ length: 25 }, (_, i) => fixture(repo, i + 1)) : []);
+  const embed = c.collector.embed;
+  c.collector.embed = items => items.length === 20 ? embed(items) : busy();
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().record.used, 20);
+  assert.equal(c.snapshot().candidates.length, 20);
+  assert.equal(c.snapshot().alarm, Date.now() + 15 * 60000);
+  c.collector.embed = embed;
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'success');
+  assert.equal(c.snapshot().record.used, 25);
+  assert.equal(c.snapshot().candidates.length, 25);
+  assert.deepEqual(c.calls.filter(({ op }) => op === 'embed').map(({ items }) => items.length), [20, 5, 5]);
+});
+
 test('100 repositories spread across alarms, 4 failed metadata checks consume all slots', async t => {
   const c = coordinator();
   const wake = startClock(t);
@@ -424,6 +499,20 @@ async function events(response) {
   assert.match(response.headers.get('Cache-Control'), /no-store/);
   return (await response.text()).trim().split('\n').map(line => JSON.parse(line));
 }
+
+test('a deferred one-off keeps scheduling off and never retries in the background', async t => {
+  const c = coordinator();
+  startClock(t);
+  await c.object.fetch(request({ ...plan, enabled: false }));
+  c.collector.sample = () => busy();
+  const scan = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+  assert.equal(scan.at(-1).status, 'failed');
+  assert.equal(scan.at(-1).more, false);
+  assert.equal(c.snapshot().record.used, 0);
+  assert.equal(c.snapshot().alarm, null);
+  await c.object.alarm();
+  assert.deepEqual(c.calls.map(({ op }) => op), ['github-issues']);
+});
 
 test('operator scan route rejects invalid access or payloads and an empty plan never seeds storage', async () => {
   const c = coordinator();

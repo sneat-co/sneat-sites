@@ -6,7 +6,7 @@
   "description": "scoutios.com — Infrastructure for intelligent discovery (coming soon)",
   "scripts": {
     "build": "rm -rf dist && cp -R public dist",
-    "check": "node scripts/check-build.mjs",
+    "check": "node scripts/check-build.mjs && node --test scripts/*.test.mjs",
     "deploy": "pnpm build && pnpm check && wrangler deploy"
   },
   "devDependencies": {

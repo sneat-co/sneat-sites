@@ -132,7 +132,7 @@ test('generic recognition accepts a public feed and keeps matching thread IDs se
     { name: 'Public support forum', request: { source: 'support-forum', access: 'public', query: { forum: 42 } } },
   ];
   const failed = [];
-  const result = await harvest(registry, batches, now, { failed });
+  const result = await harvest(registry, batches, now, { failed: name => failed.push(name) });
   assert.deepEqual(calls, [{ stream: 'newsletter' }, { stream: 'offline' }]);
   assert.deepEqual(failed, ['Offline feed']);
   assert.deepEqual(result.map(({ source, id, rootId, reference, text }) => [source, id, rootId, reference, text]), [
@@ -268,7 +268,7 @@ test('provider identity cannot publish a mismatched reference or replace approve
   const REPORT = storage();
   const inputs = [];
   const result = await refresh({ REPORT }, [available, unavailable], now, {
-    prior, failed, provider,
+    prior, provider, failed: name => failed.push(name),
     embedBatch(items) {
       inputs.push(...items);
       return embedBatch(items);

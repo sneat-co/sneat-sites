@@ -1,5 +1,12 @@
 const endpoint = 'https://scoutios.internal/v1/collect';
 
+export class CollectorDeferred extends Error {
+  constructor(retryAt) {
+    super('Scoutios collector busy');
+    this.retryAt = retryAt;
+  }
+}
+
 export function scoutiosCollector(binding) {
   async function collect(input, signal) {
     if (!binding) throw Error('Scoutios collector unavailable');
@@ -10,6 +17,12 @@ export function scoutiosCollector(binding) {
       body: JSON.stringify(input),
       signal,
     }));
+    if (response.status === 503 && (await response.json().catch(() => null))?.error === 'provider_busy') {
+      const after = response.headers.get('Retry-After');
+      const now = Date.now();
+      const retryAt = /^\d+$/.test(after) ? now + Number(after) * 1000 : NaN;
+      throw new CollectorDeferred(retryAt >= now && retryAt <= 8.64e15 ? retryAt : now + 1000);
+    }
     if (!response.ok) throw Error('Scoutios collection failed (' + response.status + ')');
     return response.json();
   }

@@ -1,9 +1,9 @@
 import { scanFeed } from './scan.js';
 import { defaults } from '../public/daily/settings/plan.js';
-import { batch, nextBatch, queue, spacing, tomorrow } from './batches.js';
+import { batch, deferTargets, nextBatch, queue, spacing, tomorrow } from './batches.js';
 import { refresh } from './report.js';
 import { githubSamples } from './github-samples.js';
-import { scoutiosCollector } from './scoutios.js';
+import { CollectorDeferred, scoutiosCollector } from './scoutios.js';
 
 const iso = now => new Date(now).toISOString();
 const day = now => iso(now).slice(0, 10);
@@ -147,23 +147,43 @@ export class GitHubHarvester {
     let report;
     let attempted = 0;
     let more = false;
+    let targets = [];
+    const deferred = new Map();
     try {
-      const { repos, failures, remaining } = await batch(plan, now, this.env, { manual, update });
+      const { targets: selected, failures, remaining } = await batch(plan, now, this.env, { manual, update });
+      targets = selected;
+      const repos = targets.map(({ repo }) => repo);
       more = remaining > 0;
       const failed = [];
       plan.status = failures ? 'partial' : 'success';
       if (repos.length) {
         // Spread the available AI quota over the outstanding work.
         const limit = manual ? reserved : Math.min(reserved, Math.ceil(available / (1 + Math.ceil(remaining / 4))));
-        const embedBatch = items => {
+        const embedBatch = async items => {
           if (Date.now() >= tomorrow(now)) throw Error('Day changed');
           attempted += items.length;
-          return this.collector.embed(items);
+          try {
+            return await this.collector.embed(items);
+          } catch (error) {
+            if (error instanceof CollectorDeferred) attempted -= items.length;
+            throw error;
+          }
         };
         report = await refresh(this.env, repos, now, {
-          prior, limit, failed, update, provider: this.contentProvider, embedBatch,
+          prior, limit, update, provider: this.contentProvider, embedBatch,
+          failed(repo, error) {
+            failed.push(repo);
+            if (error instanceof CollectorDeferred) deferred.set(repo, error.retryAt);
+          },
+          deferEmbedding(error) {
+            if (!(error instanceof CollectorDeferred)) return false;
+            for (const repo of repos) {
+              if (!failed.includes(repo)) deferred.set(repo, error.retryAt);
+            }
+            return true;
+          },
         });
-        if (failed.length) plan.status = 'partial';
+        if (failed.length || deferred.size) plan.status = 'partial';
       } else if (failures) plan.status = 'failed';
     } catch {
       plan.status = 'failed';
@@ -175,6 +195,10 @@ export class GitHubHarvester {
         return { status: 'cancelled', revision: current.revision };
       }
       plan.used -= reserved - attempted;
+      if (deferred.size) {
+        deferTargets(targets, deferred, manual);
+        if (!manual) more = true;
+      }
       const changes = [];
       let published;
       if (Date.now() >= tomorrow(now)) {
