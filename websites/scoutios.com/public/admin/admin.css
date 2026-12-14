@@ -110,6 +110,7 @@
 }
 @media (max-width: 520px) {
   .admin-main { padding: 24px 16px 40px; }
+  .auth-providers { grid-template-columns: minmax(0, 1fr); }
   .admin-header .header-inner { padding-inline: 16px; }
   .panel { padding: 16px; }
   .row { flex-wrap: wrap; }
