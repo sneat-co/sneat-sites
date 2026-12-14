@@ -4,7 +4,7 @@
 **Owner:** founder · **Site:** `websites/sneat.family` (Astro → Cloudflare)
 **Related:** `sneat-specs/spec/decisions/0004-sneat-family-domain-and-positioning.md`
 
-> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns sneat.family's keywords, pages and content (family-framed searches). The parent adopts this document's family-frame owner rule (section 2, "Domain ownership") and ADR 0004: sneat.app carries no SEO. Reconciled 2026-12-14.
+> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns sneat.family's keywords, pages and content (family-framed searches). The parent adopts this document's family-frame owner rule (section 2, "Domain ownership"). Founder ruling 2026-12-14: "sneat.app should have SEO on landings". That amends ADR 0004: sneat.app's landing pages now carry SEO for the Sneat app as a whole, while family-framed searches stay with sneat.family (parent Open Question 14 has the proposed split). Reconciled 2026-12-14.
 
 ## 1. The bet
 
@@ -125,7 +125,7 @@ and contradict the honesty rule in `capabilities.ts`.
 | assetus.app | **general** asset terms (inventory for anyone, any space type); sneat.family takes the family-framed ones |
 | calendarius.app | **general** calendar terms for life and work (recurring events calendar, personal/work scheduling). Calendarius is not family-specific, so it does not compete; family pages link to it as the engine, and it links to sneat.family for families |
 | sneat.money | **generic** money terms (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes. Family-framed money terms belong to sneat.family |
-| sneat.app | the app; no SEO marketing (decision 0004; the parent now follows it) |
+| sneat.app | landing pages: searches for the Sneat app as a whole; app routes stay noindex (founder 2026-12-14, amending decision 0004; split proposed in the parent's Open Question 14) |
 
 Rule of thumb: if the query contains "family", "kids", "parents", "household"
 or a family role, it belongs to sneat.family; the same task without a family
