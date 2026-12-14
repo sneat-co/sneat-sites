@@ -38,6 +38,11 @@ for (const [rel, expectedCanon, expectNoindex] of [
   }
 }
 
+const admin = readFileSync(join(dist, 'admin/index.html'), 'utf8');
+const overview = admin.match(/<dl class="overview"[^>]*>([\s\S]*?)<\/dl>/)?.[1];
+const measurements = Array.from((overview || '').matchAll(/<dt>([^<]*)<\/dt>/g), match => match[1]);
+if (measurements.join() !== 'Configured sources') fail('admin overview must show the all-sources total');
+
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
 if (!home.includes('href="/admin/"')) fail('homepage must link to the admin panel');
 if (/scoutius/i.test(home)) fail('index.html must not contain legacy Scoutius spelling');

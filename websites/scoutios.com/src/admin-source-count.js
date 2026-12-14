@@ -8,14 +8,18 @@ function githubId(kind, normalize, input) {
 
 const githubRepo = input => githubId('repo', repository, input);
 const githubOrg = input => githubId('org', organization, input);
+
+function githubWatchSource({ repo, phrase }) {
+  if (repo) return githubRepo(repo);
+  if (typeof phrase === 'string' && phrase.trim()) return 'github:public-search';
+  throw new Error('Invalid configured watch');
+}
 const providers = new Map([
   ['sources', { sourceIds: data => [
     ...data.repositories.map(({ name }) => githubRepo(name)),
     ...data.organizations.map(({ name }) => githubOrg(name)),
   ] }],
-  ['watches', { ownerOnly: true, sourceIds: data => data.watches
-    .filter(({ repo }) => repo)
-    .map(({ repo }) => githubRepo(repo)) }],
+  ['watches', { ownerOnly: true, sourceIds: data => data.watches.map(githubWatchSource) }],
   ['daily', { ownerOnly: true, sourceIds: data => {
     if (!Array.isArray(data.searches)) throw new Error('Invalid configured searches');
     return data.searches.length ? ['hacker-news:feed'] : [];

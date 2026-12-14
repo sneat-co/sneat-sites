@@ -10,7 +10,6 @@ const editor = byId('source-editor');
 const settings = byId('source-settings');
 const list = byId('source-list');
 const schedule = byId('schedule');
-const scheduleTotal = byId('schedule-total');
 const firstSource = byId('first-source');
 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const defaultSchedule = source => source.days.map(day => days[day]).join(', ') + ' at ' + source.time + ' UTC';
@@ -62,13 +61,11 @@ export function sharedSources(pane) {
     if (!current) {
       renderRows(list, []);
       schedule.textContent = '';
-      scheduleTotal.textContent = '—';
       editor.open = false;
       form.reset();
       form.elements.kind.onchange();
       return;
     }
-    scheduleTotal.textContent = current.enabled ? 'On' : 'Off';
     const next = dateTime(current.nextRun);
     const last = dateTime(current.lastRun);
     const details = [current.enabled ? 'Schedule on · ' + defaultSchedule(current) : 'Schedule off'];

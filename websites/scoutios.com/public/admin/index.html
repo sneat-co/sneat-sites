@@ -47,8 +47,6 @@
       </nav>
       <dl class="overview" aria-label="Monitoring summary">
         <div><dt>Configured sources</dt><dd id="source-total" aria-live="polite">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
-        <div><dt>PainSpotter schedule</dt><dd id="schedule-total">—</dd></div>
-        <div><dt>Awaiting editorial review</dt><dd id="review-total">—</dd></div>
       </dl>
       <section id="modules" class="panel" aria-labelledby="modules-title">
         <header class="panel-header">
@@ -72,7 +70,7 @@
           </header>
           <details class="editor source-count-help">
             <summary>How sources are counted</summary>
-            <p class="detail">The total includes paused sources available to this account. Each configured repository, organization, or feed counts once, even with multiple watches or searches. Organizations count as a single source. Phrase filters add no sources of their own.</p>
+            <p class="detail">The total includes paused sources available to this account. Each configured repository or organization counts once. GitHub-wide watches share one search scope, and Hacker News searches share one feed.</p>
           </details>
           <p class="message" data-message="sources" role="status" hidden></p>
           <div id="source-settings" hidden>

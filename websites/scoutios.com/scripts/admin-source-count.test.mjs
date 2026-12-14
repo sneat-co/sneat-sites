@@ -21,9 +21,10 @@ test('counts distinct explicit sources across products and includes paused entri
   assert.equal(result.value(), 'Loading…');
   result.update('watches', 'ready', { watches: [
     { repo: 'team/FIRST', active: true }, { repo: 'Team/Another', active: false },
-    { repo: 'TEAM/another', active: true }, { repo: '', phrase: 'private filter' },
+    { repo: 'TEAM/another', active: true },
+    { repo: '', phrase: 'private filter' }, { repo: '', phrase: 'another filter' },
   ] });
-  assert.equal(result.value(), 4);
+  assert.equal(result.value(), 5);
 });
 
 test('only forbidden owner-only access is excluded from a complete count', () => {

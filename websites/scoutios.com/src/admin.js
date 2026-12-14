@@ -210,14 +210,11 @@ function createPane(name, path, createView) {
 function showModules(pane) {
   const editorial = byId('editorial-summary');
   const list = byId('module-list');
-  const review = byId('review-total');
   return (data, saved) => {
     if (data?.editorial) {
       const { pending, approved, published, windowStart } = data.editorial;
-      review.textContent = pending;
       editorial.textContent = `${pending} awaiting review · ${approved} approved or publishing · ${published} published${windowStart ? ' · Since ' + dateTime(windowStart) : ''}`;
     } else if (!saved) {
-      review.textContent = data ? 'Unavailable' : '—';
       editorial.textContent = data ? 'Editorial counts are temporarily unavailable.' : '';
     }
     const rows = Object.entries(data ? modules : {}).map(([key, { title, description, destination, url }]) => {

@@ -44,9 +44,7 @@
 .jump { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 6px; margin-bottom: 18px; font-size: .92rem; }
 .jump a { display: inline-block; padding-block: 6px; }
 .panel, #personal, #source-editor { scroll-margin-top: 85px; }
-.overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.overview > div { min-width: 0; padding: 11px 16px; }
-.overview > div + div { border-left: 1px solid var(--border); }
+.overview { display: inline-block; min-width: 170px; padding: 11px 16px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .overview dt { color: var(--muted); font-size: .79rem; }
 .overview dd { font-weight: 720; font-size: 1.05rem; }
 .overview a { display: inline-block; font-size: .8rem; }
@@ -99,7 +97,6 @@
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .overview > div { padding: 9px; }
   .overview dd { font-size: .91rem; }
   .admin-main { padding: 24px 16px 40px; }
   .admin-header .header-inner { padding-inline: 16px; }
