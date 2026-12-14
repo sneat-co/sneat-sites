@@ -125,7 +125,7 @@ and contradict the honesty rule in `capabilities.ts`.
 | assetus.app | **general** asset terms (inventory for anyone, any space type); sneat.family takes the family-framed ones |
 | calendarius.app | **general** calendar terms for life and work (recurring events calendar, personal/work scheduling). Calendarius is not family-specific, so it does not compete; family pages link to it as the engine, and it links to sneat.family for families |
 | sneat.money | **generic** money terms (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes. Family-framed money terms belong to sneat.family |
-| sneat.app | landing pages: searches for the Sneat app as a whole; app routes stay noindex (founder 2026-12-14, amending decision 0004; split proposed in the parent's Open Question 14) |
+| sneat.app | landing pages: searches for the Sneat app as a whole; app routes stay noindex (founder 2026-12-14, amending decision 0004; split confirmed by the founder on 2026-12-14, parent's Open Question 14) |
 
 Rule of thumb: if the query contains "family", "kids", "parents", "household"
 or a family role, it belongs to sneat.family; the same task without a family
