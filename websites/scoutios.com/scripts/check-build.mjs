@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sneatSignInStyles } from '@sneat/auth-ui/web-component/browser';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -8,8 +9,13 @@ const site = 'https://scoutios.com';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['admin/admin.js', 'admin/auth.js', 'admin/admin.css', 'index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['admin/admin.js', 'admin/auth.js', 'admin/sneat-sign-in.css', 'admin/admin.css', 'index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'logo.svg', 'logo-on-dark.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
+}
+
+const fallbackCss = join(dist, 'admin/sneat-sign-in.css');
+if (existsSync(fallbackCss) && readFileSync(fallbackCss, 'utf8') !== sneatSignInStyles) {
+  fail('sign-in fallback stylesheet does not match @sneat/auth-ui');
 }
 
 const wrangler = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
@@ -44,6 +50,9 @@ for (const [rel, expectedCanon, expectNoindex] of [
 }
 
 const admin = readFileSync(join(dist, 'admin/index.html'), 'utf8');
+if (!/<sneat-sign-in\b[^>]* stylesheet="\/admin\/sneat-sign-in\.css"/.test(admin)) {
+  fail('admin sign-in must reference the same-origin fallback stylesheet');
+}
 const overview = admin.match(/<dl class="overview"[^>]*>([\s\S]*?)<\/dl>/)?.[1];
 const measurements = Array.from((overview || '').matchAll(/<dt>([^<]*)<\/dt>/g), match => match[1]);
 if (measurements.join() !== 'Configured sources') fail('admin overview must show the all-sources total');
