@@ -34,19 +34,19 @@
       </div>
       <div class="auth-actions">
         <button type="button" id="login" class="primary">Sign in with Google</button>
-        <button type="button" id="cancel-login" hidden>Cancel sign-in</button>
+        <button type="button" id="cancel-login" hidden>Stop waiting</button>
         <button type="button" id="retry-access" class="primary" hidden>Retry access</button>
       </div>
     </section>
     <div id="workspace" hidden>
       <nav class="jump" aria-label="On this page">
         <a href="#modules">Modules</a>
-        <a href="#sources">Shared sources</a>
+        <a href="#sources">Sources</a>
         <a href="#outputs">Recent outputs</a>
         <a href="#personal">Personal monitoring</a>
       </nav>
-      <dl class="overview" aria-label="Shared monitoring summary">
-        <div><dt>Shared GitHub sources</dt><dd id="source-total">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
+      <dl class="overview" aria-label="Monitoring summary">
+        <div><dt>Configured sources</dt><dd id="source-total" aria-live="polite">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
         <div><dt>PainSpotter schedule</dt><dd id="schedule-total">—</dd></div>
         <div><dt>Awaiting editorial review</dt><dd id="review-total">—</dd></div>
       </dl>
@@ -70,6 +70,10 @@
             </div>
             <button type="button" data-load="sources">Refresh<span class="sr-only"> shared sources</span></button>
           </header>
+          <details class="editor source-count-help">
+            <summary>How sources are counted</summary>
+            <p class="detail">The total includes paused sources available to this account. Each configured repository, organization, or feed counts once, even with multiple watches or searches. Organizations count as a single source. Phrase filters add no sources of their own.</p>
+          </details>
           <p class="message" data-message="sources" role="status" hidden></p>
           <div id="source-settings" hidden>
             <p id="schedule" class="schedule"></p>

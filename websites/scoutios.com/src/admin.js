@@ -2,6 +2,7 @@ import { signIn, logOut } from './auth.js';
 import { action, badge, byId, dateTime, link, node, renderRows, row } from './admin-view.js';
 import { sharedSources, showReport } from './admin-sources.js';
 import { githubWatches, showDaily } from './admin-personal.js';
+import { configuredSourceCount } from './admin-source-count.js';
 
 const signInPanel = byId('sign-in');
 const authMessage = byId('auth-message');
@@ -12,6 +13,12 @@ const cancelLogin = byId('cancel-login');
 const retryAccess = byId('retry-access');
 const logout = byId('logout');
 const workspace = byId('workspace');
+const sourceTotal = byId('source-total');
+const firstSource = byId('first-source');
+const sourceCount = configuredSourceCount(total => {
+  sourceTotal.textContent = total;
+  firstSource.hidden = total !== 0;
+});
 const modules = {
   riposter: { title: 'Riposter', description: 'Finds relevant discussions and opportunities to reply.', destination: 'Open Riposter', url: 'https://riposter.app/my/' },
   painspotter: { title: 'PainSpotter', description: 'Groups reports of recurring problems and workarounds, with source evidence.', destination: 'Open public report', url: 'https://painspotter.app/daily/' },
@@ -108,6 +115,8 @@ function createPane(name, path, createView) {
       return;
     }
     if (temporary(error) || denied(error)) editable = false;
+    if (saving && editable) sourceCount.update(name, 'ready', value);
+    else sourceCount.update(name, 'failed', error.status);
     if (denied(error)) {
       value = undefined;
       render(value);
@@ -123,12 +132,14 @@ function createPane(name, path, createView) {
       const owner = session;
       busy = true;
       updateControls();
+      sourceCount.update(name, 'loading');
       notice('Saving…');
       try {
         const result = await request(path, owner, body);
         if (owner !== session) return false;
         value = result;
         render(value, true);
+        sourceCount.update(name, 'ready', value);
         notice(success);
         return true;
       } catch (error) {
@@ -140,6 +151,7 @@ function createPane(name, path, createView) {
             if (owner !== session) return false;
             value = latest;
             render(value);
+            sourceCount.update(name, 'ready', value);
             editable = true;
             notice('Settings changed elsewhere. The latest settings are shown. Review them before trying again.', true);
           } catch (reloadError) {
@@ -162,12 +174,14 @@ function createPane(name, path, createView) {
     busy = true;
     editable = false;
     updateControls();
+    sourceCount.update(name, 'loading');
     notice('Loading…');
     try {
       const latest = await request(path, owner);
       if (owner !== session) return false;
       value = latest;
       render(value);
+      sourceCount.update(name, 'ready', value);
       editable = true;
       notice('');
       return true;
@@ -248,6 +262,7 @@ function hideWorkspace() {
   workspace.hidden = true;
   signInPanel.hidden = false;
   panes.forEach(pane => pane.clear());
+  sourceCount.reset();
 }
 
 async function endSession(message) {
@@ -325,11 +340,12 @@ login.onclick = async () => {
     await verifyAccess();
   } catch (error) {
     if (popupAttempt !== attempt) return;
-    const cancelled = error?.name === 'AbortError'
-      || ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
-    const text = error?.code === 'auth/popup-blocked' ? 'Allow pop-ups for Scoutios and try again.'
-      : cancelled ? 'Sign-in was cancelled.'
-        : error?.name === 'TimeoutError' ? 'Google sign-in timed out. Try again.' : 'Google sign-in is unavailable. Try again.';
+    const cancelled = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
+    const text = attempt.signal.aborted ? 'Stopped waiting for sign-in. Close the Google window if it is still open.'
+      : error?.code === 'auth/popup-blocked' ? 'Allow pop-ups for Scoutios and try again.'
+        : cancelled ? 'Sign-in was cancelled.'
+          : error?.name === 'TimeoutError' ? 'Google sign-in timed out. Close the Google window if it is still open.'
+            : 'Google sign-in is unavailable. Try again.';
     showAuthMessage(text);
   } finally {
     if (popupAttempt === attempt) {

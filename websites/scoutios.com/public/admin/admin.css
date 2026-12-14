@@ -79,6 +79,7 @@
 .schedule { margin-top: 14px; font-weight: 650; }
 .source-footnote { margin-top: 12px; }
 .editor { padding: 8px 0; margin-bottom: 4px; }
+.source-count-help summary { font-size: .88rem; }
 .editor summary { color: var(--accent); font-weight: 650; cursor: pointer; padding: 4px 0; width: fit-content; }
 .editor form { display: grid; gap: 10px; padding-block: 8px 4px; }
 .editor form button { justify-self: start; }
