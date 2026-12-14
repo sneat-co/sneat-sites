@@ -85,7 +85,7 @@ function render(keepDraft = false) {
     const running = current.progress?.filter(p => p.page > 1 || p.offset > 0) || [];
     byId('progress').textContent = running.length ? 'Organization progress · ' +
       running.map(p => p.name + ' · page ' + p.page + ' · ' + p.offset + ' checked').join(', ') : '';
-    const labels = { success: 'Completed', partial: 'Some sources unavailable', failed: 'Failed. Check repository access', running: 'In progress', cancelled: 'Cancelled', unknown: 'Status unavailable' };
+    const labels = { success: 'Completed', partial: 'Some sources unavailable', failed: 'Failed. Check repository access', running: 'In progress', 'module-paused': 'Paused in Scoutios', cancelled: 'Cancelled', unknown: 'Status unavailable' };
     byId('last').textContent = current.lastRun ? 'Last scan · ' + format(current.lastRun) + ' · ' + labels[current.status] : '';
   }
   if (!keepDraft) {

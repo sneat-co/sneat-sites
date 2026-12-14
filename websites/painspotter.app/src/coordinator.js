@@ -3,7 +3,7 @@ import { defaults } from '../public/daily/settings/plan.js';
 import { batch, deferTargets, nextBatch, queue, spacing, tomorrow } from './batches.js';
 import { refresh } from './report.js';
 import { githubSamples } from './github-samples.js';
-import { CollectorDeferred, scoutiosCollector } from './scoutios.js';
+import { CollectorDeferred, moduleRecheck, scoutiosCollector } from './scoutios.js';
 
 const iso = now => new Date(now).toISOString();
 const day = now => iso(now).slice(0, 10);
@@ -119,7 +119,12 @@ export class GitHubHarvester {
       await this.schedule(plan);
       return;
     }
-    if (this.active) return;
+    if (this.active) {
+      // A manual preflight may finish without claiming or persisting a batch.
+      const fallback = now + spacing;
+      await store.setAlarm(plan.expires ? Math.min(plan.expires, fallback) : fallback);
+      return;
+    }
     await this.run(plan, now, scanFeed('scheduled', iso(now)), false);
   }
 
@@ -132,18 +137,20 @@ export class GitHubHarvester {
         result = await this.execute(plan, now, feed.update, manual);
       } else {
         result = await this.ctx.blockConcurrencyWhile(async () => {
-          const current = await this.current(Date.now());
+          const clock = Date.now();
+          const current = await this.current(clock);
           if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) {
             return { status: 'cancelled', revision: current.revision };
           }
-          if (!manual && current.enabled) {
+          if (current.enabled && (!manual || Date.parse(current.nextRun) <= clock)) {
             // Preserve due sources and budgets. Recheck infrequently so waking
             // on an overdue source cannot spin while collection is paused.
-            const backoff = available === false ? 60 * 60000 : spacing;
-            current.nextRun = iso(Date.now() + backoff);
+            const backoff = available === false ? moduleRecheck : spacing;
+            current.nextRun = iso(clock + backoff);
             await this.schedule(current);
           }
-          return { status: available === false ? 'module-paused' : 'module-unavailable', revision: current.revision };
+          return { status: available === false ? 'module-paused' : 'module-unavailable',
+            revision: current.revision, nextRun: current.nextRun };
         });
       }
     } finally {
@@ -180,6 +187,7 @@ export class GitHubHarvester {
     let more = false;
     let targets = [];
     const deferred = new Map();
+    const pausedSources = new Set();
     try {
       const { targets: selected, failures, remaining } = await batch(plan, now, this.env, { manual, update });
       targets = selected;
@@ -204,7 +212,10 @@ export class GitHubHarvester {
           prior, limit, update, provider: this.contentProvider, embedBatch,
           failed(repo, error) {
             failed.push(repo);
-            if (error instanceof CollectorDeferred) deferred.set(repo, error.retryAt);
+            if (error instanceof CollectorDeferred) {
+              deferred.set(repo, error.retryAt);
+              if (error.modulePaused) pausedSources.add(repo);
+            }
           },
           deferEmbedding(error) {
             if (!(error instanceof CollectorDeferred)) return false;
@@ -216,8 +227,10 @@ export class GitHubHarvester {
         });
         if (failed.length || deferred.size) plan.status = 'partial';
       } else if (failures) plan.status = 'failed';
-    } catch {
-      plan.status = 'failed';
+    } catch (error) {
+      const modulePaused = (error instanceof CollectorDeferred && error.modulePaused)
+        || (targets.length > 0 && targets.every(({ repo }) => pausedSources.has(repo)));
+      plan.status = modulePaused ? 'module-paused' : 'failed';
     }
 
     return this.ctx.blockConcurrencyWhile(async () => {

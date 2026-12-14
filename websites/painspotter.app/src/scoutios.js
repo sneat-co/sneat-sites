@@ -1,9 +1,12 @@
+export const moduleRecheck = 60 * 60000;
+
 const endpoint = 'https://scoutios.internal/v1/collect';
 
 export class CollectorDeferred extends Error {
-  constructor(retryAt) {
-    super('Scoutios collector busy');
+  constructor(retryAt, modulePaused = false) {
+    super(modulePaused ? 'Scoutios module paused or disconnected' : 'Scoutios collector busy');
     this.retryAt = retryAt;
+    this.modulePaused = modulePaused;
   }
 }
 
@@ -17,11 +20,17 @@ export function scoutiosCollector(binding) {
       body: JSON.stringify(input),
       signal,
     }));
-    if (response.status === 503 && (await response.json().catch(() => null))?.error === 'provider_busy') {
-      const after = response.headers.get('Retry-After');
+    if (response.status === 503) {
+      const code = (await response.json().catch(() => null))?.error;
       const now = Date.now();
-      const retryAt = /^\d+$/.test(after) ? now + Number(after) * 1000 : NaN;
-      throw new CollectorDeferred(retryAt >= now && retryAt <= 8.64e15 ? retryAt : now + 1000);
+      if (code === 'module_paused' || code === 'module_disconnected') {
+        throw new CollectorDeferred(now + moduleRecheck, true);
+      }
+      if (code === 'provider_busy') {
+        const after = response.headers.get('Retry-After');
+        const retryAt = /^\d+$/.test(after) ? now + Number(after) * 1000 : NaN;
+        throw new CollectorDeferred(retryAt >= now && retryAt <= 8.64e15 ? retryAt : now + 1000);
+      }
     }
     // During a staggered deployment the old collector serves this exact
     // response for unknown operations. Only that response means legacy-active.

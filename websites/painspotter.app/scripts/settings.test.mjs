@@ -812,3 +812,87 @@ test('a settings change while availability is pending cancels the old run before
   assert.deepEqual(c.snapshot().record.organizations, []);
   assert.deepEqual(c.calls, []);
 });
+
+test('scheduled wake survives an overlapping manual preflight when collection cannot run', async t => {
+  for (const [status, response, minutes] of [
+    ['module-paused', () => Response.json({ ok: true, active: false }), 60],
+    ['module-unavailable', () => Response.error(), 15],
+  ]) {
+    await t.test(status, async t => {
+      const c = coordinator();
+      const wake = startClock(t);
+      await c.object.fetch(request(plan));
+      const due = c.snapshot().alarm;
+      Date.now.mock.mockImplementation(() => due - 1);
+      const admission = Promise.withResolvers();
+      const querying = Promise.withResolvers();
+      c.collector.availability = () => { querying.resolve(); return admission.promise; };
+      const scan = await settings(scanRequest({ revision: 1 }), c.binding, send());
+      const progress = events(scan);
+      await querying.promise;
+      Date.now.mock.mockImplementation(() => due);
+      await c.object.alarm();
+      assert.ok(c.snapshot().alarm > due);
+      admission.resolve(response());
+      assert.equal((await progress).at(-1).status, status);
+      assert.equal(c.snapshot().alarm, due + minutes * 60000);
+      assert.equal(c.snapshot().record.work[0].due, due);
+      assert.equal(c.snapshot().record.used, 0);
+      assert.equal(c.snapshot().record.batches, 0);
+      assert.deepEqual(c.calls, []);
+      c.collector.availability = () => Response.json({ ok: true, active: true });
+      c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+      await wake(c);
+      assert.equal(c.snapshot().record.status, 'success');
+      assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Example/Public/1');
+    });
+  }
+});
+
+const moduleRefusal = (error = 'module_paused') => Response.json({ error }, { status: 503 });
+
+test('explicit module admission refusals preserve scheduled source work and AI quota', async t => {
+  for (const operation of ['github-issues', 'github-comments', 'embed']) {
+    await t.test(operation, async t => {
+      const c = coordinator();
+      const wake = startClock(t);
+      await c.object.fetch(request(plan));
+      c.collector.sample = ({ repo, op }) => op === operation ? moduleRefusal('module_disconnected')
+        : Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+      const embed = c.collector.embed;
+      if (operation === 'embed') c.collector.embed = () => moduleRefusal();
+      await wake(c);
+      assert.equal(c.snapshot().record.status, 'module-paused');
+      assert.equal(c.snapshot().record.used, 0);
+      assert.equal(c.snapshot().record.batches, 1);
+      assert.equal(c.snapshot().published, undefined);
+      assert.equal(c.snapshot().alarm, Date.now() + 60 * 60000);
+      assert.equal(c.snapshot().record.work[0].due, c.snapshot().alarm);
+      c.collector.embed = embed;
+      c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+      await wake(c);
+      assert.equal(c.snapshot().record.status, 'success');
+      assert.equal(c.snapshot().record.used, 1);
+      assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Example/Public/1');
+    });
+  }
+});
+
+test('a mid-batch module pause charges only the accepted embedding inputs', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request(plan));
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues'
+    ? Array.from({ length: 25 }, (_, i) => fixture(repo, i + 1)) : []);
+  const embed = c.collector.embed;
+  c.collector.embed = items => items.length === 20 ? embed(items) : moduleRefusal();
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().record.used, 20);
+  assert.equal(c.snapshot().candidates.length, 20);
+  assert.equal(c.snapshot().alarm, Date.now() + 60 * 60000);
+  c.collector.embed = embed;
+  await wake(c);
+  assert.equal(c.snapshot().record.used, 25);
+  assert.deepEqual(c.calls.filter(({ op }) => op === 'embed').map(({ items }) => items.length), [20, 5, 5]);
+});

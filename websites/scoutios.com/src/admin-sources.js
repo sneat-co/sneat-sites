@@ -3,7 +3,7 @@ import { parseSources } from '../../painspotter.app/public/github/references.js'
 import { action, badge, byId, dateTime, link, node, renderRows, row } from './admin-view.js';
 
 const sourceKind = { repositories: 'Repository', organizations: 'Organization' };
-const statusLabel = { never: 'No scan yet', running: 'Running', success: 'Completed', partial: 'Partial', failed: 'Failed', cancelled: 'Cancelled' };
+const statusLabel = { never: 'No scan yet', running: 'Running', success: 'Completed', partial: 'Partial', 'module-paused': 'Paused in Scoutios', failed: 'Failed', cancelled: 'Cancelled' };
 const sourceHelp = byId('source-help');
 const form = byId('source-form');
 const editor = byId('source-editor');
