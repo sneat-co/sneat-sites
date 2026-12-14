@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - websites/scoutios.com/**
+      - 'scripts/operator-auth.mjs'
       - 'websites/painspotter.app/src/auth-config.js'
+      - 'websites/painspotter.app/src/operator-session.js'
       - 'websites/painspotter.app/public/daily/settings/plan.js'
       - 'websites/painspotter.app/public/github/references.js'
 

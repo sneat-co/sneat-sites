@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - websites/painspotter.app/**
+      - 'scripts/operator-auth.mjs'
 
 concurrency:
   group: deploy-painspotter-app-${{ github.ref }}

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sneatSignInStyles } from '@sneat/auth-ui/web-component/browser';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -10,7 +11,7 @@ const site = 'https://painspotter.app';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/identity.js', 'github/references.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/sneat-sign-in.css', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/identity.js', 'github/references.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
@@ -25,6 +26,11 @@ if (!existsSync(sums) || scoutios.some(file => !existsSync(join(scoutiosDir, fil
     return hash + '  ' + file + '\n';
   }).join('');
   if (actual !== readFileSync(sums, 'utf8')) fail('Scoutios snapshot differs from SHA256SUMS');
+}
+
+const fallbackCss = join(dist, 'daily/settings/sneat-sign-in.css');
+if (existsSync(fallbackCss) && readFileSync(fallbackCss, 'utf8') !== sneatSignInStyles) {
+  fail('sign-in fallback stylesheet does not match @sneat/auth-ui');
 }
 
 const wrangler = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
@@ -83,6 +89,9 @@ for (const file of ['index.html', 'github/index.html']) {
   if (!read(file).includes('href="https://riposter.app/my/github"')) fail(file + ' missing Riposter source search');
 }
 if (!read('daily/index.html').includes('href="/daily/settings/"')) fail('daily/index.html missing harvesting controls');
+if (!/<sneat-sign-in\b[^>]* stylesheet="\/daily\/settings\/sneat-sign-in\.css"/.test(read('daily/settings/index.html'))) {
+  fail('harvesting sign-in must reference the same-origin fallback stylesheet');
+}
 if (!/"crons"\s*:\s*\[\s*\]/.test(wrangler)) fail('Do not deploy a preset schedule');
 if (!hasScopedPolicy(read('_headers'))) fail('GitHub API access must be scoped to the review tool');
 
