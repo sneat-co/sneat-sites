@@ -8,7 +8,7 @@ const site = 'https://scoutios.com';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['admin/admin.js', 'admin/auth.js', 'admin/admin.css', 'index.html', 'privacy/index.html', '404.html', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
@@ -19,6 +19,7 @@ if (!/"pattern"\s*:\s*"scoutios\.com"/.test(wrangler)) fail('wrangler.jsonc must
 const descs = new Set();
 for (const [rel, expectedCanon, expectNoindex] of [
   ['index.html', `${site}/`, false],
+  ['admin/index.html', null, true],
   ['privacy/index.html', `${site}/privacy/`, false],
   ['404.html', null, true],
 ]) {
@@ -38,6 +39,7 @@ for (const [rel, expectedCanon, expectNoindex] of [
 }
 
 const home = readFileSync(join(dist, 'index.html'), 'utf8');
+if (!home.includes('href="/admin/"')) fail('homepage must link to the admin panel');
 if (/scoutius/i.test(home)) fail('index.html must not contain legacy Scoutius spelling');
 
 if (failures.length) {

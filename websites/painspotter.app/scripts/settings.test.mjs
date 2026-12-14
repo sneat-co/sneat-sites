@@ -46,7 +46,9 @@ function coordinator(providers) {
   };
   const ctx = { storage, blockConcurrencyWhile: task => task(), waitUntil(task) { this.task = task; } };
   const calls = [];
+  const availability = [];
   const collector = {
+    availability: () => Response.json({ ok: true, active: true }),
     sample: () => assert.fail('Unexpected sample'),
     embed: items => Response.json({ data: items.map(() => Array(384).fill(1)) }),
   };
@@ -63,6 +65,7 @@ function coordinator(providers) {
       assert.equal(request.signal.aborted, false);
       assert.deepEqual([...request.headers], [['content-type', 'application/json']]);
       const input = await request.json();
+      if (input.op === 'availability') { availability.push(input); return collector.availability(); }
       calls.push(input);
       if (input.op === 'embed') return collector.embed(input.items);
       assert.ok(['github-issues', 'github-comments'].includes(input.op));
@@ -71,7 +74,7 @@ function coordinator(providers) {
   };
   const object = new GitHubHarvester(ctx, env, providers);
   return {
-    ops, object, collector, calls, snapshot: () => ({ record, alarm, published, candidates }),
+    ops, object, collector, calls, availability, snapshot: () => ({ record, alarm, published, candidates }),
     binding: { HARVESTER: { getByName(name) {
       assert.equal(name, 'public-github');
       return { fetch(url, opts = {}) {
@@ -223,7 +226,7 @@ test('wake-up claims one UTC date, publishes only once and rearms before scannin
   };
   ops.length = 0;
   await object.alarm();
-  assert.deepEqual(ops, ['read', 'write', 'read', 'write']);
+  assert.deepEqual(ops, ['read', 'read', 'write', 'read', 'write']);
   assert.equal(snapshot().record.status, 'success');
   assert.equal(snapshot().published.groups[0].links[0].ref, 'Example/Public/123');
   assert.equal(snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
@@ -723,4 +726,89 @@ test('editor compares schedule days as sets, including repository-specific overr
   assert.equal(planChanged({ ...draft, days: [1, 2] }, saved), true);
   assert.equal(planChanged({ ...draft, repositories: [] }, saved), true);
   assert.deepEqual(saved.days, [0, 1, 2, 3, 4, 5, 6]);
+});
+
+test('paused or disconnected collector skips organization discovery and preserves scheduled work', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request({ ...plan, repositories: [], organizations: [defaults('Team')] }));
+  const before = c.snapshot().record;
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected provider request'));
+  c.collector.availability = () => Response.json({ ok: true, active: false });
+  await wake(c);
+  assert.equal(c.snapshot().alarm, Date.now() + 60 * 60000);
+  assert.equal(c.snapshot().record.status, 'never');
+  assert.equal(c.snapshot().record.lastRun, null);
+  assert.equal(c.snapshot().record.used, 0);
+  assert.equal(c.snapshot().record.batches, 0);
+  assert.equal(c.snapshot().record.enabled, true);
+  assert.deepEqual(c.snapshot().record.work, before.work);
+  assert.deepEqual(c.snapshot().record.organizations, before.organizations);
+  assert.equal(c.snapshot().published, undefined);
+  assert.deepEqual(c.calls, []);
+  await c.object.alarm();
+  assert.equal(c.availability.length, 1);
+  assert.equal(c.snapshot().alarm, Date.now() + 60 * 60000);
+
+  const scan = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+  assert.equal(scan.at(-1).status, 'module-paused');
+  assert.deepEqual(c.calls, []);
+  assert.equal(c.snapshot().record.batches, 0);
+  assert.equal(c.availability.length, 2);
+
+  globalThis.fetch.mock.mockImplementation(async url => {
+    assert.equal(new URL(url).pathname, '/orgs/Team/repos');
+    return Response.json([{ ...metadata, full_name: 'Team/Public' }]);
+  });
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  c.collector.availability = () => Response.json({ ok: true, active: true });
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'success');
+  assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Team/Public/1');
+});
+
+test('only the exact legacy unknown-operation reply allows collection without an availability signal', async t => {
+  const c = coordinator();
+  startClock(t);
+  await c.object.fetch(request({ ...plan, enabled: false }));
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  for (const availability of [
+    () => Response.error(),
+    () => Response.json({ error: 'invalid_operation' }, { status: 503 }),
+    () => Response.json({ error: 'invalid_request' }, { status: 400 }),
+    () => Response.json({ ok: true }),
+  ]) {
+    c.collector.availability = availability;
+    const scan = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+    assert.equal(scan.at(-1).status, 'module-unavailable');
+    assert.equal(c.snapshot().record.lastRun, null);
+    assert.deepEqual(c.calls, []);
+  }
+  c.collector.availability = () => Response.json({ error: 'invalid_operation' }, { status: 400 });
+  const scan = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+  assert.equal(scan.at(-1).status, 'success');
+  assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Example/Public/1');
+});
+
+test('a settings change while availability is pending cancels the old run before admission', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request({ ...plan, repositories: [], organizations: [defaults('Team')] }));
+  const availability = Promise.withResolvers();
+  const querying = Promise.withResolvers();
+  c.collector.availability = () => { querying.resolve(); return availability.promise; };
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected provider request'));
+  const running = wake(c);
+  await querying.promise;
+  const change = await c.object.fetch(request({ ...blankPlan(), revision: 1 }));
+  assert.equal(change.status, 200);
+  availability.resolve(Response.json({ ok: true, active: true }));
+  await running;
+  assert.equal(c.snapshot().alarm, null);
+  assert.equal(c.snapshot().record.revision, 2);
+  assert.equal(c.snapshot().record.enabled, false);
+  assert.equal(c.snapshot().record.status, 'never');
+  assert.equal(c.snapshot().record.used, 0);
+  assert.deepEqual(c.snapshot().record.organizations, []);
+  assert.deepEqual(c.calls, []);
 });

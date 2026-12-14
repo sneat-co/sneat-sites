@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - websites/scoutios.com/**
+      - 'websites/painspotter.app/src/auth.js'
+      - 'websites/painspotter.app/public/daily/settings/plan.js'
+      - 'websites/painspotter.app/public/github/references.js'
 
 concurrency:
   group: deploy-scoutios-com-${{ github.ref }}

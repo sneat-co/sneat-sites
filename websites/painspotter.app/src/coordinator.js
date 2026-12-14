@@ -110,7 +110,11 @@ export class GitHubHarvester {
       return;
     }
     if (!plan.enabled || !plan.nextRun) return;
-    if (Date.parse(plan.nextRun) > now || plan.used >= plan.budget || plan.batches >= 96) {
+    if (Date.parse(plan.nextRun) > now) {
+      await store.setAlarm(Date.parse(plan.nextRun));
+      return;
+    }
+    if (plan.used >= plan.budget || plan.batches >= 96) {
       plan.nextRun = nextBatch(plan, now);
       await this.schedule(plan);
       return;
@@ -123,7 +127,25 @@ export class GitHubHarvester {
     this.active = feed;
     let result;
     try {
-      result = await this.execute(plan, now, feed.update, manual);
+      const available = await this.collector.availability().catch(() => null);
+      if (available === true) {
+        result = await this.execute(plan, now, feed.update, manual);
+      } else {
+        result = await this.ctx.blockConcurrencyWhile(async () => {
+          const current = await this.current(Date.now());
+          if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) {
+            return { status: 'cancelled', revision: current.revision };
+          }
+          if (!manual && current.enabled) {
+            // Preserve due sources and budgets. Recheck infrequently so waking
+            // on an overdue source cannot spin while collection is paused.
+            const backoff = available === false ? 60 * 60000 : spacing;
+            current.nextRun = iso(Date.now() + backoff);
+            await this.schedule(current);
+          }
+          return { status: available === false ? 'module-paused' : 'module-unavailable', revision: current.revision };
+        });
+      }
     } finally {
       feed.update({ stage: 'complete', status: 'failed', ...result });
       this.active = null;
@@ -132,17 +154,26 @@ export class GitHubHarvester {
 
   async execute(plan, now, update, manual) {
     const store = this.ctx.storage;
-    const prior = plan.expires > now ? await store.get('candidates') || [] : [];
-    // Reserve the highest possible cost before provider I/O. Pausing or
-    // changing settings cannot reclaim potentially spent inputs or batches.
-    const available = plan.budget - plan.used;
-    const reserved = Math.min(60, available);
-    plan.used += reserved;
-    plan.batches++;
-    plan.lastRun = iso(now);
-    plan.status = 'running';
-    plan.nextRun = plan.enabled ? iso(now + spacing) : null;
-    await this.schedule(plan);
+    const preparation = await this.ctx.blockConcurrencyWhile(async () => {
+      const current = await this.current(Date.now());
+      if (current.revision !== plan.revision || current.lastRun !== plan.lastRun) {
+        return { cancelled: true, revision: current.revision };
+      }
+      const prior = plan.expires > now ? await store.get('candidates') || [] : [];
+      // Reserve the highest possible cost before provider I/O. Pausing or
+      // changing settings cannot reclaim potentially spent inputs or batches.
+      const available = plan.budget - plan.used;
+      const reserved = Math.min(60, available);
+      plan.used += reserved;
+      plan.batches++;
+      plan.lastRun = iso(now);
+      plan.status = 'running';
+      plan.nextRun = plan.enabled ? iso(now + spacing) : null;
+      await this.schedule(plan);
+      return { prior, available, reserved };
+    });
+    if (preparation.cancelled) return { status: 'cancelled', revision: preparation.revision };
+    const { prior, available, reserved } = preparation;
 
     let report;
     let attempted = 0;

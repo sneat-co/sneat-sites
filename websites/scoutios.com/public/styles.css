@@ -121,3 +121,8 @@ main h2 { margin-top: 24px; margin-bottom: 8px; font-size: 1.2rem; }
 @media (max-width: 480px) {
   .status-pill { display: none; }
 }
+
+@media (max-width: 650px) {
+  .nav-list { justify-content: flex-end; flex-wrap: wrap; gap: 4px 12px; }
+  .nav-cta { display: inline-block; }
+}

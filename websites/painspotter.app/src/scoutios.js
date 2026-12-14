@@ -23,10 +23,19 @@ export function scoutiosCollector(binding) {
       const retryAt = /^\d+$/.test(after) ? now + Number(after) * 1000 : NaN;
       throw new CollectorDeferred(retryAt >= now && retryAt <= 8.64e15 ? retryAt : now + 1000);
     }
+    // During a staggered deployment the old collector serves this exact
+    // response for unknown operations. Only that response means legacy-active.
+    if (input.op === 'availability' && response.status === 400
+      && (await response.json().catch(() => null))?.error === 'invalid_operation') return { ok: true, active: true };
     if (!response.ok) throw Error('Scoutios collection failed (' + response.status + ')');
     return response.json();
   }
   return {
+    async availability() {
+      const status = await collect({ op: 'availability' }, AbortSignal.timeout(10000));
+      if (status?.ok !== true || typeof status.active !== 'boolean') throw Error('Invalid Scoutios availability');
+      return status.active;
+    },
     sample({ repo, since, comment }, signal) {
       return collect({ op: comment ? 'github-comments' : 'github-issues', repo, since },
         AbortSignal.any([signal, AbortSignal.timeout(15000)]));
