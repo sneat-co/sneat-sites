@@ -2,6 +2,8 @@ import { scanFeed } from './scan.js';
 import { defaults } from '../public/daily/settings/plan.js';
 import { batch, nextBatch, queue, spacing, tomorrow } from './batches.js';
 import { refresh } from './report.js';
+import { githubSamples } from './github-samples.js';
+import { scoutiosCollector } from './scoutios.js';
 
 const iso = now => new Date(now).toISOString();
 const day = now => iso(now).slice(0, 10);
@@ -16,7 +18,8 @@ export class GitHubHarvester {
   constructor(ctx, env, { contentProvider } = {}) {
     this.ctx = ctx;
     this.env = env;
-    this.contentProvider = contentProvider;
+    this.collector = scoutiosCollector(env.SCOUTIOS);
+    this.contentProvider = contentProvider ?? githubSamples(this.collector.sample);
   }
 
   async current(now) {
@@ -152,13 +155,13 @@ export class GitHubHarvester {
       if (repos.length) {
         // Spread the available AI quota over the outstanding work.
         const limit = manual ? reserved : Math.min(reserved, Math.ceil(available / (1 + Math.ceil(remaining / 4))));
-        const AI = { run: (model, input) => {
+        const embedBatch = items => {
           if (Date.now() >= tomorrow(now)) throw Error('Day changed');
-          attempted += input.text.length;
-          return this.env.AI.run(model, input);
-        } };
-        report = await refresh({ REPORT: this.env.REPORT, AI }, repos, now, {
-          prior, limit, failed, update, provider: this.contentProvider,
+          attempted += items.length;
+          return this.collector.embed(items);
+        };
+        report = await refresh(this.env, repos, now, {
+          prior, limit, failed, update, provider: this.contentProvider, embedBatch,
         });
         if (failed.length) plan.status = 'partial';
       } else if (failures) plan.status = 'failed';

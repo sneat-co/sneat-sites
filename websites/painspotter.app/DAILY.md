@@ -31,14 +31,16 @@ With no secrets, all GitHub requests are anonymous. The Worker supports three op
 
 ## Scoutios collection
 
-The evidence preview, scheduled and manual report scans, and operator metadata discovery use the Scoutios collection framework. The GitHub plugins handle fixed endpoint requests and normalize responses. The report's recognition pass filters public entries for recent evidence of pain points, with at most one excerpt per thread. The public GitHub report adapter formats issue references for publication.
+Scheduled and manual report scans use the shared Scoutios collector for anonymous issue and comment samples. Scoutios rounds the upstream cutoff down to the minute to share equivalent samples. PainSpotter verifies both pages and applies the exact seven-day window by creation time. It selects at most one excerpt per thread before requesting embeddings. A failed sample cannot contribute to recognition for that repository.
 
-The browser and Worker use the same snapshot in `public/scoutios/`, pinned to Scoutios commit `660c83b4dfc98d1029f1f3e73e29f6e9560e4d68`. Update the two JavaScript files, their declarations and `SHA256SUMS` together from the Scoutios release. `pnpm check` verifies the checksums in the built assets.
+The browser evidence preview still reads directly from GitHub, and operator metadata discovery uses separate requests from PainSpotter. The browser and Worker use the same library snapshot in `public/scoutios/`, pinned to Scoutios commit `660c83b4dfc98d1029f1f3e73e29f6e9560e4d68`. Update the two JavaScript files, their declarations and `SHA256SUMS` together from the Scoutios release. `pnpm check` verifies the checksums in the built assets.
+
+Deploy `scoutios-collector` in the same Cloudflare account before landing a PainSpotter change requiring the service binding. Changes under this site deploy automatically from `main`.
 
 ## AI and publication
 
 The scanner samples up to 50 issues and 50 comments per repository. It skips pull requests, bot accounts and out-of-window entries. A new comment on an older issue can qualify. It takes one matching excerpt per issue, alternating repositories. The English filters can miss relevant reports.
 
-Workers AI embeds eligible excerpts in groups of up to 20 using BGE small English 1.5. The private candidate cache combines batches for up to 60 issues and expires at midnight UTC. Every pair of reports in a group must reach 0.78 cosine similarity and share a topic from a fixed vocabulary. Group labels describe topics. They cannot establish a common cause.
+The Scoutios collector uses Workers AI to embed eligible excerpts in groups of up to 20 using BGE small English 1.5. The private candidate cache in PainSpotter combines batches for up to 60 issues and expires at midnight UTC. Every pair of reports in a group must reach 0.78 cosine similarity and share a topic from a fixed vocabulary. Group labels describe topics. They cannot establish a common cause.
 
 Cloudflare KV `painspotter-public/daily:github:v1` holds the generation date and up to 12 topic groups with up to 60 compact source references and creation dates. Each group links at most ten issues for the review tool. Counts come from those links. Publication validates every reference against scanned sources. The public endpoint reads only the snapshot, which expires after seven days. It filters expired references independently and never exposes private cache fields.

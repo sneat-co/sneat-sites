@@ -3,7 +3,7 @@
   "name": "painspotter-app",
   "compatibility_date": "2025-01-01",
   "main": "src/index.js",
-  "ai": { "binding": "AI" },
+  "services": [{ "binding": "SCOUTIOS", "service": "scoutios-collector" }],
   "triggers": { "crons": [] },
   "durable_objects": {
     "bindings": [{ "name": "HARVESTER", "class_name": "GitHubHarvester" }]

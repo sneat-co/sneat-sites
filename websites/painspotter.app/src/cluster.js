@@ -1,6 +1,5 @@
 import { maxCandidates } from './harvest.js';
 
-export const model = '@cf/baai/bge-small-en-v1.5';
 export const maxGroups = 12;
 const maxGroupSize = 10;
 const minSimilarity = 0.78;
@@ -46,11 +45,11 @@ function unit(vector) {
 
 export const labels = new Set(topics.keys());
 
-export async function cluster(samples, ai) {
-  return group(await embed(samples, ai, maxCandidates));
+export async function cluster(samples, embedBatch) {
+  return group(await embed(samples, embedBatch, maxCandidates));
 }
 
-export async function embed(samples, ai, limit) {
+export async function embed(samples, embedBatch, limit) {
   if (samples.length > maxCandidates) throw Error('Sample exceeds budget');
   const reports = [];
   for (const { source, time, text } of samples) {
@@ -67,9 +66,9 @@ export async function embed(samples, ai, limit) {
   }
   const vectors = [];
   for (let i = 0; i < reports.length; i += 20) {
-    const text = reports.slice(i, i + 20).map(item => item.text);
-    const result = await ai.run(model, { text });
-    if (!Array.isArray(result?.data) || result.data.length !== text.length) throw Error('Incomplete embeddings');
+    const items = reports.slice(i, i + 20).map(({ text, link }) => ({ ref: link.ref, text }));
+    const result = await embedBatch(items);
+    if (!Array.isArray(result?.data) || result.data.length !== items.length) throw Error('Incomplete embeddings');
     vectors.push(...result.data.map(unit));
   }
 

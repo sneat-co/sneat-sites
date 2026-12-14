@@ -45,7 +45,7 @@ export async function readReport(env, now) {
   return stored === null ? null : projectReport(stored, now);
 }
 
-export async function refresh(env, repositories, now, { prior = [], limit = maxCandidates, failed, update, provider } = {}) {
+export async function refresh(env, repositories, now, { prior = [], limit = maxCandidates, failed, update, provider, embedBatch }) {
   const generated = new Date(now).toISOString();
   const samples = await harvestGitHub(repositories, now, { provider, failed, update });
   if (failed?.length === repositories.length) throw Error('All sources failed');
@@ -56,7 +56,7 @@ export async function refresh(env, repositories, now, { prior = [], limit = maxC
   }
   const inputs = samples.filter(({ source }) => !entries.has(id(source.project + '/' + source.number)));
   update?.({ stage: 'grouping' });
-  const fresh = await embed(inputs, env.AI, limit);
+  const fresh = await embed(inputs, embedBatch, limit);
   for (const item of fresh) entries.set(id(item.link.ref), item);
   const candidates = [...entries.values()].slice(-maxCandidates);
   const allowed = repositories.concat(prior.map(c => c.link.ref.split('/').slice(0, 2).join('/')));
