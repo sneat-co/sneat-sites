@@ -79,7 +79,7 @@ function refreshSummary() {
   if (copy.disabled) byId('copy-status').textContent = 'No relevant sources to copy.';
 }
 
-function render(item) {
+function render(item, quote) {
   const entry = byId('report').content.cloneNode(true);
   const source = item.source;
   const anchor = entry.querySelector('a');
@@ -95,6 +95,12 @@ function render(item) {
     const note = entry.querySelector('textarea');
     note.value = item.note;
     note.addEventListener('input', () => { item.note = note.value; });
+    if (quote) {
+      const thought = byId('thought-candidate').content.cloneNode(true);
+      thought.querySelector('q').textContent = quote;
+      thought.querySelector('.thought-source').href = source.url;
+      note.closest('label').after(thought);
+    }
     const verdict = entry.querySelector('select');
     verdict.addEventListener('change', () => {
       item.verdict = verdict.value;
@@ -130,7 +136,8 @@ load.addEventListener('click', async () => {
   clear.textContent = 'Clear review';
   status(failed.length ? 'Some reports could not load. They are excluded from the summary.' : 'Reports loaded.', !!failed.length);
   byId('count').textContent = counts(items) + '. Unrelated sources will be left out of the summary.';
-  items.forEach(render);
+  const suggested = items.find(item => item.thought);
+  for (const item of items) render(item, item === suggested ? item.thought : '');
   review.hidden = false;
   refreshSummary();
   byId('review-title').focus({ preventScroll: true });

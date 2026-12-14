@@ -40,6 +40,10 @@ article a { font: 600 .87rem var(--mono); }
 article h3 { margin-top: 6px; font-size: 1.1rem; line-height: 1.4; }
 article textarea { field-sizing: content; min-height: 7rem; max-height: 20rem; }
 article select { max-width: 250px; }
+.thought-candidate { border-inline-start: 2px solid var(--border); padding-inline-start: 12px; font-size: .9rem; }
+.thought-quote { margin-top: 3px; }
+.thought-links { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 3px; }
+.thought-links a { font: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 400px) {
   .container { padding-inline: 14px; }
   .header-inner > a:last-child { font-size: .82rem; }

@@ -58,7 +58,7 @@ export async function batch(plan, now, env, { manual = false, update } = {}) {
     ? plan[w.kind].some(item => item.name === w.name && !item.paused)
     : w.due && w.due <= now).sort((a, b) => rank(a) - rank(b));
   const ignored = new Set(plan.repositories.map(repo => repo.name.toLowerCase()));
-  const repos = [];
+  const targets = [];
   let discovery = false;
   let attempts = 0;
   let failures = 0;
@@ -81,7 +81,7 @@ export async function batch(plan, now, env, { manual = false, update } = {}) {
           const name = names[work.offset++];
           if (!ignored.has(name.toLowerCase())) {
             attempts++;
-            repos.push(name);
+            targets.push({ repo: name, work, page: work.page, offset: work.offset - 1 });
           }
         }
         if (work.offset < names.length || more) {
@@ -101,12 +101,30 @@ export async function batch(plan, now, env, { manual = false, update } = {}) {
         const name = work.pending ? await client.repository(work.name) : work.canonical || work.name;
         if (!name) throw Error('Unavailable');
         work.canonical = name;
-        repos.push(name);
+        targets.push({ repo: name, work });
       }
       work.pending = false;
     } catch {
       failures++;
     }
   }
-  return { repos, failures, remaining };
+  return { targets, failures, remaining };
+}
+
+// An organization cursor can only represent a continuous prefix. If a member
+// was deferred, resume there. Later successes can be reused by the report.
+export function deferTargets(targets, deferred, manual) {
+  const retries = new Map();
+  for (const { repo, work, page, offset } of targets) {
+    if (!deferred.has(repo)) continue;
+    if (!retries.has(work)) {
+      if (page !== undefined) Object.assign(work, { page, offset });
+      retries.set(work, deferred.get(repo));
+    } else {
+      retries.set(work, Math.max(retries.get(work), deferred.get(repo)));
+    }
+  }
+  if (!manual) {
+    for (const [work, retryAt] of retries) work.due = retryAt;
+  }
 }
