@@ -140,6 +140,7 @@ test('template comments and code never become evidence or join two unrelated fra
   const note = 'I cannot switch to my work account.';
   const boilerplate = '<!-- Our daily pain point\nis hidden. -->';
   assert.equal(suggestNote(boilerplate + note + '<!-- The workaround is incomplete'), note);
+  assert.equal(suggestNote('<!-- A daily pain point. --!>\n' + note), note);
   assert.equal(suggestNote('short' + boilerplate + 'word'), '');
   assert.equal(suggestNote('```\nThis issue is a pain point.\n```' + note), note);
   assert.equal(suggestNote('~~~\nThis issue is a pain point.\n~~~' + note), note);
@@ -181,6 +182,7 @@ test('thought matching preserves fence boundaries and excludes hidden comments a
     fenced('````text'),
     ['~~~text', '~~~text', quote, '~~~'].join('\n'),
     ['<!--', quote, '-->'].join('\n'),
+    ['<!--', quote, '--!>'].join('\n'),
     '<!-- template text\n' + quote,
     'Published label. <!-- ' + quote + ' -->',
     '    ' + quote,
@@ -192,6 +194,7 @@ test('thought matching preserves fence boundaries and excludes hidden comments a
   }
   assert.equal(await thought(fenced('<!--') + '\n' + quote), quote);
   assert.equal(await thought('<!--\n````\n-->\n' + quote), quote);
+  assert.equal(await thought('<!--\n````\n--!>\n' + quote), quote);
 });
 
 test('scope GitHub and sign-in origins to their respective tools', () => {

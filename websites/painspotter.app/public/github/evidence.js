@@ -14,7 +14,7 @@ const fenceLine = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 export function suggestNote(body) {
   // Keep prose segments separate so text on either side of a template
   // comment or fenced code block never becomes a newly invented sentence.
-  const lines = String(body || '').split(/<!--[\s\S]*?(?:-->|$)|```[\s\S]*?(?:```|$)|~~~[\s\S]*?(?:~~~|$)/)
+  const lines = String(body || '').split(/<!--[\s\S]*?(?:--!?>|$)|```[\s\S]*?(?:```|$)|~~~[\s\S]*?(?:~~~|$)/)
     .flatMap(segment => segment.split(/\r?\n/))
     .filter(line => !/^(?: {4}|\t|\s*[#>])/.test(line))
     .flatMap(line => line.split(/(?<=[.!?])\s+/)).map(line => line.trim())
@@ -38,7 +38,7 @@ function publicThought(body) {
     } else if (!hidden && marker && (marker[1][0] === '~' || !marker[2].includes('`'))) {
       fence = marker[1];
     } else if (hidden || line.includes('<!--')) {
-      for (const [token] of line.matchAll(/<!--|-->/g)) hidden = token === '<!--';
+      for (const [token] of line.matchAll(/<!--|--!?>/g)) hidden = token === '<!--';
     } else {
       return line;
     }
