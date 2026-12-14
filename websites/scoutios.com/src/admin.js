@@ -1,14 +1,25 @@
-import { signIn, logOut } from './auth.js';
+import { logOut, sendPasswordReset, signIn, signInEmail } from './auth.js';
 import { action, badge, byId, dateTime, link, node, renderRows, row } from './admin-view.js';
 import { sharedSources, showReport } from './admin-sources.js';
 import { githubWatches, showDaily } from './admin-personal.js';
 import { configuredSourceCount } from './admin-source-count.js';
 
 const signInPanel = byId('sign-in');
+const authTitle = byId('sign-in-title');
+const signedOutTitle = authTitle.textContent;
 const authMessage = byId('auth-message');
 const authInstructions = byId('auth-instructions');
 const signedOutInstructions = authInstructions.textContent;
 const login = byId('login');
+const authFields = byId('auth-fields');
+const authActions = byId('auth-actions');
+const emailForm = byId('auth-email-form');
+const email = byId('auth-email');
+const password = byId('auth-password');
+const submit = byId('auth-submit');
+const passwordReset = byId('auth-reset');
+const signupNote = byId('auth-signup-note');
+const authModes = [...authFields.querySelectorAll('[data-auth-mode]')];
 const cancelLogin = byId('cancel-login');
 const retryAccess = byId('retry-access');
 const logout = byId('logout');
@@ -26,7 +37,8 @@ const modules = {
 };
 const moduleStates = { active: 'Connected', paused: 'Paused', disconnected: 'Disconnected' };
 let session;
-let popupAttempt;
+let authAttempt;
+let emailMode = 'signin';
 
 function untilAborted(result, signal) {
   return new Promise((resolve, reject) => {
@@ -255,6 +267,22 @@ function showAuthMessage(text, isError = Boolean(text)) {
   authMessage.textContent = text;
 }
 
+function showAuthActions({ stop = false, retry = false } = {}) {
+  cancelLogin.hidden = !stop;
+  retryAccess.hidden = !retry;
+  authActions.hidden = !stop && !retry;
+}
+
+function setEmailMode(mode) {
+  emailMode = mode;
+  const creating = mode === 'signup';
+  for (const button of authModes) button.setAttribute('aria-pressed', String(button.dataset.authMode === mode));
+  submit.textContent = creating ? 'Create Sneat Co. account' : 'Sign in';
+  password.autocomplete = creating ? 'new-password' : 'current-password';
+  passwordReset.hidden = creating;
+  signupNote.hidden = !creating;
+}
+
 function hideWorkspace() {
   workspace.hidden = true;
   signInPanel.hidden = false;
@@ -267,14 +295,17 @@ async function endSession(message) {
   session = undefined;
   hideWorkspace();
   logout.hidden = true;
-  retryAccess.hidden = true;
+  showAuthActions();
   retryAccess.disabled = false;
-  login.hidden = false;
+  emailForm.reset();
+  setEmailMode('signin');
+  authFields.hidden = false;
+  authTitle.textContent = signedOutTitle;
   authInstructions.textContent = signedOutInstructions;
   showAuthMessage(message);
-  login.disabled = true;
+  authFields.disabled = true;
   try { await logOut(); } catch { /* The local workspace has already been cleared. */ }
-  login.disabled = false;
+  authFields.disabled = false;
   login.focus();
 }
 
@@ -287,7 +318,7 @@ async function loseAccess(error, owner) {
   session = sessionFor(owner.user);
   hideWorkspace();
   showAuthMessage('The Scoutios operator access service is temporarily unavailable. Retry access in a moment.');
-  retryAccess.hidden = false;
+  showAuthActions({ retry: true });
   retryAccess.disabled = false;
   retryAccess.focus();
 }
@@ -301,7 +332,7 @@ async function verifyAccess() {
     if (!await modulePane.load() || owner !== session) return;
     showAuthMessage('');
     signInPanel.hidden = true;
-    retryAccess.hidden = true;
+    showAuthActions();
     workspace.hidden = false;
     workspace.querySelector('.jump a').focus();
     void Promise.allSettled([sourcePane.load(), reportPane.load(), watchesPane.load(), dailyPane.load()]);
@@ -310,49 +341,112 @@ async function verifyAccess() {
   }
 }
 
-login.onclick = async () => {
-  if (popupAttempt || session) return;
+function authFailure(error, stopped, popup) {
+  const closeWindow = popup ? ' Close the sign-in window if it is still open.' : '';
+  if (stopped) return 'Stopped waiting for sign-in.' + closeWindow;
+  if (error?.name === 'TimeoutError') return 'Sign-in timed out. Try again.' + closeWindow;
+  switch (error?.code) {
+    case 'auth/popup-blocked':
+      return 'Allow pop-ups for Scoutios and try again.';
+    case 'auth/popup-closed-by-user':
+    case 'auth/cancelled-popup-request':
+      return 'Sign-in was cancelled.';
+    case 'auth/account-exists-with-different-credential':
+      return 'This Sneat Co. account uses a different sign-in method. Try the method you used before.';
+    case 'auth/invalid-email':
+      return 'Enter a valid email address.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Incorrect email or password.';
+    case 'auth/email-already-in-use':
+      return 'A Sneat Co. account already uses this email address. Try signing in.';
+    case 'auth/weak-password':
+      return 'Choose a stronger password.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Try again in a moment.';
+    default:
+      return 'Sneat Co. sign-in is unavailable. Try again.';
+  }
+}
+
+async function authenticate(start, trigger, { popup, message }) {
+  if (authAttempt || session || authFields.disabled) return;
   const attempt = new AbortController();
-  popupAttempt = attempt;
-  const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(120000)]);
-  login.hidden = true;
-  cancelLogin.hidden = false;
+  authAttempt = attempt;
+  const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(popup ? 120000 : 25000)]);
+  authFields.disabled = true;
+  showAuthActions({ stop: true });
   cancelLogin.focus();
-  showAuthMessage('Waiting for Google sign-in…', false);
+  showAuthMessage(message, false);
   try {
-    const pending = signIn();
+    const pending = start();
     // Firebase can finish after the page stops waiting. A late result cannot
     // enter the workspace, and can be cleared if no newer sign-in is underway.
     void pending.then(async () => {
-      if (signal.aborted && !session && (!popupAttempt || popupAttempt === attempt)) await logOut();
+      if (signal.aborted && !session && (!authAttempt || authAttempt === attempt)) await logOut();
     }).catch(() => {});
     const user = await untilAborted(pending, signal);
-    if (popupAttempt !== attempt) return;
-    popupAttempt = undefined;
-    cancelLogin.hidden = true;
+    if (authAttempt !== attempt) return;
+    authAttempt = undefined;
+    showAuthActions();
+    emailForm.reset();
+    authFields.hidden = true;
     session = sessionFor(user);
     logout.hidden = false;
     logout.focus({ preventScroll: true });
-    authInstructions.textContent = 'Signed in with Google.';
+    authTitle.textContent = 'Operator access';
+    authInstructions.textContent = 'Signed in with your Sneat Co. account.';
     await verifyAccess();
   } catch (error) {
-    if (popupAttempt !== attempt) return;
-    const cancelled = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
-    const text = attempt.signal.aborted ? 'Stopped waiting for sign-in. Close the Google window if it is still open.'
-      : error?.code === 'auth/popup-blocked' ? 'Allow pop-ups for Scoutios and try again.'
-        : cancelled ? 'Sign-in was cancelled.'
-          : error?.name === 'TimeoutError' ? 'Google sign-in timed out. Close the Google window if it is still open.'
-            : 'Google sign-in is unavailable. Try again.';
-    showAuthMessage(text);
+    if (authAttempt === attempt) showAuthMessage(authFailure(error, attempt.signal.aborted, popup));
   } finally {
-    if (popupAttempt === attempt) {
-      popupAttempt = undefined;
-      login.hidden = false;
-      cancelLogin.hidden = true;
-      login.focus();
+    if (authAttempt === attempt) {
+      authAttempt = undefined;
+      authFields.disabled = false;
+      showAuthActions();
+      trigger.focus();
     }
   }
+}
+
+for (const button of authFields.querySelectorAll('[data-auth-provider]')) {
+  button.onclick = () => authenticate(() => signIn(button.dataset.authProvider), button, {
+    popup: true, message: 'Waiting for Sneat Co. sign-in…',
+  });
+}
+for (const button of authModes) {
+  button.onclick = () => {
+    setEmailMode(button.dataset.authMode);
+    showAuthMessage('');
+  };
+}
+emailForm.onsubmit = event => {
+  event.preventDefault();
+  const creating = emailMode === 'signup';
+  return authenticate(() => signInEmail(email.value.trim(), password.value, creating), submit, {
+    popup: false, message: creating ? 'Creating your Sneat Co. account…' : 'Signing in…',
+  });
 };
-cancelLogin.onclick = () => popupAttempt?.abort();
+passwordReset.onclick = async () => {
+  if (authFields.disabled || !email.reportValidity()) return;
+  const confirmReset = 'If that email matches a Sneat Co. account, a password reset link will be sent.';
+  authFields.disabled = true;
+  showAuthMessage('Requesting a password reset link…', false);
+  try {
+    const address = email.value.trim();
+    await untilAborted(sendPasswordReset(address), AbortSignal.timeout(25000));
+    showAuthMessage(confirmReset, false);
+  } catch (error) {
+    if (error?.code === 'auth/user-not-found') showAuthMessage(confirmReset, false);
+    else showAuthMessage('The password reset link could not be requested. Try again.');
+  } finally {
+    authFields.disabled = false;
+    passwordReset.focus();
+  }
+};
+
+cancelLogin.onclick = () => authAttempt?.abort();
 retryAccess.onclick = () => verifyAccess();
 logout.onclick = () => endSession('');
+authFields.disabled = false;

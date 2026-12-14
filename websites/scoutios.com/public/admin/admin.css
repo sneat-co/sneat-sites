@@ -53,10 +53,23 @@
 .panel-header h3 { margin-bottom: 3px; }
 .panel p, .panel a { font-size: .91rem; }
 .panel .detail { font-size: .83rem; }
-.panel-header, .sign-in { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
-.panel-header button, .sign-in button { flex-shrink: 0; }
-.sign-in { max-width: 780px; align-items: center; }
-.auth-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.panel-header { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+.panel-header button { flex-shrink: 0; }
+.sign-in { max-width: 480px; }
+.sign-in .auth-label { color: var(--accent); font-size: .73rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.sign-in h2 { font-size: 1.45rem; }
+.sign-in fieldset { border: 0; min-width: 0; margin-top: 16px; }
+.auth-providers, .auth-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.auth-providers button { padding-inline: 8px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--muted); font-size: .73rem; letter-spacing: .06em; text-transform: uppercase; }
+.auth-divider::before, .auth-divider::after { content: ''; height: 1px; background: var(--border); flex: 1; }
+.auth-tabs { padding: 3px; border: 1px solid var(--border); border-radius: 8px; background: var(--neutral); }
+.auth-tabs button { background: transparent; border-color: transparent; }
+.auth-tabs button[aria-pressed="true"] { background: var(--surface); border-color: var(--border); }
+.auth-email-form { display: grid; gap: 6px; margin-top: 12px; }
+.auth-email-form label { font-size: .87rem; font-weight: 650; }
+.auth-email-form input { width: 100%; margin-bottom: 4px; }
+.auth-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
 .personal-header { margin-top: 30px; }
 .rows { list-style: none; }
@@ -96,11 +109,10 @@
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .overview dd { font-size: .91rem; }
   .admin-main { padding: 24px 16px 40px; }
   .admin-header .header-inner { padding-inline: 16px; }
   .panel { padding: 16px; }
-  .row, .sign-in { flex-wrap: wrap; }
+  .row { flex-wrap: wrap; }
   .row-actions { width: 100%; }
   .panel-header { gap: 8px; }
   .admin-page button { min-height: 44px; }

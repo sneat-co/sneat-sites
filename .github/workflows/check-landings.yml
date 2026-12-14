@@ -64,7 +64,7 @@ jobs:
               - '.github/workflows/check-landings.yml'
             scoutios.com:
               - 'websites/scoutios.com/**'
-              - 'websites/painspotter.app/src/auth.js'
+              - 'websites/painspotter.app/src/auth-config.js'
               - 'websites/painspotter.app/public/daily/settings/plan.js'
               - 'websites/painspotter.app/public/github/references.js'
               - '.github/workflows/deploy-scoutios-com.yml'
