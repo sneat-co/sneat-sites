@@ -1,5 +1,6 @@
 import { githubIssuePreview } from '../scoutios/github.js';
 import { Registry, Run } from '../scoutios/scoutios.js';
+import { findThought } from '../scoutios/thoughts.js';
 import { matchesGitHubIssue } from './identity.js';
 
 export { parseSources } from './references.js';
@@ -12,8 +13,10 @@ const pain = /\b(can['’]t|cannot|doesn['’]t|unable|unexpected|missing|broken
 export function suggestNote(body) {
   // Keep prose segments separate so text on either side of a template
   // comment or fenced code block never becomes a newly invented sentence.
-  const lines = String(body || '').split(/<!--[\s\S]*?(?:-->|$)|```[\s\S]*?(?:```|$)/)
-    .flatMap(segment => segment.split(/\r?\n|(?<=[.!?])\s+/)).map(line => line.trim())
+  const lines = String(body || '').split(/<!--[\s\S]*?(?:-->|$)|```[\s\S]*?(?:```|$)|~~~[\s\S]*?(?:~~~|$)/)
+    .flatMap(segment => segment.split(/\r?\n/))
+    .filter(line => !/^(?: {4}|\t|\s*[#>])/.test(line))
+    .flatMap(line => line.split(/(?<=[.!?])\s+/)).map(line => line.trim())
     .filter(line => line.length > 10 && !/^[#>]/.test(line));
   const symptom = lines.find(line => explicitPain.test(line)) || lines.find(line => pain.test(line));
   const remedy = lines.find(line => workaround.test(line) && line !== symptom);
@@ -71,6 +74,17 @@ export function counts(reports) {
   const threads = new Set(loaded.map(item => item.source.issue.toLowerCase())).size;
   return loaded.length + ' source' + (loaded.length === 1 ? '' : 's') + ' across ' + threads +
     ' distinct issue' + (threads === 1 ? '' : 's');
+}
+
+// Call once with the notes just loaded from public sources, before user edits.
+export function thoughtCandidate(reports) {
+  for (const report of reports) {
+    if (report.error) continue;
+    const note = report.note.split('\n').filter(line => !line.endsWith('…')).join('\n');
+    const quote = findThought(note);
+    if (quote) return { report, quote };
+  }
+  return null;
 }
 
 export function summary(claim, reports, gap) {

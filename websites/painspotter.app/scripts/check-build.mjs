@@ -14,7 +14,7 @@ for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 
-const scoutios = ['github.d.ts', 'github.js', 'scoutios.d.ts', 'scoutios.js'];
+const scoutios = ['github.d.ts', 'github.js', 'scoutios.d.ts', 'scoutios.js', 'thoughts.d.ts', 'thoughts.js'];
 const scoutiosDir = join(dist, 'scoutios');
 const sums = join(scoutiosDir, 'SHA256SUMS');
 if (!existsSync(sums) || scoutios.some(file => !existsSync(join(scoutiosDir, file)))) {
@@ -61,11 +61,15 @@ const hero = home.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)?.[0] ?
 const nav = home.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
 const head = home.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? '';
 const sources = home.match(/<section[^>]* id="sources"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+const ecosystem = home.match(/<section[^>]* id="ecosystem"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
 if (!hero || !nav || !head || /github|riposter|repositor|issue numbers?|\/daily\//i.test(hero + nav + head)) {
   fail('Homepage hero, primary navigation and metadata must stay channel-neutral');
 }
 if (!hero.includes('href="#sources"') || !hero.includes('href="#explorer"') || !home.includes('id="explorer"')) {
   fail('Homepage hero must link to the available sources and example');
+}
+if (!ecosystem.includes('href="https://worthythoughts.com/keywords/"') || /worthythoughts/i.test(hero)) {
+  fail('WorthyThoughts belongs in the homepage ecosystem section');
 }
 for (const link of ['/github/', '/daily/', '/daily/settings/']) {
   if (!sources.includes('href="' + link + '"')) fail('Missing homepage source entry point for ' + link);

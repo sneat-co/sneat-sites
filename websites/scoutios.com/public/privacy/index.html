@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Notice — Scoutios</title>
-  <meta name="description" content="Privacy notice for scoutios.com (Petamatic Limited): static coming-soon information site with zero forms, zero tracking cookies, and direct email contact only." />
+  <meta name="description" content="Learn how Scoutios handles visits to its public website, authenticates collection requests, and processes public sources, search phrases, and excerpts." />
   <link rel="canonical" href="https://scoutios.com/privacy/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
@@ -20,16 +20,19 @@
   <main id="main" class="container section legal-main">
     <p class="eyebrow-dark">Privacy Notice</p>
     <h1>Scoutios Privacy Notice</h1>
-    <p class="legal-lead">Last updated: December 7, 2026</p>
-    <p><strong>scoutios.com</strong> is a static coming-soon informational website for Scoutios, operated by <strong>Petamatic Limited</strong> (Sneat Co.). Contact: <a href="mailto:hello@sneat.co">hello@sneat.co</a>.</p>
-    <h2>What we collect here</h2>
-    <p>This website sets no analytics, advertising, or tracking cookies. This site has no forms; we collect nothing through it.</p>
+    <p class="legal-lead">Last updated: December 14, 2026</p>
+    <p><strong>Petamatic Limited</strong> (Sneat Co.) operates the Scoutios website and authenticated collection service at <strong>scoutios.com</strong>. Contact <a href="mailto:hello@sneat.co">hello@sneat.co</a>.</p>
+    <h2>Visiting the public website</h2>
+    <p>The public pages have no forms and set no analytics, advertising, or tracking cookies. Viewing them does not initiate a collection request.</p>
+    <h2>Authenticated collection requests</h2>
+    <p>Approved applications send short-lived Google OpenID Connect service tokens. Scoutios verifies the token to authorize each request. Request data can include public source identifiers, date ranges, search phrases, or short excerpts with public source references.</p>
+    <p>Scoutios requests public content from services such as GitHub and Hacker News. A search phrase can reflect an application's private research interests. Scoutios handles phrase-based searches separately for each request and sends the query to the relevant search provider. Matching public lookups can share work while they are in progress. For text comparison, Scoutios sends short public excerpts to <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">Cloudflare Workers AI</a> to produce numerical representations.</p>
+    <p>The relay forwards requests to the collection service and returns the results. It does not write service tokens, queries, excerpts, or results to application storage. Each calling application handles its results under its own privacy notice.</p>
     <h2>Hosting and technical logs</h2>
-    <p>This static site is hosted on Cloudflare Workers. Cloudflare processes standard HTTP connection metadata (such as IP address and user agent) in order to deliver pages securely and mitigate abuse under legitimate security interests.</p>
+    <p>Cloudflare Workers hosts the website and collection service. Cloudflare processes standard HTTP connection metadata, such as IP address and user agent, to deliver the service and protect it from abuse.</p>
     <h2>Direct email inquiries</h2>
     <p>If you write to <a href="mailto:hello@sneat.co">hello@sneat.co</a>, your address and message are processed solely to respond to your inquiry (pre-contractual communication / legitimate interest) and retained only as long as needed to handle the conversation or meet legal obligations.</p>
-    <h2>Platform privacy principles</h2>
-    <p>As Scoutios is developed, tenant-provided streams, custom recognition criteria, and BYOK/BYOE configurations are architected for strict tenant isolation so private customer intelligence never leaks into shared global models or subscriptions. See also the <a href="https://sneat.co/privacy/">Petamatic Limited Privacy Policy</a>.</p>
+    <p>See also the <a href="https://sneat.co/privacy/">Petamatic Limited Privacy Policy</a>.</p>
     <p class="legal-back"><a href="/">&larr; Back to Scoutios</a></p>
   </main>
   <footer class="site-footer">

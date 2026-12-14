@@ -34,7 +34,9 @@ With no secrets, all GitHub requests are anonymous. The Worker supports three op
 
 Scheduled and manual report scans use the shared Scoutios collector for anonymous issue and comment samples. Scoutios rounds the upstream cutoff down to the minute to share equivalent samples. PainSpotter verifies both pages and applies the exact seven-day window by creation time. It selects at most one excerpt per thread before requesting embeddings. A failed sample cannot contribute to recognition for that repository.
 
-The browser evidence preview still reads directly from GitHub, and operator metadata discovery uses separate requests from PainSpotter. The browser and Worker use the same library snapshot in `public/scoutios/`, pinned to Scoutios commit `660c83b4dfc98d1029f1f3e73e29f6e9560e4d68`. Update the two JavaScript files, their declarations and `SHA256SUMS` together from the Scoutios release. `pnpm check` verifies the checksums in the built assets.
+The browser evidence preview reads directly from GitHub, and operator metadata discovery uses separate requests from PainSpotter. The evidence preview can suggest one possible WorthyThoughts quote from excerpts it has already loaded. Matching runs in the browser, and opening the WorthyThoughts topics page sends no quote.
+
+The browser and Worker use the library snapshot in `public/scoutios/`, pinned to Scoutios commit `d30086f6486253269371f586e79aa53224eb5eab`. Update the JavaScript files, their declarations and `SHA256SUMS` together from the Scoutios release. `pnpm check` verifies the checksums in the built assets.
 
 Deploy `scoutios-collector` in the same Cloudflare account before landing a PainSpotter change requiring the service binding. Changes under this site deploy automatically from `main`.
 

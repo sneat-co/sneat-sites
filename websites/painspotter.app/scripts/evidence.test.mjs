@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { hasScopedPolicy } from './check-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { counts, loadReports, parseSources, suggestNote, summary } from '../dist/github/evidence.js';
+import { counts, loadReports, parseSources, suggestNote, summary, thoughtCandidate } from '../dist/github/evidence.js';
 
 const root = 'https://github.com/cli/cli/issues/3292';
 const reply = root + '#issuecomment-456';
@@ -142,7 +142,29 @@ test('template comments and code never become evidence or join two unrelated fra
   assert.equal(suggestNote(boilerplate + note + '<!-- The workaround is incomplete'), note);
   assert.equal(suggestNote('short' + boilerplate + 'word'), '');
   assert.equal(suggestNote('```\nThis issue is a pain point.\n```' + note), note);
+  assert.equal(suggestNote('~~~\nThis issue is a pain point.\n~~~' + note), note);
+  assert.equal(suggestNote('    This issue is a pain point.\n' + note), note);
   assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
+});
+
+test('selects one verbatim thought from loaded public evidence without fetching again', async t => {
+  const quote = 'The trade-off is that batching reduces network overhead while increasing the wait for the first result.';
+  const next = 'Concurrent edits become harder to reconcile because each local decision assumes a different version of the same record.';
+  const sends = t.mock.method(globalThis, 'fetch', async url => Response.json(
+    url.endsWith('/456') ? { ...comment, body: next } : { ...issue, body: quote },
+  ));
+  const [first, second] = await loadReports(refs, new AbortController().signal);
+  const failed = { ...first, error: 'Could not load this source' };
+  assert.deepEqual(thoughtCandidate([failed, second, first]), { report: second, quote: next });
+  assert.deepEqual(thoughtCandidate([first, second]), { report: first, quote });
+  for (const note of [
+    'The release shipped yesterday.',
+    'The real paradox of public debugging is that the token is samplefixture.',
+    quote.slice(0, -1) + '…',
+  ]) {
+    assert.equal(thoughtCandidate([{ ...first, note }]), null);
+  }
+  assert.equal(sends.mock.callCount(), 2);
 });
 
 test('scope GitHub and sign-in origins to their respective tools', () => {
