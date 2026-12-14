@@ -4,7 +4,7 @@
 **Owner:** founder · **Site:** `websites/sneat.family` (Astro → Cloudflare)
 **Related:** `sneat-specs/spec/decisions/0004-sneat-family-domain-and-positioning.md`
 
-> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns sneat.family's keywords, pages and content (family-framed searches). The parent adopts this document's family-frame owner rule (section 2, "Domain ownership"). Founder ruling 2026-12-14: "sneat.app should have SEO on landings". That amends ADR 0004: sneat.app's landing pages now carry SEO for the Sneat app as a whole, while family-framed searches stay with sneat.family (parent Open Question 14 has the proposed split). Reconciled 2026-12-14.
+> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, structured data naming Sneat Co. as creator and publisher, with no founder name, link or Person markup (founder ruling 2026-12-14), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns sneat.family's keywords, pages and content (family-framed searches). The parent adopts this document's family-frame owner rule (section 2, "Domain ownership"). Founder ruling 2026-12-14: "sneat.app should have SEO on landings". That amends ADR 0004: sneat.app's landing pages now carry SEO for the Sneat app as a whole, while family-framed searches stay with sneat.family (parent Open Question 14 has the proposed split). Reconciled 2026-12-14.
 
 ## 1. The bet
 
@@ -170,8 +170,8 @@ and footer link to the hub.
    keyword-bearing titles, FAQPage + BreadcrumbList JSON-LD, and links from the
    footer, homepage, features and children pages. **Done in this change.**
 2. `llms.txt` lists both pages. **Done in this change.**
-   Structured data that names the founder uses the shared Person `@id`
-   `https://trakhimenok.com/#person` (parent section 10).
+   Structured data names Sneat Co. as creator and publisher, with no founder name, link or
+   Person markup (founder ruling 2026-12-14, parent section 10).
 3. Google Search Console: sneat.family added by the founder (confirmed
    2026-12-13). Make sure the submitted sitemap is `sitemap-index.xml` (not
    `/sitemap.xml`, which is a 404). Bing Webmaster Tools: still to add (it can
