@@ -28,11 +28,15 @@
     <section class="panel sign-in" id="sign-in" aria-labelledby="sign-in-title">
       <div>
         <h2 id="sign-in-title">Operator access</h2>
-        <p>Sign in with the Google account you use for Riposter operator access.</p>
+        <p id="auth-instructions">Sign in with the Google account you use for Riposter operator access.</p>
         <p class="message" id="auth-message" role="alert" hidden></p>
         <noscript>Enable JavaScript to sign in and manage monitoring.</noscript>
       </div>
-      <button type="button" id="login" class="primary">Sign in with Google</button>
+      <div class="auth-actions">
+        <button type="button" id="login" class="primary">Sign in with Google</button>
+        <button type="button" id="cancel-login" hidden>Cancel sign-in</button>
+        <button type="button" id="retry-access" class="primary" hidden>Retry access</button>
+      </div>
     </section>
     <div id="workspace" hidden>
       <nav class="jump" aria-label="On this page">

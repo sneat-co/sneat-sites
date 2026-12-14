@@ -59,6 +59,7 @@
 .panel-header, .sign-in { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
 .panel-header button, .sign-in button { flex-shrink: 0; }
 .sign-in { max-width: 780px; align-items: center; }
+.auth-actions { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
 .personal-header { margin-top: 30px; }
 .rows { list-style: none; }

@@ -5,7 +5,11 @@ import { githubWatches, showDaily } from './admin-personal.js';
 
 const signInPanel = byId('sign-in');
 const authMessage = byId('auth-message');
+const authInstructions = byId('auth-instructions');
+const signedOutInstructions = authInstructions.textContent;
 const login = byId('login');
+const cancelLogin = byId('cancel-login');
+const retryAccess = byId('retry-access');
 const logout = byId('logout');
 const workspace = byId('workspace');
 const modules = {
@@ -15,25 +19,59 @@ const modules = {
 };
 const moduleStates = { active: 'Connected', paused: 'Paused', disconnected: 'Disconnected' };
 let session;
+let popupAttempt;
+
+function untilAborted(result, signal) {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener('abort', abort, { once: true });
+    if (signal.aborted) abort();
+    result.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+  });
+}
+
+function sessionFor(user) {
+  return { user, controller: new AbortController() };
+}
+
+function denied(error) {
+  return error.status === 401 || error.status === 403;
+}
+
+function temporary(error) {
+  return !error.status || [404, 408, 429].includes(error.status) || error.status >= 500;
+}
 
 async function request(path, owner, body) {
   const headers = { Accept: 'application/json' };
-  if (path !== 'report') headers.Authorization = 'Bearer ' + await owner.user.getIdToken();
+  const signal = AbortSignal.any([owner.controller.signal, AbortSignal.timeout(25000)]);
+  if (path !== 'report') {
+    try {
+      headers.Authorization = 'Bearer ' + await untilAborted(owner.user.getIdToken(), signal);
+    } catch (error) {
+      if (['auth/user-token-expired', 'auth/invalid-user-token', 'auth/user-disabled'].includes(error?.code)) {
+        throw Object.assign(new Error('Firebase session expired'), { status: 401 });
+      }
+      throw error;
+    }
+  }
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const response = await fetch('/api/admin/' + path, {
     method: body === undefined ? 'GET' : 'PUT', headers,
     body: body === undefined ? undefined : JSON.stringify(body),
-    cache: 'no-store', credentials: 'omit', redirect: 'error', signal: owner.controller.signal,
+    cache: 'no-store', credentials: 'omit', redirect: 'error', signal,
   });
-  const data = await response.json();
-  if (!response.ok) throw Object.assign(new Error('Admin request failed'), { status: response.status, code: data?.error });
-  return data;
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    throw Object.assign(new Error('Admin request failed'), { status: response.status, code: data?.error });
+  }
+  return response.json();
 }
 
 function errorText(error, pane, saving) {
-  if (error.status === 401) return 'Your session expired. Sign out and sign in again.';
+  if (error.status === 401) return 'Your session expired. Sign in again.';
   if (error.status === 403 && ['daily', 'watches'].includes(pane)) return 'Only the authorized Riposter owner can access this personal monitoring.';
-  if (error.status === 403) return 'This account does not have operator access.';
+  if (error.status === 403) return 'This account does not have operator access. Sign in with an operator account.';
   if (error.code === 'watch_exists') return 'This GitHub watch already exists.';
   if (error.code === 'watch_limit') return 'The GitHub watch limit has been reached. Remove a watch before adding another.';
   if (error.code === 'source') return 'GitHub could not verify this source as public. Check the name and try again.';
@@ -61,6 +99,20 @@ function createPane(name, path, createView) {
       button.setAttribute('aria-disabled', String(busy || !editable));
     }
     for (const input of panel.querySelectorAll('input, select')) input.disabled = busy || !editable;
+  }
+
+  async function showFailure(error, owner, saving) {
+    if (owner !== session) return;
+    if (name === 'modules' && (!saving || denied(error) || temporary(error))) {
+      await loseAccess(error, owner);
+      return;
+    }
+    if (temporary(error) || denied(error)) editable = false;
+    if (denied(error)) {
+      value = undefined;
+      render(value);
+    }
+    notice(errorText(error, name, saving), true);
   }
 
   const controls = {
@@ -91,16 +143,10 @@ function createPane(name, path, createView) {
             editable = true;
             notice('Settings changed elsewhere. The latest settings are shown. Review them before trying again.', true);
           } catch (reloadError) {
-            if (owner === session) notice(errorText(reloadError, name, false), true);
+            await showFailure(reloadError, owner, false);
           }
         } else {
-          if (!error.status || error.status >= 500) editable = false;
-          if ([401, 403].includes(error.status)) {
-            editable = false;
-            value = undefined;
-            render(value);
-          }
-          notice(errorText(error, name, true), true);
+          await showFailure(error, owner, true);
         }
         return false;
       } finally {
@@ -126,16 +172,7 @@ function createPane(name, path, createView) {
       notice('');
       return true;
     } catch (error) {
-      if (owner !== session) return false;
-      if ([401, 403].includes(error.status)) {
-        value = undefined;
-        render(value);
-        if (name === 'modules') {
-          await endSession(errorText(error, name, false));
-          return false;
-        }
-      }
-      notice(errorText(error, name, false), true);
+      await showFailure(error, owner, false);
       return false;
     } finally {
       if (owner === session) { busy = false; updateControls(); }
@@ -207,13 +244,21 @@ function showAuthMessage(text, isError = Boolean(text)) {
   authMessage.textContent = text;
 }
 
+function hideWorkspace() {
+  workspace.hidden = true;
+  signInPanel.hidden = false;
+  panes.forEach(pane => pane.clear());
+}
+
 async function endSession(message) {
   session?.controller.abort();
   session = undefined;
-  workspace.hidden = true;
+  hideWorkspace();
   logout.hidden = true;
-  signInPanel.hidden = false;
-  panes.forEach(pane => pane.clear());
+  retryAccess.hidden = true;
+  retryAccess.disabled = false;
+  login.hidden = false;
+  authInstructions.textContent = signedOutInstructions;
   showAuthMessage(message);
   login.disabled = true;
   try { await logOut(); } catch { /* The local workspace has already been cleared. */ }
@@ -221,29 +266,80 @@ async function endSession(message) {
   login.focus();
 }
 
-login.onclick = async () => {
-  login.disabled = true;
-  showAuthMessage('Opening Google sign-in…', false);
+async function loseAccess(error, owner) {
+  if (denied(error)) {
+    await endSession(errorText(error, 'modules', false));
+    return;
+  }
+  owner.controller.abort();
+  session = sessionFor(owner.user);
+  hideWorkspace();
+  showAuthMessage('The Scoutios operator access service is temporarily unavailable. Retry access in a moment.');
+  retryAccess.hidden = false;
+  retryAccess.disabled = false;
+  retryAccess.focus();
+}
+
+async function verifyAccess() {
+  const owner = session;
+  if (!owner || retryAccess.disabled) return;
+  retryAccess.disabled = true;
+  showAuthMessage('Checking operator access…', false);
   try {
-    const user = await signIn();
-    const owner = { user, controller: new AbortController() };
-    session = owner;
-    showAuthMessage('Checking operator access…', false);
-    if (!await modulePane.load()) {
-      if (session === owner) await endSession('Operator access could not be verified. Try signing in again.');
-      return;
-    }
-    if (session !== owner) return;
+    if (!await modulePane.load() || owner !== session) return;
     showAuthMessage('');
     signInPanel.hidden = true;
-    logout.hidden = false;
+    retryAccess.hidden = true;
     workspace.hidden = false;
     workspace.querySelector('.jump a').focus();
     void Promise.allSettled([sourcePane.load(), reportPane.load(), watchesPane.load(), dailyPane.load()]);
+  } finally {
+    if (owner === session) retryAccess.disabled = false;
+  }
+}
+
+login.onclick = async () => {
+  if (popupAttempt || session) return;
+  const attempt = new AbortController();
+  popupAttempt = attempt;
+  const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(120000)]);
+  login.hidden = true;
+  cancelLogin.hidden = false;
+  cancelLogin.focus();
+  showAuthMessage('Waiting for Google sign-in…', false);
+  try {
+    const pending = signIn();
+    // Firebase can finish after the page stops waiting. A late result cannot
+    // enter the workspace, and can be cleared if no newer sign-in is underway.
+    void pending.then(async () => {
+      if (signal.aborted && !session && (!popupAttempt || popupAttempt === attempt)) await logOut();
+    }).catch(() => {});
+    const user = await untilAborted(pending, signal);
+    if (popupAttempt !== attempt) return;
+    popupAttempt = undefined;
+    cancelLogin.hidden = true;
+    session = sessionFor(user);
+    logout.hidden = false;
+    logout.focus({ preventScroll: true });
+    authInstructions.textContent = 'Signed in with Google.';
+    await verifyAccess();
   } catch (error) {
+    if (popupAttempt !== attempt) return;
+    const cancelled = error?.name === 'AbortError'
+      || ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error?.code);
     const text = error?.code === 'auth/popup-blocked' ? 'Allow pop-ups for Scoutios and try again.'
-      : error?.code === 'auth/popup-closed-by-user' ? 'Sign-in was cancelled.' : 'Google sign-in is unavailable. Try again.';
+      : cancelled ? 'Sign-in was cancelled.'
+        : error?.name === 'TimeoutError' ? 'Google sign-in timed out. Try again.' : 'Google sign-in is unavailable. Try again.';
     showAuthMessage(text);
-  } finally { login.disabled = false; }
+  } finally {
+    if (popupAttempt === attempt) {
+      popupAttempt = undefined;
+      login.hidden = false;
+      cancelLogin.hidden = true;
+      login.focus();
+    }
+  }
 };
+cancelLogin.onclick = () => popupAttempt?.abort();
+retryAccess.onclick = () => verifyAccess();
 logout.onclick = () => endSession('');
