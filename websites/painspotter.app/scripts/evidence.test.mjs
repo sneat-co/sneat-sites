@@ -197,6 +197,31 @@ test('thought matching preserves fence boundaries and excludes hidden comments a
   assert.equal(await thought('<!--\n````\n--!>\n' + quote), quote);
 });
 
+test('excludes fenced samples in Markdown lists and resumes after the closing fence', async t => {
+  let body;
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, body }));
+  async function thought(text) {
+    body = text;
+    const [report] = await loadReports(refs.slice(0, 1), new AbortController().signal);
+    assert.equal(report.error, undefined);
+    return report.thought;
+  }
+  for (const [prefix, indent, marker] of [
+    ['- ', '  ', '```'],
+    ['1. ', '   ', '```'],
+    ['  + ', '    ', '~~~'],
+    ['  - 2) ', '       ', '````'],
+    ['-\t', '    ', '```'],
+  ]) {
+    const fenced = [prefix + marker + 'text', indent + quote, indent + marker].join('\n');
+    assert.equal(await thought(fenced), null, fenced);
+    assert.equal(await thought(fenced + '\n' + quote), quote, fenced);
+  }
+  const nested = ['- ````text', '  ```text', '  ' + quote, '  ```', '  ````'].join('\n');
+  assert.equal(await thought(nested), null);
+  assert.equal(await thought('- ```text\n      ```\n  ' + quote), null);
+});
+
 test('scope GitHub and sign-in origins to their respective tools', () => {
   const rules = readFileSync(new URL('../dist/_headers', import.meta.url), 'utf8');
   assert.ok(hasScopedPolicy(rules));

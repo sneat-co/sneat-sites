@@ -8,7 +8,7 @@ export { parseSources } from './references.js';
 const workaround = /\b(work[ -]?around|instead|manually|had to|have to|only way|temporary fix|solved|fixed (by|in)|works? (if|for me))\b/i;
 const explicitPain = /\b(pain points?|friction|struggl(?:e[sd]?|ing)|frustrat(?:ion|ing|ed)|painful|block(?:er|ing) me)\b/i;
 const pain = /\b(can['’]t|cannot|doesn['’]t|unable|unexpected|missing|broken|problem|fail(?:ed|s|ure)?|stuck|slow|error|frustrating|difficult|timeout)\b/i;
-const fenceLine = /^ {0,3}(`{3,}|~{3,})(.*)$/;
+const fenceLine = /^(?<indent>[ \t]*)(?<list>(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)*)(?<marker>`{3,}|~{3,})(?<tail>.*)$/;
 
 // Use the original words. Surface both a symptom and a possible resolution when available.
 export function suggestNote(body) {
@@ -26,17 +26,29 @@ export function suggestNote(body) {
   return selected.map(line => line.length > 400 ? line.slice(0, 399) + '…' : line).join('\n');
 }
 
+function columnWidth(prefix) {
+  let width = 0;
+  for (const char of prefix) width += char === '\t' ? 4 - (width % 4) : 1;
+  return width;
+}
+
 function publicThought(body) {
   let fence = '';
+  let fenceIndent = 0;
   let hidden = false;
   // Keep the original boundaries and one extra character beyond the matcher's
   // limit so it can reject a sentence cut short at the end of its window.
   const lines = String(body ?? '').slice(0, 6001).split('\n').map(line => {
-    const marker = fenceLine.exec(line);
+    const opening = fenceLine.exec(line)?.groups;
+    const indent = opening && columnWidth(opening.indent);
     if (fence) {
-      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = '';
-    } else if (!hidden && marker && (marker[1][0] === '~' || !marker[2].includes('`'))) {
-      fence = marker[1];
+      // A closing marker belongs to the same Markdown container as the opening.
+      if (opening && !opening.list && indent >= fenceIndent && indent <= fenceIndent + 3
+          && opening.marker[0] === fence[0] && opening.marker.length >= fence.length && !opening.tail.trim()) fence = '';
+    } else if (!hidden && opening && (opening.list || indent <= 3)
+        && (opening.marker[0] === '~' || !opening.tail.includes('`'))) {
+      fence = opening.marker;
+      fenceIndent = opening.list ? columnWidth(opening.indent + opening.list) : 0;
     } else if (hidden || line.includes('<!--')) {
       for (const [token] of line.matchAll(/<!--|--!?>/g)) hidden = token === '<!--';
     } else {
