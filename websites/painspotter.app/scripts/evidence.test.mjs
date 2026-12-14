@@ -140,9 +140,86 @@ test('template comments and code never become evidence or join two unrelated fra
   const note = 'I cannot switch to my work account.';
   const boilerplate = '<!-- Our daily pain point\nis hidden. -->';
   assert.equal(suggestNote(boilerplate + note + '<!-- The workaround is incomplete'), note);
+  assert.equal(suggestNote('<!-- A daily pain point. --!>\n' + note), note);
   assert.equal(suggestNote('short' + boilerplate + 'word'), '');
   assert.equal(suggestNote('```\nThis issue is a pain point.\n```' + note), note);
+  assert.equal(suggestNote('~~~\nThis issue is a pain point.\n~~~' + note), note);
+  assert.equal(suggestNote('    This issue is a pain point.\n' + note), note);
   assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
+});
+
+const quote = 'The trade-off is that batching reduces network overhead while increasing the wait for the first result.';
+
+test('selects verbatim thoughts independently of the shorter evidence note without fetching again', async t => {
+  const symptom = 'The editor cannot display results.';
+  const workaround = 'My workaround is to use separate windows.';
+  const body = [symptom, quote, workaround].join('\n');
+  const next = 'Concurrent edits become harder to reconcile because each local decision assumes a different version of the same record.';
+  const sends = t.mock.method(globalThis, 'fetch', async url => Response.json(
+    url.endsWith('/456') ? { ...comment, body: next } : { ...issue, body },
+  ));
+  const [first, second] = await loadReports(refs, new AbortController().signal);
+  assert.equal(first.note, symptom + '\n' + workaround);
+  assert.equal(first.thought, quote);
+  assert.equal(second.thought, next);
+  assert.equal(Object.values(first).includes(body), false);
+  assert.doesNotMatch(summary('', [first], ''), /trade-off/);
+  assert.equal(sends.mock.callCount(), 2);
+});
+
+test('thought matching preserves fence boundaries and excludes hidden comments and truncated text', async t => {
+  const fenced = (inner) => ['````text', inner, quote, '````'].join('\n');
+  let body;
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, body }));
+  async function thought(text) {
+    body = text;
+    const [report] = await loadReports(refs.slice(0, 1), new AbortController().signal);
+    assert.equal(report.error, undefined);
+    return report.thought;
+  }
+  for (const excluded of [
+    fenced('```text'),
+    fenced('````text'),
+    ['~~~text', '~~~text', quote, '~~~'].join('\n'),
+    ['<!--', quote, '-->'].join('\n'),
+    ['<!--', quote, '--!>'].join('\n'),
+    '<!-- template text\n' + quote,
+    'Published label. <!-- ' + quote + ' -->',
+    '    ' + quote,
+    'The release shipped yesterday.',
+    'The real paradox of public debugging is that the token is samplefixture.',
+    ' '.repeat(5940) + quote,
+  ]) {
+    assert.equal(await thought(excluded), null, excluded.slice(-200));
+  }
+  assert.equal(await thought(fenced('<!--') + '\n' + quote), quote);
+  assert.equal(await thought('<!--\n````\n-->\n' + quote), quote);
+  assert.equal(await thought('<!--\n````\n--!>\n' + quote), quote);
+});
+
+test('excludes fenced samples in Markdown lists and resumes after the closing fence', async t => {
+  let body;
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, body }));
+  async function thought(text) {
+    body = text;
+    const [report] = await loadReports(refs.slice(0, 1), new AbortController().signal);
+    assert.equal(report.error, undefined);
+    return report.thought;
+  }
+  for (const [prefix, indent, marker] of [
+    ['- ', '  ', '```'],
+    ['1. ', '   ', '```'],
+    ['  + ', '    ', '~~~'],
+    ['  - 2) ', '       ', '````'],
+    ['-\t', '    ', '```'],
+  ]) {
+    const fenced = [prefix + marker + 'text', indent + quote, indent + marker].join('\n');
+    assert.equal(await thought(fenced), null, fenced);
+    assert.equal(await thought(fenced + '\n' + quote), quote, fenced);
+  }
+  const nested = ['- ````text', '  ```text', '  ' + quote, '  ```', '  ````'].join('\n');
+  assert.equal(await thought(nested), null);
+  assert.equal(await thought('- ```text\n      ```\n  ' + quote), null);
 });
 
 test('scope GitHub and sign-in origins to their respective tools', () => {

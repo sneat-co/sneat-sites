@@ -20,12 +20,12 @@
   <main id="main" class="container section legal-main">
     <p class="eyebrow">Privacy Notice</p>
     <h1>PainSpotter Privacy Notice</h1>
-    <p class="legal-lead">Last updated: December 13, 2026</p>
+    <p class="legal-lead">Last updated: December 14, 2026</p>
     <p><strong>painspotter.app</strong> is a product preview and browser-based research tool, operated by <strong>Petamatic Limited</strong> (Sneat Co.). Contact: <a href="mailto:hello@sneat.co">hello@sneat.co</a>.</p>
     <h2>What we collect here</h2>
     <p>This website sets no analytics, advertising, or tracking cookies. The <a href="/github/">GitHub review tool</a> works in your browser.</p>
-    <h2>Scheduled GitHub report</h2>
-    <p>When enabled, PainSpotter samples public issues and comments from repositories and organizations chosen by operators. Scheduled passes can span several days. Cloudflare Workers AI compares short public excerpts to identify similar reports. This process runs independently of personal Riposter watches and the links you review here.</p>
+    <h2>Public GitHub report</h2>
+    <p>For scheduled or operator-started scans, PainSpotter uses Scoutios to sample public issues and comments from repositories and organizations chosen by operators. Scheduled passes can span several days. Cloudflare Workers AI processes short public excerpts to help PainSpotter identify similar reports. This process runs independently of personal Riposter watches and the links you review here.</p>
     <p>To compare reports across batches, a private Cloudflare cache keeps up to 60 public issue or comment identifiers, dates, topic labels and numeric representations of the excerpts. It holds no source text or author names. These entries expire at midnight UTC or are cleared earlier when settings change.</p>
     <p>Our <a href="/daily/">public report</a> stores only public source identifiers, dates and topic labels in Cloudflare KV. Counts come from those links. We do not save issue text, author names, AI vectors or credentials in the report. Each scan replaces the previous snapshot on success. The snapshot expires after seven days and we hide individual sources once they are seven days old.</p>
     <p>Reading the report does not contact GitHub or run AI. Following a source takes you to GitHub. To ask about a report or request removal, email <a href="mailto:hello@sneat.co">hello@sneat.co</a> with the public link.</p>
@@ -34,7 +34,7 @@
     <h2>Reviewing public GitHub links</h2>
     <p>Use public information only. Riposter and the public report can open this tool with the repository names, issue numbers and optional comment IDs you selected. They appear in the part of the address after the hash sign. This part is visible to anyone with the full link and can appear in browser history. The browser does not send it to the PainSpotter server.</p>
     <p>When you choose “Load reports”, your browser requests the selected reports directly from GitHub without account credentials. GitHub receives the requested identifiers and connection information, including your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</p>
-    <p>The tool extracts suggested notes locally. It does not send notes to PainSpotter or Riposter or save a report. Copying a summary puts your notes and the included public links on your device’s clipboard. Review the text before sharing.</p>
+    <p>The tool extracts suggested notes locally and can flag a public excerpt as a possible WorthyThoughts quote. Its WorthyThoughts link opens a public topics page without sending the excerpt. The tool does not send your notes to PainSpotter or Riposter or save a report. Copying a summary puts your notes and the included public links on your device’s clipboard. Review the text before sharing.</p>
     <h2>Hosting and technical logs</h2>
     <p>This site is hosted on Cloudflare Workers. Cloudflare processes standard HTTP connection metadata (such as IP address and user agent) to serve pages reliably and prevent abuse under legitimate security interests.</p>
     <h2>Direct email inquiries</h2>

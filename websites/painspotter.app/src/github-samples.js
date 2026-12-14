@@ -40,20 +40,11 @@ function normalize(row, repo, comment) {
   };
 }
 
-// The Worker samples fixed anonymous endpoints. A repository's two pages are a
-// single collection so a partial read of that repository never reaches recognition.
-export function githubSamples(send = fetch) {
-  async function sample(repo, comment, since, signal) {
-    const params = new URLSearchParams({ sort: 'created', direction: 'desc', per_page: String(perPage), since });
-    if (!comment) params.set('state', 'all');
-    const endpoint = github + repo + '/issues' + (comment ? '/comments' : '');
-    const response = await send(endpoint + '?' + params, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'PainSpotter-Public-Research' },
-      redirect: 'manual', credentials: 'omit', referrerPolicy: 'no-referrer',
-      signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
-    });
-    if (!response.ok) throw Error('Public GitHub sample unavailable (' + response.status + ')');
-    const rows = await response.json();
+// A repository's two pages are a single collection. Recognition only receives
+// the sample after both pages have been validated.
+export function githubSamples(sample) {
+  async function page(repo, comment, since, signal) {
+    const rows = await sample({ repo, since, comment }, signal);
     if (!Array.isArray(rows) || rows.length > perPage) throw Error('Unexpected public GitHub sample');
     return rows.map(row => normalize(row, repo, comment)).filter(Boolean);
   }
@@ -62,8 +53,8 @@ export function githubSamples(send = fetch) {
     sharePublic: true,
     async collect({ repo, since }, signal) {
       validateRepository(repo);
-      const issues = await sample(repo, false, since, signal);
-      const comments = await sample(repo, true, since, signal);
+      const issues = await page(repo, false, since, signal);
+      const comments = await page(repo, true, since, signal);
       return { items: issues.concat(comments) };
     },
   };
@@ -86,7 +77,7 @@ function publicationReference(item, repo) {
 
 // Compose the public GitHub daily report's configured repositories and progress
 // with the source-independent recognition pass.
-export async function harvestGitHub(repositories, now, { provider = githubSamples(), failed, update } = {}) {
+export async function harvestGitHub(repositories, now, { provider, failed, update }) {
   if (!Number.isFinite(now) || !repositories.length || repositories.length > 4) throw Error('Invalid sample');
   const registry = new Registry();
   registry.register('github', {

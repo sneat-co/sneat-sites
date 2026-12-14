@@ -45,17 +45,33 @@ function coordinator(providers) {
     async deleteAlarm() { alarm = null; },
   };
   const ctx = { storage, blockConcurrencyWhile: task => task(), waitUntil(task) { this.task = task; } };
+  const calls = [];
+  const collector = {
+    sample: () => assert.fail('Unexpected sample'),
+    embed: items => Response.json({ data: items.map(() => Array(384).fill(1)) }),
+  };
   const env = {
     REPORT: { async put(key, value, options) {
       assert.equal(key, 'daily:github:v1');
       assert.equal(options.expirationTtl, 604800);
       published = JSON.parse(value);
     } },
-    AI: { async run(_, { text }) { return { data: text.map(() => Array(384).fill(1)) }; } },
+    SCOUTIOS: { async fetch(request) {
+      assert.equal(request.url, 'https://scoutios.internal/v1/collect');
+      assert.equal(request.method, 'POST');
+      assert.equal(request.redirect, 'manual');
+      assert.equal(request.signal.aborted, false);
+      assert.deepEqual([...request.headers], [['content-type', 'application/json']]);
+      const input = await request.json();
+      calls.push(input);
+      if (input.op === 'embed') return collector.embed(input.items);
+      assert.ok(['github-issues', 'github-comments'].includes(input.op));
+      return collector.sample(input);
+    } },
   };
   const object = new GitHubHarvester(ctx, env, providers);
   return {
-    ops, object, env, snapshot: () => ({ record, alarm, published, candidates }),
+    ops, object, collector, calls, snapshot: () => ({ record, alarm, published, candidates }),
     binding: { HARVESTER: { getByName(name) {
       assert.equal(name, 'public-github');
       return { fetch(url, opts = {}) {
@@ -187,7 +203,7 @@ function blankPlan() {
 }
 
 test('wake-up claims one UTC date, publishes only once and rearms before scanning', async t => {
-  const { object, snapshot, ops } = coordinator();
+  const { object, snapshot, ops, calls, collector } = coordinator();
   const date = Date.parse('2026-12-14T09:00:00Z');
   t.mock.method(Date, 'now', () => date);
   await object.fetch(request(plan));
@@ -195,18 +211,16 @@ test('wake-up claims one UTC date, publishes only once and rearms before scannin
   await object.alarm();
   assert.equal(snapshot().alarm, when);
   Date.now.mock.mockImplementation(() => when);
-  const calls = [];
-  t.mock.method(globalThis, 'fetch', async (url, options) => {
-    calls.push(url);
-    assert.equal(new Headers(options.headers).has('Authorization'), false);
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected outbound request'));
+  collector.sample = ({ op }) => {
     assert.ok(snapshot().alarm > when);
     assert.equal(snapshot().record.status, 'running');
-    return Response.json(url.includes('/comments') ? [] : [{
+    return Response.json(op === 'github-comments' ? [] : [{
       user: { type: 'User', login: 'sample' }, number: 123,
       html_url: 'https://github.com/Example/Public/issues/123',
       created_at: new Date(date).toISOString(), title: 'Search results fail to load in the editor.',
     }]);
-  });
+  };
   ops.length = 0;
   await object.alarm();
   assert.deepEqual(ops, ['read', 'write', 'read', 'write']);
@@ -214,26 +228,31 @@ test('wake-up claims one UTC date, publishes only once and rearms before scannin
   assert.equal(snapshot().published.groups[0].links[0].ref, 'Example/Public/123');
   assert.equal(snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
   await object.alarm();
-  assert.equal(calls.length, 2);
+  const since = new Date(when - 7 * 86400000).toISOString();
+  assert.deepEqual(calls, [
+    { op: 'github-issues', repo: 'Example/Public', since },
+    { op: 'github-comments', repo: 'Example/Public', since },
+    { op: 'embed', items: [{ ref: 'Example/Public/123', text: 'Search results fail to load in the editor.' }] },
+  ]);
 });
 
 test('pause during an in-flight scan prevents stale publication, failed scans leave KV alone', async t => {
-  const { object, snapshot } = coordinator();
+  const { object, snapshot, collector } = coordinator();
   const date = Date.parse('2026-12-14T09:00:00Z');
   t.mock.method(Date, 'now', () => date);
   await object.fetch(request(plan));
   Date.now.mock.mockImplementation(() => date + 600000);
-  t.mock.method(globalThis, 'fetch', async () => Response.error());
+  const sample = t.mock.method(collector, 'sample', () => Response.error());
   await object.alarm();
   assert.equal(snapshot().record.status, 'failed');
   assert.equal(snapshot().published, undefined);
   assert.ok(snapshot().alarm > Date.now());
   Date.now.mock.mockImplementation(() => date + 86400000 + 600000);
-  globalThis.fetch.mock.mockImplementationOnce(async () => {
+  sample.mock.mockImplementationOnce(async () => {
     await object.fetch(request({ enabled: false, revision: 1 }));
     return Response.json([]);
   });
-  globalThis.fetch.mock.mockImplementation(async () => Response.json([]));
+  sample.mock.mockImplementation(() => Response.json([]));
   await object.alarm();
   assert.equal(snapshot().alarm, null);
   assert.equal(snapshot().record.status, 'cancelled');
@@ -256,6 +275,81 @@ function fixture(name, number = 1) {
     html_url: 'https://github.com/' + name + '/issues/' + number,
     created_at: new Date(Date.now() - 60000).toISOString(), title: 'Search results fail to load in the editor.' };
 }
+
+function busy(seconds = 1) {
+  return Response.json({ error: 'provider_busy' }, { status: 503, headers: { 'Retry-After': String(seconds) } });
+}
+
+test('a busy collector keeps a scheduled repository due at the existing pacing interval', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request(plan));
+  c.collector.sample = () => busy();
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'failed');
+  assert.equal(c.snapshot().record.batches, 1);
+  assert.equal(c.snapshot().record.used, 0);
+  assert.equal(c.snapshot().alarm, Date.now() + 15 * 60000);
+  assert.equal(c.snapshot().published, undefined);
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'success');
+  assert.equal(c.snapshot().published.groups[0].links[0].ref, 'Example/Public/1');
+  assert.equal(c.snapshot().record.nextRun, '2026-12-15T09:10:00.000Z');
+});
+
+test('an organization resumes at the first deferred member and respects a longer Retry-After', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request({ ...plan, repositories: [], organizations: [defaults('Team')] }));
+  const repos = ['Team/First', 'Team/Deferred', 'Team/Last'];
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(new URL(url).pathname, '/orgs/Team/repos');
+    return Response.json(repos.map(full_name => ({ ...metadata, full_name })));
+  });
+  c.collector.sample = ({ op, repo }) => {
+    if (op === 'github-issues') return Response.json([fixture(repo)]);
+    return repo === repos[1] ? busy(2400) : Response.json([]);
+  };
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().record.used, 2);
+  assert.equal(c.snapshot().record.work[0].offset, 1);
+  assert.equal(c.snapshot().alarm, Date.now() + 40 * 60000);
+  const refs = () => c.snapshot().published.groups.flatMap(({ links }) => links.map(({ ref }) => ref)).sort();
+  assert.deepEqual(refs(), ['Team/First/1', 'Team/Last/1']);
+  const calls = c.calls.length;
+  await c.object.alarm();
+  assert.equal(c.calls.length, calls);
+  assert.equal(c.snapshot().alarm, Date.now() + 40 * 60000);
+  c.collector.sample = ({ op, repo }) => Response.json(op === 'github-issues' ? [fixture(repo)] : []);
+  await wake(c);
+  assert.deepEqual(c.calls.slice(calls).filter(({ op }) => op === 'github-issues').map(({ repo }) => repo), repos.slice(1));
+  assert.deepEqual(refs(), repos.map(repo => repo + '/1').sort());
+  assert.equal(c.snapshot().record.work[0].offset, 0);
+  assert.equal(c.snapshot().record.used, 3);
+});
+
+test('an admission-deferred embedding batch retains completed vectors and retries scheduled sources', async t => {
+  const c = coordinator();
+  const wake = startClock(t);
+  await c.object.fetch(request(plan));
+  c.collector.sample = ({ repo, op }) => Response.json(op === 'github-issues'
+    ? Array.from({ length: 25 }, (_, i) => fixture(repo, i + 1)) : []);
+  const embed = c.collector.embed;
+  c.collector.embed = items => items.length === 20 ? embed(items) : busy();
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'partial');
+  assert.equal(c.snapshot().record.used, 20);
+  assert.equal(c.snapshot().candidates.length, 20);
+  assert.equal(c.snapshot().alarm, Date.now() + 15 * 60000);
+  c.collector.embed = embed;
+  await wake(c);
+  assert.equal(c.snapshot().record.status, 'success');
+  assert.equal(c.snapshot().record.used, 25);
+  assert.equal(c.snapshot().candidates.length, 25);
+  assert.deepEqual(c.calls.filter(({ op }) => op === 'embed').map(({ items }) => items.length), [20, 5, 5]);
+});
 
 test('100 repositories spread across alarms, 4 failed metadata checks consume all slots', async t => {
   const c = coordinator();
@@ -291,13 +385,14 @@ test('overrides exclude paused members and honor priority, days and a custom tim
   const calls = [];
   let members = ['Team/Hidden', 'Team/Special', 'Team/Two', 'Team/Three', 'Team/Four', 'Team/Five', 'Team/Six'];
   t.mock.method(globalThis, 'fetch', async url => {
-    const path = new URL(url).pathname;
-    if (path === '/orgs/Team/repos') return Response.json(members.map(full_name => ({ ...metadata, full_name })));
-    if (path.endsWith('/comments')) return Response.json([]);
-    const name = path.split('/').slice(2, 4).join('/');
-    calls.push(name);
-    return Response.json([fixture(name)]);
+    assert.equal(new URL(url).pathname, '/orgs/Team/repos');
+    return Response.json(members.map(full_name => ({ ...metadata, full_name })));
   });
+  c.collector.sample = ({ op, repo }) => {
+    if (op === 'github-comments') return Response.json([]);
+    calls.push(repo);
+    return Response.json([fixture(repo)]);
+  };
   await wake(c);
   assert.deepEqual(calls, ['Team/Two', 'Team/Three', 'Team/Four', 'Team/Five']);
   assert.equal(c.snapshot().record.nextRun, '2026-12-14T09:25:00.000Z');
@@ -330,15 +425,16 @@ test('organization cursors advance beyond page one without starving lower priori
   const seen = new Set();
   t.mock.method(globalThis, 'fetch', async url => {
     const { pathname, searchParams } = new URL(url);
-    if (pathname.startsWith('/orgs/')) {
-      const org = pathname.split('/')[2];
-      const page = Number(searchParams.get('page'));
-      const names = Array.from({ length: page === 1 ? 100 : 2 }, (_, i) => org + '/repo-' + (i + 100 * (page - 1)));
-      return Response.json(names.map(full_name => ({ ...metadata, full_name })));
-    }
-    if (!pathname.endsWith('/comments')) seen.add(pathname.split('/').slice(2, 4).join('/'));
-    return Response.json([]);
+    assert.ok(pathname.startsWith('/orgs/'));
+    const org = pathname.split('/')[2];
+    const page = Number(searchParams.get('page'));
+    const names = Array.from({ length: page === 1 ? 100 : 2 }, (_, i) => org + '/repo-' + (i + 100 * (page - 1)));
+    return Response.json(names.map(full_name => ({ ...metadata, full_name })));
   });
+  c.collector.sample = ({ op, repo }) => {
+    if (op === 'github-issues') seen.add(repo);
+    return Response.json([]);
+  };
   for (let i = 0; i < 78; i++) await wake(c);
   for (const org of orgs) assert.ok(seen.has(org.name + '/repo-101'));
   assert.equal(seen.size, 306);
@@ -353,12 +449,8 @@ test('AI usage survives edits, is charged for failed calls and resets with UTC d
   const body = { ...plan, repositories: sources, budget: 2 };
   await c.object.fetch(request(body));
   let charged = 0;
-  c.env.AI.run = async (_, { text }) => { charged += text.length; throw Error('unavailable'); };
-  t.mock.method(globalThis, 'fetch', async url => {
-    const path = new URL(url).pathname;
-    const name = path.split('/').slice(2, 4).join('/');
-    return Response.json(path.endsWith('/comments') ? [] : [fixture(name), fixture(name, 2)]);
-  });
+  c.collector.embed = items => { charged += items.length; return new Response(null, { status: 503 }); };
+  c.collector.sample = ({ op, repo }) => Response.json(op === 'github-comments' ? [] : [fixture(repo), fixture(repo, 2)]);
   await wake(c);
   assert.equal(c.snapshot().record.status, 'failed');
   assert.equal(c.snapshot().record.used, 1);
@@ -377,10 +469,10 @@ test('a change clears private vectors, and a bad source cannot discard a success
   const c = coordinator();
   const wake = startClock(t);
   await c.object.fetch(request({ ...plan, repositories: [defaults('Bad/Tool'), defaults('Good/Tool')] }));
-  t.mock.method(globalThis, 'fetch', async url => {
-    if (new URL(url).pathname.startsWith('/repos/Bad/')) return Response.error();
-    return Response.json(url.includes('/comments') ? [] : [fixture('Good/Tool')]);
-  });
+  c.collector.sample = ({ op, repo }) => {
+    if (repo === 'Bad/Tool') return Response.error();
+    return Response.json(op === 'github-comments' ? [] : [fixture('Good/Tool')]);
+  };
   await wake(c);
   assert.equal(c.snapshot().record.status, 'partial');
   assert.equal(c.snapshot().candidates.length, 1);
@@ -408,6 +500,20 @@ async function events(response) {
   return (await response.text()).trim().split('\n').map(line => JSON.parse(line));
 }
 
+test('a deferred one-off keeps scheduling off and never retries in the background', async t => {
+  const c = coordinator();
+  startClock(t);
+  await c.object.fetch(request({ ...plan, enabled: false }));
+  c.collector.sample = () => busy();
+  const scan = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+  assert.equal(scan.at(-1).status, 'failed');
+  assert.equal(scan.at(-1).more, false);
+  assert.equal(c.snapshot().record.used, 0);
+  assert.equal(c.snapshot().alarm, null);
+  await c.object.alarm();
+  assert.deepEqual(c.calls.map(({ op }) => op), ['github-issues']);
+});
+
 test('operator scan route rejects invalid access or payloads and an empty plan never seeds storage', async () => {
   const c = coordinator();
   for (const method of ['GET', 'POST', 'PUT', 'DELETE', 'HEAD']) {
@@ -425,11 +531,15 @@ test('operator scan route rejects invalid access or payloads and an empty plan n
   assert.equal((await scan()).status, 204);
   assert.equal((await scan({ revision: 0 })).status, 422);
   assert.equal(c.snapshot().record, undefined);
+  await c.object.alarm();
+  assert.equal(c.snapshot().record, undefined);
   await c.object.fetch(request({ ...plan, enabled: false, budget: null }));
   assert.equal((await scan({ revision: 1 })).status, 422);
   await c.object.fetch(request({ ...plan, revision: 1, enabled: false, repositories: [{ ...defaults('Team/Hidden'), paused: true }] }));
   assert.equal((await scan({ revision: 2 })).status, 422);
+  await c.object.alarm();
   assert.equal(c.snapshot().alarm, null);
+  assert.deepEqual(c.calls, []);
 });
 
 test('one-off without a calendar streams and publishes one priority batch, leaving scheduling off', async t => {
@@ -442,10 +552,7 @@ test('one-off without a calendar streams and publishes one priority batch, leavi
   await c.object.fetch(request({ ...blankPlan(), revision: 0, repositories, budget: 6 }));
   const scan = body => settings(scanRequest(body), c.binding, send());
   assert.equal((await scan({ revision: 0 })).status, 409);
-  t.mock.method(globalThis, 'fetch', async url => {
-    const path = new URL(url).pathname;
-    return Response.json(path.endsWith('/comments') ? [] : [fixture(path.split('/').slice(2, 4).join('/'))]);
-  });
+  c.collector.sample = ({ op, repo }) => Response.json(op === 'github-comments' ? [] : [fixture(repo)]);
   const result = await events(await scan({ revision: 1 }));
   assert.equal(result[0].stage, 'starting');
   assert.equal(result[0].mode, 'manual');
@@ -472,7 +579,6 @@ test('one-off without a calendar streams and publishes one priority batch, leavi
 
 test('observer can join a scheduled or manual scan and disconnect without starting another batch', async t => {
   startClock(t);
-  const github = t.mock.method(globalThis, 'fetch', async () => Response.json([]));
   for (const manual of [true, false]) {
     const c = coordinator();
     await c.object.fetch(request(plan));
@@ -480,7 +586,8 @@ test('observer can join a scheduled or manual scan and disconnect without starti
     if (!manual) Date.now.mock.mockImplementation(() => at);
     const entered = Promise.withResolvers();
     const available = Promise.withResolvers();
-    github.mock.mockImplementationOnce(async () => { entered.resolve(); await available.promise; return Response.json([]); });
+    const sample = t.mock.method(c.collector, 'sample', () => Response.json([]));
+    sample.mock.mockImplementationOnce(async () => { entered.resolve(); await available.promise; return Response.json([]); });
     const scan = body => settings(scanRequest(body), c.binding, send());
     const started = manual ? await scan({ revision: 1 }) : c.object.alarm();
     await entered.promise;
@@ -500,25 +607,26 @@ test('observer can join a scheduled or manual scan and disconnect without starti
     assert.equal(c.snapshot().record.batches, 1);
     assert.ok(c.snapshot().record.enabled);
     assert.ok(c.snapshot().alarm >= Date.now() + 15 * 60000);
+    assert.deepEqual(c.calls.map(({ op }) => op), ['github-issues', 'github-comments']);
   }
 });
 
 test('manual scan honors org exclusions and AI limit, returns only validated report on partial success', async t => {
   const c = coordinator();
-  startClock(t);
+  startClock(t, '2026-12-14T09:00:12.123Z');
   await c.object.fetch(request({ ...plan, budget: 1, organizations: [defaults('Team')],
     repositories: [{ ...defaults('Team/Blocked'), paused: true }] }));
   t.mock.method(globalThis, 'fetch', async url => {
-    const path = new URL(url).pathname;
-    if (path.startsWith('/orgs/')) {
-      return Response.json(['Team/Blocked', 'Team/Visible', 'Team/Missing'].map(full_name => ({ ...metadata, full_name })));
-    }
-    if (path.startsWith('/repos/Team/Missing/')) {
-      return path.endsWith('/comments') ? Response.error() : Response.json([fixture('Team/Missing')]);
-    }
-    assert.ok(path.startsWith('/repos/Team/Visible/'));
-    return Response.json(path.endsWith('/comments') ? [] : [fixture('Team/Visible'), fixture('Team/Visible', 2)]);
+    assert.equal(new URL(url).pathname, '/orgs/Team/repos');
+    return Response.json(['Team/Blocked', 'Team/Visible', 'Team/Missing'].map(full_name => ({ ...metadata, full_name })));
   });
+  c.collector.sample = ({ op, repo }) => {
+    if (repo === 'Team/Missing') {
+      return op === 'github-comments' ? Response.error() : Response.json([fixture(repo)]);
+    }
+    assert.equal(repo, 'Team/Visible');
+    return Response.json(op === 'github-comments' ? [] : [fixture(repo), fixture(repo, 2)]);
+  };
   const scan = () => settings(scanRequest({ revision: 1 }), c.binding, send());
   const result = await events(await scan());
   assert.ok(result.some(e => e.stage === 'discovery'));
@@ -526,6 +634,11 @@ test('manual scan honors org exclusions and AI limit, returns only validated rep
   assert.equal(result.at(-1).status, 'partial');
   assert.deepEqual(result.at(-1).report.groups[0].links.map(link => link.ref), ['Team/Visible/1']);
   assert.equal(c.snapshot().record.used, 1);
+  assert.deepEqual(c.calls, [
+    ...['Team/Visible', 'Team/Missing'].flatMap(repo =>
+      ['github-issues', 'github-comments'].map(op => ({ op, repo, since: new Date(Date.now() - 7 * 86400000).toISOString() }))),
+    { op: 'embed', items: [{ ref: 'Team/Visible/1', text: fixture('Team/Visible').title }] },
+  ]);
   assert.equal((await (await scan()).json()).error, 'limit');
 });
 
@@ -572,23 +685,27 @@ test('scheduled and manual scans use the same provider contract and publish only
     assert.equal(record.status, 'partial');
     assert.equal(record.used, 1);
     assert.deepEqual(published.groups.flatMap(group => group.links.map(link => link.ref)), ['Team/Available/1/456']);
+    assert.deepEqual(c.calls, [{ op: 'embed', items: [{ ref: 'Team/Available/1/456', text: 'I cannot load search results in the editor.' }] }]);
     assert.doesNotMatch(JSON.stringify(published), /search results in the editor|provider details/);
   }
 });
 
 test('failed or cancelled manual scans never stream a stale report or provider details', async t => {
   startClock(t);
-  const github = t.mock.method(globalThis, 'fetch', async () => { throw Error('provider details'); });
+  const direct = t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected outbound request'));
   const c = coordinator();
+  const sample = t.mock.method(c.collector, 'sample', async () => { throw Error('provider details'); });
   await c.object.fetch(request(plan));
   const scan = revision => settings(scanRequest({ revision }), c.binding, send());
   const failed = await events(await scan(1));
   assert.equal(failed.at(-1).status, 'failed');
   assert.ok(!JSON.stringify(failed).includes('provider details'));
   assert.equal(failed.at(-1).report, undefined);
+  assert.deepEqual(c.calls.map(({ op }) => op), ['github-issues']);
+  assert.equal(direct.mock.callCount(), 0);
   const later = Date.now() + 15 * 60000;
   Date.now.mock.mockImplementation(() => later);
-  github.mock.mockImplementationOnce(async () => {
+  sample.mock.mockImplementationOnce(async () => {
     await c.object.fetch(request({ revision: 1, enabled: false }));
     return Response.json([]);
   });

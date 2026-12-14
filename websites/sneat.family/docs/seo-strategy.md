@@ -259,6 +259,7 @@ before writing new calendar copy:
 
 ## 8. Decisions needed
 
-1. Amend decision 0004: calendar as the search entry point, brand narrative
-   unchanged.
-2. Bing Webmaster Tools: import the site from Search Console (founder access needed).
+1. Bing Webmaster Tools: import the site from Search Console (founder access needed).
+
+Decided: decision 0004 was amended on 2026-12-13 (sneat-co/sneat-specs#54):
+the calendar is the search entry point and the brand narrative is unchanged.
