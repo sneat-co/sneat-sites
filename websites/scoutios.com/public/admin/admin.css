@@ -42,10 +42,11 @@
 .jump { display: flex; flex-wrap: wrap; column-gap: 22px; row-gap: 6px; margin-bottom: 18px; font-size: .92rem; }
 .jump a { display: inline-block; padding-block: 6px; }
 .panel, #personal, #source-editor { scroll-margin-top: 85px; }
-.overview { display: inline-block; min-width: 170px; padding: 11px 16px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.overview dt { color: var(--muted); font-size: .79rem; }
-.overview dd { font-weight: 720; font-size: 1.05rem; }
-.overview a { display: inline-block; font-size: .8rem; }
+.overview { padding: 9px 14px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.overview > div { display: flex; align-items: baseline; gap: 12px; }
+.overview dt { flex: 1; font-size: .9rem; font-weight: 650; }
+.overview dd { order: 1; font-weight: 740; font-size: 1.05rem; text-align: right; }
+.overview a { font-size: .8rem; }
 .panel { min-width: 0; border: 1px solid var(--border); border-radius: 14px; padding: 22px; background: var(--surface); }
 .panel h2, .personal-header h2 { font-size: 1.25rem; line-height: 1.35; margin: 0 0 4px; }
 .panel h3 { font-size: 1rem; line-height: 1.35; }
