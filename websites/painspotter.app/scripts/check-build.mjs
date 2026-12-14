@@ -56,18 +56,29 @@ for (const [rel, expectedCanon, expectNoindex] of [
 }
 
 const read = file => readFileSync(join(dist, file), 'utf8');
+const home = read('index.html');
+const hero = home.match(/<section class="hero"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+const nav = home.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+const head = home.match(/<head>[\s\S]*?<\/head>/)?.[0] ?? '';
+const sources = home.match(/<section[^>]* id="sources"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+if (!hero || !nav || !head || /github|riposter|repositor|issue numbers?|\/daily\//i.test(hero + nav + head)) {
+  fail('Homepage hero, primary navigation and metadata must stay channel-neutral');
+}
+if (!hero.includes('href="#sources"') || !hero.includes('href="#explorer"') || !home.includes('id="explorer"')) {
+  fail('Homepage hero must link to the available sources and example');
+}
+for (const link of ['/github/', '/daily/', '/daily/settings/']) {
+  if (!sources.includes('href="' + link + '"')) fail('Missing homepage source entry point for ' + link);
+}
 if (!read('sitemap.xml').includes('<loc>https://painspotter.app/github/</loc>')) fail('missing GitHub research page in sitemap');
 if (!read('sitemap.xml').includes('<loc>https://painspotter.app/daily/</loc>')) fail('missing daily report in sitemap');
 for (const file of ['index.html', 'github/index.html', 'privacy/index.html']) {
   if (!read(file).includes('href="/daily/"')) fail(file + ' missing daily report');
 }
-if (!read('index.html').includes('href="/github/"')) fail('missing homepage entry point');
 for (const file of ['index.html', 'github/index.html']) {
   if (!read(file).includes('href="https://riposter.app/my/github"')) fail(file + ' missing Riposter source search');
 }
-for (const file of ['index.html', 'daily/index.html']) {
-  if (!read(file).includes('href="/daily/settings/"')) fail(file + ' missing harvesting controls');
-}
+if (!read('daily/index.html').includes('href="/daily/settings/"')) fail('daily/index.html missing harvesting controls');
 if (!/"crons"\s*:\s*\[\s*\]/.test(wrangler)) fail('Do not deploy a preset schedule');
 if (!hasScopedPolicy(read('_headers'))) fail('GitHub API access must be scoped to the review tool');
 

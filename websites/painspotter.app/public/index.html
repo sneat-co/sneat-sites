@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PainSpotter — Evidence-based problem and opportunity intelligence</title>
-  <meta name="description" content="Compare public GitHub issues and comments, identify recurring problems and workarounds, and copy a summary with the original sources. No sign-in required." />
+  <title>PainSpotter — Find the problems people keep hitting</title>
+  <meta name="description" content="Follow evidence from public discussions and published web pages to find recurring problems, understand workarounds, and decide what to investigate next." />
   <link rel="canonical" href="https://painspotter.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="PainSpotter" />
   <meta property="og:url" content="https://painspotter.app/" />
-  <meta property="og:title" content="PainSpotter — Discover what is worth building. Decide what to improve next." />
-  <meta property="og:description" content="Compare public GitHub issues and comments, identify recurring problems and workarounds, and copy a summary with the original sources. No sign-in required." />
+  <meta property="og:title" content="PainSpotter — Find the problems people keep hitting" />
+  <meta property="og:description" content="Follow evidence from public discussions and published web pages to find recurring problems, understand workarounds, and decide what to investigate next." />
   <meta property="og:image" content="https://painspotter.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PainSpotter. Discover problems worth solving." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PainSpotter — Evidence-Based Product &amp; Opportunity Intelligence" />
-  <meta name="twitter:description" content="Compare public GitHub issues and comments, identify recurring problems and workarounds, and copy a summary with the original sources. No sign-in required." />
+  <meta name="twitter:title" content="PainSpotter — Find the problems people keep hitting" />
+  <meta name="twitter:description" content="Follow evidence from public discussions and published web pages to find recurring problems, understand workarounds, and decide what to investigate next." />
   <meta name="twitter:image" content="https://painspotter.app/og-image.png" />
+  <meta name="twitter:image:alt" content="PainSpotter. Discover problems worth solving." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -29,66 +31,75 @@
       <a href="/" class="brand" aria-label="PainSpotter home">
         <span class="brand-mark" aria-hidden="true">PS</span>
         <span class="brand-name">PainSpotter</span>
-        <span class="status-pill">Preview</span>
       </a>
       <nav aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a href="/github/">GitHub research</a></li>
-          <li><a href="#explorer">Evidence Explorer</a></li>
-          <li><a href="/daily/">GitHub report</a></li>
+          <li><a href="#explorer">Example</a></li>
           <li><a href="#ecosystem">Ecosystem</a></li>
-          <li><a href="#early-access" class="nav-cta">Early Access</a></li>
+          <li><a href="#early-access">Early access</a></li>
+          <li><a href="#sources" class="nav-cta">Research sources</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" aria-labelledby="problem-heading">
       <div class="container hero-narrow">
-        <p class="eyebrow">Product research from real conversations</p>
-        <h1>Discover what is worth building.<br /><span>Decide what to improve next.</span></h1>
+        <h1 id="problem-heading">Find the problems <span>people keep hitting.</span></h1>
         <p class="lead">
-          Find where people get stuck, see what they do instead and check whether the problem keeps coming up. Review public GitHub links or explore the latest published report.
+          Compare public discussions and articles to see where people get stuck, how they work around it, and what’s worth fixing.
         </p>
         <div class="hero-actions">
-          <a href="/daily/" class="btn btn-primary">See the GitHub report &rarr;</a>
-          <a href="/github/" class="btn btn-outline">Review my links</a>
-          <a href="/daily/settings/" class="btn btn-outline">Manage harvesting</a>
+          <a href="#sources" class="btn btn-primary">Choose a research source</a>
+          <a href="#explorer" class="btn btn-outline">See an example</a>
         </div>
-        <p class="research-hint">Need examples? <a href="https://riposter.app/my/github">Search GitHub with Riposter</a> for a phrase like “manual workaround”. Bring the public links here to compare them.</p>
       </div>
     </section>
 
     <section class="section" id="dual-focus">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Dual First-Class Focus</p>
-          <h2>Built equally for greenfield discovery and existing product roadmaps.</h2>
-          <p>Most teams struggle at two distinct moments: proving an external market problem deserves a new product, or cutting through competing support tickets and forum threads to decide what to fix next in a live codebase.</p>
+          <h2>Decide what to investigate next</h2>
+          <p>A recurring complaint can point to a new product idea or a problem worth fixing in an existing one.</p>
         </div>
 
         <div class="grid-2">
           <article class="card mode-card mode-discovery">
-            <span class="mode-badge badge-indigo">Mode A &middot; New Opportunity Discovery</span>
-            <h3>For indie founders, builders &amp; product researchers</h3>
-            <p>Spot underserved workflows across niches before writing a line of code. Measure frequency, severity, improvised spreadsheet/script workarounds, and willingness-to-pay clues.</p>
-            <ul class="signal-list">
-              <li>Clusters recurring operational bottlenecks across fragmented threads</li>
-              <li>Tracks workarounds people already pay time or money to maintain</li>
-              <li>Surfaces why incumbents frustrate users or leave gaps unserved</li>
-            </ul>
+            <h3>Find a problem worth solving</h3>
+            <p>Look for people who describe the same obstacle independently. Pay attention to what they already spend time or money doing to get around it.</p>
           </article>
 
           <article class="card mode-card mode-product">
-            <span class="mode-badge badge-orange">Mode B &middot; Existing-Product Prioritisation</span>
-            <h3>For product managers, founders &amp; UX/support teams</h3>
-            <p>Connect public reviews, community discussions, and internal support streams to rank which friction drives churn, blocks onboarding, or triggers feature requests.</p>
-            <ul class="signal-list">
-              <li>Distinguishes unique affected cohorts from single-thread noise</li>
-              <li>Separates true workflow blockers from low-impact cosmetic wishes</li>
-              <li>Generates decision dossiers ready for roadmap scoring and future specs</li>
-            </ul>
+            <h3>Find what to fix first</h3>
+            <p>Compare accounts from people using an existing product. See which problems block a task, which workarounds help, and where you still need evidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="sources-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="sources-heading">Choose a research source</h2>
+          <p>The preview supports public GitHub reports. The workspace for researching across platforms and websites is in development.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card source-card">
+            <h3>Review public GitHub links</h3>
+            <p>Compare issues and comments you’ve found, note recurring obstacles, and copy a summary with links to the original conversations.</p>
+            <div class="source-actions">
+              <a href="/github/" class="btn btn-outline">Review links</a>
+              <a href="https://riposter.app/my/github" class="source-link">Find links with Riposter</a>
+            </div>
+          </article>
+          <article class="card source-card">
+            <h3>Browse the daily report</h3>
+            <p>Explore recurring problems in sampled public issues and comments. Open the source links to assess the evidence for yourself.</p>
+            <div class="source-actions">
+              <a href="/daily/" class="btn btn-outline">Read the report</a>
+              <a href="/daily/settings/" class="source-link">Manage report scans</a>
+            </div>
           </article>
         </div>
       </div>
@@ -205,9 +216,8 @@
     <section class="section section-muted" id="ecosystem">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Standalone Power &middot; Ecosystem Leverage</p>
-          <h2>From a single report to a better product decision</h2>
-          <p>Start with Riposter and PainSpotter today. The wider research workspace and developer tools are planned.</p>
+          <h2>From conversations to research</h2>
+          <p>Use PainSpotter to look for recurring problems in the evidence you collect.</p>
         </div>
         <div class="grid-3">
           <article class="card">
@@ -215,9 +225,8 @@
             <p>PainSpotter uses Scoutios to collect public issues and comments and compare short excerpts for the <a href="/daily/">daily GitHub report</a>.</p>
           </article>
           <article class="card">
-            <span class="eco-tag">Available now</span>
-            <h3>Find patterns with Riposter</h3>
-            <p><a href="https://riposter.app/my/github">Find public reports in Riposter</a>, then <a href="/github/">review the evidence here</a>. Look for workarounds, flag reports that challenge your idea and copy a summary with links to the original conversations.</p>
+            <h3>Monitor conversations with Riposter</h3>
+            <p><a href="https://riposter.app/">Use Riposter</a> to monitor topics you care about and join relevant conversations. Bring promising sources to PainSpotter to look for patterns.</p>
           </article>
           <article class="card">
             <span class="eco-tag">Downstream Execution (Planned)</span>
