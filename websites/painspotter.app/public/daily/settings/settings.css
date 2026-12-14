@@ -12,6 +12,15 @@ fieldset { min-width: 0; border: 0; }
 }
 .account, .summary, .line { justify-content: space-between; }
 .account { background: #e9edff; border-radius: 12px; padding: 18px 22px; }
+.account sneat-sign-in {
+  flex: 0 1 224px;
+  min-width: 0;
+  --sneat-sign-in-accent: var(--indigo);
+  --sneat-sign-in-surface: var(--surface);
+  --sneat-sign-in-border: #8b95af;
+  --sneat-sign-in-muted: var(--muted);
+  --sneat-sign-in-danger: #991b1b;
+}
 .account > div, .summary > div, .time-row p { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
 .summary, #notice:not(:empty) { margin-top: 20px; }
 #notice, #state.active { color: #047857; font-weight: 650; }

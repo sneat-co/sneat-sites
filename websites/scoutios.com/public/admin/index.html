@@ -26,39 +26,13 @@
       <p>Manage what Scoutios monitors, what it extracts, and where the results go.</p>
     </div>
     <section class="panel sign-in" id="sign-in" aria-labelledby="sign-in-title">
-      <p class="auth-label">Sneat Co. Account</p>
       <h2 id="sign-in-title">Sign in with Sneat Co.</h2>
       <p id="auth-instructions">Use your Sneat Co. operator account to manage Scoutios.</p>
       <p class="message" id="auth-message" role="status" aria-live="polite" hidden></p>
-      <div class="auth-actions" id="auth-actions" hidden>
-        <button type="button" id="cancel-login" hidden>Stop waiting</button>
-        <button type="button" id="retry-access" class="primary" hidden>Retry access</button>
-      </div>
-      <fieldset id="auth-fields" disabled>
-        <legend class="sr-only">Sneat Co. sign-in methods</legend>
-        <div class="auth-providers">
-          <button type="button" id="login" data-auth-provider="google">Continue with Google</button>
-          <button type="button" data-auth-provider="github">Continue with GitHub</button>
-          <button type="button" data-auth-provider="apple">Continue with Apple</button>
-          <button type="button" data-auth-provider="microsoft">Continue with Microsoft</button>
-        </div>
-        <div class="auth-divider"><span>or with email</span></div>
-        <div class="auth-tabs" role="group" aria-label="Email authentication mode">
-          <button type="button" aria-pressed="true" data-auth-mode="signin">Sign in</button>
-          <button type="button" aria-pressed="false" data-auth-mode="signup">Create account</button>
-        </div>
-        <form class="auth-email-form" id="auth-email-form" method="post">
-          <label for="auth-email">Email address</label>
-          <input id="auth-email" name="email" type="email" placeholder="you@domain.com" autocomplete="email" inputmode="email" required>
-          <label for="auth-password">Password</label>
-          <input id="auth-password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" minlength="6" required>
-          <p class="detail" id="auth-signup-note" hidden>Scoutios operator access is granted separately.</p>
-          <div class="auth-actions">
-            <button type="submit" id="auth-submit" class="primary">Sign in</button>
-            <button type="button" id="auth-reset" class="quiet">Forgot password?</button>
-          </div>
-        </form>
-      </fieldset>
+      <button type="button" id="retry-access" class="primary" hidden>Retry access</button>
+      <sneat-sign-in id="operator-sign-in" providers="google.com,apple.com,microsoft.com,github.com" email cancelable>
+        <span slot="signup-note">Scoutios operator access is granted separately.</span>
+      </sneat-sign-in>
       <noscript>Enable JavaScript to sign in and manage monitoring.</noscript>
     </section>
     <div id="workspace" hidden>

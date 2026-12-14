@@ -1,9 +1,10 @@
 import { scanControls } from './scan.js';
-import { signIn, logOut } from './auth.js';
+import { defineSneatSignIn, signInWithProvider, logOut } from './auth.js';
 import { nextRun, planChanged } from './plan.js';
 import { getSources, setSources } from './sources.js';
 
 const byId = id => document.getElementById(id);
+const signIn = byId('operator-sign-in');
 const days = () => [...byId('days').querySelectorAll('input')];
 const format = date => new Intl.DateTimeFormat('en-GB', {
   weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC',
@@ -66,7 +67,7 @@ function render(keepDraft = false) {
   byId('account').textContent = current ? user.email || 'Signed in' : 'Sign in to manage this report';
   byId('access').textContent = current ? 'Operator · Changes affect the public report.'
     : 'Use your Riposter operator account. The empty form below is a preview.';
-  byId('login').hidden = Boolean(current);
+  signIn.hidden = busy || Boolean(current);
   byId('logout').hidden = !current;
   byId('summary').hidden = !current;
   byId('pause').hidden = !current?.enabled;
@@ -138,23 +139,24 @@ function lock(value) {
   busy = value;
   scans.sync();
   byId('editor').disabled = busy || !current;
-  for (const id of ['login', 'logout', 'pause', 'reload']) byId(id).disabled = busy;
+  signIn.disabled = busy;
+  signIn.hidden = busy || Boolean(current);
+  for (const id of ['logout', 'pause', 'reload']) byId(id).disabled = busy;
 }
 
 async function disconnect() {
   user = null;
   current = null;
   render();
-  await logOut();
+  try { await logOut(); } catch { /* The local controls have already been cleared. */ }
 }
 
 async function request(body, keepDraft = false) {
-  if (busy) return;
+  if (busy || !user) return;
   resetNotice();
   lock(true);
   try {
     byId('notice').textContent = body ? 'Saving…' : 'Checking operator access…';
-    if (!user) user = await signIn();
     const res = await fetch('/api/daily/settings', {
       method: body ? 'PUT' : 'GET', cache: 'no-store', credentials: 'omit', redirect: 'error',
       headers: { Authorization: 'Bearer ' + await user.getIdToken(), 'Content-Type': 'application/json' },
@@ -187,13 +189,11 @@ async function request(body, keepDraft = false) {
         : current.enabled ? 'Schedule saved.' : 'Settings saved. The schedule is off.';
       byId('notice').scrollIntoView({ block: 'nearest' });
     }
-  } catch (error) {
+  } catch {
     byId('notice').textContent = '';
     if (!current) await disconnect();
-    if (error.code === 'auth/popup-closed-by-user') return;
-    problem(error.code === 'auth/popup-blocked' ? 'Allow pop-ups to sign in and try again.'
-      : body ? 'Could not confirm the change. Check your connection and try again.'
-        : 'Could not load operator settings. Check your connection and try again.');
+    problem(body ? 'Could not confirm the change. Check your connection and try again.'
+      : 'Could not load operator settings. Check your connection and try again.');
     if (body) byId('reload').hidden = false;
   } finally {
     lock(false);
@@ -213,11 +213,23 @@ function save(enabled) {
   request({ ...plan, enabled, revision: current.revision });
 }
 
-byId('login').addEventListener('click', () => request());
+defineSneatSignIn();
+signIn.actions = {
+  async signInWithProvider(provider, signal) {
+    resetNotice();
+    const candidate = await signInWithProvider(provider, signal);
+    if (!candidate || signal.aborted) return;
+    user = candidate;
+    void request().then(() => {
+      if (current) byId('logout').focus({ preventScroll: true });
+    });
+  },
+};
 byId('logout').addEventListener('click', async () => {
   lock(true);
   resetNotice();
   try { await disconnect(); } finally { lock(false); }
+  signIn.focus();
 });
 byId('pause').addEventListener('click', () => request({ enabled: false, revision: current.revision }, true));
 byId('reload').addEventListener('click', () => request());

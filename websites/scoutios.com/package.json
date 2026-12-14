@@ -12,6 +12,7 @@
   "devDependencies": {
     "@firebase/app": "0.16.8",
     "@firebase/auth": "1.13.12",
+    "@sneat/auth-ui": "0.27.59",
     "esbuild": "0.28.2",
     "wrangler": "^4.0.0"
   }

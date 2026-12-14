@@ -7,7 +7,8 @@ const config = { bundle: true, format: 'esm', minify: true, absWorkingDir: fileU
 await Promise.all([
   build({
     ...config,
-    entryPoints: ['src/operator-auth.js'],
+    entryPoints: ['../../scripts/operator-auth.mjs'],
+    nodePaths: [fileURLToPath(new URL('node_modules/', root))],
     outfile: 'dist/admin/auth.js',
   }),
   build({

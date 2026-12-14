@@ -3,15 +3,16 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "painspotter.app \u2014 Evidence-based problem and opportunity intelligence and public GitHub research",
+  "description": "painspotter.app — Evidence-based problem and opportunity intelligence and public GitHub research",
   "scripts": {
-    "build": "rm -rf dist && cp -R public dist && esbuild src/auth.js --bundle --format=esm --minify --outfile=dist/daily/settings/auth.js",
+    "build": "rm -rf dist && cp -R public dist && node scripts/build-auth.mjs",
     "check": "node scripts/check-build.mjs && node --check dist/github/review.js && node --check dist/daily/report.js && node --check dist/daily/topic.js && node --check dist/daily/settings/scan.js && node --check dist/daily/settings/settings.js && node --check dist/daily/settings/sources.js && node --test scripts/*.test.mjs",
     "deploy": "pnpm build && pnpm check && wrangler deploy"
   },
   "devDependencies": {
     "@firebase/app": "0.16.8",
     "@firebase/auth": "1.13.12",
+    "@sneat/auth-ui": "0.27.59",
     "esbuild": "0.28.2",
     "wrangler": "^4.0.0"
   }
