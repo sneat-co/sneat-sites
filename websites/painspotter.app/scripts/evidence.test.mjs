@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { hasScopedPolicy } from './check-policy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { counts, loadReports, parseSources, suggestNote, summary, thoughtCandidate } from '../dist/github/evidence.js';
+import { counts, loadReports, parseSources, suggestNote, summary } from '../dist/github/evidence.js';
 
 const root = 'https://github.com/cli/cli/issues/3292';
 const reply = root + '#issuecomment-456';
@@ -147,24 +147,51 @@ test('template comments and code never become evidence or join two unrelated fra
   assert.equal(suggestNote('<!-- Only an issue template with no actual report. -->'), '');
 });
 
-test('selects one verbatim thought from loaded public evidence without fetching again', async t => {
-  const quote = 'The trade-off is that batching reduces network overhead while increasing the wait for the first result.';
+const quote = 'The trade-off is that batching reduces network overhead while increasing the wait for the first result.';
+
+test('selects verbatim thoughts independently of the shorter evidence note without fetching again', async t => {
+  const symptom = 'The editor cannot display results.';
+  const workaround = 'My workaround is to use separate windows.';
+  const body = [symptom, quote, workaround].join('\n');
   const next = 'Concurrent edits become harder to reconcile because each local decision assumes a different version of the same record.';
   const sends = t.mock.method(globalThis, 'fetch', async url => Response.json(
-    url.endsWith('/456') ? { ...comment, body: next } : { ...issue, body: quote },
+    url.endsWith('/456') ? { ...comment, body: next } : { ...issue, body },
   ));
   const [first, second] = await loadReports(refs, new AbortController().signal);
-  const failed = { ...first, error: 'Could not load this source' };
-  assert.deepEqual(thoughtCandidate([failed, second, first]), { report: second, quote: next });
-  assert.deepEqual(thoughtCandidate([first, second]), { report: first, quote });
-  for (const note of [
+  assert.equal(first.note, symptom + '\n' + workaround);
+  assert.equal(first.thought, quote);
+  assert.equal(second.thought, next);
+  assert.equal(Object.values(first).includes(body), false);
+  assert.doesNotMatch(summary('', [first], ''), /trade-off/);
+  assert.equal(sends.mock.callCount(), 2);
+});
+
+test('thought matching preserves fence boundaries and excludes hidden comments and truncated text', async t => {
+  const fenced = (inner) => ['````text', inner, quote, '````'].join('\n');
+  let body;
+  t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, body }));
+  async function thought(text) {
+    body = text;
+    const [report] = await loadReports(refs.slice(0, 1), new AbortController().signal);
+    assert.equal(report.error, undefined);
+    return report.thought;
+  }
+  for (const excluded of [
+    fenced('```text'),
+    fenced('````text'),
+    ['~~~text', '~~~text', quote, '~~~'].join('\n'),
+    ['<!--', quote, '-->'].join('\n'),
+    '<!-- template text\n' + quote,
+    'Published label. <!-- ' + quote + ' -->',
+    '    ' + quote,
     'The release shipped yesterday.',
     'The real paradox of public debugging is that the token is samplefixture.',
-    quote.slice(0, -1) + '…',
+    ' '.repeat(5940) + quote,
   ]) {
-    assert.equal(thoughtCandidate([{ ...first, note }]), null);
+    assert.equal(await thought(excluded), null, excluded.slice(-200));
   }
-  assert.equal(sends.mock.callCount(), 2);
+  assert.equal(await thought(fenced('<!--') + '\n' + quote), quote);
+  assert.equal(await thought('<!--\n````\n-->\n' + quote), quote);
 });
 
 test('scope GitHub and sign-in origins to their respective tools', () => {

@@ -1,4 +1,4 @@
-import { counts, loadReports, parseSources, summary, thoughtCandidate } from './evidence.js';
+import { counts, loadReports, parseSources, summary } from './evidence.js';
 
 const byId = id => document.getElementById(id);
 const links = byId('links');
@@ -97,13 +97,9 @@ function render(item, quote) {
     note.addEventListener('input', () => { item.note = note.value; });
     if (quote) {
       const thought = byId('thought-candidate').content.cloneNode(true);
-      const quoteLine = thought.querySelector('.thought-quote');
-      const updateQuote = () => { quoteLine.hidden = note.value.split('\n').includes(quote); };
-      quoteLine.querySelector('q').textContent = quote;
+      thought.querySelector('q').textContent = quote;
       thought.querySelector('.thought-source').href = source.url;
       note.closest('label').after(thought);
-      updateQuote();
-      note.addEventListener('input', updateQuote);
     }
     const verdict = entry.querySelector('select');
     verdict.addEventListener('change', () => {
@@ -140,8 +136,8 @@ load.addEventListener('click', async () => {
   clear.textContent = 'Clear review';
   status(failed.length ? 'Some reports could not load. They are excluded from the summary.' : 'Reports loaded.', !!failed.length);
   byId('count').textContent = counts(items) + '. Unrelated sources will be left out of the summary.';
-  const thought = thoughtCandidate(items);
-  for (const item of items) render(item, thought?.report === item ? thought.quote : '');
+  const suggested = items.find(item => item.thought);
+  for (const item of items) render(item, item === suggested ? item.thought : '');
   review.hidden = false;
   refreshSummary();
   byId('review-title').focus({ preventScroll: true });

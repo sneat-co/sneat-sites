@@ -8,6 +8,7 @@ export { parseSources } from './references.js';
 const workaround = /\b(work[ -]?around|instead|manually|had to|have to|only way|temporary fix|solved|fixed (by|in)|works? (if|for me))\b/i;
 const explicitPain = /\b(pain points?|friction|struggl(?:e[sd]?|ing)|frustrat(?:ion|ing|ed)|painful|block(?:er|ing) me)\b/i;
 const pain = /\b(can['’]t|cannot|doesn['’]t|unable|unexpected|missing|broken|problem|fail(?:ed|s|ure)?|stuck|slow|error|frustrating|difficult|timeout)\b/i;
+const fenceLine = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 
 // Use the original words. Surface both a symptom and a possible resolution when available.
 export function suggestNote(body) {
@@ -23,6 +24,27 @@ export function suggestNote(body) {
   const selected = [symptom, remedy].filter(Boolean);
   if (!selected.length && lines.length) selected.push(lines[0]);
   return selected.map(line => line.length > 400 ? line.slice(0, 399) + '…' : line).join('\n');
+}
+
+function publicThought(body) {
+  let fence = '';
+  let hidden = false;
+  // Keep the original boundaries and one extra character beyond the matcher's
+  // limit so it can reject a sentence cut short at the end of its window.
+  const lines = String(body ?? '').slice(0, 6001).split('\n').map(line => {
+    const marker = fenceLine.exec(line);
+    if (fence) {
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length && !marker[2].trim()) fence = '';
+    } else if (!hidden && marker && (marker[1][0] === '~' || !marker[2].includes('`'))) {
+      fence = marker[1];
+    } else if (hidden || line.includes('<!--')) {
+      for (const [token] of line.matchAll(/<!--|-->/g)) hidden = token === '<!--';
+    } else {
+      return line;
+    }
+    return ' '.repeat(line.length);
+  });
+  return findThought(lines.join('\n'));
 }
 
 async function read(path, signal) {
@@ -58,7 +80,7 @@ export async function loadReports(sources, signal, provider = githubIssuePreview
           if (!matchesGitHubIssue(reply, replyQuery)) throw Error('This comment does not belong to the linked issue.');
           body = reply.text;
         }
-        return { source, title: issue.title, note: suggestNote(body), verdict: 'Unreviewed' };
+        return { source, title: issue.title, note: suggestNote(body), thought: publicThought(body), verdict: 'Unreviewed' };
       } catch (error) {
         return { source, error: error instanceof TypeError || error.name === 'TimeoutError'
           ? 'Could not reach GitHub. Open the source to check it or try again later.' : error.message };
@@ -74,17 +96,6 @@ export function counts(reports) {
   const threads = new Set(loaded.map(item => item.source.issue.toLowerCase())).size;
   return loaded.length + ' source' + (loaded.length === 1 ? '' : 's') + ' across ' + threads +
     ' distinct issue' + (threads === 1 ? '' : 's');
-}
-
-// Call once with the notes just loaded from public sources, before user edits.
-export function thoughtCandidate(reports) {
-  for (const report of reports) {
-    if (report.error) continue;
-    const note = report.note.split('\n').filter(line => !line.endsWith('…')).join('\n');
-    const quote = findThought(note);
-    if (quote) return { report, quote };
-  }
-  return null;
 }
 
 export function summary(claim, reports, gap) {
