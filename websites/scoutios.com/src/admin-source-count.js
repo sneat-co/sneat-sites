@@ -1,16 +1,16 @@
 import { organization, repository } from '../../painspotter.app/public/daily/settings/plan.js';
 
-function githubId(kind, normalize, input) {
-  const name = normalize(input);
-  if (!name) throw new Error('Invalid configured source');
+function githubId(kind, name) {
+  if (typeof name !== 'string' || !name) throw new Error('Invalid configured source');
   return `github:${kind}:${name.toLowerCase()}`;
 }
 
-const githubRepo = input => githubId('repo', repository, input);
-const githubOrg = input => githubId('org', organization, input);
+const githubRepo = input => githubId('repo', repository(input));
+const githubOrg = input => githubId('org', organization(input));
 
 function githubWatchSource({ repo, phrase }) {
-  if (repo) return githubRepo(repo);
+  // Riposter validates stored repository names before returning its watch list.
+  if (repo) return githubId('repo', repo);
   if (typeof phrase === 'string' && phrase.trim()) return 'github:public-search';
   throw new Error('Invalid configured watch');
 }

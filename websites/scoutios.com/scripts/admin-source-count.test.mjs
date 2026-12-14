@@ -65,3 +65,18 @@ test('refresh and edits replace the count only when all lists are known', () => 
   result.update('sources', 'ready', emptyPlan);
   assert.equal(result.value(), 'Loading…');
 });
+
+test('counts persisted repository names accepted by Riposter', () => {
+  const result = summary();
+  result.update('sources', 'ready', emptyPlan);
+  result.update('daily', 'ready', emptyDaily);
+  result.update('watches', 'ready', { watches: [
+    { repo: 'legacy-/repo', active: true },
+    { repo: 'Legacy-/Repo', active: false },
+  ] });
+  assert.equal(result.value(), 1);
+  result.update('watches', 'ready', { watches: [{ repo: 'legacy-/repo', active: false }] });
+  assert.equal(result.value(), 1);
+  result.update('watches', 'ready', emptyWatches);
+  assert.equal(result.value(), 0);
+});
