@@ -1,5 +1,6 @@
 import { githubIssuePreview } from '../scoutios/github.js';
 import { Registry, Run } from '../scoutios/scoutios.js';
+import { matchesGitHubIssue } from './identity.js';
 
 export { parseSources } from './references.js';
 
@@ -44,11 +45,14 @@ export async function loadReports(sources, signal, provider = githubIssuePreview
         const [owner, repo] = source.project.split('/');
         const query = { owner: owner.toLowerCase(), repo: repo.toLowerCase(), issue: source.number };
         const { items: [issue] } = await collect(query);
-        if (!issue?.title) throw Error('Choose a public issue or issue comment. Pull requests are unsupported.');
+        if (!issue?.title || !matchesGitHubIssue(issue, query)) {
+          throw Error('Choose a public issue or issue comment. Pull requests are unsupported.');
+        }
         let body = issue.text;
         if (source.comment) {
-          const { items: [reply] } = await collect({ ...query, comment: source.comment });
-          if (!reply) throw Error('This comment does not belong to the linked issue.');
+          const replyQuery = { ...query, comment: source.comment };
+          const { items: [reply] } = await collect(replyQuery);
+          if (!matchesGitHubIssue(reply, replyQuery)) throw Error('This comment does not belong to the linked issue.');
           body = reply.text;
         }
         return { source, title: issue.title, note: suggestNote(body), verdict: 'Unreviewed' };

@@ -1,3 +1,4 @@
+import { matchesGitHubIssue } from '../public/github/identity.js';
 import { parseSources } from '../public/github/references.js';
 import { githubIssueIdentity, isPublicGitHubResponse } from '../public/scoutios/github.js';
 import { Registry } from '../public/scoutios/scoutios.js';
@@ -68,12 +69,40 @@ export function githubSamples(send = fetch) {
   };
 }
 
+function publicationReference(item, repo) {
+  const claimed = item?.payload?.reference;
+  if (typeof claimed?.url !== 'string') return;
+  let reference;
+  try {
+    [reference] = parseSources(claimed.url);
+  } catch {
+    return;
+  }
+  if (reference.project !== repo || reference.project !== claimed.project || reference.url !== claimed.url
+      || reference.issue !== claimed.issue || reference.number !== claimed.number || reference.comment !== claimed.comment) return;
+  const [owner, name] = reference.project.split('/');
+  if (matchesGitHubIssue(item, { owner, repo: name, issue: reference.number, comment: reference.comment })) return reference;
+}
+
 // Compose the public GitHub daily report's configured repositories and progress
 // with the source-independent recognition pass.
 export async function harvestGitHub(repositories, now, { provider = githubSamples(), failed, update } = {}) {
   if (!Number.isFinite(now) || !repositories.length || repositories.length > 4) throw Error('Invalid sample');
   const registry = new Registry();
-  registry.register('github', provider);
+  registry.register('github', {
+    sharePublic: provider.sharePublic,
+    async collect(query, signal, collectRelated) {
+      const result = await provider.collect(query, signal, collectRelated);
+      if (!Array.isArray(result?.items) || result.items.length > perPage * 2) throw Error('Unexpected public GitHub sample');
+      const items = [];
+      // Reject mismatched references before deduplication can hide a valid item.
+      for (const item of result.items) {
+        const reference = publicationReference(item, query.repo);
+        if (reference) items.push({ ...item, payload: { ...item.payload, reference } });
+      }
+      return { ...result, items };
+    },
+  });
   const since = new Date(now - week).toISOString();
   const batches = repositories.map(repo => {
     validateRepository(repo);

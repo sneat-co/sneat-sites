@@ -10,7 +10,7 @@ const site = 'https://painspotter.app';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/references.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/identity.js', 'github/references.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
 }
 

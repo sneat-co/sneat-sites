@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { excerpt, harvest, week } from '../src/harvest.js';
 import { githubSamples, harvestGitHub } from '../src/github-samples.js';
 import { Registry } from '../public/scoutios/scoutios.js';
+import { parseSources } from '../public/github/references.js';
 import { cluster, model } from '../src/cluster.js';
 import { refresh, projectReport } from '../src/report.js';
 import worker from '../src/index.js';
@@ -233,6 +234,53 @@ test('publishes the approved snapshot only on explicit commit, without raw repor
     assert.equal(JSON.stringify(REPORT.stored).includes(forbidden), false);
   }
   assert.throws(() => projectReport(snapshot, now, ['other/project']));
+});
+
+test('provider identity cannot publish a mismatched reference or replace approved cached evidence', async () => {
+  const available = 'Team/Available';
+  const unavailable = 'Team/Failed';
+  const ref = value => parseSources('#sources=' + value, true)[0];
+  const makeItem = (value, evidence = text) => {
+    const reference = ref(value);
+    const id = reference.url.toLowerCase();
+    const rootId = id.split('#')[0];
+    return {
+      id, rootId, parentId: reference.comment ? rootId : undefined, url: reference.url, text: evidence,
+      payload: { reference, time: now - 1000, human: true },
+    };
+  };
+  const valid = makeItem(available + '/1');
+  const disallowed = 'Switching accounts is too slow in the editor.';
+  const foreignRef = { ...valid, text: disallowed, payload: { ...valid.payload, reference: ref(unavailable + '/57') } };
+  const inconsistentRef = makeItem(available + '/3', disallowed);
+  inconsistentRef.payload.reference.number = '4';
+  const rootMismatch = makeItem(available + '/5/456', disallowed);
+  rootMismatch.rootId = valid.rootId;
+  const parentMismatch = makeItem(available + '/6/456', disallowed);
+  parentMismatch.parentId = valid.rootId;
+  const wrongUrl = makeItem(available + '/7', disallowed);
+  wrongUrl.url = valid.url;
+  const otherRepo = makeItem(unavailable + '/8', disallowed);
+  const provider = {
+    sharePublic: true,
+    async collect({ repo }) {
+      if (repo === unavailable) throw Error('Unavailable');
+      return { items: [foreignRef, inconsistentRef, rootMismatch, parentMismatch, wrongUrl, otherRepo, valid] };
+    },
+  };
+  const prior = [{
+    link: { ref: unavailable + '/9', date: iso(now - 60000) },
+    matches: ['Account switching'], vector: vector(),
+  }];
+  const failed = [];
+  const REPORT = storage();
+  const inputs = [];
+  const AI = { run(model, batch) { inputs.push(...batch.text); return ai.run(model, batch); } };
+  const result = await refresh({ REPORT, AI }, [available, unavailable], now, { prior, failed, provider });
+  await result.publish();
+  assert.deepEqual(inputs, [text]);
+  assert.deepEqual(failed, [unavailable]);
+  assert.deepEqual(REPORT.stored.groups.flatMap(group => group.links.map(link => link.ref)), [available + '/1', unavailable + '/9']);
 });
 
 test('snapshot read omits expired links and unrelated fields, rejects forged labels and refs', () => {

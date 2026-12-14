@@ -113,6 +113,29 @@ test('shares the parent collection across comment links and keeps valid results 
   assert.equal(counts(reports), '2 sources across 1 distinct issue');
 });
 
+test('rejects provider previews with a mismatched item, URL, root, or parent', async () => {
+  const other = 'https://github.com/other/tool/issues/99';
+  const actualIssue = { id: root, title: issue.title, text: issue.body };
+  const actualReply = { id: reply, rootId: root, parentId: root, text: comment.body };
+  for (const badIssue of [{ ...actualIssue, id: other }, { ...actualIssue, url: other }]) {
+    const provider = { async collect() { return { items: [badIssue] }; } };
+    const reports = await loadReports(refs, new AbortController().signal, provider);
+    assert.ok(reports.every(item => item.error));
+  }
+  for (const wrong of [{ id: other }, { rootId: other }, { parentId: other }, { url: other }]) {
+    const provider = {
+      sharePublic: true,
+      async collect(query) {
+        return { items: [query.comment ? { ...actualReply, ...wrong } : actualIssue] };
+      },
+    };
+    const reports = await loadReports(refs, new AbortController().signal, provider);
+    assert.equal(reports[0].note, issue.body);
+    assert.ok(reports[1].error);
+    assert.doesNotMatch(summary('', reports, ''), /separate windows/);
+  }
+});
+
 test('template comments and code never become evidence or join two unrelated fragments', () => {
   const note = 'I cannot switch to my work account.';
   const boilerplate = '<!-- Our daily pain point\nis hidden. -->';
