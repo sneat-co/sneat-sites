@@ -13,9 +13,10 @@ const empty = {
 // All requests reaching this object have passed the operator gate. No endpoint
 // exposes the secondary cache, internal retries, or provider credentials.
 export class GitHubHarvester {
-  constructor(ctx, env) {
+  constructor(ctx, env, { contentProvider } = {}) {
     this.ctx = ctx;
     this.env = env;
+    this.contentProvider = contentProvider;
   }
 
   async current(now) {
@@ -156,7 +157,9 @@ export class GitHubHarvester {
           attempted += input.text.length;
           return this.env.AI.run(model, input);
         } };
-        report = await refresh({ REPORT: this.env.REPORT, AI }, repos, now, fetch, { prior, limit, failed, update });
+        report = await refresh({ REPORT: this.env.REPORT, AI }, repos, now, {
+          prior, limit, failed, update, provider: this.contentProvider,
+        });
         if (failed.length) plan.status = 'partial';
       } else if (failures) plan.status = 'failed';
     } catch {

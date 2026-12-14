@@ -1,4 +1,5 @@
 import { organization, repository } from '../public/daily/settings/plan.js';
+import { Registry, Run } from '../public/scoutios/scoutios.js';
 
 const api = 'https://api.github.com';
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'PainSpotter-Public-Research' };
@@ -45,34 +46,39 @@ function publicName(row) {
 }
 
 // One temporary token per operation, only for the fixed metadata endpoints.
-// Issue and comment fetches never pass through this client.
-export function metadataClient(env, send = fetch) {
+// Issue and comment fetches never pass through this provider.
+function githubMetadata(env, send) {
   let pending;
-  async function get(path) {
+  async function get(path, signal) {
     const token = await (pending ??= tokenFor(env, send));
+    const request = options();
     const result = await send(api + path, {
-      ...options(), headers: token ? { ...headers, Authorization: 'Bearer ' + token } : { ...headers },
+      ...request, signal: AbortSignal.any([signal, request.signal]),
+      headers: token ? { ...headers, Authorization: 'Bearer ' + token } : { ...headers },
     });
     if (result.status === 401 || result.status === 403 || result.status === 429 || result.status >= 500) {
       throw Error('GitHub metadata unavailable');
     }
     return result.ok ? result.json() : null;
   }
+  const item = name => ({ id: 'https://github.com/' + name.toLowerCase(), payload: name });
   return {
-    async repository(name) {
-      if (!name || repository(name) !== name) return null;
-      const canonical = publicName(await get('/repos/' + name));
-      return canonical.toLowerCase() === name.toLowerCase() ? canonical : null;
-    },
-    async organization(name) {
-      if (!name || organization(name) !== name) return null;
-      const row = await get('/orgs/' + name);
-      const canonical = organization(row?.login);
-      return canonical === row?.login && canonical.toLowerCase() === name.toLowerCase() ? canonical : null;
-    },
-    async discover(name, page) {
-      if (!name || organization(name) !== name || !Number.isSafeInteger(page) || page <= 0) throw Error('Invalid discovery');
-      const rows = await get('/orgs/' + name + '/repos?type=public&sort=created&direction=asc&per_page=100&page=' + page);
+    sharePublic: false,
+    async collect({ kind, name, page }, signal) {
+      if (kind === 'repository') {
+        if (!name || repository(name) !== name) return { items: [] };
+        const canonical = publicName(await get('/repos/' + name, signal));
+        return { items: canonical.toLowerCase() === name.toLowerCase() ? [item(canonical)] : [] };
+      }
+      if (kind === 'organization') {
+        if (!name || organization(name) !== name) return { items: [] };
+        const row = await get('/orgs/' + name, signal);
+        const canonical = organization(row?.login);
+        return { items: canonical === row?.login && canonical.toLowerCase() === name.toLowerCase() ? [item(canonical)] : [] };
+      }
+      if (kind !== 'discover' || !name || organization(name) !== name
+          || !Number.isSafeInteger(page) || page <= 0) throw Error('Invalid discovery');
+      const rows = await get('/orgs/' + name + '/repos?type=public&sort=created&direction=asc&per_page=100&page=' + page, signal);
       if (!Array.isArray(rows) || rows.length > 100) throw Error('Invalid GitHub page');
       const repos = new Map();
       for (const row of rows) {
@@ -80,7 +86,33 @@ export function metadataClient(env, send = fetch) {
         if (!full || full.split('/')[0].toLowerCase() !== name.toLowerCase()) continue;
         repos.set(full.toLowerCase(), full);
       }
-      return { names: [...repos.values()], more: rows.length === 100 };
+      return { items: [...repos.values()].map(item), metadata: { more: rows.length === 100 } };
+    },
+  };
+}
+
+export function metadataClient(env, send = fetch) {
+  const registry = new Registry();
+  registry.register('github', githubMetadata(env, send));
+  async function collect(query) {
+    const run = new Run(registry);
+    try {
+      return await run.collect({ source: 'github', access: 'restricted', query });
+    } finally {
+      run.close();
+    }
+  }
+  async function lookup(kind, name) {
+    if (typeof name !== 'string') return null;
+    const { items: [item] } = await collect({ kind, name });
+    return item?.payload ?? null;
+  }
+  return {
+    repository: name => lookup('repository', name),
+    organization: name => lookup('organization', name),
+    async discover(name, page) {
+      const { items, metadata } = await collect({ kind: 'discover', name, page });
+      return { names: items.map(item => item.payload), more: metadata.more };
     },
   };
 }

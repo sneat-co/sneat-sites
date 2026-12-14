@@ -29,6 +29,12 @@ The same operator check protects both methods of `/api/daily/scan`. POST accepts
 
 With no secrets, all GitHub requests are anonymous. The Worker supports three optional server-only bindings, `GITHUB_APP_ID` (client ID or numeric app ID), `GITHUB_INSTALLATION_ID` and `GITHUB_PRIVATE_KEY` (PKCS#8 PEM). It requests a short-lived installation token restricted to read-only metadata and rejects broader permissions. It never uses installation credentials to read issue or comment content. Metadata authorization can raise the discovery allowance. Public issue reads remain subject to GitHub's shared anonymous quota. There is no provisioned app, private access, or key entry on the page.
 
+## Scoutios collection
+
+The evidence preview, scheduled and manual report scans, and operator metadata discovery use the Scoutios collection framework. The GitHub plugins handle fixed endpoint requests and normalize responses. The report's recognition pass filters public entries for recent evidence of pain points, with at most one excerpt per thread. The public GitHub report adapter formats issue references for publication.
+
+The browser and Worker use the same snapshot in `public/scoutios/`, pinned to Scoutios commit `660c83b4dfc98d1029f1f3e73e29f6e9560e4d68`. Update the two JavaScript files, their declarations and `SHA256SUMS` together from the Scoutios release. `pnpm check` verifies the checksums in the built assets.
+
 ## AI and publication
 
 The scanner samples up to 50 issues and 50 comments per repository. It skips pull requests, bot accounts and out-of-window entries. A new comment on an older issue can qualify. It takes one matching excerpt per issue, alternating repositories. The English filters can miss relevant reports.

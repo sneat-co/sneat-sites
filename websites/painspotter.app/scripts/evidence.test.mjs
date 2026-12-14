@@ -42,7 +42,8 @@ test('loads public links without ambient credentials, reuses issue reads and dis
     calls.push({url, opts});
     return Response.json(url.endsWith('/456') ? comment : issue);
   });
-  const result = await loadReports(refs, new AbortController().signal);
+  const mixed = parseSources('#sources=CLI/CLI/3292,cli/cli/3292/456', true);
+  const result = await loadReports(mixed, new AbortController().signal);
   assert.deepEqual(calls.map(c => c.url), [comment.issue_url, 'https://api.github.com/repos/cli/cli/issues/comments/456']);
   for (const { opts } of calls) {
     assert.equal(opts.credentials, 'omit');
@@ -66,6 +67,13 @@ test('rejects private or unavailable sources, PRs and mismatched comments while 
   const load = () => loadReports(refs, new AbortController().signal);
   const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({ ...issue, pull_request: {} }));
   assert.ok((await load()).every(item => item.error));
+  for (const invalid of [{ private: true }, { repository: { private: true } }, { visibility: 'internal' }]) {
+    mock.mock.mockImplementation(async url => {
+      assert.doesNotMatch(url, /comments/);
+      return Response.json({ ...issue, ...invalid });
+    });
+    assert.ok((await load()).every(item => item.error));
+  }
   for (const status of [404, 403, 429]) {
     mock.mock.mockImplementation(async () => new Response(null, {status}));
     assert.ok((await load()).every(item => item.error));
@@ -77,6 +85,32 @@ test('rejects private or unavailable sources, PRs and mismatched comments while 
     assert.ok(result[1].error);
     assert.ok(!summary('', result, '').includes(reply));
   }
+});
+
+test('shares the parent collection across comment links and keeps valid results when a provider fails', async t => {
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected outbound request'));
+  const mixed = parseSources('#sources=CLI/CLI/3292,cli/cli/3292/456,cli/cli/3292/789', true);
+  const calls = [];
+  const provider = {
+    sharePublic: true,
+    async collect(query) {
+      calls.push(query);
+      if (query.comment === '789') throw Error('Could not read this source.');
+      return query.comment
+        ? { items: [{ id: reply, rootId: root, parentId: root, text: comment.body }] }
+        : { items: [{ id: root, title: issue.title, text: issue.body }] };
+    },
+  };
+  const reports = await loadReports(mixed, new AbortController().signal, provider);
+  assert.deepEqual(calls, [
+    { owner: 'cli', repo: 'cli', issue: '3292' },
+    { owner: 'cli', repo: 'cli', issue: '3292', comment: '456' },
+    { owner: 'cli', repo: 'cli', issue: '3292', comment: '789' },
+  ]);
+  assert.equal(reports[0].note, issue.body);
+  assert.equal(reports[1].note, comment.body);
+  assert.equal(reports[2].error, 'Could not read this source.');
+  assert.equal(counts(reports), '2 sources across 1 distinct issue');
 });
 
 test('template comments and code never become evidence or join two unrelated fragments', () => {

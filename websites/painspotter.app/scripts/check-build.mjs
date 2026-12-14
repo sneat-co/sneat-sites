@@ -1,4 +1,5 @@
 import { hasScopedPolicy } from './check-policy.mjs';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +10,21 @@ const site = 'https://painspotter.app';
 const failures = [];
 const fail = (m) => failures.push(m);
 
-for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
+for (const req of ['index.html', 'privacy/index.html', '404.html', 'daily/index.html', 'daily/settings/index.html', 'daily/settings/auth.js', 'daily/settings/settings.js', 'daily/settings/sources.js', 'daily/settings/settings.css', 'daily/settings/plan.js', 'daily/report.js', 'daily/topic.js', 'daily/settings/scan.js', 'daily/report.css', 'github/index.html', 'github/review.js', 'github/evidence.js', 'github/references.js', 'github/review.css', 'styles.css', 'app.js', 'favicon.svg', 'og-image.png', '_headers', 'robots.txt', 'sitemap.xml']) {
   if (!existsSync(join(dist, req))) fail(`missing dist/${req}`);
+}
+
+const scoutios = ['github.d.ts', 'github.js', 'scoutios.d.ts', 'scoutios.js'];
+const scoutiosDir = join(dist, 'scoutios');
+const sums = join(scoutiosDir, 'SHA256SUMS');
+if (!existsSync(sums) || scoutios.some(file => !existsSync(join(scoutiosDir, file)))) {
+  fail('missing verified Scoutios snapshot');
+} else {
+  const actual = scoutios.map(file => {
+    const hash = createHash('sha256').update(readFileSync(join(scoutiosDir, file))).digest('hex');
+    return hash + '  ' + file + '\n';
+  }).join('');
+  if (actual !== readFileSync(sums, 'utf8')) fail('Scoutios snapshot differs from SHA256SUMS');
 }
 
 const wrangler = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');

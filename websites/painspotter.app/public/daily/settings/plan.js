@@ -1,4 +1,4 @@
-import { parseSources } from '../../github/evidence.js';
+import { parseSources } from '../../github/references.js';
 
 export const limits = { repositories: 100, organizations: 10 };
 export const kinds = Object.keys(limits);

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { excerpt, harvest, week } from '../src/harvest.js';
+import { githubSamples, harvestGitHub } from '../src/github-samples.js';
+import { Registry } from '../public/scoutios/scoutios.js';
 import { cluster, model } from '../src/cluster.js';
 import { refresh, projectReport } from '../src/report.js';
 import worker from '../src/index.js';
@@ -65,7 +67,7 @@ test('rejects template text, code, identifiers, credentials, quotes and noisy co
 
 test('public scan checks freshness, source and author, rejects PRs and picks a recent comment once', async () => {
   const calls = [];
-  const results = await harvest([repo], now, async (url, opts) => {
+  const provider = githubSamples(async (url, opts) => {
     const path = new URL(url);
     calls.push(path.pathname);
     assert.equal(path.origin, 'https://api.github.com');
@@ -83,26 +85,68 @@ test('public scan checks freshness, source and author, rejects PRs and picks a r
     ] : [
       issue(1), issue(15),
       { ...issue(2), pull_request: {} }, { ...issue(3), repository: { private: true } },
+      { ...issue(12), visibility: 'internal' }, { ...issue(13), repository: { visibility: 'private' } },
       { ...issue(4), user: { ...user, type: 'Bot' } }, { ...issue(5), user: { ...user, login: 'test[bot]' } },
       { ...issue(6), created_at: iso(now + 1) }, { ...issue(7), created_at: iso(now - week) },
       { ...issue(8), created_at: 'today' }, { ...issue(9), html_url: issue(9).html_url + '?raw' },
       issue(10, 'another/owner'), { ...issue(11), html_url: issue(12).html_url },
     ]);
   });
+  const results = await harvestGitHub([repo], now, { provider });
   assert.deepEqual(calls, ['/repos/cli/cli/issues', '/repos/cli/cli/issues/comments']);
   assert.deepEqual(results.map(item => item.source.url), [comment(1, 200).html_url, issue(15).html_url]);
 });
 
 test('caps the number of threads and shares the budget across repositories', async () => {
   const repos = [repo, 'microsoft/vscode', 'docker/compose'];
-  const results = await harvest(repos, now, async url => {
+  const provider = githubSamples(async url => {
     const name = new URL(url).pathname.split('/').slice(2, 4).join('/');
     return Response.json(url.includes('/comments') ? [] : Array.from({ length: 50 }, (_, i) => issue(i + 1, name)));
   });
+  const results = await harvestGitHub(repos, now, { provider });
   assert.equal(results.length, 60);
   for (const name of repos) assert.equal(results.filter(r => r.source.project === name).length, 20);
-  await assert.rejects(harvest(['../'], now, () => assert.fail()));
-  await assert.rejects(harvest([repo], now, async () => Response.json({})));
+  await assert.rejects(harvestGitHub(['../'], now, { provider: githubSamples(() => assert.fail()) }));
+  await assert.rejects(harvestGitHub([repo], now, { provider: githubSamples(async () => Response.json({})) }));
+});
+
+test('generic recognition accepts a public feed and keeps matching thread IDs separate across providers', async () => {
+  const registry = new Registry();
+  const reply = {
+    id: 'response:44', rootId: 'post:7', parentId: 'post:7', text,
+    payload: { reference: 'feed.example/discuss/7#44', time: now - 1000, human: true },
+  };
+  const article = {
+    id: 'post:7', text: 'I cannot switch to my work account.',
+    payload: { reference: 'feeds.example/discuss/7', time: now - 2000, human: true },
+  };
+  const calls = [];
+  registry.register('community-feed', {
+    sharePublic: true,
+    async collect(query) {
+      calls.push(query);
+      if (query.stream === 'offline') throw Error('Unavailable feed');
+      return { items: [article, reply, reply] };
+    },
+  });
+  registry.register('support-forum', { collect: async () => ({ items: [article] }) });
+  const batches = [
+    { name: 'Public community newsletter', request: { source: 'community-feed', access: 'public', query: { stream: 'newsletter' } } },
+    { name: 'Offline feed', request: { source: 'community-feed', access: 'public', query: { stream: 'offline' } } },
+    { name: 'Public support forum', request: { source: 'support-forum', access: 'public', query: { forum: 42 } } },
+  ];
+  const failed = [];
+  const result = await harvest(registry, batches, now, { failed });
+  assert.deepEqual(calls, [{ stream: 'newsletter' }, { stream: 'offline' }]);
+  assert.deepEqual(failed, ['Offline feed']);
+  assert.deepEqual(result.map(({ source, id, rootId, reference, text }) => [source, id, rootId, reference, text]), [
+    ['community-feed', reply.id, reply.rootId, reply.payload.reference, reply.text],
+    ['support-forum', article.id, article.id, article.payload.reference, article.text],
+  ]);
+  for (const access of ['restricted', 'private']) {
+    await assert.rejects(harvest(registry, [{ ...batches[0], request: { ...batches[0].request, access } }], now));
+  }
+  assert.equal(calls.length, 2);
 });
 
 test('semantic similarity determines groups, weak links, singletons and ungrounded labels stay separate', async () => {
@@ -170,17 +214,17 @@ test('uses complete linkage, bounded batches and reviewable group sizes', async 
 test('an incomplete scan or a malformed AI batch preserves the preceding snapshot', async () => {
   const REPORT = storage({ ...snapshot, generated: iso(now - 86400000), groups: [] });
   for (const request of [async () => Response.json({}, { status: 429 }), async () => Response.error(), async () => Response.redirect('https://example.test/other')]) {
-    await assert.rejects(refresh({ REPORT, AI: ai }, [repo], now, request));
+    await assert.rejects(refresh({ REPORT, AI: ai }, [repo], now, { provider: githubSamples(request) }));
   }
   for (const data of [null, [], [vector()], [vector(0), vector()], [vector(NaN), vector()], [[], []]]) {
-    await assert.rejects(refresh({ REPORT, AI: { run: async () => ({ data }) } }, [repo], now, sources));
+    await assert.rejects(refresh({ REPORT, AI: { run: async () => ({ data }) } }, [repo], now, { provider: githubSamples(sources) }));
   }
   assert.ok(REPORT.calls.every(([verb]) => verb === 'get'));
 });
 
 test('publishes the approved snapshot only on explicit commit, without raw report fields', async () => {
   const REPORT = storage();
-  const report = await refresh({ REPORT, AI: ai }, [repo], now, sources);
+  const report = await refresh({ REPORT, AI: ai }, [repo], now, { provider: githubSamples(sources) });
   assert.deepEqual(REPORT.calls, []);
   await report.publish();
   assert.deepEqual(REPORT.calls, [['put', 'daily:github:v1', { expirationTtl: 604800 }]]);

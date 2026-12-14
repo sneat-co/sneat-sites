@@ -1,9 +1,7 @@
-import { parseSources } from '../public/github/evidence.js';
+import { Run } from '../public/scoutios/scoutios.js';
 
 export const week = 7 * 86400000;
-export const maxIssues = 60;
-const perPage = 50;
-const github = 'https://api.github.com/repos/';
+export const maxCandidates = 60;
 const symptom = /\b(pain points?|struggl(?:e[sd]?|ing)|frustrat(?:ion|ing|ed)|painful|can['’]t|cannot|doesn['’]t|unable|unexpected|missing|broken|problem|fail(?:ed|s|ure)?|stuck|slow|crash(?:es|ed)?|error|difficult|blocked|freezes?|incorrect|wrong|not working|not work|not responding|not loading|not showing|does not|won['’]t|timeout|hangs?|unresponsive)\b/i;
 const workaround = /\b(work[ -]?arounds?|manually|had to|have to|only way|temporary fix)\b/i;
 const sensitive = /\b(tokens?|secrets?|passwords?|passwd|authorization|bearer|private key|github_pat|trace|api[ _-]?key|credential|stack trace|traceback|exception|cookies?)\b|--[a-z]|\b(error|warn|debug|info):|[a-z]{24}|[^a-z\s.,:'’?!()\-]/i;
@@ -34,72 +32,51 @@ export function excerpt(body, title) {
   return context ? context + '. ' + match : match;
 }
 
-function candidate(row, repo, comment, now) {
-  if (row?.user?.type !== 'User' || !row.user.login || /\[bot\]$/i.test(row.user.login)
-      || row.pull_request || row.private || row.repository?.private || typeof row.html_url !== 'string'
-      || typeof row.created_at !== 'string' || !row.created_at.endsWith('Z')) return;
-  const time = Date.parse(row.created_at);
-  if (!Number.isFinite(time) || time <= now - week || time > now) return;
-  let source;
-  try {
-    [source] = parseSources(row.html_url);
-  } catch {
-    return;
+// Providers supply public entries in named batches. PainSpotter selects recent
+// human reports and shares its recognition budget across those batches.
+export async function harvest(registry, batches, now, { failed, update } = {}) {
+  if (!Number.isFinite(now) || !batches.length || batches.some(({ request }) => request.access !== 'public')) {
+    throw Error('Invalid public sample');
   }
-  if (row.html_url !== source.url || source.project.toLowerCase() !== repo.toLowerCase()) return;
-  if (comment ? !source.comment || source.comment !== String(row.id) || row.issue_url !== github + source.issue
-              : source.comment || source.number !== String(row.number)) return;
-  const text = excerpt(row.body, comment ? undefined : row.title);
-  if (text) return { source, time, text };
-}
-
-async function sample(repo, comment, now, request) {
-  const params = new URLSearchParams({
-    sort: 'created', direction: 'desc', per_page: String(perPage), since: new Date(now - week).toISOString(),
-  });
-  if (!comment) params.set('state', 'all');
-  const endpoint = github + repo + '/issues' + (comment ? '/comments' : '');
-  const response = await request(endpoint + '?' + params, {
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'PainSpotter-Public-Research' },
-    redirect: 'manual', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw Error('Public GitHub sample unavailable (' + response.status + ')');
-  const rows = await response.json();
-  if (!Array.isArray(rows) || rows.length > perPage) throw Error('Unexpected public GitHub sample');
-  return rows.map(row => candidate(row, repo, comment, now)).filter(Boolean);
-}
-
-// Read fixed-size samples, sharing the budget between projects. GitHub's since
-// filter uses update time. The actual issue/comment creation time governs recency.
-export async function harvest(repositories, now, request = fetch, failed, update) {
-  if (!Number.isFinite(now) || !repositories.length || repositories.length > 4) throw Error('Invalid sample');
+  const run = new Run(registry);
   const pools = [];
   let completed = 0;
-  for (const repo of repositories) {
-    update?.({ stage: 'repository', name: repo, completed, total: repositories.length });
-    if (parseSources('#sources=' + repo + '/1', true)[0].project !== repo) throw Error('Invalid repository');
-    try {
-      const issues = await sample(repo, false, now, request);
-      const comments = await sample(repo, true, now, request);
-      pools.push(issues.concat(comments).sort((a, b) => b.time - a.time));
-    } catch (error) {
-      if (!failed) throw error;
-      failed.push(repo);
+  try {
+    for (const { name, request } of batches) {
+      update?.({ stage: 'collecting', name, completed, total: batches.length });
+      try {
+        const { items } = await run.collect(request);
+        const candidates = [];
+        for (const { source, id, rootId, title, text, url, payload } of items) {
+          const { reference, time, human } = payload ?? {};
+          if (human !== true || !Number.isFinite(time) || time <= now - week || time > now) continue;
+          const selected = excerpt(text, title);
+          if (selected) candidates.push({ source, id, rootId, url, reference, time, text: selected });
+        }
+        pools.push(candidates.sort((a, b) => b.time - a.time));
+      } catch (error) {
+        if (!failed) throw error;
+        failed.push(name);
+      }
+      completed++;
+      update?.({ stage: 'checked', completed, total: batches.length });
     }
-    completed++;
-    update?.({ stage: 'checked', completed, total: repositories.length });
+  } finally {
+    run.close();
   }
-  const picked = new Map();
-  while (picked.size < maxIssues && pools.some(pool => pool.length)) {
+  const picked = [];
+  const seen = new Set();
+  while (picked.length < maxCandidates && pools.some(pool => pool.length)) {
     for (const pool of pools) {
-      while (pool.length && picked.size < maxIssues) {
+      while (pool.length && picked.length < maxCandidates) {
         const item = pool.shift();
-        const key = item.source.issue.toLowerCase();
-        if (picked.has(key)) continue;
-        picked.set(key, item);
+        const thread = JSON.stringify([item.source, item.rootId]);
+        if (seen.has(thread)) continue;
+        seen.add(thread);
+        picked.push(item);
         break;
       }
     }
   }
-  return [...picked.values()];
+  return picked;
 }

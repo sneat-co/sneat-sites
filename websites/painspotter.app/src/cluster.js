@@ -1,4 +1,4 @@
-import { maxIssues } from './harvest.js';
+import { maxCandidates } from './harvest.js';
 
 export const model = '@cf/baai/bge-small-en-v1.5';
 export const maxGroups = 12;
@@ -47,11 +47,11 @@ function unit(vector) {
 export const labels = new Set(topics.keys());
 
 export async function cluster(samples, ai) {
-  return group(await embed(samples, ai, maxIssues));
+  return group(await embed(samples, ai, maxCandidates));
 }
 
 export async function embed(samples, ai, limit) {
-  if (samples.length > maxIssues) throw Error('Sample exceeds budget');
+  if (samples.length > maxCandidates) throw Error('Sample exceeds budget');
   const reports = [];
   for (const { source, time, text } of samples) {
     // Words like “image”, “compose” and “service” are ambiguous outside
@@ -78,7 +78,7 @@ export async function embed(samples, ai, limit) {
 }
 
 export function group(reports) {
-  if (reports.length > maxIssues) throw Error('Too many candidates');
+  if (reports.length > maxCandidates) throw Error('Too many candidates');
   const vectors = reports.map(item => item.vector);
   // Complete linkage. Every pair across a proposed merge must be similar.
   // This avoids combining unrelated issues through a chain of weak neighbours.

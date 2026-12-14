@@ -1,4 +1,4 @@
-import { parseSources } from '../github/evidence.js';
+import { parseSources } from '../github/references.js';
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' });
 
