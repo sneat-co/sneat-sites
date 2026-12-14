@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Monitoring admin | Scoutios</title>
+  <meta name="description" content="Operator controls for Scoutios monitoring, public GitHub sources, and the PainSpotter, Riposter, and WorthyThoughts modules.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Scoutios home"><span class="brand-mark" aria-hidden="true">IO</span>Scoutios</a>
+      <button id="logout" type="button" class="quiet" hidden>Sign out</button>
+    </div>
+  </header>
+  <main class="container admin-main" id="main">
+    <div class="intro">
+      <h1>Monitoring admin</h1>
+      <p>Manage what Scoutios monitors, what it extracts, and where the results go.</p>
+    </div>
+    <section class="panel sign-in" id="sign-in" aria-labelledby="sign-in-title">
+      <div>
+        <h2 id="sign-in-title">Operator access</h2>
+        <p>Sign in with the Google account you use for Riposter operator access.</p>
+        <p class="message" id="auth-message" role="alert" hidden></p>
+        <noscript>Enable JavaScript to sign in and manage monitoring.</noscript>
+      </div>
+      <button type="button" id="login" class="primary">Sign in with Google</button>
+    </section>
+    <div id="workspace" hidden>
+      <nav class="jump" aria-label="On this page">
+        <a href="#modules">Modules</a>
+        <a href="#sources">Shared sources</a>
+        <a href="#outputs">Recent outputs</a>
+        <a href="#personal">Personal monitoring</a>
+      </nav>
+      <dl class="overview" aria-label="Shared monitoring summary">
+        <div><dt>Shared GitHub sources</dt><dd id="source-total">—</dd><a id="first-source" href="#source-editor" hidden>Add first source</a></div>
+        <div><dt>PainSpotter schedule</dt><dd id="schedule-total">—</dd></div>
+        <div><dt>Awaiting editorial review</dt><dd id="review-total">—</dd></div>
+      </dl>
+      <section id="modules" class="panel" aria-labelledby="modules-title">
+        <header class="panel-header">
+          <div>
+            <h2 id="modules-title">Modules</h2>
+            <p>Pause or disconnect a module to stop new work through Scoutios. Its settings and product schedules stay saved.</p>
+          </div>
+          <button type="button" data-load="modules">Refresh<span class="sr-only"> modules</span></button>
+        </header>
+        <p class="message" data-message="modules" role="status" hidden></p>
+        <ul class="rows" id="module-list"></ul>
+      </section>
+      <div class="dashboard-grid">
+        <section id="sources" class="panel" aria-labelledby="sources-title">
+          <header class="panel-header">
+            <div>
+              <h2 id="sources-title">Shared sources</h2>
+              <p>Public GitHub issues and comments harvested by PainSpotter. Organization sources include public repositories with issues enabled.</p>
+            </div>
+            <button type="button" data-load="sources">Refresh<span class="sr-only"> shared sources</span></button>
+          </header>
+          <p class="message" data-message="sources" role="status" hidden></p>
+          <div id="source-settings" hidden>
+            <p id="schedule" class="schedule"></p>
+            <p class="detail"><a href="https://painspotter.app/daily/settings/">Manage schedules and priorities on PainSpotter&nbsp;↗</a></p>
+            <ul id="source-list" class="rows"></ul>
+            <details class="editor" id="source-editor">
+              <summary>Add source</summary>
+              <form id="source-form" autocomplete="off">
+                <label>Source type
+                  <select name="kind"><option value="repositories">Repository</option><option value="organizations">Organization</option></select>
+                </label>
+                <label>GitHub name or URL
+                  <input name="name" aria-describedby="source-help" required maxlength="200" spellcheck="false" autocapitalize="off">
+                </label>
+                <p class="detail" id="source-help">Use an owner/repository name or a GitHub repository URL.</p>
+                <button class="primary" type="submit">Add source</button>
+              </form>
+            </details>
+            <p class="detail source-footnote">A repository listed separately takes priority over its organization. Pause it to exclude it. Remove it to restore organization coverage.</p>
+          </div>
+        </section>
+        <section id="outputs" class="panel" aria-labelledby="outputs-title">
+          <header class="panel-header">
+            <div><h2 id="outputs-title">Recent outputs</h2><p>Results and source evidence from shared monitoring.</p></div>
+            <button type="button" data-load="report">Refresh<span class="sr-only"> outputs</span></button>
+          </header>
+          <div class="output">
+            <h3>PainSpotter topics</h3>
+            <p class="message" data-message="report" role="status" hidden></p>
+            <div id="report-summary"></div>
+            <a href="https://painspotter.app/daily/">Open public report&nbsp;↗</a>
+          </div>
+          <div class="output">
+            <h3>WorthyThoughts candidates</h3>
+            <p id="editorial-summary" class="detail"></p>
+            <p class="detail">Eligible passages from shared public sources go to editors. An editor decides what to publish.</p>
+            <a href="https://worthythoughts.com/my/review/">Open editorial review&nbsp;↗</a>
+          </div>
+        </section>
+      </div>
+      <section id="personal" aria-labelledby="personal-title">
+        <div class="personal-header">
+          <h2 id="personal-title">Personal Riposter monitoring</h2>
+          <p>Only the authorized owner can see these watches, phrases, and matches. They stay out of shared editorial recognition.</p>
+        </div>
+        <div class="dashboard-grid">
+          <section id="watches" class="panel" aria-labelledby="watches-title">
+            <header class="panel-header">
+              <div><h3 id="watches-title">GitHub watches</h3><p>Monitor public issues and comments for your own projects.</p></div>
+              <button type="button" data-load="watches">Refresh<span class="sr-only"> GitHub watches</span></button>
+            </header>
+            <p class="message" data-message="watches" role="status" hidden></p>
+            <p id="watch-progress" class="detail"></p>
+            <ul id="watch-list" class="rows"></ul>
+            <details id="watch-editor" class="editor" hidden>
+              <summary>Add watch</summary>
+              <form id="watch-form" autocomplete="off">
+                <label>GitHub repository <span class="optional">Optional if you enter a phrase</span>
+                  <input name="repo" maxlength="180" placeholder="owner/repository" spellcheck="false" autocapitalize="off">
+                </label>
+                <label>Phrase <span class="optional">Optional if you enter a repository</span>
+                  <input name="phrase" maxlength="100" spellcheck="false">
+                </label>
+                <label>Project
+                  <select name="project"><option value="">No project</option></select>
+                </label>
+                <button class="primary" type="submit">Add watch</button>
+              </form>
+            </details>
+            <a href="https://riposter.app/my/github">Open Riposter GitHub search&nbsp;↗</a>
+          </section>
+          <section id="daily" class="panel" aria-labelledby="daily-title">
+            <header class="panel-header">
+              <div><h3 id="daily-title">Daily searches</h3><p>Scheduled phrases and recent Hacker News matches.</p></div>
+              <button type="button" data-load="daily">Refresh<span class="sr-only"> daily searches</span></button>
+            </header>
+            <p class="message" data-message="daily" role="status" hidden></p>
+            <ul id="daily-list" class="rows"></ul>
+            <div id="daily-links"></div>
+            <a href="https://riposter.app/my/">Manage daily searches on Riposter&nbsp;↗</a>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-note">© 2026 Sneat Co.</span>
+      <div class="footer-links"><a href="/">Scoutios home</a><a href="/privacy/">Privacy</a><a href="https://sneat.co/for-investors/intelligence/">For Investors</a></div>
+    </div>
+  </footer>
+</body>
+</html>

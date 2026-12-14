@@ -1,3 +1,6 @@
+import { adminApi } from './admin-api.js';
+import { objectBody } from './json-body.js';
+
 const path = '/api/collect';
 const endpoint = 'https://scoutios.com' + path;
 const limit = 4096;
@@ -12,38 +15,12 @@ function failure(status, error, extraHeaders) {
   return Response.json({ ok: false, error }, { status, headers: { ...headers, ...extraHeaders } });
 }
 
-async function objectBody(request) {
-  if (Number(request.headers.get('Content-Length')) > limit) return failure(413, 'body_too_large');
-  if (!request.body) return failure(400, 'invalid_request');
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder('utf-8', { fatal: true });
-  let bytes = 0;
-  let text = '';
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      bytes += value.byteLength;
-      if (bytes > limit) {
-        await reader.cancel().catch(() => {});
-        return failure(413, 'body_too_large');
-      }
-      text += decoder.decode(value, { stream: true });
-    }
-    text += decoder.decode();
-    const data = JSON.parse(text);
-    if (data && typeof data === 'object' && !Array.isArray(data)) return text;
-  } catch {
-    await reader.cancel().catch(() => {});
-  } finally {
-    reader.releaseLock();
-  }
-  return failure(400, 'invalid_request');
-}
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== path) return env.ASSETS.fetch(request);
+    const requested = new URL(request.url).pathname;
+    if (requested.startsWith('/api/admin/')) return adminApi(request, env);
+    if (requested !== path) return env.ASSETS.fetch(request);
     if (request.url !== endpoint) return failure(404, 'not_found');
     if (request.method !== 'POST') return failure(405, 'method_not_allowed', { Allow: 'POST' });
     const authorization = request.headers.get('Authorization') ?? '';
@@ -54,7 +31,7 @@ export default {
       return failure(415, 'json_required');
     }
     if (!env.SCOUTIOS) return failure(503, 'collector_unavailable');
-    const body = await objectBody(request);
+    const body = await objectBody(request, limit, failure);
     if (body instanceof Response) return body;
 
     try {

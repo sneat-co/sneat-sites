@@ -6,7 +6,7 @@
   "services": [{ "binding": "SCOUTIOS", "service": "scoutios-collector" }],
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/api/collect"],
+    "run_worker_first": ["/api/collect", "/api/admin/*"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

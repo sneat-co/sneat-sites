@@ -24,6 +24,8 @@ function explain({ current, dirty }) {
 }
 
 function summary({ status, report, completed, more, inputs }) {
+  if (status === 'module-paused') return 'The PainSpotter module is paused or disconnected in Scoutios. No new report was published.';
+  if (status === 'module-unavailable') return 'Scoutios availability could not be checked. Try again later.';
   if (status === 'failed') return 'Scan failed. Check source access and try again later.';
   if (status === 'cancelled') return 'Scan cancelled. No new report was published.';
   const partial = status === 'partial' ? ' Some sources were unavailable.' : '';
@@ -151,6 +153,11 @@ export function scanControls(session, render) {
     if (event.revision > current.revision ||
         (event.revision === undefined && event.status === 'cancelled' && current.status !== 'cancelled')) {
       changedElsewhere(current, event.started, event.status);
+      return;
+    }
+    if (['module-paused', 'module-unavailable'].includes(event.status) && event.used === undefined) {
+      current.nextRun = event.nextRun;
+      render();
       return;
     }
     if (event.report) {
