@@ -4,6 +4,8 @@
 **Owner:** founder · **Site:** `websites/sneat.family` (Astro → Cloudflare)
 **Related:** `sneat-specs/spec/decisions/0004-sneat-family-domain-and-positioning.md`
 
+> **Parent strategy:** [Ecosystem SEO strategy](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md). Its section 10 lists every product SEO strategy and the precedence rules. Cross-site rules come from the parent and win over this document: links between our sites and owner pages, AI-crawler access and llms.txt, founder Person markup (`@id` `https://trakhimenok.com/#person`), tools (free tools plus DataForSEO; no SEO subscription) and the Monday weekly review. This document owns sneat.family's keywords, pages and content (family-framed searches). The parent adopts this document's family-frame owner rule (section 2, "Domain ownership") and ADR 0004: sneat.app carries no SEO. Reconciled 2026-12-14.
+
 ## 1. The bet
 
 sneat.family is the family operating system: calendar and children's
@@ -17,8 +19,8 @@ system, not a calendar utility or a budgeting tool.
 |---|---|---|
 | Calendar & kids' activities | live (`now`) | **1: entry point** |
 | Shared family contacts | live (`now`) | 2 |
-| Family money: budget, bills, who owes whom | Budgetus + Debtus, treated as ready (founder 2026-12-13) | **1: pages built** |
-| Household admin: assets and renewals | Assetus, treated as ready (founder 2026-12-13); documents `soon` | **1: page built** |
+| Family money: budget, bills, who owes whom | Budgetus + Debtus, treated as ready (founder 2026-12-13); a page describes a feature only once it is live in the product (parent rule 8), so check live before each page ships | **1: pages built** |
+| Household admin: assets and renewals | Assetus, treated as ready (founder 2026-12-13; same live check, parent rule 8); documents `soon` | **1: page built** |
 
 **Why calendar goes first.** General "family calendar app" searches belong to
 listicles (ClickUp, Care.com, Mommy Poppins) and big brands (Cozi, Skylight,
@@ -41,9 +43,12 @@ contacts and the rest.
 
 ### Method and limits (read before trusting any tier)
 
-- No paid keyword tool was used. Tiers below come from SERP inspection (who
-  ranks, what intent the page answers) and third-party hints (Exploding Topics
-  shows ~2.9K/month for "family shared calendar", trending up).
+- No keyword-volume tool was used for this draft. DataForSEO was approved by
+  the founder on 2026-12-13 for volumes and ranks (ecosystem plan task 14);
+  until its account exists, volumes are estimates, and the tiers are re-checked
+  with it. Tiers below come from SERP inspection (who ranks, what intent the
+  page answers) and a third-party hint (an estimate, source: Exploding Topics,
+  ~2.9K/month for "family shared calendar", trending up).
 - The search tool returned **US** results; the site writes en-GB and prices in
   EUR. UK, Ireland and EU English SERPs must be checked separately.
 - **Every volume is an estimate to validate** in Google Search Console (after
@@ -120,11 +125,15 @@ and contradict the honesty rule in `capabilities.ts`.
 | assetus.app | **general** asset terms (inventory for anyone, any space type); sneat.family takes the family-framed ones |
 | calendarius.app | **general** calendar terms for life and work (recurring events calendar, personal/work scheduling). Calendarius is not family-specific, so it does not compete; family pages link to it as the engine, and it links to sneat.family for families |
 | sneat.money | **generic** money terms (Debtus, Splitus, ReQuoter): debts, splitting bills, quotes. Family-framed money terms belong to sneat.family |
+| sneat.app | the app; no SEO marketing (decision 0004; the parent now follows it) |
 
 Rule of thumb: if the query contains "family", "kids", "parents", "household"
 or a family role, it belongs to sneat.family; the same task without a family
 frame belongs to the product's own domain.
-| sneat.app | the app; no SEO marketing (decision 0004) |
+
+This rule is adopted by the parent
+([section 3](https://github.com/sneat-co/backstage/blob/main/spec/ideas/ecosystem-seo.md)
+and section 10) for the whole Sneat apps cluster.
 
 ## 3. Site architecture
 
@@ -161,6 +170,8 @@ and footer link to the hub.
    keyword-bearing titles, FAQPage + BreadcrumbList JSON-LD, and links from the
    footer, homepage, features and children pages. **Done in this change.**
 2. `llms.txt` lists both pages. **Done in this change.**
+   Structured data that names the founder uses the shared Person `@id`
+   `https://trakhimenok.com/#person` (parent section 10).
 3. Google Search Console: sneat.family added by the founder (confirmed
    2026-12-13). Make sure the submitted sitemap is `sitemap-index.xml` (not
    `/sitemap.xml`, which is a 404). Bing Webmaster Tools: still to add (it can
@@ -196,6 +207,9 @@ example and a link to its spoke. Starting set:
 
 ### Off-page (ongoing)
 
+Listing, account creation and outreach are done by the founder, not by agents
+(parent rules). Agents prepare the material only.
+
 - Product directories: AlternativeTo, Product Hunt, G2/Capterra (family
   category), app-store listings linking back to sneat.family.
 - Parent communities and club newsletters: offer the printable planner.
@@ -211,7 +225,9 @@ example and a link to its spoke. Starting set:
 | Clicks to sign-up (`*_create_account` events) from SEO landings | GA4 | tracked per landing |
 | Referring domains | GSC links / Ahrefs free | 10+ |
 
-Review this document quarterly; re-tier keywords from real GSC data.
+Review this document quarterly as an extra check; re-tier keywords from real
+GSC data. The Monday ecosystem weekly review (backstage `seo/weekly-review.md`,
+notes in `seo/reviews/`) covers sneat.family too.
 
 ## 6. Product gaps search exposes
 
