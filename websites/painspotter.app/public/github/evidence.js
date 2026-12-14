@@ -1,30 +1,8 @@
-const ref = /^([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\/([a-z0-9._-]{1,100})\/([1-9]\d{0,14})(?:\/([1-9]\d{0,14}))?$/i;
-const link = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\/(\d+)(?:#issuecomment-(\d+))?$/i;
-const api = 'https://api.github.com';
-const badInput = 'Use one to ten public GitHub issue or comment links, one per line. Check for extra parameters or unsupported links.';
+import { githubIssuePreview } from '../scoutios/github.js';
+import { Registry, Run } from '../scoutios/scoutios.js';
+import { matchesGitHubIssue } from './identity.js';
 
-export function parseSources(value, fragment = false) {
-  if (value.length > 2400 || (fragment && !value.startsWith('#sources='))) throw Error(badInput);
-  const items = fragment ? value.slice(9).split(',') : value.trim().split(/\r?\n/);
-  if (items.length > 10) throw Error(badInput);
-  const unique = new Map();
-  for (const item of items) {
-    let source = item;
-    if (!fragment) {
-      const match = link.exec(item.trim());
-      if (!match) throw Error(badInput);
-      source = match[1] + '/' + match[2] + (match[3] ? '/' + match[3] : '');
-    }
-    const parts = ref.exec(source);
-    if (!parts || ['.', '..'].includes(parts[2])) throw Error(badInput);
-    const [, owner, repo, number, comment] = parts;
-    const project = owner + '/' + repo;
-    const issue = project + '/issues/' + number;
-    const url = 'https://github.com/' + issue + (comment ? '#issuecomment-' + comment : '');
-    unique.set(url.toLowerCase(), { url, issue, project, number, comment });
-  }
-  return [...unique.values()];
-}
+export { parseSources } from './references.js';
 
 const workaround = /\b(work[ -]?around|instead|manually|had to|have to|only way|temporary fix|solved|fixed (by|in)|works? (if|for me))\b/i;
 const explicitPain = /\b(pain points?|friction|struggl(?:e[sd]?|ing)|frustrat(?:ion|ing|ed)|painful|block(?:er|ing) me)\b/i;
@@ -45,7 +23,7 @@ export function suggestNote(body) {
 }
 
 async function read(path, signal) {
-  const res = await fetch(api + '/repos/' + path, {
+  const res = await fetch('https://api.github.com' + path, {
     credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
     cache: 'no-store', signal: AbortSignal.any([signal, AbortSignal.timeout(12000)]),
   });
@@ -54,39 +32,38 @@ async function read(path, signal) {
   return res.json();
 }
 
-const same = (left, right) => typeof left === 'string' && left.toLowerCase() === right.toLowerCase();
-
-async function readIssue(source, signal) {
-  const issue = await read(source.issue, signal);
-  if (issue.pull_request || !same(issue.html_url, 'https://github.com/' + source.issue)
-      || String(issue.number) !== source.number || !issue.title) {
-    throw Error('Choose a public issue or issue comment. Pull requests are unsupported.');
+export async function loadReports(sources, signal, provider = githubIssuePreview(read)) {
+  const registry = new Registry();
+  registry.register('github', provider);
+  const run = new Run(registry, { signal });
+  function collect(query) {
+    return run.collect({ source: 'github', access: 'public', query });
   }
-  return issue;
-}
-
-export async function loadReports(sources, signal) {
-  const issues = new Map();
-  return Promise.all(sources.map(async source => {
-    try {
-      const key = source.issue.toLowerCase();
-      if (!issues.has(key)) issues.set(key, readIssue(source, signal));
-      const issue = await issues.get(key);
-      let body = issue.body;
-      if (source.comment) {
-        const reply = await read(source.project + '/issues/comments/' + source.comment, signal);
-        if (!same(reply.html_url, source.url) || !same(reply.issue_url, api + '/repos/' + source.issue)
-            || String(reply.id) !== source.comment) {
-          throw Error('This comment does not belong to the linked issue.');
+  try {
+    return await Promise.all(sources.map(async source => {
+      try {
+        const [owner, repo] = source.project.split('/');
+        const query = { owner: owner.toLowerCase(), repo: repo.toLowerCase(), issue: source.number };
+        const { items: [issue] } = await collect(query);
+        if (!issue?.title || !matchesGitHubIssue(issue, query)) {
+          throw Error('Choose a public issue or issue comment. Pull requests are unsupported.');
         }
-        body = reply.body;
+        let body = issue.text;
+        if (source.comment) {
+          const replyQuery = { ...query, comment: source.comment };
+          const { items: [reply] } = await collect(replyQuery);
+          if (!matchesGitHubIssue(reply, replyQuery)) throw Error('This comment does not belong to the linked issue.');
+          body = reply.text;
+        }
+        return { source, title: issue.title, note: suggestNote(body), verdict: 'Unreviewed' };
+      } catch (error) {
+        return { source, error: error instanceof TypeError || error.name === 'TimeoutError'
+          ? 'Could not reach GitHub. Open the source to check it or try again later.' : error.message };
       }
-      return { source, title: issue.title, note: suggestNote(body), verdict: 'Unreviewed' };
-    } catch (error) {
-      return { source, error: error instanceof TypeError || error.name === 'TimeoutError'
-        ? 'Could not reach GitHub. Open the source to check it or try again later.' : error.message };
-    }
-  }));
+    }));
+  } finally {
+    run.close();
+  }
 }
 
 export function counts(reports) {

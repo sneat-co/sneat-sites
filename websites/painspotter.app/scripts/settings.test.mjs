@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import worker, { GitHubHarvester } from '../src/index.js';
 import { settings, validate } from '../src/settings.js';
 import { nextRun, repository, defaults, planChanged } from '../public/daily/settings/plan.js';
+import { parseSources } from '../public/github/references.js';
+import { githubIssueIdentity } from '../public/scoutios/github.js';
 
 const endpoint = 'https://painspotter.app/api/daily/settings';
 const plan = {
@@ -19,7 +21,7 @@ function request(body) {
   });
 }
 
-function coordinator() {
+function coordinator(providers) {
   const ops = [];
   let record;
   let candidates;
@@ -51,7 +53,7 @@ function coordinator() {
     } },
     AI: { async run(_, { text }) { return { data: text.map(() => Array(384).fill(1)) }; } },
   };
-  const object = new GitHubHarvester(ctx, env);
+  const object = new GitHubHarvester(ctx, env, providers);
   return {
     ops, object, env, snapshot: () => ({ record, alarm, published, candidates }),
     binding: { HARVESTER: { getByName(name) {
@@ -511,7 +513,9 @@ test('manual scan honors org exclusions and AI limit, returns only validated rep
     if (path.startsWith('/orgs/')) {
       return Response.json(['Team/Blocked', 'Team/Visible', 'Team/Missing'].map(full_name => ({ ...metadata, full_name })));
     }
-    if (path.startsWith('/repos/Team/Missing/')) return Response.error();
+    if (path.startsWith('/repos/Team/Missing/')) {
+      return path.endsWith('/comments') ? Response.error() : Response.json([fixture('Team/Missing')]);
+    }
     assert.ok(path.startsWith('/repos/Team/Visible/'));
     return Response.json(path.endsWith('/comments') ? [] : [fixture('Team/Visible'), fixture('Team/Visible', 2)]);
   });
@@ -520,9 +524,56 @@ test('manual scan honors org exclusions and AI limit, returns only validated rep
   assert.ok(result.some(e => e.stage === 'discovery'));
   assert.ok(!JSON.stringify(result).includes('Team/Blocked'));
   assert.equal(result.at(-1).status, 'partial');
-  assert.equal(result.at(-1).report.groups[0].links.length, 1);
+  assert.deepEqual(result.at(-1).report.groups[0].links.map(link => link.ref), ['Team/Visible/1']);
   assert.equal(c.snapshot().record.used, 1);
   assert.equal((await (await scan()).json()).error, 'limit');
+});
+
+test('scheduled and manual scans use the same provider contract and publish only successful issue threads', async t => {
+  const wake = startClock(t);
+  t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected outbound request'));
+  for (const manual of [true, false]) {
+    const calls = [];
+    const contentProvider = {
+      sharePublic: true,
+      async collect({ repo, since }, signal) {
+        assert.equal(Date.parse(since), Date.now() - 7 * 86400000);
+        assert.equal(signal.aborted, false);
+        calls.push(repo);
+        if (repo === 'Team/Unavailable') throw Error('provider details');
+        const entry = (number, comment, minutes) => {
+          const ref = repo + '/' + number + (comment ? '/' + comment : '');
+          const [reference] = parseSources('#sources=' + ref, true);
+          const [owner, name] = repo.split('/');
+          return {
+            ...githubIssueIdentity({ owner, repo: name, issue: number, comment }),
+            text: 'I cannot load search results in the editor.',
+            payload: { reference, time: Date.now() - minutes * 60000, human: true },
+          };
+        };
+        const issue = entry(1, undefined, 60);
+        const reply = entry(1, 456, 30);
+        return { items: [issue, reply, reply, entry(2, undefined, 8 * 1440)] };
+      },
+    };
+    const c = coordinator({ contentProvider });
+    await c.object.fetch(request({ ...plan, repositories: [defaults('Team/Available'), defaults('Team/Unavailable')] }));
+    let progress = [];
+    if (manual) {
+      progress = await events(await settings(scanRequest({ revision: 1 }), c.binding, send()));
+      assert.deepEqual(progress.filter(event => event.stage === 'repository').map(event => event.name), calls);
+      assert.equal(progress.at(-1).status, 'partial');
+      assert.doesNotMatch(JSON.stringify(progress), /provider details/);
+    } else {
+      await wake(c);
+    }
+    const { record, published } = c.snapshot();
+    assert.deepEqual(calls, ['Team/Available', 'Team/Unavailable']);
+    assert.equal(record.status, 'partial');
+    assert.equal(record.used, 1);
+    assert.deepEqual(published.groups.flatMap(group => group.links.map(link => link.ref)), ['Team/Available/1/456']);
+    assert.doesNotMatch(JSON.stringify(published), /search results in the editor|provider details/);
+  }
 });
 
 test('failed or cancelled manual scans never stream a stale report or provider details', async t => {
