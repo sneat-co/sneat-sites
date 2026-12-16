@@ -6,7 +6,7 @@ allowBuilds:
 
 # The prebundled auth-ui browser export does not use the Angular/Ionic entry point peers.
 packageExtensions:
-  '@sneat/auth-ui@0.27.59':
+  '@sneat/auth-ui':
     peerDependenciesMeta:
       '@angular/common': { optional: true }
       '@angular/core': { optional: true }
@@ -21,5 +21,3 @@ packageExtensions:
       '@sneat/random': { optional: true }
       '@sneat/space-services': { optional: true }
       'firebase': { optional: true }
-minimumReleaseAgeExclude:
-  - '@sneat/auth-ui@0.27.59'
