@@ -128,6 +128,38 @@
   #ga-consent-banner button { cursor: pointer; border-radius: 8px; padding: .4rem .9rem; font-size: 14px; border: 1px solid #3a3f4b; background: #262a32; color: #e6e6e6; }
   #ga-consent-banner button#ga-accept { background: #2f6f43; border-color: #2f6f43; color: #fff; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Agendum",
+      "url": "https://agendum.app/",
+      "publisher": {
+        "@id": "https://sneat.co/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Sneat Co.",
+      "url": "https://sneat.co",
+      "@id": "https://sneat.co/#organization"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Agendum",
+      "url": "https://agendum.app/",
+      "publisher": {
+        "@id": "https://sneat.co/#organization"
+      },
+      "description": "Build the agenda together before the room fills, keep to time while it runs, and leave with the decisions written down.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web"
+    }
+  ]
+}
+</script>
 </head>
 <body>
     <header class="hero">
