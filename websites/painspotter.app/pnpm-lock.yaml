@@ -17,8 +17,8 @@ importers:
         specifier: 1.13.12
         version: 1.13.12(@firebase/app@0.16.8)
       '@sneat/auth-ui':
-        specifier: 0.27.63
-        version: 0.27.63
+        specifier: 0.27.64
+        version: 0.27.64
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -497,8 +497,8 @@ packages:
     resolution: {integrity: sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw==}
     engines: {node: '>=18'}
 
-  '@sneat/auth-ui@0.27.63':
-    resolution: {integrity: sha512-tbAAYg7Uv4T25jCom3Wp4XBDyFU9xVFU07czgBtLw1hTUHSBqsH1tCE4BiMB24LJmdRpI1vgDBrZ8Z7DJnvLDg==}
+  '@sneat/auth-ui@0.27.64':
+    resolution: {integrity: sha512-LiTR6+9PC3PP8cSPPDnbgtlbI5LvGmVTO4Fvqw4CnHBylB+kN62svsSkrI7hSX0D9xAdi2+M7J/TZ3A491fULA==}
     peerDependencies:
       '@angular/common': '>=22.0.0 <23.0.0'
       '@angular/core': '>=22.0.0 <23.0.0'
@@ -1116,7 +1116,7 @@ snapshots:
 
   '@sindresorhus/is@7.2.0': {}
 
-  '@sneat/auth-ui@0.27.63':
+  '@sneat/auth-ui@0.27.64':
     dependencies:
       ionicons: 8.1.1
       tslib: 2.9.1
