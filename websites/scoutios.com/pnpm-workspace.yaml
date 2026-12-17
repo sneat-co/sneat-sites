@@ -21,3 +21,7 @@ packageExtensions:
       '@sneat/random': { optional: true }
       '@sneat/space-services': { optional: true }
       'firebase': { optional: true }
+
+# Own @sneat/* libraries are never gated by release-age policy (founder rule 2026-09-02).
+minimumReleaseAgeExclude:
+  - '@sneat/*'
