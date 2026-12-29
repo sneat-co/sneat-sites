@@ -557,3 +557,44 @@ test('without the CommittedMe binding the API host proxies normally with no head
 		assert.equal(forwarded.headers.get(cmHeader), null);
 	}
 });
+
+test('only forwards the MCP endpoint and protected resource discovery on the assistant host', async (t) => {
+	const host = 'https://mcp.sneat.app';
+	const env = { SNEAT_OAUTH_ORIGIN_SECRET: 'worker-only' };
+	for (const [path, method] of [['/mcp', 'POST'], ['/.well-known/oauth-protected-resource', 'GET'], ['/.well-known/oauth-protected-resource/mcp', 'GET']]) {
+		const { forwarded } = await captureForwardedRequest(t, new Request(host + path, { method, headers: { 'X-Sneat-OAuth-Origin-Secret': 'untrusted', 'X-Forwarded-Host': 'other.invalid' } }), env);
+		assert.equal(forwarded.url, origin + path);
+		assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'mcp.sneat.app');
+		assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-only');
+	}
+	for (const path of ['/v0/spaces/my_spaces', '/mcp/token', '/__/auth/handler', '/mcp/']) {
+		assert.equal((await worker.fetch(new Request(host + path), env)).status, 404);
+	}
+	assert.equal((await worker.fetch(new Request(host + '/mcp'), env)).status, 405);
+	assert.equal((await worker.fetch(new Request(host + '/mcp', { method: 'POST' }), {})).status, 503);
+});
+
+test('MCP requires HTTPS, preserves the message and relays the OAuth challenge', async (t) => {
+	const host = 'https://mcp.sneat.app';
+	const env = { SNEAT_OAUTH_ORIGIN_SECRET: 'test-only' };
+	const original = globalThis.fetch;
+	t.after(() => { globalThis.fetch = original; });
+	let calls = 0;
+	globalThis.fetch = async (request) => {
+		calls++;
+		assert.equal(request.headers.get('Authorization'), 'Bearer fixture');
+		assert.equal(await request.text(), '{"jsonrpc":"2.0"}');
+		return new Response(null, { status: 401, headers: { 'WWW-Authenticate': 'Bearer realm="test"' } });
+	};
+	const plain = await worker.fetch(new Request('http://mcp.sneat.app/mcp', { method: 'POST' }), env);
+	assert.equal(plain.status, 400);
+	const refused = await worker.fetch(new Request(host + '/.well-known/oauth-protected-resource/mcp', { method: 'POST' }), env);
+	assert.equal(refused.status, 405);
+	assert.equal(refused.headers.get('Allow'), 'GET');
+	const result = await worker.fetch(new Request(host + '/mcp', {
+		method: 'POST', headers: { Authorization: 'Bearer fixture' }, body: '{"jsonrpc":"2.0"}',
+	}), env);
+	assert.equal(result.status, 401);
+	assert.equal(result.headers.get('WWW-Authenticate'), 'Bearer realm="test"');
+	assert.equal(calls, 1);
+});
