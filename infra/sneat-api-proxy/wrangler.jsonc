@@ -22,6 +22,7 @@
 	// dashboard: the next deploy from this file would overwrite them.
 	"vars": { "DATATUG_CLOUD_ORIGIN": "https://datatug-cloud-354fvnqbaa-ew.a.run.app" },
 	"routes": [
+		{ "pattern": "mcp.sneat.app", "custom_domain": true },
 		{ "pattern": "api.sneat.cloud/*", "zone_name": "sneat.cloud" },
 		{ "pattern": "auth.sneat.co/*", "zone_name": "sneat.co" },
 		// Sneat OAuth server (sneat-specs ADR 0007). Fires only once the proxied

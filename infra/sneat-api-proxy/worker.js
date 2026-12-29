@@ -8,6 +8,8 @@
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
+const MCP_HOST = 'mcp.sneat.app';
+const MCP_METADATA = new Set(['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']);
 const API_HOST = 'api.sneat.cloud';
 // CommittedMe's anonymous rate limiter in sneat-go keys a request by
 // CF-Connecting-IP only when this header matches COMMITTEDME_CM_ORIGIN_SECRET.
@@ -57,10 +59,21 @@ function productOrigin(pathname, env) {
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
+		const isMCP = url.hostname === MCP_HOST;
+		if (isMCP) {
+			const metadata = MCP_METADATA.has(url.pathname);
+			if (!metadata && url.pathname !== '/mcp') {
+				return new Response('Not found', { status: 404 });
+			}
+			const method = metadata ? 'GET' : 'POST';
+			if (request.method !== method) {
+				return new Response('Method not allowed', { status: 405, headers: { Allow: method } });
+			}
+		}
 		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
 		// Product routes apply to the API host only. The Workbench and OAuth hosts
 		// (and the Firebase auth helper) always stay on their existing targets.
-		const isSpecialHost = url.hostname === WORKBENCH_HOST || OAUTH_HOSTS.has(url.hostname);
+		const isSpecialHost = isMCP || url.hostname === WORKBENCH_HOST || OAUTH_HOSTS.has(url.hostname);
 		const productTarget = isSpecialHost ? '' : productOrigin(url.pathname, env);
 		const targetOrigin = isFirebaseAuthHelper ? FIREBASE_AUTH_ORIGIN : productTarget || ORIGIN;
 		// The Firebase auth handler loads /__/firebase/init.json from its own
@@ -103,7 +116,7 @@ export default {
 			}
 			proxied.headers.set(COCKPIT_ORIGIN_HEADER, env.COCKPIT_ORIGIN_SECRET);
 		}
-		if (OAUTH_HOSTS.has(url.hostname)) {
+		if (isMCP || OAUTH_HOSTS.has(url.hostname)) {
 			if (!env?.SNEAT_OAUTH_ORIGIN_SECRET) {
 				return new Response('OAuth origin is not configured', { status: 503 });
 			}
