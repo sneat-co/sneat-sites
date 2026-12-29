@@ -8,6 +8,7 @@
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
+// The dedicated MCP host serves only HTTPS transport and discovery.
 const MCP_HOST = 'mcp.sneat.app';
 const MCP_METADATA = new Set(['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp']);
 const API_HOST = 'api.sneat.cloud';
@@ -61,6 +62,9 @@ export default {
 		const url = new URL(request.url);
 		const isMCP = url.hostname === MCP_HOST;
 		if (isMCP) {
+			if (url.protocol !== 'https:') {
+				return new Response('HTTPS required', { status: 400 });
+			}
 			const metadata = MCP_METADATA.has(url.pathname);
 			if (!metadata && url.pathname !== '/mcp') {
 				return new Response('Not found', { status: 404 });
@@ -71,7 +75,7 @@ export default {
 			}
 		}
 		const isFirebaseAuthHelper = url.hostname === FIREBASE_AUTH_HOST && url.pathname.startsWith('/__/auth/');
-		// Product routes apply to the API host only. The Workbench and OAuth hosts
+		// Product routes apply to the API host only. The Workbench, MCP and OAuth hosts
 		// (and the Firebase auth helper) always stay on their existing targets.
 		const isSpecialHost = isMCP || url.hostname === WORKBENCH_HOST || OAUTH_HOSTS.has(url.hostname);
 		const productTarget = isSpecialHost ? '' : productOrigin(url.pathname, env);
