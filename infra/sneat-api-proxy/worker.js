@@ -4,7 +4,7 @@
 // Host here in JS instead: reconstructing the Request against the run.app URL
 // makes the runtime send `Host: sneat-app-354fvnqbaa-ew.a.run.app`, which is the
 // hostname Cloud Run recognizes. Method, path, query, headers (Authorization /
-// Bearer, Content-Type, Origin) and body are preserved untouched; CORS headers
+// Bearer, Content-Type, Origin) and body pass through by default. CORS headers
 // the backend sets flow straight back. This exists because the legacy GAE deploy
 // behind api.sneat.ws served a stale binary — Cloud Run is the current backend.
 const ORIGIN = 'https://sneat-app-354fvnqbaa-ew.a.run.app';
@@ -34,6 +34,10 @@ const OAUTH_HOSTS = new Set([FIREBASE_AUTH_HOST, 'oauth.sneat.co']);
 const OAUTH_ORIGIN_HEADER = 'X-Sneat-OAuth-Origin-Secret';
 const FIREBASE_INIT_PATH = '/__/firebase/init.json';
 const OAUTH_FIREBASE_CONFIG_PATH = '/oauth/firebase-config';
+// Match the public ChatGPT client registration in sneat-cli/mcpapp/oauth.go.
+const CHATGPT_CLIENT_ID = 'sneat-chatgpt';
+const CHATGPT_REFERRER = 'https://chatgpt.com/';
+const CHATGPT_CALLBACK = 'https://chatgpt.com/connector_platform_oauth_redirect';
 // Path routes to the product Cloud Run services that are leaving sneat-go
 // (plan product-cloud-runtimes). Each route is active only when its origin
 // variable is set in wrangler.jsonc `vars`; with the variable unset the paths
@@ -55,6 +59,19 @@ function productOrigin(pathname, env) {
 		return value.replace(/\/+$/, '');
 	}
 	return '';
+}
+
+function isChatGPTConsentNavigation(url, request) {
+	const { headers } = request;
+	if (url.origin !== `https://${FIREBASE_AUTH_HOST}` || url.pathname !== '/mcp/authorize' || request.method !== 'GET' ||
+		headers.has('Origin') || headers.get('Referer') !== CHATGPT_REFERRER ||
+		headers.get('Sec-Fetch-Mode') !== 'navigate' || headers.get('Sec-Fetch-Dest') !== 'document') {
+		return false;
+	}
+	const clients = url.searchParams.getAll('client_id');
+	const callbacks = url.searchParams.getAll('redirect_uri');
+	return clients.length === 1 && clients[0] === CHATGPT_CLIENT_ID &&
+		callbacks.length === 1 && callbacks[0] === CHATGPT_CALLBACK;
 }
 
 export default {
@@ -125,6 +142,12 @@ export default {
 				return new Response('OAuth origin is not configured', { status: 503 });
 			}
 			proxied.headers.set(OAUTH_ORIGIN_HEADER, env.SNEAT_OAUTH_ORIGIN_SECRET);
+			// The shared backend treats Referer as Origin when Origin is absent.
+			// Minimize it for this public consent navigation. The backend still
+			// validates the OAuth request and requires sign-in and consent.
+			if (isChatGPTConsentNavigation(url, request)) {
+				proxied.headers.delete('Referer');
+			}
 		}
 		// The CommittedMe origin secret goes only to sneat-app on the API host
 		// (excluding Cockpit paths): never to a product origin, the Workbench or
