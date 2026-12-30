@@ -50,6 +50,105 @@ test('authenticates the shared OAuth route with only the Worker secret', async (
 	assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-value');
 });
 
+const chatGPTReferrer = 'https://chatgpt.com/';
+const chatGPTCallback = 'https://chatgpt.com/connector_platform_oauth_redirect';
+
+function chatGPTAuthorizeRequest({
+	base = 'https://auth.sneat.co',
+	path = '/mcp/authorize',
+	method = 'GET',
+	client = 'sneat-chatgpt',
+	callback = chatGPTCallback,
+	additionalQuery = '',
+	referer = chatGPTReferrer,
+	headerOverrides = {},
+} = {}) {
+	const query = new URLSearchParams({
+		response_type: 'code',
+		client_id: client,
+		redirect_uri: callback,
+		state: 'synthetic-state + %',
+		code_challenge: 'A'.repeat(43),
+		code_challenge_method: 'S256',
+		resource: 'https://mcp.sneat.app/mcp',
+		scope: 'sneat:spaces:read offline_access',
+	});
+	const headers = new Headers({
+		'Sec-Fetch-Mode': 'navigate',
+		'Sec-Fetch-Dest': 'document',
+		'Sec-Fetch-Site': 'cross-site',
+		'X-Sneat-OAuth-Origin-Secret': 'caller-value',
+		...headerOverrides,
+	});
+	if (referer !== null) {
+		headers.set('Referer', referer);
+	}
+	return new Request(`${base}${path}?${query}${additionalQuery}`, { method, headers });
+}
+
+test('omits the ChatGPT referrer on the registered MCP consent navigation', async (t) => {
+	for (const site of ['cross-site', 'none']) {
+		await t.test(site, async (subtest) => {
+			const request = chatGPTAuthorizeRequest({ headerOverrides: { 'Sec-Fetch-Site': site } });
+			const { response, forwarded } = await captureForwardedRequest(subtest, request, {
+				SNEAT_OAUTH_ORIGIN_SECRET: 'worker-value',
+			});
+
+			assert.equal(response.status, 200);
+			assert.equal(forwarded.method, 'GET');
+			assert.equal(forwarded.url, `${origin}/mcp/authorize${new URL(request.url).search}`);
+			assert.equal(forwarded.headers.get('Referer'), null);
+			assert.equal(forwarded.headers.get('Origin'), null);
+			assert.equal(forwarded.headers.get('X-Forwarded-Host'), 'auth.sneat.co');
+			assert.equal(forwarded.headers.get('X-Sneat-OAuth-Origin-Secret'), 'worker-value');
+			assert.equal(request.headers.get('Referer'), chatGPTReferrer);
+		});
+	}
+});
+
+test('preserves the referrer and Origin outside the registered ChatGPT consent navigation', async (t) => {
+	const cases = {
+		'plain HTTP': { base: 'http://auth.sneat.co' },
+		'OAuth sibling host': { base: 'https://oauth.sneat.co' },
+		'auth subdomain': { base: 'https://sub.auth.sneat.co' },
+		'nonstandard auth port': { base: 'https://auth.sneat.co:444' },
+		'API host': { base: 'https://api.sneat.cloud' },
+		'POST': { method: 'POST' },
+		'HEAD': { method: 'HEAD' },
+		'CORS preflight': { method: 'OPTIONS', headerOverrides: { Origin: 'https://chatgpt.com' } },
+		'other OAuth route': { path: '/oauth/authorize' },
+		'token route': { path: '/oauth/token', method: 'POST' },
+		'authorize subpath': { path: '/mcp/authorize/child' },
+		'explicit Origin': { headerOverrides: { Origin: 'https://chatgpt.com' } },
+		'null Origin': { headerOverrides: { Origin: 'null' } },
+		'empty Origin': { headerOverrides: { Origin: '' } },
+		'cross-origin fetch': { headerOverrides: { 'Sec-Fetch-Mode': 'cors' } },
+		'embedded navigation': { headerOverrides: { 'Sec-Fetch-Dest': 'iframe' } },
+		'no fetch mode': { headerOverrides: { 'Sec-Fetch-Mode': '' } },
+		'other client': { client: 'sneat-claude' },
+		'duplicate client': { additionalQuery: '&client_id=other-client' },
+		'other callback': { callback: 'https://chatgpt.com/another_callback' },
+		'callback with query': { callback: `${chatGPTCallback}?unexpected=1` },
+		'duplicate callback': { additionalQuery: '&redirect_uri=https%3A%2F%2Fexample.test' },
+		'different referrer scheme': { referer: 'http://chatgpt.com/' },
+		'referrer subdomain': { referer: 'https://sub.chatgpt.com/' },
+		'referrer suffix': { referer: 'https://chatgpt.com.example.test/' },
+		'no referrer': { referer: null },
+	};
+
+	for (const [name, options] of Object.entries(cases)) {
+		await t.test(name, async (subtest) => {
+			const request = chatGPTAuthorizeRequest(options);
+			const { forwarded } = await captureForwardedRequest(subtest, request, {
+				SNEAT_OAUTH_ORIGIN_SECRET: 'worker-value',
+			});
+
+			assert.equal(forwarded.headers.get('Referer'), request.headers.get('Referer'));
+			assert.equal(forwarded.headers.get('Origin'), request.headers.get('Origin'));
+		});
+	}
+});
+
 test('authenticates the oauth.sneat.co OAuth host with only the Worker secret', async (t) => {
 	const request = new Request('https://oauth.sneat.co/oauth/token?x=1', {
 		method: 'POST',
